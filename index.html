@@ -387,7 +387,6 @@ footer strong {
 <!-- MUSIC PLAYER -->
 
 <audio id="siteMusic"
-       autoplay
        loop
        preload="auto"
        playsinline>
@@ -398,9 +397,9 @@ footer strong {
 <button class="music-button"
         id="musicButton"
         type="button"
-        aria-label="إيقاف الموسيقى">
+        aria-label="تشغيل الموسيقى">
 
-  <span class="music-icon" id="musicIcon">⏸</span>
+  <span class="music-icon" id="musicIcon">▶</span>
 
 </button>
 
@@ -409,7 +408,7 @@ const music = document.getElementById("siteMusic");
 const musicButton = document.getElementById("musicButton");
 const musicIcon = document.getElementById("musicIcon");
 
-// تحديث الأيقونة فقط دون أي كتابة
+// تحديث الأيقونة
 function updateMusicButton() {
   if (music.paused) {
     musicIcon.textContent = "▶";
@@ -420,7 +419,7 @@ function updateMusicButton() {
   }
 }
 
-// محاولة التشغيل التلقائي عند فتح الموقع
+// محاولة التشغيل التلقائي
 function startMusic() {
   if (!music.paused) return;
 
@@ -431,23 +430,30 @@ function startMusic() {
   });
 }
 
+// محاولة التشغيل عند فتح الموقع
 window.addEventListener("load", function() {
   startMusic();
 });
 
-// إذا منع المتصفح التشغيل التلقائي، تبدأ الموسيقى
-// عند أول لمسة على الصفحة أو أول تفاعل من المستخدم
-document.addEventListener("pointerdown", function(event) {
-  if (musicButton.contains(event.target)) return;
-  startMusic();
-}, { once: true });
+// إعادة المحاولة عند العودة إلى الصفحة
+document.addEventListener("visibilitychange", function() {
+  if (!document.hidden && music.paused) {
+    startMusic();
+  }
+});
 
-document.addEventListener("keydown", function() {
+// التشغيل عند أول تفاعل مع الصفحة
+function firstInteraction() {
   startMusic();
-}, { once: true });
+}
 
-// زر الموسيقى: تشغيل وإيقاف
-musicButton.addEventListener("click", function() {
+document.addEventListener("pointerdown", firstInteraction, { once: true });
+document.addEventListener("keydown", firstInteraction, { once: true });
+
+// زر تشغيل وإيقاف الموسيقى
+musicButton.addEventListener("click", function(event) {
+  event.stopPropagation();
+
   if (music.paused) {
     startMusic();
   } else {
