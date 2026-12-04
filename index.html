@@ -81,15 +81,20 @@ header p {
   height: auto;
 }
 
+/* جميع الكتابات في الجهة اليسرى */
+
 .product-info {
   padding: 23px 22px 25px;
-  text-align: right;
+  text-align: left;
+  direction: ltr;
 }
 
 .product-info h2 {
   font-size: 24px;
   color: #201b18;
   margin-bottom: 5px;
+  text-align: left;
+  direction: rtl;
 }
 
 .product-info .french {
@@ -97,7 +102,7 @@ header p {
   color: #75634b;
   font-weight: bold;
   direction: ltr;
-  text-align: right;
+  text-align: left;
   margin-bottom: 18px;
 }
 
@@ -105,14 +110,15 @@ header p {
   font-size: 18px;
   font-weight: bold;
   margin-bottom: 10px;
-  text-align: right;
+  text-align: left;
+  direction: ltr;
 }
 
-/* الأسعار تحت كلمة Prix وبنفس المحاذاة والخط العريض */
+/* الأسعار */
 
 .prices {
   direction: ltr;
-  text-align: right;
+  text-align: left;
   line-height: 1.8;
   font-size: 18px;
   font-weight: bold;
