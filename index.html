@@ -134,6 +134,64 @@ footer strong {
   font-size: 22px;
 }
 
+/* QR CODE - Para Miello */
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  max-width: 550px;
+  margin: auto;
+}
+
+.footer-brand {
+  text-align: center;
+}
+
+.footer-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #f5ead5;
+  line-height: 1.4;
+}
+
+.footer-qr img {
+  width: 88px;
+  height: 88px;
+  padding: 5px;
+  background: white;
+  border-radius: 7px;
+  display: block;
+}
+
+.footer-qr span {
+  font-size: 10px;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+
+@media (max-width: 380px) {
+  .footer-inner {
+    gap: 12px;
+  }
+
+  .footer-qr img {
+    width: 74px;
+    height: 74px;
+  }
+
+  .footer-qr span {
+    font-size: 9px;
+  }
+
+  footer strong {
+    font-size: 20px;
+  }
+}
+
 @media (min-width: 700px) {
   header img {
     width: 190px;
@@ -264,10 +322,28 @@ footer strong {
 </main>
 
 <footer>
-  <strong>Para Miello</strong>
-  <p>Pur · Brut · Naturel</p>
-  <p>عسل طبيعي من خيرات الطبيعة</p>
-  <p>© 2026 Para Miello</p>
+
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <strong>Para Miello</strong>
+      <p>Pur · Brut · Naturel</p>
+      <p>عسل طبيعي من خيرات الطبيعة</p>
+      <p>© 2026 Para Miello</p>
+    </div>
+
+    <a class="footer-qr"
+       href="contact.html"
+       aria-label="Contact Para Miello">
+
+      <img src="contact-qr.png" alt="QR Code Para Miello">
+
+      <span>Scannez pour nous contacter</span>
+
+    </a>
+
+  </div>
+
 </footer>
 
 </body>
