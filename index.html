@@ -173,34 +173,42 @@ footer strong {
   white-space: nowrap;
 }
 
-/* MUSIC BUTTON - Para Miello */
+/* MUSIC BUTTON - ICON ONLY */
 
 .music-button {
   position: fixed;
   bottom: 18px;
   left: 18px;
   z-index: 9999;
+
+  width: 48px;
+  height: 48px;
+  padding: 0;
+
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 11px 17px;
+  justify-content: center;
+
   border: 1px solid #d8bd8e;
-  border-radius: 30px;
+  border-radius: 50%;
   background: #392719;
-  color: #f5ead5;
-  font-size: 13px;
+  color: #e6c58e;
+
+  font-size: 21px;
   font-weight: bold;
+
   box-shadow: 0 3px 14px rgba(0,0,0,.2);
   cursor: pointer;
-}
-
-.music-button .music-icon {
-  font-size: 19px;
-  color: #e6c58e;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .music-button:active {
-  transform: scale(.96);
+  transform: scale(.94);
+}
+
+.music-button .music-icon {
+  font-size: 21px;
+  color: #e6c58e;
 }
 
 @media (max-width: 380px) {
@@ -390,48 +398,58 @@ footer strong {
 <button class="music-button"
         id="musicButton"
         type="button"
-        aria-label="تشغيل الموسيقى">
+        aria-label="إيقاف الموسيقى">
 
-  <span class="music-icon" id="musicIcon">♫</span>
-  <span id="musicText">تشغيل الموسيقى</span>
+  <span class="music-icon" id="musicIcon">⏸</span>
 
 </button>
 
 <script>
 const music = document.getElementById("siteMusic");
 const musicButton = document.getElementById("musicButton");
-const musicText = document.getElementById("musicText");
 const musicIcon = document.getElementById("musicIcon");
 
+// تحديث الأيقونة فقط دون أي كتابة
 function updateMusicButton() {
   if (music.paused) {
-    musicText.textContent = "تشغيل الموسيقى";
-    musicIcon.textContent = "♫";
+    musicIcon.textContent = "▶";
     musicButton.setAttribute("aria-label", "تشغيل الموسيقى");
   } else {
-    musicText.textContent = "إيقاف الموسيقى";
-    musicIcon.textContent = "Ⅱ";
+    musicIcon.textContent = "⏸";
     musicButton.setAttribute("aria-label", "إيقاف الموسيقى");
   }
 }
 
 // محاولة التشغيل التلقائي عند فتح الموقع
-window.addEventListener("load", function() {
+function startMusic() {
+  if (!music.paused) return;
+
   music.play().then(function() {
     updateMusicButton();
   }).catch(function() {
     updateMusicButton();
   });
+}
+
+window.addEventListener("load", function() {
+  startMusic();
 });
 
-// زر التشغيل والإيقاف
+// إذا منع المتصفح التشغيل التلقائي، تبدأ الموسيقى
+// عند أول لمسة على الصفحة أو أول تفاعل من المستخدم
+document.addEventListener("pointerdown", function(event) {
+  if (musicButton.contains(event.target)) return;
+  startMusic();
+}, { once: true });
+
+document.addEventListener("keydown", function() {
+  startMusic();
+}, { once: true });
+
+// زر الموسيقى: تشغيل وإيقاف
 musicButton.addEventListener("click", function() {
   if (music.paused) {
-    music.play().then(function() {
-      updateMusicButton();
-    }).catch(function() {
-      updateMusicButton();
-    });
+    startMusic();
   } else {
     music.pause();
     updateMusicButton();
@@ -440,6 +458,8 @@ musicButton.addEventListener("click", function() {
 
 music.addEventListener("play", updateMusicButton);
 music.addEventListener("pause", updateMusicButton);
+
+updateMusicButton();
 </script>
 
 </body>
