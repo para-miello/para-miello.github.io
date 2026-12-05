@@ -1,0 +1,712 @@
+
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Miello | Nos Produits</title>
+<meta name="description" content="Découvrez les produits naturels de Para Miello.">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f7f5ef;
+  color: #30231d;
+  font-family: Arial, sans-serif;
+  transition: background-color .3s ease, color .3s ease;
+}
+
+header {
+  background: #fff;
+  text-align: center;
+  padding: 18px 12px;
+  border-bottom: 1px solid #eee4d5;
+}
+
+header img {
+  width: 155px;
+  max-height: 145px;
+  object-fit: contain;
+}
+
+header p {
+  color: #94733e;
+  font-size: 13px;
+  margin-top: 5px;
+  letter-spacing: 2px;
+}
+
+.language-switcher {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.language-button {
+  border: 1px solid #e5d8c5;
+  border-radius: 6px;
+  background: #fff;
+  color: #55341f;
+  padding: 8px 15px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.language-button.active {
+  background: #f1e9d9;
+  border-color: #B58B5A;
+}
+
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 15px auto 2px;
+  color: #55341f;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.theme-switcher input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.theme-toggle {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 25px;
+  border-radius: 30px;
+  background: #d8c8ad;
+  border: 1px solid #b58b5a;
+  transition: .25s;
+}
+
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  top: 3px;
+  left: 4px;
+  border-radius: 50%;
+  background: white;
+  transition: .25s;
+}
+
+.theme-switcher input:checked + .theme-toggle {
+  background: #b58b5a;
+}
+
+.theme-switcher input:checked + .theme-toggle::before {
+  transform: translateX(20px);
+  background: #071a33;
+}
+
+.hero {
+  text-align: center;
+  padding: 28px 15px;
+  background: #f1e9d9;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  color: #55341f;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 15px;
+  color: #78634e;
+  line-height: 1.8;
+}
+
+.products {
+  max-width: 850px;
+  margin: auto;
+  padding: 15px 12px 35px;
+}
+
+.product {
+  background: white;
+  margin: 18px 0;
+  overflow: hidden;
+  border-radius: 5px;
+  box-shadow: 0 3px 14px rgba(80,55,25,.08);
+}
+
+.product img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.product-info {
+  padding: 23px 22px 25px;
+  text-align: left;
+}
+
+.product-info h2 {
+  font-size: 24px;
+  color: #B58B5A;
+  margin-bottom: 18px;
+}
+
+.price-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #8B6745;
+  margin-bottom: 10px;
+}
+
+.prices {
+  line-height: 1.8;
+  font-size: 18px;
+  font-weight: bold;
+  color: #30231d;
+}
+
+html[lang="ar"] .product-info {
+  direction: rtl;
+  text-align: right;
+}
+
+html[lang="ar"] .product-info h2,
+html[lang="ar"] .price-title,
+html[lang="ar"] .prices {
+  text-align: right;
+}
+
+html[lang="ar"] .prices {
+  line-height: 2;
+}
+
+html[lang="ar"] .hero p {
+  line-height: 2;
+}
+
+html[lang="ar"] header p {
+  letter-spacing: 0;
+}
+
+.product-divider {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 5px auto;
+}
+
+/* PAGINATION */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 10px auto 35px;
+  direction: ltr;
+}
+
+.pagination a,
+.pagination span {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d8c5a5;
+  border-radius: 5px;
+  background: white;
+  color: #55341f;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.pagination .current {
+  background: #392719;
+  color: #f5ead5;
+  border-color: #392719;
+}
+
+footer {
+  background: #392719;
+  color: #f5ead5;
+  text-align: center;
+  padding: 28px 15px;
+  line-height: 2;
+}
+
+footer strong {
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  max-width: 550px;
+  margin: auto;
+}
+
+.footer-brand {
+  text-align: center;
+}
+
+.footer-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #f5ead5;
+  line-height: 1.4;
+}
+
+.footer-qr img {
+  width: 88px;
+  height: 88px;
+  padding: 5px;
+  background: white;
+  border-radius: 7px;
+  display: block;
+}
+
+.footer-qr span {
+  font-size: 10px;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+
+.music-button {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 9999;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #d8bd8e;
+  border-radius: 50%;
+  background: #392719;
+  color: #e6c58e;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+html[lang="ar"] .music-button {
+  left: auto;
+  right: 18px;
+}
+
+/* DARK MODE */
+
+body.dark-mode {
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(24,83,145,.65), transparent 38%),
+    radial-gradient(ellipse at 85% 30%, rgba(18,65,125,.65), transparent 42%),
+    linear-gradient(135deg,#020d20,#071c3b,#0a2c55,#031329);
+  background-attachment: fixed;
+  color: #f4eadb;
+}
+
+body.dark-mode header {
+  background: linear-gradient(120deg,#06152d,#102d50,#06152d);
+  border-bottom-color: #29476b;
+}
+
+body.dark-mode header p {
+  color: #e2b65e;
+}
+
+body.dark-mode .language-button {
+  background: #102746;
+  border-color: #9b773e;
+  color: #f4eadb;
+}
+
+body.dark-mode .language-button.active {
+  background: #d6a84f;
+  color: #071a33;
+}
+
+body.dark-mode .theme-switcher {
+  color: #f0c66f;
+}
+
+body.dark-mode .hero {
+  background: linear-gradient(135deg,#06152d,#12345d,#071a33);
+}
+
+body.dark-mode .hero h1 {
+  color: #efc36b;
+}
+
+body.dark-mode .hero p {
+  color: #eee5d8;
+}
+
+body.dark-mode .product {
+  background: linear-gradient(135deg,#102541,#0b1d36,#142e4d);
+  box-shadow: 0 5px 22px rgba(0,0,0,.28);
+}
+
+body.dark-mode .product-info h2 {
+  color: #e5b85e;
+}
+
+body.dark-mode .price-title {
+  color: #d8b77c;
+}
+
+body.dark-mode .prices {
+  color: #f4eadb;
+}
+
+body.dark-mode .pagination a,
+body.dark-mode .pagination span {
+  background: #102746;
+  color: #f4eadb;
+  border-color: #9b773e;
+}
+
+body.dark-mode .pagination .current {
+  background: #d6a84f;
+  color: #071a33;
+}
+
+body.dark-mode footer {
+  background: linear-gradient(135deg,#020b19,#071a33,#020b19);
+}
+
+body.dark-mode .footer-qr {
+  color: #f4eadb;
+}
+
+body.dark-mode .music-button {
+  background: #071a33;
+  border-color: #d6a84f;
+  color: #f0c66f;
+}
+
+@media (max-width: 380px) {
+  .footer-inner {
+    gap: 12px;
+  }
+
+  .footer-qr img {
+    width: 74px;
+    height: 74px;
+  }
+
+  .footer-qr span {
+    font-size: 9px;
+  }
+
+  footer strong {
+    font-size: 20px;
+  }
+
+  .language-button {
+    padding: 7px 12px;
+  }
+}
+
+@media (min-width: 700px) {
+  header img {
+    width: 190px;
+  }
+
+  .products {
+    padding-top: 25px;
+  }
+
+  .product {
+    margin: 28px 0;
+  }
+
+  .product-info {
+    padding: 28px 35px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png" alt="Logo Para Miello">
+
+  <p data-fr="Pur · Brut · Naturel"
+     data-en="Pure · Raw · Natural"
+     data-ar="نقي · خام · طبيعي">
+    Pur · Brut · Naturel
+  </p>
+
+  <div class="language-switcher">
+    <button class="language-button active" id="frButton" onclick="changeLanguage('fr')">🇫🇷 FR</button>
+    <button class="language-button" id="enButton" onclick="changeLanguage('en')">🇬🇧 EN</button>
+    <button class="language-button" id="arButton" onclick="changeLanguage('ar')">🇹🇳 AR</button>
+  </div>
+
+  <label class="theme-switcher" for="darkModeToggle">
+    <input type="checkbox" id="darkModeToggle">
+    <span class="theme-toggle"></span>
+    <span id="themeModeLabel">Mode sombre</span>
+  </label>
+</header>
+
+<section class="hero">
+  <h1>Para Miello</h1>
+
+  <p data-fr="Découvrez les saveurs authentiques de la nature|Un miel naturel, pur et authentique"
+     data-en="Discover the authentic flavors of nature|Natural, pure and authentic honey"
+     data-ar="اكتشفوا النكهات الأصيلة للطبيعة|عسل طبيعي، نقي وأصيل">
+    Découvrez les saveurs authentiques de la nature<br>
+    Un miel naturel, pur et authentique
+  </p>
+</section>
+
+<main class="products" id="products">
+
+  <!-- AJOUTER LES NOUVEAUX PRODUITS ICI -->
+
+  <!-- Exemple de produit à dupliquer :
+
+  <article class="product">
+    <img src="nouveau-produit.jpg" alt="Nom du produit"
+         data-alt-fr="Nom du produit"
+         data-alt-en="Product name"
+         data-alt-ar="اسم المنتج">
+
+    <div class="product-info">
+      <h2 data-fr="Nom du produit"
+          data-en="Product name"
+          data-ar="اسم المنتج">Nom du produit</h2>
+
+      <p class="price-title"
+         data-fr="Prix"
+         data-en="Prices"
+         data-ar="الأسعار">Prix</p>
+
+      <div class="prices"
+           data-fr="Pot de 250 g à XX DT|Pot de 500 g à XX DT|Pot de 1 kg à XX DT"
+           data-en="250 g jar – XX DT|500 g jar – XX DT|1 kg jar – XX DT"
+           data-ar="علبة 250 غرام بـ XX دينار|علبة 500 غرام بـ XX دينار|علبة 1 كغ بـ XX دينار">
+        Pot de 250 g à XX DT<br>
+        Pot de 500 g à XX DT<br>
+        Pot de 1 kg à XX DT
+      </div>
+    </div>
+  </article>
+
+  -->
+
+</main>
+
+<nav class="pagination" aria-label="Pagination">
+  <a href="index.html" aria-label="Page précédente">❮</a>
+  <a href="index.html">1</a>
+  <span class="current" aria-current="page">2</span>
+</nav>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>Para Miello</strong>
+
+      <p data-fr="Pur · Brut · Naturel"
+         data-en="Pure · Raw · Natural"
+         data-ar="نقي · خام · طبيعي">
+        Pur · Brut · Naturel
+      </p>
+
+      <p data-fr="Un miel naturel issu des trésors de la nature"
+         data-en="Natural honey from the treasures of nature"
+         data-ar="عسل طبيعي من كنوز الطبيعة">
+        Un miel naturel issu des trésors de la nature
+      </p>
+
+      <p>© 2026 Para Miello</p>
+    </div>
+
+    <a class="footer-qr" href="contact.html"
+       aria-label="Contacter Para Miello">
+      <img src="contact-qr.png" alt="QR Code Para Miello">
+      <span data-fr="Scannez pour nous contacter"
+            data-en="Scan to contact us"
+            data-ar="امسح الرمز للتواصل معنا">
+        Scannez pour nous contacter
+      </span>
+    </a>
+  </div>
+</footer>
+
+<audio id="siteMusic" loop preload="auto" playsinline>
+  <source src="atlasaudio-relaxing-meditation-621594.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-button" id="musicButton" type="button">
+  <span id="musicIcon">▶</span>
+</button>
+
+<script>
+const translations = {
+  fr: {
+    title: "Para Miello | Nos Produits",
+    description: "Découvrez les produits naturels de Para Miello.",
+    activateMusic: "Activer la musique",
+    stopMusic: "Arrêter la musique",
+    contact: "Contacter Para Miello",
+    darkMode: "Mode sombre",
+    lightMode: "Mode clair"
+  },
+  en: {
+    title: "Para Miello | Our Products",
+    description: "Discover Para Miello natural products.",
+    activateMusic: "Enable music",
+    stopMusic: "Stop music",
+    contact: "Contact Para Miello",
+    darkMode: "Dark mode",
+    lightMode: "Light mode"
+  },
+  ar: {
+    title: "Para Miello | منتجاتنا",
+    description: "اكتشفوا منتجات Para Miello الطبيعية.",
+    activateMusic: "تشغيل الموسيقى",
+    stopMusic: "إيقاف الموسيقى",
+    contact: "التواصل مع Para Miello",
+    darkMode: "الوضع الداكن",
+    lightMode: "الوضع الفاتح"
+  }
+};
+
+function updateThemeLabel() {
+  const language = document.documentElement.lang;
+  const isDark = document.body.classList.contains("dark-mode");
+
+  document.getElementById("themeModeLabel").textContent =
+    isDark ? translations[language].lightMode : translations[language].darkMode;
+
+  document.getElementById("darkModeToggle")
+    .setAttribute("aria-checked", String(isDark));
+}
+
+function setDarkMode(isDark) {
+  document.body.classList.toggle("dark-mode", isDark);
+  document.getElementById("darkModeToggle").checked = isDark;
+  updateThemeLabel();
+}
+
+document.getElementById("darkModeToggle").addEventListener("change", function() {
+  setDarkMode(this.checked);
+});
+
+function changeLanguage(language) {
+  if (!translations[language]) return;
+
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-fr][data-en][data-ar]").forEach(function(element) {
+    const content = element.getAttribute("data-" + language);
+    if (content === null) return;
+
+    if (element.classList.contains("prices") ||
+        (element.closest(".hero") && element.tagName === "P")) {
+      element.innerHTML = content.split("|").join("<br>");
+    } else {
+      element.textContent = content;
+    }
+  });
+
+  document.querySelectorAll(".product img[data-alt-fr]").forEach(function(img) {
+    img.alt = img.getAttribute("data-alt-" + language);
+  });
+
+  document.title = translations[language].title;
+
+  document.querySelector('meta[name="description"]')
+    .setAttribute("content", translations[language].description);
+
+  document.querySelector(".footer-qr")
+    .setAttribute("aria-label", translations[language].contact);
+
+  document.getElementById("frButton").classList.toggle("active", language === "fr");
+  document.getElementById("enButton").classList.toggle("active", language === "en");
+  document.getElementById("arButton").classList.toggle("active", language === "ar");
+
+  try {
+    localStorage.setItem("paraMielloLanguage", language);
+  } catch (error) {}
+
+  updateMusicButton();
+  updateThemeLabel();
+}
+
+const music = document.getElementById("siteMusic");
+const musicButton = document.getElementById("musicButton");
+const musicIcon = document.getElementById("musicIcon");
+
+function updateMusicButton() {
+  const language = document.documentElement.lang || "fr";
+
+  musicIcon.textContent = music.paused ? "▶" : "⏸";
+  musicButton.setAttribute(
+    "aria-label",
+    music.paused
+      ? translations[language].activateMusic
+      : translations[language].stopMusic
+  );
+}
+
+function startMusic() {
+  if (!music.paused) return;
+
+  music.play().then(updateMusicButton).catch(updateMusicButton);
+}
+
+musicButton.addEventListener("click", function() {
+  if (music.paused) {
+    startMusic();
+  } else {
+    music.pause();
+    updateMusicButton();
+  }
+});
+
+music.addEventListener("play", updateMusicButton);
+music.addEventListener("pause", updateMusicButton);
+
+document.addEventListener("DOMContentLoaded", function() {
+  let savedLanguage = "fr";
+
+  try {
+    savedLanguage = localStorage.getItem("paraMielloLanguage") || "fr";
+  } catch (error) {}
+
+  changeLanguage(translations[savedLanguage] ? savedLanguage : "fr");
+});
+
+updateMusicButton();
+updateThemeLabel();
+</script>
+
+</body>
+</html>
