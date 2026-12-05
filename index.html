@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -20,6 +19,7 @@ body {
   background: #f7f5ef;
   color: #30231d;
   font-family: Arial, sans-serif;
+  transition: background-color .3s ease, color .3s ease;
 }
 
 header {
@@ -27,6 +27,7 @@ header {
   text-align: center;
   padding: 18px 12px;
   border-bottom: 1px solid #eee4d5;
+  transition: background-color .3s ease, border-color .3s ease;
 }
 
 header img {
@@ -74,10 +75,73 @@ header p {
   transform: scale(.96);
 }
 
+/* DARK MODE TOGGLE */
+
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 15px auto 2px;
+  color: #55341f;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  width: fit-content;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-switcher input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.theme-toggle {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 25px;
+  flex: 0 0 46px;
+  border-radius: 30px;
+  background: #d8c8ad;
+  border: 1px solid #b58b5a;
+  transition: .25s ease;
+}
+
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  top: 3px;
+  left: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+  transition: .25s ease;
+}
+
+.theme-switcher input:checked + .theme-toggle {
+  background: #b58b5a;
+}
+
+.theme-switcher input:checked + .theme-toggle::before {
+  transform: translateX(20px);
+  background: #071a33;
+}
+
+.theme-switcher input:focus-visible + .theme-toggle {
+  outline: 3px solid #d6a84f;
+  outline-offset: 3px;
+}
+
 .hero {
   text-align: center;
   padding: 28px 15px;
   background: #f1e9d9;
+  transition: background-color .3s ease;
 }
 
 .hero h1 {
@@ -85,12 +149,14 @@ header p {
   font-size: 27px;
   color: #55341f;
   margin-bottom: 10px;
+  transition: color .3s ease;
 }
 
 .hero p {
   font-size: 15px;
   color: #78634e;
   line-height: 1.8;
+  transition: color .3s ease;
 }
 
 .products {
@@ -105,6 +171,7 @@ header p {
   overflow: hidden;
   border-radius: 5px;
   box-shadow: 0 3px 14px rgba(80,55,25,.08);
+  transition: background-color .3s ease, box-shadow .3s ease;
 }
 
 .product img {
@@ -200,6 +267,7 @@ footer {
   text-align: center;
   padding: 28px 15px;
   line-height: 2;
+  transition: background-color .3s ease, color .3s ease;
 }
 
 footer strong {
@@ -284,6 +352,99 @@ footer strong {
   color: #e6c58e;
 }
 
+/* DARK MODE COLORS */
+
+body.dark-mode {
+  background: #06152b;
+  color: #f4eadb;
+}
+
+body.dark-mode header {
+  background: #071a33;
+  border-bottom-color: #263b59;
+}
+
+body.dark-mode header p {
+  color: #e2b65e;
+}
+
+body.dark-mode .language-button {
+  background: #102746;
+  border-color: #9b773e;
+  color: #f4eadb;
+}
+
+body.dark-mode .language-button.active {
+  background: #d6a84f;
+  border-color: #f0c66f;
+  color: #071a33;
+}
+
+body.dark-mode .theme-switcher {
+  color: #f0c66f;
+}
+
+body.dark-mode .theme-toggle {
+  background: #b58b3f;
+  border-color: #e3b85d;
+}
+
+body.dark-mode .theme-toggle::before {
+  background: #071a33;
+}
+
+body.dark-mode .theme-switcher input:checked + .theme-toggle::before {
+  background: #fff;
+}
+
+body.dark-mode .hero {
+  background: linear-gradient(135deg, #071a33, #102b50);
+}
+
+body.dark-mode .hero h1 {
+  color: #efc36b;
+}
+
+body.dark-mode .hero p {
+  color: #eee5d8;
+}
+
+body.dark-mode .product {
+  background: #102541;
+  box-shadow: 0 4px 18px rgba(0,0,0,.25);
+}
+
+body.dark-mode .product-info h2 {
+  color: #e5b85e;
+}
+
+body.dark-mode .price-title {
+  color: #d8b77c;
+}
+
+body.dark-mode .prices {
+  color: #f4eadb;
+}
+
+body.dark-mode footer {
+  background: #030e20;
+  color: #f4eadb;
+}
+
+body.dark-mode .footer-qr {
+  color: #f4eadb;
+}
+
+body.dark-mode .music-button {
+  background: #071a33;
+  border-color: #d6a84f;
+  color: #f0c66f;
+}
+
+body.dark-mode .music-button .music-icon {
+  color: #f0c66f;
+}
+
 @media (max-width: 380px) {
   .footer-inner {
     gap: 12px;
@@ -362,6 +523,16 @@ footer strong {
     </button>
 
   </div>
+
+  <!-- Dark mode toggle: the website starts in light mode -->
+  <label class="theme-switcher" for="darkModeToggle">
+    <input type="checkbox"
+           id="darkModeToggle"
+           role="switch"
+           aria-checked="false">
+    <span class="theme-toggle" aria-hidden="true"></span>
+    <span id="themeModeLabel">Mode sombre</span>
+  </label>
 </header>
 
 <section class="hero">
@@ -638,7 +809,9 @@ const translations = {
     description: "Para Miello - Découvrez les meilleures variétés de miel naturel tunisien.",
     activateMusic: "Activer la musique",
     stopMusic: "Arrêter la musique",
-    contact: "Contacter Para Miello"
+    contact: "Contacter Para Miello",
+    darkMode: "Mode sombre",
+    lightMode: "Mode clair"
   },
 
   en: {
@@ -646,7 +819,9 @@ const translations = {
     description: "Para Miello - Discover the finest varieties of natural Tunisian honey.",
     activateMusic: "Enable music",
     stopMusic: "Stop music",
-    contact: "Contact Para Miello"
+    contact: "Contact Para Miello",
+    darkMode: "Dark mode",
+    lightMode: "Light mode"
   },
 
   ar: {
@@ -654,9 +829,36 @@ const translations = {
     description: "Para Miello - اكتشفوا أفضل أنواع العسل التونسي الطبيعي.",
     activateMusic: "تشغيل الموسيقى",
     stopMusic: "إيقاف الموسيقى",
-    contact: "التواصل مع Para Miello"
+    contact: "التواصل مع Para Miello",
+    darkMode: "الوضع الداكن",
+    lightMode: "الوضع الفاتح"
   }
 };
+
+function updateThemeLabel() {
+  const language = document.documentElement.lang || "fr";
+  const isDark = document.body.classList.contains("dark-mode");
+  const label = document.getElementById("themeModeLabel");
+  const toggle = document.getElementById("darkModeToggle");
+
+  label.textContent = isDark
+    ? translations[language].lightMode
+    : translations[language].darkMode;
+
+  toggle.setAttribute("aria-checked", String(isDark));
+}
+
+function setDarkMode(isDark) {
+  document.body.classList.toggle("dark-mode", isDark);
+  document.getElementById("darkModeToggle").checked = isDark;
+  updateThemeLabel();
+}
+
+/* The page always opens in light mode */
+document.getElementById("darkModeToggle").addEventListener("change", function() {
+  setDarkMode(this.checked);
+});
+
 
 function changeLanguage(language) {
 
@@ -721,6 +923,7 @@ function changeLanguage(language) {
   }
 
   updateMusicButton();
+  updateThemeLabel();
 }
 
 
@@ -816,6 +1019,7 @@ music.addEventListener("play", updateMusicButton);
 music.addEventListener("pause", updateMusicButton);
 
 updateMusicButton();
+updateThemeLabel();
 
 </script>
 
