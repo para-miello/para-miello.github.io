@@ -262,6 +262,42 @@ html[lang="ar"] .music-button {
   margin: 5px auto;
 }
 
+/* PAGINATION */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 25px 0 35px;
+}
+
+.pagination a,
+.pagination .current {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #B58B5A;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  color: #55341f;
+  background: #fff;
+  transition: .2s ease;
+}
+
+.pagination a:active {
+  transform: scale(.95);
+}
+
+.pagination .current {
+  background: #B58B5A;
+  color: #fff;
+}
+
 footer {
   background: #392719;
   color: #f5ead5;
@@ -369,7 +405,6 @@ body.dark-mode {
       #071c3b 35%,
       #0a2c55 65%,
       #031329 100%);
-
   background-attachment: fixed;
   color: #f4eadb;
 }
@@ -456,6 +491,17 @@ body.dark-mode .price-title {
 
 body.dark-mode .prices {
   color: #f4eadb;
+}
+
+body.dark-mode .pagination a {
+  background: #102746;
+  color: #f4eadb;
+  border-color: #d6a84f;
+}
+
+body.dark-mode .pagination .current {
+  background: #d6a84f;
+  color: #071a33;
 }
 
 body.dark-mode footer {
@@ -560,7 +606,6 @@ body.dark-mode .music-button .music-icon {
 
   </div>
 
-  <!-- Dark mode toggle: the website starts in light mode -->
   <label class="theme-switcher" for="darkModeToggle">
     <input type="checkbox"
            id="darkModeToggle"
@@ -773,6 +818,14 @@ body.dark-mode .music-button .music-icon {
       </div>
     </div>
   </article>
+
+  <!-- PAGINATION -->
+
+  <nav class="pagination" aria-label="Pagination">
+    <span class="current" aria-current="page">1</span>
+    <a href="page-2.html">2</a>
+    <a href="page-2.html" aria-label="Page suivante">❯</a>
+  </nav>
 
 </main>
 
