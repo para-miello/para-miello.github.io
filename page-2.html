@@ -295,6 +295,23 @@ footer strong {
   white-space: nowrap;
 }
 
+/* SOCIAL ICONS */
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.social-icons svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+  flex-shrink: 0;
+}
+
 .music-button {
   position: fixed;
   bottom: 18px;
@@ -417,6 +434,15 @@ body.dark-mode .music-button {
 
   .footer-qr span {
     font-size: 9px;
+  }
+
+  .social-icons {
+    gap: 5px;
+  }
+
+  .social-icons svg {
+    width: 17px;
+    height: 17px;
   }
 
   footer strong {
@@ -549,11 +575,53 @@ body.dark-mode .music-button {
     <a class="footer-qr" href="contact.html"
        aria-label="Contacter Para Miello">
       <img src="contact-qr.png" alt="QR Code Para Miello">
-      <span data-fr="Scannez pour nous contacter"
-            data-en="Scan to contact us"
-            data-ar="امسح الرمز للتواصل معنا">
-        Scannez pour nous contacter
+
+      <span data-fr="Cliquez ou scannez pour nous contacter"
+            data-en="Click or scan to contact us"
+            data-ar="اضغط أو امسح الرمز للتواصل معنا">
+        Cliquez ou scannez pour nous contacter
       </span>
+
+      <div class="social-icons" aria-hidden="true">
+
+        <!-- Facebook -->
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+          <path fill="#fff" d="M13.6 20v-7.3h2.45l.37-2.85H13.6V8.03c0-.83.23-1.4 1.42-1.4h1.51V4.08c-.26-.04-1.15-.11-2.2-.11-2.18 0-3.67 1.33-3.67 3.77v2.1H8.2v2.85h2.46V20z"/>
+        </svg>
+
+        <!-- Instagram -->
+        <svg viewBox="0 0 24 24">
+          <defs>
+            <linearGradient id="instaGradient" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#FEDA75"/>
+              <stop offset=".35" stop-color="#FA7E1E"/>
+              <stop offset=".65" stop-color="#D62976"/>
+              <stop offset="1" stop-color="#4F5BD5"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instaGradient)"/>
+          <rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/>
+          <circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+          <circle cx="17.1" cy="6.9" r="1.1" fill="#fff"/>
+        </svg>
+
+        <!-- TikTok -->
+        <svg viewBox="0 0 24 24">
+          <rect x="1" y="1" width="22" height="22" rx="6" fill="#111"/>
+          <path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#25F4EE" transform="translate(-.5 .3)"/>
+          <path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#FE2C55" transform="translate(.35 -.15)"/>
+          <path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#fff"/>
+        </svg>
+
+        <!-- WhatsApp -->
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="12" fill="#25D366"/>
+          <path fill="#fff" d="M17.35 14.15c-.29-.15-1.7-.84-1.97-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.14-.17.19-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.64-1.55-.88-2.13-.23-.56-.47-.49-.64-.5h-.55c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.08 3.17 5.04 4.44.7.3 1.25.48 1.68.61.71.22 1.35.19 1.86.12.57-.09 1.7-.7 1.94-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/>
+          <path d="M12 3.2a8.65 8.65 0 0 0-7.43 13.07L3.4 20.6l4.46-1.17A8.65 8.65 0 1 0 12 3.2z" fill="none" stroke="#fff" stroke-width="1.3"/>
+        </svg>
+
+      </div>
     </a>
   </div>
 </footer>
