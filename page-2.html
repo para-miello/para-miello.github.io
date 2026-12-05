@@ -597,6 +597,10 @@ const translations = {
   }
 };
 
+const music = document.getElementById("siteMusic");
+const musicButton = document.getElementById("musicButton");
+const musicIcon = document.getElementById("musicIcon");
+
 function updateThemeLabel() {
   const language = document.documentElement.lang;
   const isDark = document.body.classList.contains("dark-mode");
@@ -612,11 +616,16 @@ function setDarkMode(isDark) {
   document.body.classList.toggle("dark-mode", isDark);
   document.getElementById("darkModeToggle").checked = isDark;
   updateThemeLabel();
+
+  try {
+    localStorage.setItem("paraMielloDarkMode", String(isDark));
+  } catch (error) {}
 }
 
-document.getElementById("darkModeToggle").addEventListener("change", function() {
-  setDarkMode(this.checked);
-});
+document.getElementById("darkModeToggle")
+  .addEventListener("change", function() {
+    setDarkMode(this.checked);
+  });
 
 function changeLanguage(language) {
   if (!translations[language]) return;
@@ -624,21 +633,25 @@ function changeLanguage(language) {
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
 
-  document.querySelectorAll("[data-fr][data-en][data-ar]").forEach(function(element) {
-    const content = element.getAttribute("data-" + language);
-    if (content === null) return;
+  document.querySelectorAll("[data-fr][data-en][data-ar]")
+    .forEach(function(element) {
+      const content = element.getAttribute("data-" + language);
+      if (content === null) return;
 
-    if (element.classList.contains("prices") ||
-        (element.closest(".hero") && element.tagName === "P")) {
-      element.innerHTML = content.split("|").join("<br>");
-    } else {
-      element.textContent = content;
-    }
-  });
+      if (
+        element.classList.contains("prices") ||
+        (element.closest(".hero") && element.tagName === "P")
+      ) {
+        element.innerHTML = content.split("|").join("<br>");
+      } else {
+        element.textContent = content;
+      }
+    });
 
-  document.querySelectorAll(".product img[data-alt-fr]").forEach(function(img) {
-    img.alt = img.getAttribute("data-alt-" + language);
-  });
+  document.querySelectorAll(".product img[data-alt-fr]")
+    .forEach(function(img) {
+      img.alt = img.getAttribute("data-alt-" + language);
+    });
 
   document.title = translations[language].title;
 
@@ -648,9 +661,14 @@ function changeLanguage(language) {
   document.querySelector(".footer-qr")
     .setAttribute("aria-label", translations[language].contact);
 
-  document.getElementById("frButton").classList.toggle("active", language === "fr");
-  document.getElementById("enButton").classList.toggle("active", language === "en");
-  document.getElementById("arButton").classList.toggle("active", language === "ar");
+  document.getElementById("frButton")
+    .classList.toggle("active", language === "fr");
+
+  document.getElementById("enButton")
+    .classList.toggle("active", language === "en");
+
+  document.getElementById("arButton")
+    .classList.toggle("active", language === "ar");
 
   try {
     localStorage.setItem("paraMielloLanguage", language);
@@ -660,14 +678,11 @@ function changeLanguage(language) {
   updateThemeLabel();
 }
 
-const music = document.getElementById("siteMusic");
-const musicButton = document.getElementById("musicButton");
-const musicIcon = document.getElementById("musicIcon");
-
 function updateMusicButton() {
   const language = document.documentElement.lang || "fr";
 
   musicIcon.textContent = music.paused ? "▶" : "⏸";
+
   musicButton.setAttribute(
     "aria-label",
     music.paused
@@ -676,10 +691,32 @@ function updateMusicButton() {
   );
 }
 
-function startMusic() {
-  if (!music.paused) return;
+function saveMusicPosition() {
+  if (!music.paused && Number.isFinite(music.currentTime)) {
+    try {
+      sessionStorage.setItem(
+        "paraMielloMusicTime",
+        String(music.currentTime)
+      );
+    } catch (error) {}
+  }
+}
 
-  music.play().then(updateMusicButton).catch(updateMusicButton);
+function saveMusicPreference(enabled) {
+  try {
+    localStorage.setItem("paraMielloMusic", String(enabled));
+  } catch (error) {}
+}
+
+function startMusic() {
+  music.play()
+    .then(function() {
+      saveMusicPreference(true);
+      updateMusicButton();
+    })
+    .catch(function() {
+      updateMusicButton();
+    });
 }
 
 musicButton.addEventListener("click", function() {
@@ -687,21 +724,72 @@ musicButton.addEventListener("click", function() {
     startMusic();
   } else {
     music.pause();
+    saveMusicPreference(false);
     updateMusicButton();
   }
 });
 
 music.addEventListener("play", updateMusicButton);
-music.addEventListener("pause", updateMusicButton);
+
+music.addEventListener("pause", function() {
+  updateMusicButton();
+  saveMusicPosition();
+});
+
+music.addEventListener("timeupdate", saveMusicPosition);
+
+music.addEventListener("loadedmetadata", function() {
+  let savedTime = 0;
+
+  try {
+    savedTime = Number(
+      sessionStorage.getItem("paraMielloMusicTime") || 0
+    );
+  } catch (error) {}
+
+  if (
+    Number.isFinite(savedTime) &&
+    savedTime > 0 &&
+    savedTime < music.duration
+  ) {
+    music.currentTime = savedTime;
+  }
+
+  updateMusicButton();
+
+  let musicEnabled = true;
+
+  try {
+    musicEnabled =
+      localStorage.getItem("paraMielloMusic") !== "false";
+  } catch (error) {}
+
+  if (musicEnabled) {
+    startMusic();
+  }
+});
+
+window.addEventListener("pagehide", function() {
+  saveMusicPosition();
+});
 
 document.addEventListener("DOMContentLoaded", function() {
   let savedLanguage = "fr";
+  let savedTheme = false;
 
   try {
-    savedLanguage = localStorage.getItem("paraMielloLanguage") || "fr";
+    savedLanguage =
+      localStorage.getItem("paraMielloLanguage") || "fr";
+
+    savedTheme =
+      localStorage.getItem("paraMielloDarkMode") === "true";
   } catch (error) {}
 
-  changeLanguage(translations[savedLanguage] ? savedLanguage : "fr");
+  changeLanguage(
+    translations[savedLanguage] ? savedLanguage : "fr"
+  );
+
+  setDarkMode(savedTheme);
 });
 
 updateMusicButton();
