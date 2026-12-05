@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Para Miello | Miel Pur, Brut et Naturel</title>
-
 <meta name="description" content="Para Miello - Découvrez les meilleures variétés de miel naturel tunisien.">
 
 <style>
@@ -44,8 +43,6 @@ header p {
   letter-spacing: 2px;
 }
 
-/* LANGUAGE SWITCHER */
-
 .language-switcher {
   display: flex;
   justify-content: center;
@@ -75,8 +72,6 @@ header p {
 .language-button:active {
   transform: scale(.96);
 }
-
-/* DARK MODE TOGGLE */
 
 .theme-switcher {
   display: flex;
@@ -181,8 +176,6 @@ header p {
   height: auto;
 }
 
-/* PRODUCT INFORMATION */
-
 .product-info {
   padding: 23px 22px 25px;
   text-align: left;
@@ -215,7 +208,7 @@ header p {
   color: #30231d;
 }
 
-/* ARABIC LANGUAGE */
+/* ARABIC */
 
 html[lang="ar"] .product-info {
   direction: rtl;
@@ -298,6 +291,8 @@ html[lang="ar"] .music-button {
   color: #fff;
 }
 
+/* FOOTER */
+
 footer {
   background: #392719;
   color: #f5ead5;
@@ -311,8 +306,6 @@ footer strong {
   font-family: Georgia, serif;
   font-size: 22px;
 }
-
-/* QR CODE */
 
 .footer-inner {
   display: flex;
@@ -351,6 +344,23 @@ footer strong {
   white-space: nowrap;
 }
 
+/* SOCIAL MEDIA DECORATIVE ICONS */
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.social-icons svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+  flex-shrink: 0;
+}
+
 /* MUSIC BUTTON */
 
 .music-button {
@@ -384,36 +394,22 @@ footer strong {
   color: #e6c58e;
 }
 
-/* DARK MODE COLORS - BLUE WAVES */
+/* DARK MODE */
 
 body.dark-mode {
   background:
-    radial-gradient(ellipse at 15% 15%,
-      rgba(24, 83, 145, .65) 0%,
-      transparent 38%),
-    radial-gradient(ellipse at 85% 30%,
-      rgba(18, 65, 125, .65) 0%,
-      transparent 42%),
-    radial-gradient(ellipse at 50% 75%,
-      rgba(15, 75, 135, .48) 0%,
-      transparent 45%),
-    radial-gradient(ellipse at 5% 90%,
-      rgba(25, 55, 105, .55) 0%,
-      transparent 38%),
-    linear-gradient(135deg,
-      #020d20 0%,
-      #071c3b 35%,
-      #0a2c55 65%,
-      #031329 100%);
+    radial-gradient(ellipse at 15% 15%, rgba(24,83,145,.65) 0%, transparent 38%),
+    radial-gradient(ellipse at 85% 30%, rgba(18,65,125,.65) 0%, transparent 42%),
+    radial-gradient(ellipse at 50% 75%, rgba(15,75,135,.48) 0%, transparent 45%),
+    radial-gradient(ellipse at 5% 90%, rgba(25,55,105,.55) 0%, transparent 38%),
+    linear-gradient(135deg, #020d20 0%, #071c3b 35%, #0a2c55 65%, #031329 100%);
   background-attachment: fixed;
   color: #f4eadb;
 }
 
 body.dark-mode header {
   background:
-    radial-gradient(ellipse at 50% 100%,
-      rgba(27, 82, 140, .45),
-      transparent 70%),
+    radial-gradient(ellipse at 50% 100%, rgba(27,82,140,.45), transparent 70%),
     linear-gradient(120deg, #06152d, #102d50, #06152d);
   border-bottom-color: #29476b;
 }
@@ -453,12 +449,8 @@ body.dark-mode .theme-switcher input:checked + .theme-toggle::before {
 
 body.dark-mode .hero {
   background:
-    radial-gradient(ellipse at 20% 20%,
-      rgba(38, 104, 170, .55),
-      transparent 55%),
-    radial-gradient(ellipse at 85% 80%,
-      rgba(20, 76, 137, .65),
-      transparent 55%),
+    radial-gradient(ellipse at 20% 20%, rgba(38,104,170,.55), transparent 55%),
+    radial-gradient(ellipse at 85% 80%, rgba(20,76,137,.65), transparent 55%),
     linear-gradient(135deg, #06152d, #12345d, #071a33);
 }
 
@@ -472,13 +464,11 @@ body.dark-mode .hero p {
 
 body.dark-mode .product {
   background:
-    radial-gradient(ellipse at 90% 0%,
-      rgba(29, 76, 125, .35),
-      transparent 65%),
+    radial-gradient(ellipse at 90% 0%, rgba(29,76,125,.35), transparent 65%),
     linear-gradient(135deg, #102541, #0b1d36, #142e4d);
   box-shadow:
     0 5px 22px rgba(0,0,0,.28),
-    0 0 18px rgba(31, 91, 150, .12);
+    0 0 18px rgba(31,91,150,.12);
 }
 
 body.dark-mode .product-info h2 {
@@ -506,9 +496,7 @@ body.dark-mode .pagination .current {
 
 body.dark-mode footer {
   background:
-    radial-gradient(ellipse at 50% 0%,
-      rgba(23, 72, 125, .55),
-      transparent 65%),
+    radial-gradient(ellipse at 50% 0%, rgba(23,72,125,.55), transparent 65%),
     linear-gradient(135deg, #020b19, #071a33, #020b19);
   color: #f4eadb;
 }
@@ -526,6 +514,8 @@ body.dark-mode .music-button {
 body.dark-mode .music-button .music-icon {
   color: #f0c66f;
 }
+
+/* RESPONSIVE */
 
 @media (max-width: 380px) {
   .footer-inner {
@@ -547,6 +537,15 @@ body.dark-mode .music-button .music-icon {
 
   .language-button {
     padding: 7px 12px;
+  }
+
+  .social-icons {
+    gap: 5px;
+  }
+
+  .social-icons svg {
+    width: 17px;
+    height: 17px;
   }
 }
 
@@ -582,35 +581,13 @@ body.dark-mode .music-button .music-icon {
   </p>
 
   <div class="language-switcher">
-
-    <button class="language-button active"
-            id="frButton"
-            type="button"
-            onclick="changeLanguage('fr')">
-      🇫🇷 FR
-    </button>
-
-    <button class="language-button"
-            id="enButton"
-            type="button"
-            onclick="changeLanguage('en')">
-      🇬🇧 EN
-    </button>
-
-    <button class="language-button"
-            id="arButton"
-            type="button"
-            onclick="changeLanguage('ar')">
-      🇹🇳 AR
-    </button>
-
+    <button class="language-button active" id="frButton" type="button" onclick="changeLanguage('fr')">🇫🇷 FR</button>
+    <button class="language-button" id="enButton" type="button" onclick="changeLanguage('en')">🇬🇧 EN</button>
+    <button class="language-button" id="arButton" type="button" onclick="changeLanguage('ar')">🇹🇳 AR</button>
   </div>
 
   <label class="theme-switcher" for="darkModeToggle">
-    <input type="checkbox"
-           id="darkModeToggle"
-           role="switch"
-           aria-checked="false">
+    <input type="checkbox" id="darkModeToggle" role="switch" aria-checked="false">
     <span class="theme-toggle" aria-hidden="true"></span>
     <span id="themeModeLabel">Mode sombre</span>
   </label>
@@ -618,7 +595,6 @@ body.dark-mode .music-button .music-icon {
 
 <section class="hero">
   <h1>Para Miello</h1>
-
   <p data-fr="Découvrez les saveurs authentiques de la nature|Un miel naturel, pur et authentique"
      data-en="Discover the authentic flavors of nature|Natural, pure and authentic honey"
      data-ar="اكتشفوا النكهات الأصيلة للطبيعة|عسل طبيعي، نقي وأصيل">
@@ -630,31 +606,17 @@ body.dark-mode .music-button .music-icon {
 <main class="products">
 
   <!-- Tamaris -->
-
   <article class="product">
-    <img src="tamaris.jpg"
-         alt="Miel de Tamaris"
-         data-alt-fr="Miel de Tamaris"
-         data-alt-en="Tamarisk Honey"
-         data-alt-ar="عسل الأثل">
-
+    <img src="tamaris.jpg" alt="Miel de Tamaris"
+         data-alt-fr="Miel de Tamaris" data-alt-en="Tamarisk Honey" data-alt-ar="عسل الأثل">
     <div class="product-info">
-      <h2 data-fr="Miel de Tamaris"
-          data-en="Tamarisk Honey"
-          data-ar="عسل الأثل">Miel de Tamaris</h2>
-
-      <p class="price-title"
-         data-fr="Prix"
-         data-en="Prices"
-         data-ar="الأسعار">Prix</p>
-
+      <h2 data-fr="Miel de Tamaris" data-en="Tamarisk Honey" data-ar="عسل الأثل">Miel de Tamaris</h2>
+      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
       <div class="prices"
            data-fr="Pot de 250 g à 35 DT|Pot de 500 g à 70 DT|Pot de 1 kg à 140 DT"
            data-en="250 g jar – 35 DT|500 g jar – 70 DT|1 kg jar – 140 DT"
            data-ar="علبة 250 غرام بـ 35 دينار|علبة 500 غرام بـ 70 دينار|علبة 1 كغ بـ 140 دينار">
-        Pot de 250 g à 35 DT<br>
-        Pot de 500 g à 70 DT<br>
-        Pot de 1 kg à 140 DT
+        Pot de 250 g à 35 DT<br>Pot de 500 g à 70 DT<br>Pot de 1 kg à 140 DT
       </div>
     </div>
   </article>
@@ -662,31 +624,17 @@ body.dark-mode .music-button .music-icon {
   <div class="product-divider" aria-hidden="true"></div>
 
   <!-- Thym -->
-
   <article class="product">
-    <img src="thym.jpg"
-         alt="Miel de Thym"
-         data-alt-fr="Miel de Thym"
-         data-alt-en="Thyme Honey"
-         data-alt-ar="عسل الزعتر">
-
+    <img src="thym.jpg" alt="Miel de Thym"
+         data-alt-fr="Miel de Thym" data-alt-en="Thyme Honey" data-alt-ar="عسل الزعتر">
     <div class="product-info">
-      <h2 data-fr="Miel de Thym"
-          data-en="Thyme Honey"
-          data-ar="عسل الزعتر">Miel de Thym</h2>
-
-      <p class="price-title"
-         data-fr="Prix"
-         data-en="Prices"
-         data-ar="الأسعار">Prix</p>
-
+      <h2 data-fr="Miel de Thym" data-en="Thyme Honey" data-ar="عسل الزعتر">Miel de Thym</h2>
+      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
       <div class="prices"
            data-fr="Pot de 250 g à 25 DT|Pot de 500 g à 50 DT|Pot de 1 kg à 100 DT"
            data-en="250 g jar – 25 DT|500 g jar – 50 DT|1 kg jar – 100 DT"
            data-ar="علبة 250 غرام بـ 25 دينار|علبة 500 غرام بـ 50 دينار|علبة 1 كغ بـ 100 دينار">
-        Pot de 250 g à 25 DT<br>
-        Pot de 500 g à 50 DT<br>
-        Pot de 1 kg à 100 DT
+        Pot de 250 g à 25 DT<br>Pot de 500 g à 50 DT<br>Pot de 1 kg à 100 DT
       </div>
     </div>
   </article>
@@ -694,31 +642,17 @@ body.dark-mode .music-button .music-icon {
   <div class="product-divider" aria-hidden="true"></div>
 
   <!-- Eucalyptus -->
-
   <article class="product">
-    <img src="eucalyptus.jpg"
-         alt="Miel d'Eucalyptus"
-         data-alt-fr="Miel d'Eucalyptus"
-         data-alt-en="Eucalyptus Honey"
-         data-alt-ar="عسل الكاليتوس">
-
+    <img src="eucalyptus.jpg" alt="Miel d'Eucalyptus"
+         data-alt-fr="Miel d'Eucalyptus" data-alt-en="Eucalyptus Honey" data-alt-ar="عسل الكاليتوس">
     <div class="product-info">
-      <h2 data-fr="Miel d’Eucalyptus"
-          data-en="Eucalyptus Honey"
-          data-ar="عسل الكاليتوس">Miel d’Eucalyptus</h2>
-
-      <p class="price-title"
-         data-fr="Prix"
-         data-en="Prices"
-         data-ar="الأسعار">Prix</p>
-
+      <h2 data-fr="Miel d’Eucalyptus" data-en="Eucalyptus Honey" data-ar="عسل الكاليتوس">Miel d’Eucalyptus</h2>
+      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
       <div class="prices"
            data-fr="Pot de 250 g à 25 DT|Pot de 500 g à 50 DT|Pot de 1 kg à 100 DT"
            data-en="250 g jar – 25 DT|500 g jar – 50 DT|1 kg jar – 100 DT"
            data-ar="علبة 250 غرام بـ 25 دينار|علبة 500 غرام بـ 50 دينار|علبة 1 كغ بـ 100 دينار">
-        Pot de 250 g à 25 DT<br>
-        Pot de 500 g à 50 DT<br>
-        Pot de 1 kg à 100 DT
+        Pot de 250 g à 25 DT<br>Pot de 500 g à 50 DT<br>Pot de 1 kg à 100 DT
       </div>
     </div>
   </article>
@@ -726,31 +660,17 @@ body.dark-mode .music-button .music-icon {
   <div class="product-divider" aria-hidden="true"></div>
 
   <!-- Romarin -->
-
   <article class="product">
-    <img src="romarin.jpg"
-         alt="Miel de Romarin"
-         data-alt-fr="Miel de Romarin"
-         data-alt-en="Rosemary Honey"
-         data-alt-ar="عسل إكليل الجبل">
-
+    <img src="romarin.jpg" alt="Miel de Romarin"
+         data-alt-fr="Miel de Romarin" data-alt-en="Rosemary Honey" data-alt-ar="عسل إكليل الجبل">
     <div class="product-info">
-      <h2 data-fr="Miel de Romarin"
-          data-en="Rosemary Honey"
-          data-ar="عسل إكليل الجبل">Miel de Romarin</h2>
-
-      <p class="price-title"
-         data-fr="Prix"
-         data-en="Prices"
-         data-ar="الأسعار">Prix</p>
-
+      <h2 data-fr="Miel de Romarin" data-en="Rosemary Honey" data-ar="عسل إكليل الجبل">Miel de Romarin</h2>
+      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
       <div class="prices"
            data-fr="Pot de 250 g à 25 DT|Pot de 500 g à 50 DT|Pot de 1 kg à 100 DT"
            data-en="250 g jar – 25 DT|500 g jar – 50 DT|1 kg jar – 100 DT"
            data-ar="علبة 250 غرام بـ 25 دينار|علبة 500 غرام بـ 50 دينار|علبة 1 كغ بـ 100 دينار">
-        Pot de 250 g à 25 DT<br>
-        Pot de 500 g à 50 DT<br>
-        Pot de 1 kg à 100 DT
+        Pot de 250 g à 25 DT<br>Pot de 500 g à 50 DT<br>Pot de 1 kg à 100 DT
       </div>
     </div>
   </article>
@@ -758,31 +678,21 @@ body.dark-mode .music-button .music-icon {
   <div class="product-divider" aria-hidden="true"></div>
 
   <!-- Coriandre et Nigelle -->
-
   <article class="product">
-    <img src="coriandre.jpg"
-         alt="Miel de Coriandre et Nigelle"
+    <img src="coriandre.jpg" alt="Miel de Coriandre et Nigelle"
          data-alt-fr="Miel de Coriandre et Nigelle"
          data-alt-en="Coriander & Black Seed Honey"
          data-alt-ar="عسل التابل والحبة السوداء">
-
     <div class="product-info">
       <h2 data-fr="Miel de Coriandre & Nigelle"
           data-en="Coriander & Black Seed Honey"
           data-ar="عسل التابل والحبة السوداء">Miel de Coriandre & Nigelle</h2>
-
-      <p class="price-title"
-         data-fr="Prix"
-         data-en="Prices"
-         data-ar="الأسعار">Prix</p>
-
+      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
       <div class="prices"
            data-fr="Pot de 250 g à 30 DT|Pot de 500 g à 60 DT|Pot de 1 kg à 120 DT"
            data-en="250 g jar – 30 DT|500 g jar – 60 DT|1 kg jar – 120 DT"
            data-ar="علبة 250 غرام بـ 30 دينار|علبة 500 غرام بـ 60 دينار|علبة 1 كغ بـ 120 دينار">
-        Pot de 250 g à 30 DT<br>
-        Pot de 500 g à 60 DT<br>
-        Pot de 1 kg à 120 DT
+        Pot de 250 g à 30 DT<br>Pot de 500 g à 60 DT<br>Pot de 1 kg à 120 DT
       </div>
     </div>
   </article>
@@ -790,37 +700,26 @@ body.dark-mode .music-button .music-icon {
   <div class="product-divider" aria-hidden="true"></div>
 
   <!-- Jujubier Royal -->
-
   <article class="product">
-    <img src="jujubier.jpg"
-         alt="Miel de Jujubier Royal"
+    <img src="jujubier.jpg" alt="Miel de Jujubier Royal"
          data-alt-fr="Miel de Jujubier Royal"
          data-alt-en="Royal Sidr Honey"
          data-alt-ar="عسل السدر الملكي">
-
     <div class="product-info">
       <h2 data-fr="Miel de Jujubier Royal"
           data-en="Royal Sidr Honey"
           data-ar="عسل السدر الملكي">Miel de Jujubier Royal</h2>
-
-      <p class="price-title"
-         data-fr="Prix"
-         data-en="Prices"
-         data-ar="الأسعار">Prix</p>
-
+      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
       <div class="prices"
            data-fr="Pot de 250 g à 50 DT|Pot de 500 g à 100 DT|Pot de 1 kg à 200 DT"
            data-en="250 g jar – 50 DT|500 g jar – 100 DT|1 kg jar – 200 DT"
            data-ar="علبة 250 غرام بـ 50 دينار|علبة 500 غرام بـ 100 دينار|علبة 1 كغ بـ 200 دينار">
-        Pot de 250 g à 50 DT<br>
-        Pot de 500 g à 100 DT<br>
-        Pot de 1 kg à 200 DT
+        Pot de 250 g à 50 DT<br>Pot de 500 g à 100 DT<br>Pot de 1 kg à 200 DT
       </div>
     </div>
   </article>
 
   <!-- PAGINATION -->
-
   <nav class="pagination" aria-label="Pagination">
     <span class="current" aria-current="page">1</span>
     <a href="page-2.html">2</a>
@@ -830,7 +729,6 @@ body.dark-mode .music-button .music-icon {
 </main>
 
 <footer>
-
   <div class="footer-inner">
 
     <div class="footer-brand">
@@ -857,40 +755,71 @@ body.dark-mode .music-button .music-icon {
 
       <img src="contact-qr.png" alt="QR Code Para Miello">
 
-      <span data-fr="Scannez pour nous contacter"
-            data-en="Scan to contact us"
-            data-ar="امسح الرمز للتواصل معنا">
-        Scannez pour nous contacter
+      <span data-fr="Cliquez ou scannez pour nous contacter"
+            data-en="Click or scan to contact us"
+            data-ar="اضغط أو امسح الرمز للتواصل معنا">
+        Cliquez ou scannez pour nous contacter
       </span>
 
+      <!-- Decorative social icons only -->
+      <div class="social-icons" aria-hidden="true">
+
+        <!-- Facebook -->
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+          <path fill="#fff" d="M13.6 20v-7.3h2.45l.37-2.85H13.6V8.03c0-.83.23-1.4 1.42-1.4h1.51V4.08c-.26-.04-1.15-.11-2.2-.11-2.18 0-3.67 1.33-3.67 3.77v2.1H8.2v2.85h2.46V20z"/>
+        </svg>
+
+        <!-- Instagram -->
+        <svg viewBox="0 0 24 24">
+          <defs>
+            <linearGradient id="instaGradient" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#FEDA75"/>
+              <stop offset=".35" stop-color="#FA7E1E"/>
+              <stop offset=".65" stop-color="#D62976"/>
+              <stop offset="1" stop-color="#4F5BD5"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instaGradient)"/>
+          <rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/>
+          <circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+          <circle cx="17.1" cy="6.9" r="1.1" fill="#fff"/>
+        </svg>
+
+        <!-- TikTok -->
+        <svg viewBox="0 0 24 24">
+          <rect x="1" y="1" width="22" height="22" rx="6" fill="#111"/>
+          <path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#25F4EE" transform="translate(-.5 .3)"/>
+          <path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#FE2C55" transform="translate(.35 -.15)"/>
+          <path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#fff"/>
+        </svg>
+
+        <!-- WhatsApp -->
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="12" fill="#25D366"/>
+          <path fill="#fff" d="M17.35 14.15c-.29-.15-1.7-.84-1.97-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.14-.17.19-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.64-1.55-.88-2.13-.23-.56-.47-.49-.64-.5h-.55c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.08 3.17 5.04 4.44.7.3 1.25.48 1.68.61.71.22 1.35.19 1.86.12.57-.09 1.7-.7 1.94-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/>
+          <path d="M12 3.2a8.65 8.65 0 0 0-7.43 13.07L3.4 20.6l4.46-1.17A8.65 8.65 0 1 0 12 3.2z" fill="none" stroke="#fff" stroke-width="1.3"/>
+        </svg>
+
+      </div>
     </a>
 
   </div>
-
 </footer>
 
 <!-- MUSIC PLAYER -->
 
-<audio id="siteMusic"
-       loop
-       preload="auto"
-       playsinline>
-  <source src="atlasaudio-relaxing-meditation-621594.mp3"
-          type="audio/mpeg">
+<audio id="siteMusic" loop preload="auto" playsinline>
+  <source src="atlasaudio-relaxing-meditation-621594.mp3" type="audio/mpeg">
 </audio>
 
-<button class="music-button"
-        id="musicButton"
-        type="button"
-        aria-label="Activer la musique">
-
+<button class="music-button" id="musicButton" type="button" aria-label="Activer la musique">
   <span class="music-icon" id="musicIcon">▶</span>
-
 </button>
 
 <script>
 
-/* LANGUAGE SYSTEM */
+/* TRANSLATIONS */
 
 const translations = {
   fr: {
@@ -902,7 +831,6 @@ const translations = {
     darkMode: "Mode sombre",
     lightMode: "Mode clair"
   },
-
   en: {
     title: "Para Miello | Pure, Raw and Natural Honey",
     description: "Para Miello - Discover the finest varieties of natural Tunisian honey.",
@@ -912,7 +840,6 @@ const translations = {
     darkMode: "Dark mode",
     lightMode: "Light mode"
   },
-
   ar: {
     title: "Para Miello | عسل نقي وخام وطبيعي",
     description: "Para Miello - اكتشفوا أفضل أنواع العسل التونسي الطبيعي.",
@@ -944,120 +871,82 @@ function setDarkMode(isDark) {
   document.getElementById("darkModeToggle").checked = isDark;
 
   try {
-    localStorage.setItem(
-      "paraMielloDarkMode",
-      isDark ? "true" : "false"
-    );
+    localStorage.setItem("paraMielloDarkMode", isDark ? "true" : "false");
   } catch (error) {}
 
   updateThemeLabel();
 }
 
-/* RESTORE SAVED DARK MODE */
+/* RESTORE DARK MODE */
 
 try {
   const savedTheme = localStorage.getItem("paraMielloDarkMode");
-
   if (savedTheme === "true") {
-    setDarkMode(true);
+    document.body.classList.add("dark-mode");
+    document.getElementById("darkModeToggle").checked = true;
   }
 } catch (error) {}
-
-/* DARK MODE SWITCH */
 
 document.getElementById("darkModeToggle").addEventListener("change", function() {
   setDarkMode(this.checked);
 });
 
-
 /* LANGUAGE SYSTEM */
 
 function changeLanguage(language) {
-
   if (!translations[language]) return;
 
   const html = document.documentElement;
-
   html.lang = language;
   html.dir = language === "ar" ? "rtl" : "ltr";
 
-  /* Translate all website text */
-
   document.querySelectorAll("[data-fr][data-en][data-ar]").forEach(function(element) {
-
     const content = element.getAttribute("data-" + language);
-
     if (content === null) return;
 
     if (element.classList.contains("prices")) {
       element.innerHTML = content.split("|").join("<br>");
-    }
-    else if (element.closest(".hero") && element.tagName === "P") {
+    } else if (element.closest(".hero") && element.tagName === "P") {
       element.innerHTML = content.split("|").join("<br>");
-    }
-    else {
+    } else {
       element.textContent = content;
     }
-
   });
-
-  /* Translate image descriptions only */
 
   document.querySelectorAll(".product img[data-alt-fr]").forEach(function(img) {
     img.alt = img.getAttribute("data-alt-" + language);
   });
-
-  /* Translate page title and SEO description */
 
   document.title = translations[language].title;
 
   document.querySelector('meta[name="description"]')
     .setAttribute("content", translations[language].description);
 
-  /* Update contact accessibility label */
-
   document.querySelector(".footer-qr")
     .setAttribute("aria-label", translations[language].contact);
-
-  /* Update active language button */
 
   document.getElementById("frButton").classList.toggle("active", language === "fr");
   document.getElementById("enButton").classList.toggle("active", language === "en");
   document.getElementById("arButton").classList.toggle("active", language === "ar");
 
-  /* Save selected language */
-
   try {
     localStorage.setItem("paraMielloLanguage", language);
-  } catch (error) {
-    console.warn("Language preference could not be saved.");
-  }
+  } catch (error) {}
 
   updateMusicButton();
   updateThemeLabel();
 }
 
+/* RESTORE LANGUAGE */
 
-/* RESTORE SAVED LANGUAGE */
+let savedLanguage = "fr";
 
-document.addEventListener("DOMContentLoaded", function() {
+try {
+  savedLanguage = localStorage.getItem("paraMielloLanguage") || "fr";
+} catch (error) {}
 
-  let savedLanguage = "fr";
-
-  try {
-    savedLanguage = localStorage.getItem("paraMielloLanguage") || "fr";
-  } catch (error) {
-    savedLanguage = "fr";
-  }
-
-  if (!translations[savedLanguage]) {
-    savedLanguage = "fr";
-  }
-
-  changeLanguage(savedLanguage);
-
-});
-
+if (!translations[savedLanguage]) savedLanguage = "fr";
+changeLanguage(savedLanguage);
 
 /* MUSIC PLAYER */
 
@@ -1073,38 +962,28 @@ let musicTimeRestored = false;
 
 try {
   musicEnabled = localStorage.getItem("paraMielloMusic") !== "false";
-
   savedMusicTime = parseFloat(
     sessionStorage.getItem("paraMielloMusicTime") || "0"
   ) || 0;
-
 } catch (error) {}
 
-/* MUSIC BUTTON */
+/* MUSIC BUTTON LABEL */
 
 function updateMusicButton() {
-
   const language = document.documentElement.lang || "fr";
 
   if (music.paused) {
     musicIcon.textContent = "▶";
-    musicButton.setAttribute(
-      "aria-label",
-      translations[language].activateMusic
-    );
+    musicButton.setAttribute("aria-label", translations[language].activateMusic);
   } else {
     musicIcon.textContent = "⏸";
-    musicButton.setAttribute(
-      "aria-label",
-      translations[language].stopMusic
-    );
+    musicButton.setAttribute("aria-label", translations[language].stopMusic);
   }
 }
 
 /* RESTORE MUSIC POSITION */
 
 function restoreMusicPosition() {
-
   if (musicTimeRestored) return;
 
   if (savedMusicTime > 0 && savedMusicTime < music.duration) {
@@ -1119,7 +998,6 @@ music.addEventListener("loadedmetadata", restoreMusicPosition);
 /* START MUSIC */
 
 function startMusic() {
-
   if (!musicEnabled || !music.paused) return;
 
   if (music.readyState >= 1) {
@@ -1131,54 +1009,39 @@ function startMusic() {
   }).catch(function() {
     updateMusicButton();
   });
-
 }
 
 /* SAVE MUSIC POSITION */
 
 function saveMusicPosition() {
-
   try {
-    if (!music.paused && music.currentTime > 0) {
-      sessionStorage.setItem(
-        "paraMielloMusicTime",
-        String(music.currentTime)
-      );
+    if (music.currentTime > 0) {
+      sessionStorage.setItem("paraMielloMusicTime", String(music.currentTime));
     }
   } catch (error) {}
-
 }
 
 music.addEventListener("timeupdate", saveMusicPosition);
-
 window.addEventListener("pagehide", saveMusicPosition);
 
 /* AUTOMATIC MUSIC START */
 
 window.addEventListener("load", function() {
-
-  if (musicEnabled) {
-    startMusic();
-  }
-
+  if (musicEnabled) startMusic();
 });
 
 /* PAGE VISIBILITY */
 
 document.addEventListener("visibilitychange", function() {
-
   if (!document.hidden && musicEnabled && music.paused) {
     startMusic();
   }
-
 });
 
 /* FIRST INTERACTION */
 
 function firstInteraction() {
-  if (musicEnabled) {
-    startMusic();
-  }
+  if (musicEnabled) startMusic();
 }
 
 document.addEventListener("pointerdown", firstInteraction, { once: true });
@@ -1187,11 +1050,9 @@ document.addEventListener("keydown", firstInteraction, { once: true });
 /* MUSIC BUTTON CLICK */
 
 musicButton.addEventListener("click", function(event) {
-
   event.stopPropagation();
 
   if (music.paused) {
-
     musicEnabled = true;
 
     try {
@@ -1199,9 +1060,7 @@ musicButton.addEventListener("click", function(event) {
     } catch (error) {}
 
     startMusic();
-
   } else {
-
     musicEnabled = false;
 
     try {
@@ -1211,9 +1070,7 @@ musicButton.addEventListener("click", function(event) {
     saveMusicPosition();
     music.pause();
     updateMusicButton();
-
   }
-
 });
 
 music.addEventListener("play", updateMusicButton);
