@@ -924,6 +924,8 @@ const translations = {
   }
 };
 
+/* THEME SYSTEM */
+
 function updateThemeLabel() {
   const language = document.documentElement.lang || "fr";
   const isDark = document.body.classList.contains("dark-mode");
@@ -940,15 +942,35 @@ function updateThemeLabel() {
 function setDarkMode(isDark) {
   document.body.classList.toggle("dark-mode", isDark);
   document.getElementById("darkModeToggle").checked = isDark;
+
+  try {
+    localStorage.setItem(
+      "paraMielloDarkMode",
+      isDark ? "true" : "false"
+    );
+  } catch (error) {}
+
   updateThemeLabel();
 }
 
-/* The page always opens in light mode */
+/* RESTORE SAVED DARK MODE */
+
+try {
+  const savedTheme = localStorage.getItem("paraMielloDarkMode");
+
+  if (savedTheme === "true") {
+    setDarkMode(true);
+  }
+} catch (error) {}
+
+/* DARK MODE SWITCH */
 
 document.getElementById("darkModeToggle").addEventListener("change", function() {
   setDarkMode(this.checked);
 });
 
+
+/* LANGUAGE SYSTEM */
 
 function changeLanguage(language) {
 
@@ -1043,6 +1065,23 @@ const music = document.getElementById("siteMusic");
 const musicButton = document.getElementById("musicButton");
 const musicIcon = document.getElementById("musicIcon");
 
+let musicEnabled = true;
+let savedMusicTime = 0;
+let musicTimeRestored = false;
+
+/* RESTORE MUSIC PREFERENCE */
+
+try {
+  musicEnabled = localStorage.getItem("paraMielloMusic") !== "false";
+
+  savedMusicTime = parseFloat(
+    sessionStorage.getItem("paraMielloMusicTime") || "0"
+  ) || 0;
+
+} catch (error) {}
+
+/* MUSIC BUTTON */
+
 function updateMusicButton() {
 
   const language = document.documentElement.lang || "fr";
@@ -1062,9 +1101,30 @@ function updateMusicButton() {
   }
 }
 
+/* RESTORE MUSIC POSITION */
+
+function restoreMusicPosition() {
+
+  if (musicTimeRestored) return;
+
+  if (savedMusicTime > 0 && savedMusicTime < music.duration) {
+    music.currentTime = savedMusicTime;
+  }
+
+  musicTimeRestored = true;
+}
+
+music.addEventListener("loadedmetadata", restoreMusicPosition);
+
+/* START MUSIC */
+
 function startMusic() {
 
-  if (!music.paused) return;
+  if (!musicEnabled || !music.paused) return;
+
+  if (music.readyState >= 1) {
+    restoreMusicPosition();
+  }
 
   music.play().then(function() {
     updateMusicButton();
@@ -1074,32 +1134,84 @@ function startMusic() {
 
 }
 
-window.addEventListener("load", function() {
-  startMusic();
-});
+/* SAVE MUSIC POSITION */
 
-document.addEventListener("visibilitychange", function() {
-  if (!document.hidden && music.paused) {
+function saveMusicPosition() {
+
+  try {
+    if (!music.paused && music.currentTime > 0) {
+      sessionStorage.setItem(
+        "paraMielloMusicTime",
+        String(music.currentTime)
+      );
+    }
+  } catch (error) {}
+
+}
+
+music.addEventListener("timeupdate", saveMusicPosition);
+
+window.addEventListener("pagehide", saveMusicPosition);
+
+/* AUTOMATIC MUSIC START */
+
+window.addEventListener("load", function() {
+
+  if (musicEnabled) {
     startMusic();
   }
+
 });
 
+/* PAGE VISIBILITY */
+
+document.addEventListener("visibilitychange", function() {
+
+  if (!document.hidden && musicEnabled && music.paused) {
+    startMusic();
+  }
+
+});
+
+/* FIRST INTERACTION */
+
 function firstInteraction() {
-  startMusic();
+  if (musicEnabled) {
+    startMusic();
+  }
 }
 
 document.addEventListener("pointerdown", firstInteraction, { once: true });
 document.addEventListener("keydown", firstInteraction, { once: true });
+
+/* MUSIC BUTTON CLICK */
 
 musicButton.addEventListener("click", function(event) {
 
   event.stopPropagation();
 
   if (music.paused) {
+
+    musicEnabled = true;
+
+    try {
+      localStorage.setItem("paraMielloMusic", "true");
+    } catch (error) {}
+
     startMusic();
+
   } else {
+
+    musicEnabled = false;
+
+    try {
+      localStorage.setItem("paraMielloMusic", "false");
+    } catch (error) {}
+
+    saveMusicPosition();
     music.pause();
     updateMusicButton();
+
   }
 
 });
