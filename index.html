@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -321,23 +322,18 @@ footer strong {
   bottom: 18px;
   left: 18px;
   z-index: 9999;
-
   width: 48px;
   height: 48px;
   padding: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border: 1px solid #d8bd8e;
   border-radius: 50%;
   background: #392719;
   color: #e6c58e;
-
   font-size: 21px;
   font-weight: bold;
-
   box-shadow: 0 3px 14px rgba(0,0,0,.2);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -352,16 +348,39 @@ footer strong {
   color: #e6c58e;
 }
 
-/* DARK MODE COLORS */
+/* DARK MODE COLORS - BLUE WAVES */
 
 body.dark-mode {
-  background: #06152b;
+  background:
+    radial-gradient(ellipse at 15% 15%,
+      rgba(24, 83, 145, .65) 0%,
+      transparent 38%),
+    radial-gradient(ellipse at 85% 30%,
+      rgba(18, 65, 125, .65) 0%,
+      transparent 42%),
+    radial-gradient(ellipse at 50% 75%,
+      rgba(15, 75, 135, .48) 0%,
+      transparent 45%),
+    radial-gradient(ellipse at 5% 90%,
+      rgba(25, 55, 105, .55) 0%,
+      transparent 38%),
+    linear-gradient(135deg,
+      #020d20 0%,
+      #071c3b 35%,
+      #0a2c55 65%,
+      #031329 100%);
+
+  background-attachment: fixed;
   color: #f4eadb;
 }
 
 body.dark-mode header {
-  background: #071a33;
-  border-bottom-color: #263b59;
+  background:
+    radial-gradient(ellipse at 50% 100%,
+      rgba(27, 82, 140, .45),
+      transparent 70%),
+    linear-gradient(120deg, #06152d, #102d50, #06152d);
+  border-bottom-color: #29476b;
 }
 
 body.dark-mode header p {
@@ -398,7 +417,14 @@ body.dark-mode .theme-switcher input:checked + .theme-toggle::before {
 }
 
 body.dark-mode .hero {
-  background: linear-gradient(135deg, #071a33, #102b50);
+  background:
+    radial-gradient(ellipse at 20% 20%,
+      rgba(38, 104, 170, .55),
+      transparent 55%),
+    radial-gradient(ellipse at 85% 80%,
+      rgba(20, 76, 137, .65),
+      transparent 55%),
+    linear-gradient(135deg, #06152d, #12345d, #071a33);
 }
 
 body.dark-mode .hero h1 {
@@ -410,8 +436,14 @@ body.dark-mode .hero p {
 }
 
 body.dark-mode .product {
-  background: #102541;
-  box-shadow: 0 4px 18px rgba(0,0,0,.25);
+  background:
+    radial-gradient(ellipse at 90% 0%,
+      rgba(29, 76, 125, .35),
+      transparent 65%),
+    linear-gradient(135deg, #102541, #0b1d36, #142e4d);
+  box-shadow:
+    0 5px 22px rgba(0,0,0,.28),
+    0 0 18px rgba(31, 91, 150, .12);
 }
 
 body.dark-mode .product-info h2 {
@@ -427,7 +459,11 @@ body.dark-mode .prices {
 }
 
 body.dark-mode footer {
-  background: #030e20;
+  background:
+    radial-gradient(ellipse at 50% 0%,
+      rgba(23, 72, 125, .55),
+      transparent 65%),
+    linear-gradient(135deg, #020b19, #071a33, #020b19);
   color: #f4eadb;
 }
 
@@ -855,6 +891,7 @@ function setDarkMode(isDark) {
 }
 
 /* The page always opens in light mode */
+
 document.getElementById("darkModeToggle").addEventListener("change", function() {
   setDarkMode(this.checked);
 });
@@ -889,8 +926,7 @@ function changeLanguage(language) {
 
   });
 
-  /* Translate image descriptions only.
-     The actual images and their text remain unchanged. */
+  /* Translate image descriptions only */
 
   document.querySelectorAll(".product img[data-alt-fr]").forEach(function(img) {
     img.alt = img.getAttribute("data-alt-" + language);
