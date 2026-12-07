@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -80,13 +79,15 @@ body.dark-mode .music-button .music-icon{color:#f0c66f}
 /* AGENT BUTTON */
 .agent-avatar-button{
 position:fixed;bottom:78px;left:18px;z-index:10000;
-width:66px;height:66px;padding:0;border:2px solid #d8bd8e;
-border-radius:50%;background:#fff;overflow:hidden;
-box-shadow:0 3px 14px #0003;cursor:pointer}
+width:66px;height:66px;padding:0;
+border:2px solid #d8bd8e;border-radius:50%;
+background:#fff;overflow:hidden;
+box-shadow:0 3px 14px #0003;cursor:pointer
+}
 .agent-avatar-button img{width:100%;height:100%;object-fit:contain;display:block}
 html[lang="ar"] .agent-avatar-button{left:auto;right:18px}
 
-/* FULL SCREEN CHAT */
+/* NEW FULL SCREEN AGENT INTERFACE */
 .agent-window{
 display:none;
 position:fixed;
@@ -95,212 +96,288 @@ z-index:10001;
 width:100%;
 height:100%;
 height:100dvh;
-background:#f7f5ef;
-padding:0;
+background:#f8f3e9;
 }
 .agent-window.open{display:block}
 
 .agent-panel{
-position:relative;
 width:100%;
 height:100%;
 height:100dvh;
+display:flex;
+flex-direction:column;
 overflow:hidden;
-background:#fff;
-border:0;
-border-radius:0;
-box-shadow:none;
-font-family:Arial,sans-serif
+position:relative;
+font-family:Arial,sans-serif;
+color:#392719;
+background:
+radial-gradient(circle at 10% 20%,#fff9ed 0,transparent 38%),
+linear-gradient(145deg,#fffaf1,#f5e7d0 55%,#fffaf1);
 }
 
-/* CHAT BACKGROUND IMAGE */
-.agent-background{
+/* TOP HEADER */
+.agent-header{
+flex-shrink:0;
+min-height:112px;
+padding:17px 65px 15px 16px;
+display:flex;
+align-items:center;
+gap:13px;
+position:relative;
+background:linear-gradient(135deg,#fffaf0,#f1dfbd);
+border-bottom:1px solid #d8b77e;
+box-shadow:0 3px 12px #6b431b12;
+}
+.agent-header:after{
+content:"";
 position:absolute;
-inset:0;
-width:100%;
-height:100%;
-object-fit:fill;
-display:block;
-z-index:1;
-pointer-events:none
+left:15px;right:15px;bottom:0;
+height:3px;border-radius:5px;
+background:linear-gradient(90deg,#b77927,#f0d18d,#b77927);
 }
-
-/* CLOSE BUTTON */
+.agent-header-avatar{
+width:78px;height:78px;flex:0 0 78px;
+object-fit:contain;
+border-radius:50%;
+background:#fff;
+border:2px solid #d7b36d;
+box-shadow:0 3px 12px #6c421d25;
+}
+.agent-heading{min-width:0;flex:1;text-align:left}
+.agent-heading h2{
+font-family:Georgia,serif;
+font-size:clamp(24px,5vw,34px);
+line-height:1.1;
+color:#5b2e17;
+margin-bottom:5px;
+}
+.agent-heading p{
+font-family:Georgia,serif;
+font-style:italic;
+font-weight:bold;
+font-size:clamp(12px,3vw,16px);
+color:#80432c;
+line-height:1.3;
+}
+.agent-online{
+display:inline-flex;
+align-items:center;
+gap:6px;
+padding:7px 11px;
+border:1px solid #24b65b;
+border-radius:30px;
+background:#e8ffed;
+color:#16883e;
+font-size:12px;
+font-weight:bold;
+white-space:nowrap;
+}
+.agent-online-dot{
+width:9px;height:9px;border-radius:50%;
+background:#20bf59;
+box-shadow:0 0 0 3px #20bf5922;
+}
 .agent-close{
 position:absolute;
-top:12px;
-right:14px;
-z-index:20;
-width:42px;
-height:42px;
-border:1px solid #d8bd8e;
+top:13px;right:13px;
+z-index:5;
+width:40px;height:40px;
+border:1px solid #d4b77e;
 border-radius:50%;
-background:#553018;
-color:white;
-font-size:29px;
-line-height:1;
+background:#603719;color:#fff;
+font-size:25px;line-height:1;
 cursor:pointer;
-box-shadow:0 2px 8px #0003
+box-shadow:0 3px 9px #0002;
 }
 
-/* CHAT MESSAGES */
+/* CHAT AREA */
 .agent-messages{
-position:absolute;
-z-index:3;
-left:5%;
-top:17%;
-width:90%;
-height:59%;
+flex:1;
+min-height:0;
 overflow-y:auto;
 display:flex;
 flex-direction:column;
-gap:10px;
-padding:12px;
-background:transparent;
-border:0;
-border-radius:14px;
+gap:13px;
+padding:20px 15px;
 scroll-behavior:smooth;
-overscroll-behavior:contain
+overscroll-behavior:contain;
 }
-
 .agent-message{
-max-width:95%;
-padding:10px 13px;
-border-radius:13px;
+max-width:min(88%,520px);
+padding:13px 16px;
+border-radius:18px;
 font-size:15px;
-line-height:1.6;
+line-height:1.65;
 white-space:pre-wrap;
 overflow-wrap:anywhere;
-box-shadow:0 2px 5px #59351b18
+box-shadow:0 3px 12px #54351a12;
 }
-
 .agent-message.bot{
 align-self:flex-start;
-background:#f1e6d3;
+background:#fffaf0;
 color:#392719;
-border:1px solid #d9b77e
+border:1px solid #dfc391;
+border-bottom-left-radius:5px;
 }
-
 .agent-message.user{
 align-self:flex-end;
-background:#392719;
-color:white
+background:linear-gradient(135deg,#623b20,#3e281b);
+color:#fff;
+border:1px solid #80552e;
+border-bottom-right-radius:5px;
 }
-
 .agent-message .message-label{
 display:block;
 font-size:11px;
 font-weight:bold;
-margin-bottom:4px
+margin-bottom:5px;
+opacity:.8;
 }
 
-/* MESSAGE INPUT */
+/* TEXT COMPOSER */
+.agent-composer{
+flex-shrink:0;
+display:flex;
+align-items:center;
+gap:9px;
+padding:12px 14px;
+background:#fffaf1;
+border-top:1px solid #e5d1aa;
+}
 .agent-input{
-position:absolute;
-z-index:5;
-left:7%;
-top:79.5%;
-width:74%;
-height:7%;
-border:0;
-border-radius:40px;
+flex:1;
+min-width:0;
+height:49px;
+border:1.5px solid #d5b578;
+border-radius:28px;
 outline:none;
-background:transparent;
+background:#fff;
 color:#392719;
-font-size:16px;
-padding:10px 15px;
-text-align:left
+font-size:15px;
+padding:0 17px;
+text-align:left;
+box-shadow:inset 0 1px 4px #00000008;
 }
-.agent-input::placeholder{color:#59616a;opacity:1}
-
-/* SEND BUTTON */
+.agent-input:focus{border-color:#a86b2b;box-shadow:0 0 0 3px #d6ad6522}
+.agent-input::placeholder{color:#8b7b68;opacity:1}
 .agent-send{
-position:absolute;
-z-index:6;
-left:83%;
-top:79.5%;
-width:13%;
-height:7%;
-border:0;
-border-radius:50%;
-background:transparent;
-color:transparent;
-font-size:0;
-cursor:pointer
+width:49px;height:49px;flex:0 0 49px;
+border:0;border-radius:50%;
+background:linear-gradient(145deg,#9a5a1e,#603516);
+color:#fff;font-size:21px;
+display:flex;align-items:center;justify-content:center;
+cursor:pointer;box-shadow:0 3px 9px #60351635;
 }
+.agent-send:active{transform:scale(.96)}
 
-/* VOICE BUTTON */
-.agent-mic{
-position:absolute;
-z-index:6;
-left:56%;
-top:89.5%;
-width:40%;
-height:7%;
-border:0;
-border-radius:40px;
-background:transparent;
-color:transparent;
-font-size:0;
-cursor:pointer
+/* VOCAL ASSISTANT */
+.agent-vocal{
+flex-shrink:0;
+margin:0 12px 12px;
+padding:13px 15px;
+border:1px solid #d7b16e;
+border-radius:19px;
+background:linear-gradient(135deg,#fff9ed,#f0dfbd);
+box-shadow:0 3px 12px #59391b12;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
 }
+.agent-vocal-copy{min-width:0}
+.agent-vocal-copy h3{
+font-family:Georgia,serif;
+font-size:clamp(18px,4.5vw,25px);
+color:#5b2e17;
+margin-bottom:4px;
+}
+.agent-vocal-copy p{
+font-family:Georgia,serif;
+font-style:italic;
+font-weight:bold;
+font-size:13px;
+color:#80432c;
+}
+.agent-mic{
+flex:0 0 auto;
+min-height:48px;
+padding:0 17px;
+border:0;border-radius:28px;
+background:linear-gradient(135deg,#8b4b20,#542c17);
+color:#fff;
+font-size:14px;
+font-weight:bold;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+cursor:pointer;
+box-shadow:0 3px 9px #60351630;
+}
+.agent-mic-icon{font-size:20px}
 .agent-mic.listening{
-background:rgba(155,63,53,.18);
-outline:3px solid #9b3f35;
-animation:micPulse 1s infinite
+background:linear-gradient(135deg,#a3483d,#70251f);
+outline:3px solid #d9897d55;
+animation:micPulse 1s infinite;
 }
 .agent-status{
-position:absolute;
-z-index:7;
-left:8%;
-bottom:1%;
-width:84%;
+flex-shrink:0;
+min-height:22px;
+padding:0 10px 5px;
 text-align:center;
 font-size:12px;
-color:#69421e;
-pointer-events:none
+color:#79552f;
 }
-@keyframes micPulse{50%{opacity:.5}}
+@keyframes micPulse{50%{opacity:.65}}
 
-/* DARK CHAT */
-body.dark-mode .agent-window{background:#071a33}
-body.dark-mode .agent-panel{background:#071a33}
-body.dark-mode .agent-message.bot{background:#183654;color:#f4eadb}
-body.dark-mode .agent-message.user{background:#392719;color:white}
-body.dark-mode .agent-input{color:#392719}
+/* DARK MODE AGENT */
+body.dark-mode .agent-panel{
+background:linear-gradient(145deg,#081b32,#102b49 55%,#07172c);
+color:#f4eadb;
+}
+body.dark-mode .agent-header{
+background:linear-gradient(135deg,#102b49,#183958);
+border-color:#355574;
+}
+body.dark-mode .agent-header h2{color:#f0c779}
+body.dark-mode .agent-heading p{color:#e4c99c}
+body.dark-mode .agent-header:after{background:linear-gradient(90deg,#9c7137,#f0c779,#9c7137)}
+body.dark-mode .agent-message.bot{background:#183653;color:#f4eadb;border-color:#46617b}
+body.dark-mode .agent-message.user{background:#54351f;color:#fff}
+body.dark-mode .agent-composer{background:#102943;border-color:#355574}
+body.dark-mode .agent-input{background:#fdf8ee;color:#392719}
+body.dark-mode .agent-vocal{background:linear-gradient(135deg,#102b49,#183958);border-color:#8c6b3d}
+body.dark-mode .agent-vocal-copy h3{color:#f0c779}
+body.dark-mode .agent-vocal-copy p{color:#e4c99c}
 body.dark-mode .agent-status{color:#e5c58e}
 
-@media(max-width:480px){
-.agent-messages{left:5%;width:90%;top:17%;height:59%;padding:9px}
-.agent-message{font-size:14px;padding:9px 11px}
-.agent-close{top:10px;right:10px}
-.agent-input{left:7%;width:74%;top:79.5%;font-size:15px}
-.agent-send{left:83%;width:13%;top:79.5%}
-.agent-mic{left:56%;width:40%;top:89.5%}
-}
-
 @media(max-width:380px){
-.footer-inner{gap:12px}
-.footer-qr img{width:74px;height:74px}
-.footer-qr span{font-size:9px}
-footer strong{font-size:20px}
-.language-button{padding:7px 12px}
-.social-icons{gap:5px}
-.social-icons svg{width:17px;height:17px}
-.agent-avatar-button{width:58px;height:58px}
+.agent-header{min-height:98px;padding:12px 57px 12px 10px;gap:9px}
+.agent-header-avatar{width:65px;height:65px;flex-basis:65px}
+.agent-online{font-size:10px;padding:6px 8px}
+.agent-heading h2{font-size:23px}
+.agent-heading p{font-size:11px}
+.agent-close{width:36px;height:36px;top:10px;right:10px}
+.agent-messages{padding:15px 11px}
+.agent-message{font-size:14px;padding:11px 13px}
+.agent-composer{padding:9px 10px;gap:7px}
+.agent-input{height:46px;font-size:14px;padding:0 13px}
+.agent-send{width:46px;height:46px;flex-basis:46px}
+.agent-vocal{margin:0 9px 9px;padding:11px 10px;gap:7px}
+.agent-vocal-copy h3{font-size:17px}
+.agent-vocal-copy p{font-size:11px}
+.agent-mic{min-height:44px;padding:0 11px;font-size:12px;gap:5px}
 }
 
 @media(min-width:700px){
-header img{width:190px}
-.products{padding-top:25px}
-.product{margin:28px 0}
-.product-info{padding:28px 35px}
-.agent-messages{left:20%;width:60%;top:17%;height:59%}
-.agent-input{left:27%;width:48%;top:79.5%}
-.agent-send{left:76%;width:9%;top:79.5%}
-.agent-mic{left:57%;width:30%;top:89.5%}
-.agent-status{left:20%;width:60%}
+.agent-panel{max-width:900px;margin:auto}
+.agent-header{padding-left:30px;padding-right:75px}
+.agent-messages{padding:25px 35px}
+.agent-composer{padding:15px 30px}
+.agent-vocal{margin:0 25px 18px;padding:16px 22px}
+.agent-status{padding-bottom:8px}
 }
+
 </style>
 </head>
 
@@ -406,7 +483,6 @@ Découvrez les saveurs authentiques de la nature<br>Un miel naturel, pur et auth
 </nav>
 
 </main>
-
 <footer>
 <div class="footer-inner">
 <div class="footer-brand">
@@ -457,26 +533,58 @@ Découvrez les saveurs authentiques de la nature<br>Un miel naturel, pur et auth
 <span class="music-icon" id="musicIcon">▶</span>
 </button>
 
-<!-- AGENT AI BUTTON -->
+<!-- AGENT BUTTON -->
 <button class="agent-avatar-button" id="agentOpenButton" type="button" aria-label="Open Agent AI">
 <img src="agent-ai.png" alt="Para Miello Agent AI">
 </button>
 
-<!-- CHAT WINDOW -->
+<!-- NEW AGENT WINDOW -->
 <div class="agent-window" id="agentWindow" aria-hidden="true">
 <section class="agent-panel" role="dialog" aria-modal="true" aria-label="Para Miello Agent AI">
 
-<img class="agent-background" src="chat-interface2.png" alt="Para Miello Agent AI">
+<header class="agent-header">
+<img class="agent-header-avatar" src="agent-ai.png" alt="Agent AI Para Miello">
+
+<div class="agent-heading">
+<h2>Agent AI</h2>
+<p>Votre assistant intelligent Para Miello</p>
+</div>
+
+<div class="agent-online">
+<span class="agent-online-dot"></span>
+<span>En ligne</span>
+</div>
 
 <button class="agent-close" id="agentCloseButton" type="button" aria-label="Close">×</button>
+</header>
 
 <div class="agent-messages" id="agentMessages" aria-live="polite"></div>
 
-<input class="agent-input" id="agentInput" type="text" autocomplete="off" placeholder="Écrivez votre message..." aria-label="Message">
+<div class="agent-composer">
+<input
+class="agent-input"
+id="agentInput"
+type="text"
+autocomplete="off"
+placeholder="Écrivez votre message..."
+aria-label="Message">
 
-<button class="agent-send" id="agentSendButton" type="button" aria-label="Send message">إرسال</button>
+<button class="agent-send" id="agentSendButton" type="button" aria-label="Send message">
+➤
+</button>
+</div>
 
-<button class="agent-mic" id="agentMicButton" type="button" aria-label="Voice message">تحدث الآن</button>
+<div class="agent-vocal">
+<div class="agent-vocal-copy">
+<h3>Assistant vocal</h3>
+<p>Parlez avec Para Miello</p>
+</div>
+
+<button class="agent-mic" id="agentMicButton" type="button" aria-label="Voice message">
+<span class="agent-mic-icon">🎙</span>
+<span id="micButtonText">Parler maintenant</span>
+</button>
+</div>
 
 <div class="agent-status" id="agentStatus"></div>
 
@@ -671,6 +779,7 @@ const input=document.getElementById("agentInput");
 const sendButton=document.getElementById("agentSendButton");
 const micButton=document.getElementById("agentMicButton");
 const statusBox=document.getElementById("agentStatus");
+const micButtonText=document.getElementById("micButtonText");
 const STORAGE_KEY="paraMielloAgentChatV1";
 
 const welcomeMessages={
@@ -800,6 +909,8 @@ const welcome=welcomeMessages[language]||welcomeMessages.fr;
 addMessage("bot",welcome);
 speak(welcome,language);
 }
+
+setTimeout(function(){input.focus()},150);
 }
 
 function closeChat(){
@@ -898,7 +1009,9 @@ input.value="";
 const answer=answerQuestion(question);
 addMessage("bot",answer);
 
-/* READ ANSWER ONLY FOR VOICE MESSAGES */
+/* KEEP CURRENT BEHAVIOR:
+   Only voice messages trigger spoken answers.
+   Typed messages remain text only. */
 if(voiceInput)speak(answer,language);
 }
 
@@ -933,6 +1046,9 @@ recognition.lang={fr:"fr-FR",en:"en-US",ar:"ar-TN"}[currentLanguage()]||"fr-FR";
 recognition.onstart=function(){
 isListening=true;
 micButton.classList.add("listening");
+micButtonText.textContent=
+currentLanguage()==="ar"?"جارٍ الاستماع":
+currentLanguage()==="en"?"Listening...":"Écoute...";
 statusBox.textContent=
 currentLanguage()==="ar"?"أستمع إليك الآن...":
 currentLanguage()==="en"?"Listening...":"Je vous écoute...";
@@ -954,6 +1070,7 @@ currentLanguage()==="en"?"I couldn't recognize the voice message. Please try aga
 recognition.onend=function(){
 isListening=false;
 micButton.classList.remove("listening");
+updateAgentLanguage(currentLanguage());
 };
 
 try{
@@ -1002,6 +1119,12 @@ fr:"Écrivez votre message...",
 en:"Write your message...",
 ar:"اكتب رسالتك هنا..."
 }[language]||"Écrivez votre message...";
+
+micButtonText.textContent={
+fr:"Parler maintenant",
+en:"Speak now",
+ar:"تحدث الآن"
+}[language]||"Parler maintenant";
 
 statusBox.textContent="";
 };
