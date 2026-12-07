@@ -892,64 +892,7 @@ document.getElementById("darkModeToggle").addEventListener("change", function() 
   setDarkMode(this.checked);
 });
 
-/* LANGUAGE SYSTEM */
-
-function changeLanguage(language) {
-  if (!translations[language]) return;
-
-  const html = document.documentElement;
-  html.lang = language;
-  html.dir = language === "ar" ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-fr][data-en][data-ar]").forEach(function(element) {
-    const content = element.getAttribute("data-" + language);
-    if (content === null) return;
-
-    if (element.classList.contains("prices")) {
-      element.innerHTML = content.split("|").join("<br>");
-    } else if (element.closest(".hero") && element.tagName === "P") {
-      element.innerHTML = content.split("|").join("<br>");
-    } else {
-      element.textContent = content;
-    }
-  });
-
-  document.querySelectorAll(".product img[data-alt-fr]").forEach(function(img) {
-    img.alt = img.getAttribute("data-alt-" + language);
-  });
-
-  document.title = translations[language].title;
-
-  document.querySelector('meta[name="description"]')
-    .setAttribute("content", translations[language].description);
-
-  document.querySelector(".footer-qr")
-    .setAttribute("aria-label", translations[language].contact);
-
-  document.getElementById("frButton").classList.toggle("active", language === "fr");
-  document.getElementById("enButton").classList.toggle("active", language === "en");
-  document.getElementById("arButton").classList.toggle("active", language === "ar");
-
-  try {
-    localStorage.setItem("paraMielloLanguage", language);
-  } catch (error) {}
-
-  updateMusicButton();
-  updateThemeLabel();
-}
-
-/* RESTORE LANGUAGE */
-
-let savedLanguage = "fr";
-
-try {
-  savedLanguage = localStorage.getItem("paraMielloLanguage") || "fr";
-} catch (error) {}
-
-if (!translations[savedLanguage]) savedLanguage = "fr";
-changeLanguage(savedLanguage);
-
-/* MUSIC PLAYER */
+/* MUSIC PLAYER INITIALIZATION */
 
 const music = document.getElementById("siteMusic");
 const musicButton = document.getElementById("musicButton");
@@ -1076,6 +1019,65 @@ musicButton.addEventListener("click", function(event) {
 
 music.addEventListener("play", updateMusicButton);
 music.addEventListener("pause", updateMusicButton);
+
+/* LANGUAGE SYSTEM */
+
+function changeLanguage(language) {
+  if (!translations[language]) return;
+
+  const html = document.documentElement;
+  html.lang = language;
+  html.dir = language === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-fr][data-en][data-ar]").forEach(function(element) {
+    const content = element.getAttribute("data-" + language);
+    if (content === null) return;
+
+    if (element.classList.contains("prices")) {
+      element.innerHTML = content.split("|").join("<br>");
+    } else if (element.closest(".hero") && element.tagName === "P") {
+      element.innerHTML = content.split("|").join("<br>");
+    } else {
+      element.textContent = content;
+    }
+  });
+
+  document.querySelectorAll(".product img[data-alt-fr]").forEach(function(img) {
+    img.alt = img.getAttribute("data-alt-" + language);
+  });
+
+  document.title = translations[language].title;
+
+  document.querySelector('meta[name="description"]')
+    .setAttribute("content", translations[language].description);
+
+  document.querySelector(".footer-qr")
+    .setAttribute("aria-label", translations[language].contact);
+
+  document.getElementById("frButton").classList.toggle("active", language === "fr");
+  document.getElementById("enButton").classList.toggle("active", language === "en");
+  document.getElementById("arButton").classList.toggle("active", language === "ar");
+
+  try {
+    localStorage.setItem("paraMielloLanguage", language);
+  } catch (error) {}
+
+  updateMusicButton();
+  updateThemeLabel();
+}
+
+/* RESTORE LANGUAGE */
+/* Moved here so the music player is initialized before changeLanguage() */
+
+let savedLanguage = "fr";
+
+try {
+  savedLanguage = localStorage.getItem("paraMielloLanguage") || "fr";
+} catch (error) {}
+
+if (!translations[savedLanguage]) savedLanguage = "fr";
+
+changeLanguage(savedLanguage);
 
 updateMusicButton();
 updateThemeLabel();
