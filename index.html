@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -85,82 +86,131 @@ box-shadow:0 3px 14px #0003;cursor:pointer}
 .agent-avatar-button img{width:100%;height:100%;object-fit:contain;display:block}
 html[lang="ar"] .agent-avatar-button{left:auto;right:18px}
 
-/* CHAT WINDOW */
+/* CHAT WINDOW - ORIGINAL IMAGE */
 .agent-window{
 display:none;position:fixed;inset:0;z-index:10001;
-background:rgba(10,15,20,.48);align-items:center;
-justify-content:center;padding:12px}
+background:rgba(20,12,5,.65);
+align-items:center;justify-content:center;padding:8px;
+}
 .agent-window.open{display:flex}
+
 .agent-panel{
-width:100%;max-width:410px;height:min(650px,90dvh);
-display:flex;flex-direction:column;overflow:hidden;
-border-radius:18px;background:#fffaf2;color:#30231d;
-box-shadow:0 12px 45px #0004;border:1px solid #e5d4b8;
-font-family:Arial,sans-serif}
+position:relative;
+width:min(96vw,560px);
+max-height:94dvh;
+aspect-ratio:1230 / 1279;
+overflow:hidden;
+background:transparent;
+border:0;border-radius:0;
+box-shadow:none;
+font-family:Arial,sans-serif;
+}
 
-/* CHAT HEADER */
-.agent-header{
-display:flex;align-items:center;gap:10px;padding:12px 14px;
-background:#392719;color:#f5ead5;min-height:67px}
-.agent-header img{
-width:43px;height:43px;border-radius:50%;object-fit:contain;
-background:#fff;border:1px solid #d8bd8e;padding:2px}
-.agent-heading{flex:1;min-width:0}
-.agent-heading strong{display:block;font-size:16px}
-.agent-heading small{display:block;margin-top:4px;font-size:11px;opacity:.85}
-.agent-close{border:0;background:transparent;color:white;font-size:28px;cursor:pointer;padding:2px 7px}
+.agent-background{
+position:absolute;inset:0;
+width:100%;height:100%;
+object-fit:contain;
+display:block;z-index:1;
+}
 
-/* CHAT IMAGE */
-.agent-banner{padding:7px 12px;text-align:center;background:#f1e9d9;border-bottom:1px solid #e8dccb}
-.agent-banner img{width:150px;max-width:100%;height:48px;object-fit:contain;display:block;margin:auto}
+/* CLOSE BUTTON */
+.agent-close{
+position:absolute;top:8%;right:5%;
+z-index:10;width:32px;height:32px;
+border:0;border-radius:50%;
+background:#553018;color:white;
+font-size:24px;cursor:pointer;
+}
 
-/* MESSAGES */
+/* REAL CHAT MESSAGES */
 .agent-messages{
-flex:1;overflow-y:auto;padding:16px 13px;
-display:flex;flex-direction:column;gap:13px;
-scroll-behavior:smooth;background:#fffaf2}
+position:absolute;z-index:3;
+left:39%;top:29%;
+width:56%;height:24%;
+overflow-y:auto;
+display:flex;flex-direction:column;
+gap:7px;padding:5px;
+background:transparent;
+scroll-behavior:smooth;
+}
 .agent-message{
-max-width:86%;padding:11px 14px;border-radius:16px;
-font-size:14px;line-height:1.7;white-space:pre-wrap;
-overflow-wrap:anywhere;box-shadow:0 1px 3px #0000000c}
+max-width:95%;padding:8px 11px;
+border-radius:13px;
+font-size:13px;line-height:1.5;
+white-space:pre-wrap;overflow-wrap:anywhere;
+box-shadow:0 2px 5px #59351b18;
+}
 .agent-message.bot{
-align-self:flex-start;background:#f0e6d5;color:#392719;
-border-bottom-left-radius:4px}
+align-self:flex-start;
+background:#f1e6d3;color:#392719;
+border:1px solid #d9b77e;
+}
 .agent-message.user{
-align-self:flex-end;background:#392719;color:#fffaf2;
-border-bottom-right-radius:4px}
+align-self:flex-end;
+background:#392719;color:white;
+}
 .agent-message .message-label{
-display:block;font-size:11px;font-weight:bold;opacity:.7;margin-bottom:4px}
+display:block;font-size:10px;
+font-weight:bold;margin-bottom:3px;
+}
 
-/* INPUT AREA */
-.agent-input-area{
-padding:11px;border-top:1px solid #e8dccb;background:#fff}
-.agent-input-row{display:flex;align-items:center;gap:7px}
+/* MESSAGE INPUT */
 .agent-input{
-flex:1;min-width:0;border:1px solid #d9c8ae;border-radius:22px;
-padding:12px 14px;outline:none;font-size:14px;
-background:#fff;color:#30231d}
-.agent-input:focus{border-color:#a77b45}
-.agent-send,.agent-mic{
-flex:0 0 42px;width:42px;height:42px;border:0;
-border-radius:50%;background:#392719;color:white;
-font-size:18px;cursor:pointer}
-.agent-mic{background:#b58b5a}
-.agent-mic.listening{background:#9b3f35;animation:micPulse 1s infinite}
-.agent-status{min-height:17px;margin-top:7px;text-align:center;color:#806b55;font-size:11px}
-@keyframes micPulse{50%{transform:scale(1.08);opacity:.7}}
+position:absolute;z-index:5;
+left:18%;top:68.2%;
+width:63%;height:7.5%;
+border:0;outline:none;
+background:transparent;color:#392719;
+font-size:clamp(11px,3.5vw,19px);
+padding:5px;text-align:left;
+}
+.agent-input::placeholder{color:#59616a;opacity:1}
+
+/* SEND BUTTON */
+.agent-send{
+position:absolute;z-index:6;
+left:85%;top:67.5%;
+width:12%;height:9%;
+border:0;border-radius:50%;
+background:transparent;color:transparent;
+cursor:pointer;
+}
+
+/* VOICE BUTTON */
+.agent-mic{
+position:absolute;z-index:6;
+left:63%;top:83%;
+width:33%;height:11%;
+border:0;border-radius:50px;
+background:transparent;color:transparent;
+cursor:pointer;
+}
+.agent-mic.listening{
+background:#9b3f3530;
+outline:3px solid #9b3f35;
+animation:micPulse 1s infinite;
+}
+.agent-status{
+position:absolute;z-index:7;
+left:25%;bottom:1%;width:50%;
+text-align:center;font-size:10px;color:#69421e;
+}
+@keyframes micPulse{50%{opacity:.5}}
 
 /* DARK CHAT */
-body.dark-mode .agent-panel{background:#0b1d36;color:#f4eadb;border-color:#345477}
-body.dark-mode .agent-header{background:#06152d}
-body.dark-mode .agent-banner{background:#102746;border-color:#345477}
-body.dark-mode .agent-messages{background:#0b1d36}
-body.dark-mode .agent-message.bot{background:#183654;color:#f4eadb}
-body.dark-mode .agent-message.user{background:#d6a84f;color:#071a33}
-body.dark-mode .agent-input-area{background:#102541;border-color:#345477}
-body.dark-mode .agent-input{background:#071a33;color:#fff;border-color:#54708e}
-body.dark-mode .agent-status{color:#d6c6aa}
+body.dark-mode .agent-message.bot{
+background:#183654;color:#f4eadb;
+}
+body.dark-mode .agent-message.user{
+background:#392719;color:white;
+}
+body.dark-mode .agent-status{color:#69421e}
 
+@media(max-width:480px){
+.agent-window{padding:5px}
+.agent-panel{width:min(98vw,560px);max-height:88dvh}
+.agent-message{font-size:11px;padding:6px 8px}
+}
 @media(max-width:380px){
 .footer-inner{gap:12px}
 .footer-qr img{width:74px;height:74px}
@@ -170,7 +220,6 @@ footer strong{font-size:20px}
 .social-icons{gap:5px}
 .social-icons svg{width:17px;height:17px}
 .agent-avatar-button{width:58px;height:58px}
-.agent-panel{height:91dvh}
 }
 @media(min-width:700px){
 header img{width:190px}
@@ -283,6 +332,7 @@ Découvrez les saveurs authentiques de la nature<br>Un miel naturel, pur et auth
 </nav>
 
 </main>
+
 <footer>
 <div class="footer-inner">
 <div class="footer-brand">
@@ -342,29 +392,20 @@ Découvrez les saveurs authentiques de la nature<br>Un miel naturel, pur et auth
 <div class="agent-window" id="agentWindow" aria-hidden="true">
 <section class="agent-panel" role="dialog" aria-modal="true" aria-label="Para Miello Agent AI">
 
-<div class="agent-header">
-<img src="agent-ai.png" alt="Agent AI">
-<div class="agent-heading">
-<strong>Para Miello</strong>
-<small id="agentSubtitle">Agent AI · Assistant</small>
-</div>
-<button class="agent-close" id="agentCloseButton" type="button" aria-label="Close">×</button>
-</div>
+<!-- ORIGINAL IMAGE -->
+<img class="agent-background" src="chat-interface.png" alt="Para Miello Agent AI">
 
-<div class="agent-banner">
-<img src="chat-interface.png" alt="Chat interface">
-</div>
+<button class="agent-close" id="agentCloseButton" type="button" aria-label="Close">×</button>
 
 <div class="agent-messages" id="agentMessages" aria-live="polite"></div>
 
-<div class="agent-input-area">
-<div class="agent-input-row">
-<input class="agent-input" id="agentInput" type="text" autocomplete="off" placeholder="Écrivez votre message...">
-<button class="agent-mic" id="agentMicButton" type="button" aria-label="Voice message">🎙</button>
-<button class="agent-send" id="agentSendButton" type="button" aria-label="Send message">➤</button>
-</div>
+<input class="agent-input" id="agentInput" type="text" autocomplete="off" placeholder="Écrivez votre message..." aria-label="Message">
+
+<button class="agent-send" id="agentSendButton" type="button" aria-label="Send message">إرسال</button>
+
+<button class="agent-mic" id="agentMicButton" type="button" aria-label="Voice message">تحدث الآن</button>
+
 <div class="agent-status" id="agentStatus"></div>
-</div>
 
 </section>
 </div>
@@ -546,10 +587,7 @@ changeLanguage(savedLanguage);
 updateMusicButton();
 updateThemeLabel();
 
-/* ==================================
-   PARA MIELLO AGENT AI
-   Browser-only assistant
-================================== */
+/* PARA MIELLO AGENT AI */
 (function(){
 
 const openButton=document.getElementById("agentOpenButton");
@@ -560,20 +598,18 @@ const input=document.getElementById("agentInput");
 const sendButton=document.getElementById("agentSendButton");
 const micButton=document.getElementById("agentMicButton");
 const statusBox=document.getElementById("agentStatus");
-const subtitle=document.getElementById("agentSubtitle");
-
 const STORAGE_KEY="paraMielloAgentChatV1";
 
 const welcomeMessages={
-fr:"Bonjour et bienvenue chez Para Miello ! Je suis votre assistant. Je peux vous renseigner sur nos produits et leurs prix. Comment puis-je vous aider ?",
-en:"Hello and welcome to Para Miello! I am your assistant. I can help you discover our products and prices. How can I help you?",
-ar:"مرحبًا بكم في Para Miello! أنا مساعدكم الذكي. يمكنني مساعدتكم في التعرف على منتجاتنا وأسعارها. كيف يمكنني مساعدتكم؟"
+fr:"Bonjour ! 👋 Je suis votre assistant Para Miello. Comment puis-je vous aider ?",
+en:"Hello! 👋 I am your Para Miello assistant. How can I help you?",
+ar:"مرحبًا! 👋 أنا مساعد Para Miello. كيف يمكنني مساعدتك؟"
 };
 
 const contactMessages={
-fr:"Pour commander un produit ou obtenir plus d'informations, veuillez contacter Para Miello au : 55004303.",
-en:"To order a product or get more information, please contact Para Miello at: 55004303.",
-ar:"للطلب أو للحصول على معلومات إضافية، يمكنك التواصل مباشرة مع متجر Para Miello على الرقم: 55004303. مرحبًا بك!"
+fr:"Pour commander ou obtenir plus d'informations, contactez Para Miello au : 55004303.",
+en:"To order or get more information, contact Para Miello at: 55004303.",
+ar:"للطلب أو للحصول على معلومات إضافية، يرجى التواصل مع Para Miello على الرقم: 55004303."
 };
 
 const products=[
@@ -624,10 +660,7 @@ if(/\b(le|la|les|bonjour|salut|prix|combien|miel|produit|produits|merci|comment|
 return currentLanguage();
 }
 
-function saveHistory(){
-try{localStorage.setItem(STORAGE_KEY,JSON.stringify(chatHistory))}catch(e){}
-}
-
+/* DISPLAY MESSAGES */
 function renderMessage(message){
 const bubble=document.createElement("div");
 bubble.className="agent-message "+message.type;
@@ -650,7 +683,7 @@ messagesBox.scrollTop=messagesBox.scrollHeight;
 function addMessage(type,text,label){
 const message={type,text,label:label||"",time:Date.now()};
 chatHistory.push(message);
-saveHistory();
+try{localStorage.setItem(STORAGE_KEY,JSON.stringify(chatHistory))}catch(e){}
 renderMessage(message);
 }
 
@@ -666,8 +699,8 @@ if(!("speechSynthesis" in window))return;
 
 window.speechSynthesis.cancel();
 const speech=new SpeechSynthesisUtterance(text);
+const voiceLanguage={fr:"fr-FR",en:"en-US",ar:"ar-TN"};
 
-const voiceLanguage={fr:"fr-FR",en:"en-US",ar:"ar"};
 speech.lang=voiceLanguage[language]||"fr-FR";
 speech.rate=.92;
 speech.pitch=1;
@@ -686,7 +719,6 @@ function openChat(){
 windowBox.classList.add("open");
 windowBox.setAttribute("aria-hidden","false");
 renderHistory();
-input.focus();
 
 if(chatHistory.length===0){
 const language=currentLanguage();
@@ -791,7 +823,7 @@ input.value="";
 const answer=answerQuestion(question);
 addMessage("bot",answer);
 
-/* READ ANSWER ONLY WHEN THE MESSAGE WAS VOICE */
+/* READ ANSWER ONLY FOR VOICE MESSAGES */
 if(voiceInput)speak(answer,language);
 }
 
@@ -869,9 +901,11 @@ if(event.key==="Escape"&&windowBox.classList.contains("open"))closeChat();
 });
 
 sendButton.addEventListener("click",sendTypedMessage);
+
 input.addEventListener("keydown",function(event){
 if(event.key==="Enter")sendTypedMessage();
 });
+
 micButton.addEventListener("click",startVoiceMessage);
 
 /* RESTORE CHAT HISTORY */
@@ -893,12 +927,6 @@ fr:"Écrivez votre message...",
 en:"Write your message...",
 ar:"اكتب رسالتك هنا..."
 }[language]||"Écrivez votre message...";
-
-subtitle.textContent={
-fr:"Agent AI · Assistant",
-en:"Agent AI · Assistant",
-ar:"المساعد الذكي"
-}[language]||"Agent AI · Assistant";
 
 statusBox.textContent="";
 };
