@@ -21,33 +21,41 @@ body {
   transition: background-color .3s ease, color .3s ease;
 }
 
+/* HEADER */
+
 header {
   background: #fff;
   text-align: center;
-  padding: 18px 12px;
+  padding: 0 0 10px;
   border-bottom: 1px solid #eee4d5;
   transition: background-color .3s ease, border-color .3s ease;
 }
 
-header img {
-  width: 155px;
-  max-height: 145px;
+/* الشعار يمتد بعرض الشاشة دون تشويه أبعاده */
+header > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 260px;
   object-fit: contain;
+  margin: 0 auto;
 }
 
 header p {
   color: #94733e;
   font-size: 13px;
-  margin-top: 5px;
+  margin-top: 4px;
   letter-spacing: 2px;
 }
 
+/* أزرار اللغات في صف واحد إلى أقصى اليمين */
+
 .language-switcher {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
-  gap: 10px;
-  margin-top: 15px;
+  gap: 8px;
+  margin: 10px 15px 0;
 }
 
 .language-button {
@@ -55,7 +63,7 @@ header p {
   border-radius: 6px;
   background: #fff;
   color: #55341f;
-  padding: 8px 15px;
+  padding: 7px 12px;
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
@@ -72,18 +80,21 @@ header p {
   transform: scale(.96);
 }
 
+/* زر الوضع: أيقونة الشمس أو الهلال فقط */
+
 .theme-switcher {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin: 15px auto 2px;
-  color: #55341f;
-  font-size: 14px;
-  font-weight: bold;
+  width: 38px;
+  height: 38px;
+  margin: 5px 15px 0 auto;
   cursor: pointer;
-  width: fit-content;
   -webkit-tap-highlight-color: transparent;
+  border-radius: 50%;
+  background: #f1e9d9;
+  border: 1px solid #d8c8ad;
+  transition: .25s ease;
 }
 
 .theme-switcher input {
@@ -93,43 +104,25 @@ header p {
   height: 1px;
 }
 
-.theme-toggle {
-  position: relative;
-  display: inline-block;
-  width: 46px;
-  height: 25px;
-  flex: 0 0 46px;
-  border-radius: 30px;
-  background: #d8c8ad;
-  border: 1px solid #b58b5a;
-  transition: .25s ease;
+.theme-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 23px;
+  line-height: 1;
+  color: #8b6745;
 }
 
-.theme-toggle::before {
-  content: "";
-  position: absolute;
-  width: 17px;
-  height: 17px;
-  top: 3px;
-  left: 4px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 3px rgba(0,0,0,.2);
-  transition: .25s ease;
+.theme-switcher:active {
+  transform: scale(.94);
 }
 
-.theme-switcher input:checked + .theme-toggle {
-  background: #b58b5a;
-}
-
-.theme-switcher input:checked + .theme-toggle::before {
-  transform: translateX(20px);
-  background: #071a33;
-}
-
-.theme-switcher input:focus-visible + .theme-toggle {
+.theme-switcher input:focus-visible + .theme-icon {
   outline: 3px solid #d6a84f;
   outline-offset: 3px;
+  border-radius: 50%;
 }
 
 .hero {
@@ -430,20 +423,12 @@ body.dark-mode .language-button.active {
 }
 
 body.dark-mode .theme-switcher {
+  background: #102746;
+  border-color: #d6a84f;
+}
+
+body.dark-mode .theme-icon {
   color: #f0c66f;
-}
-
-body.dark-mode .theme-toggle {
-  background: #b58b3f;
-  border-color: #e3b85d;
-}
-
-body.dark-mode .theme-toggle::before {
-  background: #071a33;
-}
-
-body.dark-mode .theme-switcher input:checked + .theme-toggle::before {
-  background: #fff;
 }
 
 body.dark-mode .hero {
@@ -535,7 +520,7 @@ body.dark-mode .music-button .music-icon {
   }
 
   .language-button {
-    padding: 7px 12px;
+    padding: 7px 10px;
   }
 
   .social-icons {
@@ -549,8 +534,13 @@ body.dark-mode .music-button .music-icon {
 }
 
 @media (min-width: 700px) {
-  header img {
-    width: 190px;
+  header > img {
+    max-height: 300px;
+  }
+
+  .language-switcher,
+  .theme-switcher {
+    margin-right: 25px;
   }
 
   .products {
@@ -852,10 +842,11 @@ body.dark-mode .agent-status {
     <button class="language-button" id="arButton" type="button" onclick="changeLanguage('ar')">🇹🇳 AR</button>
   </div>
 
-  <label class="theme-switcher" for="darkModeToggle">
-    <input type="checkbox" id="darkModeToggle" role="switch" aria-checked="false">
-    <span class="theme-toggle" aria-hidden="true"></span>
-    <span id="themeModeLabel">Mode sombre</span>
+  <label class="theme-switcher" for="darkModeToggle"
+         aria-label="تغيير الوضع">
+    <input type="checkbox" id="darkModeToggle" role="switch"
+           aria-checked="false">
+    <span class="theme-icon" id="themeIcon" aria-hidden="true">☀</span>
   </label>
 </header>
 
@@ -994,6 +985,7 @@ body.dark-mode .agent-status {
   </nav>
 
 </main>
+
 <footer>
   <div class="footer-inner">
 
@@ -1134,7 +1126,6 @@ body.dark-mode .agent-status {
 </div>
 
 <script>
-
 /* TRANSLATIONS */
 
 const translations = {
@@ -1170,16 +1161,22 @@ const translations = {
 /* THEME SYSTEM */
 
 function updateThemeLabel() {
-  const language = document.documentElement.lang || "fr";
   const isDark = document.body.classList.contains("dark-mode");
-  const label = document.getElementById("themeModeLabel");
+  const icon = document.getElementById("themeIcon");
   const toggle = document.getElementById("darkModeToggle");
+  const language = document.documentElement.lang || "fr";
 
-  label.textContent = isDark
-    ? translations[language].lightMode
-    : translations[language].darkMode;
+  /* الشمس للوضع الفاتح والهلال للوضع الداكن */
+  icon.textContent = isDark ? "☾" : "☀";
 
   toggle.setAttribute("aria-checked", String(isDark));
+
+  document.querySelector(".theme-switcher").setAttribute(
+    "aria-label",
+    isDark
+      ? translations[language].lightMode
+      : translations[language].darkMode
+  );
 }
 
 function setDarkMode(isDark) {
@@ -1197,6 +1194,7 @@ function setDarkMode(isDark) {
 
 try {
   const savedTheme = localStorage.getItem("paraMielloDarkMode");
+
   if (savedTheme === "true") {
     document.body.classList.add("dark-mode");
     document.getElementById("darkModeToggle").checked = true;
@@ -1221,6 +1219,7 @@ let musicTimeRestored = false;
 
 try {
   musicEnabled = localStorage.getItem("paraMielloMusic") !== "false";
+
   savedMusicTime = parseFloat(
     sessionStorage.getItem("paraMielloMusicTime") || "0"
   ) || 0;
@@ -1275,7 +1274,10 @@ function startMusic() {
 function saveMusicPosition() {
   try {
     if (music.currentTime > 0) {
-      sessionStorage.setItem("paraMielloMusicTime", String(music.currentTime));
+      sessionStorage.setItem(
+        "paraMielloMusicTime",
+        String(music.currentTime)
+      );
     }
   } catch (error) {}
 }
@@ -1341,11 +1343,13 @@ function changeLanguage(language) {
   if (!translations[language]) return;
 
   const html = document.documentElement;
+
   html.lang = language;
   html.dir = language === "ar" ? "rtl" : "ltr";
 
   document.querySelectorAll("[data-fr][data-en][data-ar]").forEach(function(element) {
     const content = element.getAttribute("data-" + language);
+
     if (content === null) return;
 
     if (element.classList.contains("prices")) {
