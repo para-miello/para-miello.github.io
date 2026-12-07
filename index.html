@@ -266,6 +266,12 @@ html[lang="ar"] .music-button {
   padding: 25px 0 35px;
 }
 
+/* TOP PAGINATION SPACING */
+
+.pagination-top {
+  padding: 0 0 16px;
+}
+
 .pagination a,
 .pagination .current {
   display: flex;
@@ -856,6 +862,15 @@ body.dark-mode .agent-status {
 </header>
 
 <section class="hero">
+
+  <!-- TOP PAGINATION -->
+  <nav class="pagination pagination-top" aria-label="Pagination supérieure">
+    <span class="current" aria-current="page">1</span>
+    <a href="page-2.html">2</a>
+    <a href="page-3.html">3</a>
+    <a href="page-2.html" aria-label="Page suivante">❯</a>
+  </nav>
+
   <h1>Para Miello</h1>
   <p data-fr="Découvrez les saveurs authentiques de la nature|Un miel naturel, pur et authentique"
      data-en="Discover the authentic flavors of nature|Natural, pure and authentic honey"
@@ -990,7 +1005,6 @@ body.dark-mode .agent-status {
   </nav>
 
 </main>
-
 <footer>
   <div class="footer-inner">
 
