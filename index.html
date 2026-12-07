@@ -3,834 +3,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Para Miello | Miel Pur, Brut et Naturel</title>
 <meta name="description" content="Para Miello - Découvrez les meilleures variétés de miel naturel tunisien.">
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background: #f7f5ef;
-  color: #30231d;
-  font-family: Arial, sans-serif;
-  transition: background-color .3s ease, color .3s ease;
-}
-
-header {
-  background: #fff;
-  text-align: center;
-  padding: 18px 12px;
-  border-bottom: 1px solid #eee4d5;
-  transition: background-color .3s ease, border-color .3s ease;
-}
-
-header img {
-  width: 155px;
-  max-height: 145px;
-  object-fit: contain;
-}
-
-header p {
-  color: #94733e;
-  font-size: 13px;
-  margin-top: 5px;
-  letter-spacing: 2px;
-}
-
-.language-switcher {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin-top: 15px;
-}
-
-.language-button {
-  border: 1px solid #e5d8c5;
-  border-radius: 6px;
-  background: #fff;
-  color: #55341f;
-  padding: 8px 15px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.language-button.active {
-  background: #f1e9d9;
-  border-color: #B58B5A;
-  color: #55341f;
-}
-
-.language-button:active {
-  transform: scale(.96);
-}
-
-.theme-switcher {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 15px auto 2px;
-  color: #55341f;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  width: fit-content;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.theme-switcher input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-
-.theme-toggle {
-  position: relative;
-  display: inline-block;
-  width: 46px;
-  height: 25px;
-  flex: 0 0 46px;
-  border-radius: 30px;
-  background: #d8c8ad;
-  border: 1px solid #b58b5a;
-  transition: .25s ease;
-}
-
-.theme-toggle::before {
-  content: "";
-  position: absolute;
-  width: 17px;
-  height: 17px;
-  top: 3px;
-  left: 4px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 3px rgba(0,0,0,.2);
-  transition: .25s ease;
-}
-
-.theme-switcher input:checked + .theme-toggle {
-  background: #b58b5a;
-}
-
-.theme-switcher input:checked + .theme-toggle::before {
-  transform: translateX(20px);
-  background: #071a33;
-}
-
-.theme-switcher input:focus-visible + .theme-toggle {
-  outline: 3px solid #d6a84f;
-  outline-offset: 3px;
-}
-
-.hero {
-  text-align: center;
-  padding: 28px 15px;
-  background: #f1e9d9;
-  transition: background-color .3s ease;
-}
-
-.hero h1 {
-  font-family: Georgia, serif;
-  font-size: 27px;
-  color: #55341f;
-  margin-bottom: 10px;
-  transition: color .3s ease;
-}
-
-.hero p {
-  font-size: 15px;
-  color: #78634e;
-  line-height: 1.8;
-  transition: color .3s ease;
-}
-
-.products {
-  max-width: 850px;
-  margin: auto;
-  padding: 15px 12px 35px;
-}
-
-.product {
-  background: white;
-  margin: 18px 0;
-  overflow: hidden;
-  border-radius: 5px;
-  box-shadow: 0 3px 14px rgba(80,55,25,.08);
-  transition: background-color .3s ease, box-shadow .3s ease;
-}
-
-.product img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.product-info {
-  padding: 23px 22px 25px;
-  text-align: left;
-  direction: ltr;
-}
-
-.product-info h2 {
-  font-size: 24px;
-  color: #B58B5A;
-  margin-bottom: 18px;
-  text-align: left;
-  direction: ltr;
-}
-
-.price-title {
-  font-size: 18px;
-  font-weight: bold;
-  color: #8B6745;
-  margin-bottom: 10px;
-  text-align: left;
-  direction: ltr;
-}
-
-.prices {
-  direction: ltr;
-  text-align: left;
-  line-height: 1.8;
-  font-size: 18px;
-  font-weight: bold;
-  color: #30231d;
-}
-
-/* ARABIC */
-
-html[lang="ar"] .product-info {
-  direction: rtl;
-  text-align: right;
-}
-
-html[lang="ar"] .product-info h2,
-html[lang="ar"] .price-title {
-  direction: rtl;
-  text-align: right;
-}
-
-html[lang="ar"] .prices {
-  direction: rtl;
-  text-align: right;
-  line-height: 2;
-}
-
-html[lang="ar"] .hero p {
-  line-height: 2;
-}
-
-html[lang="ar"] header p {
-  letter-spacing: 0;
-}
-
-html[lang="ar"] .footer-brand {
-  direction: rtl;
-}
-
-html[lang="ar"] .footer-qr {
-  direction: rtl;
-}
-
-html[lang="ar"] .music-button {
-  left: auto;
-  right: 18px;
-}
-
-.product-divider {
-  display: block;
-  width: 100%;
-  height: 44px;
-  margin: 5px auto;
-}
-
-/* PAGINATION */
-
-.pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  padding: 25px 0 35px;
-}
-
-.pagination a,
-.pagination .current {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid #B58B5A;
-  border-radius: 6px;
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: bold;
-  color: #55341f;
-  background: #fff;
-  transition: .2s ease;
-}
-
-.pagination a:active {
-  transform: scale(.95);
-}
-
-.pagination .current {
-  background: #B58B5A;
-  color: #fff;
-}
-
-/* FOOTER */
-
-footer {
-  background: #392719;
-  color: #f5ead5;
-  text-align: center;
-  padding: 28px 15px;
-  line-height: 2;
-  transition: background-color .3s ease, color .3s ease;
-}
-
-footer strong {
-  font-family: Georgia, serif;
-  font-size: 22px;
-}
-
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  max-width: 550px;
-  margin: auto;
-}
-
-.footer-brand {
-  text-align: center;
-}
-
-.footer-qr {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-decoration: none;
-  color: #f5ead5;
-  line-height: 1.4;
-}
-
-.footer-qr img {
-  width: 88px;
-  height: 88px;
-  padding: 5px;
-  background: white;
-  border-radius: 7px;
-  display: block;
-}
-
-.footer-qr span {
-  font-size: 10px;
-  margin-top: 6px;
-  white-space: nowrap;
-}
-
-/* SOCIAL MEDIA DECORATIVE ICONS */
-
-.social-icons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  margin-top: 9px;
-}
-
-.social-icons svg {
-  width: 19px;
-  height: 19px;
-  display: block;
-  flex-shrink: 0;
-}
-
-/* MUSIC BUTTON */
-
-.music-button {
-  position: fixed;
-  bottom: 18px;
-  left: 18px;
-  z-index: 9999;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #d8bd8e;
-  border-radius: 50%;
-  background: #392719;
-  color: #e6c58e;
-  font-size: 21px;
-  font-weight: bold;
-  box-shadow: 0 3px 14px rgba(0,0,0,.2);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.music-button:active {
-  transform: scale(.94);
-}
-
-.music-button .music-icon {
-  font-size: 21px;
-  color: #e6c58e;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f7f5ef;color:#30231d;font-family:Arial,sans-serif;transition:background-color .3s,color .3s}
+header{background:#fff;text-align:center;padding:18px 12px;border-bottom:1px solid #eee4d5}
+header img{width:155px;max-height:145px;object-fit:contain}
+header p{color:#94733e;font-size:13px;margin-top:5px;letter-spacing:2px}
+.language-switcher{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:15px}
+.language-button{border:1px solid #e5d8c5;border-radius:6px;background:#fff;color:#55341f;padding:8px 15px;font-size:14px;font-weight:bold;cursor:pointer}
+.language-button.active{background:#f1e9d9;border-color:#B58B5A;color:#55341f}
+.theme-switcher{display:flex;align-items:center;justify-content:center;gap:10px;margin:15px auto 2px;color:#55341f;font-size:14px;font-weight:bold;cursor:pointer;width:fit-content}
+.theme-switcher input{position:absolute;opacity:0;width:1px;height:1px}
+.theme-toggle{position:relative;display:inline-block;width:46px;height:25px;border-radius:30px;background:#d8c8ad;border:1px solid #b58b5a;transition:.25s}
+.theme-toggle:before{content:"";position:absolute;width:17px;height:17px;top:3px;left:4px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:.25s}
+.theme-switcher input:checked+.theme-toggle{background:#b58b5a}
+.theme-switcher input:checked+.theme-toggle:before{transform:translateX(20px);background:#071a33}
+.hero{text-align:center;padding:28px 15px;background:#f1e9d9}
+.hero h1{font-family:Georgia,serif;font-size:27px;color:#55341f;margin-bottom:10px}
+.hero p{font-size:15px;color:#78634e;line-height:1.8}
+.products{max-width:850px;margin:auto;padding:15px 12px 35px}
+.product{background:white;margin:18px 0;overflow:hidden;border-radius:5px;box-shadow:0 3px 14px #50371914}
+.product img{display:block;width:100%;height:auto}
+.product-info{padding:23px 22px 25px;text-align:left;direction:ltr}
+.product-info h2{font-size:24px;color:#B58B5A;margin-bottom:18px;text-align:left}
+.price-title{font-size:18px;font-weight:bold;color:#8B6745;margin-bottom:10px}
+.prices{direction:ltr;text-align:left;line-height:1.8;font-size:18px;font-weight:bold;color:#30231d}
+html[lang="ar"] .product-info,html[lang="ar"] .product-info h2,html[lang="ar"] .price-title{direction:rtl;text-align:right}
+html[lang="ar"] .prices{direction:rtl;text-align:right;line-height:2}
+html[lang="ar"] .hero p{line-height:2}
+html[lang="ar"] header p{letter-spacing:0}
+html[lang="ar"] .footer-brand,html[lang="ar"] .footer-qr{direction:rtl}
+.product-divider{display:block;width:100%;height:44px;margin:5px auto}
+.pagination{display:flex;justify-content:center;align-items:center;gap:12px;padding:25px 0 35px}
+.pagination a,.pagination .current{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid #B58B5A;border-radius:6px;text-decoration:none;font-size:16px;font-weight:bold;color:#55341f;background:#fff}
+.pagination .current{background:#B58B5A;color:#fff}
+footer{background:#392719;color:#f5ead5;text-align:center;padding:28px 15px;line-height:2}
+footer strong{font-family:Georgia,serif;font-size:22px}
+.footer-inner{display:flex;align-items:center;justify-content:center;gap:22px;max-width:550px;margin:auto}
+.footer-brand{text-align:center}
+.footer-qr{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#f5ead5;line-height:1.4}
+.footer-qr img{width:88px;height:88px;padding:5px;background:white;border-radius:7px;display:block}
+.footer-qr span{font-size:10px;margin-top:6px;white-space:nowrap}
+.social-icons{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:9px}
+.social-icons svg{width:19px;height:19px;display:block;flex-shrink:0}
+.music-button{position:fixed;bottom:18px;left:18px;z-index:9999;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #d8bd8e;border-radius:50%;background:#392719;color:#e6c58e;font-size:21px;box-shadow:0 3px 14px #0003;cursor:pointer}
+.music-button .music-icon{font-size:21px;color:#e6c58e}
+html[lang="ar"] .music-button{left:auto;right:18px}
 
 /* DARK MODE */
+body.dark-mode{
+background:radial-gradient(ellipse at 15% 15%,rgba(24,83,145,.65),transparent 38%),radial-gradient(ellipse at 85% 30%,rgba(18,65,125,.65),transparent 42%),linear-gradient(135deg,#020d20,#071c3b 35%,#0a2c55 65%,#031329);
+background-attachment:fixed;color:#f4eadb}
+body.dark-mode header{background:linear-gradient(120deg,#06152d,#102d50,#06152d);border-color:#29476b}
+body.dark-mode header p{color:#e2b65e}
+body.dark-mode .language-button{background:#102746;border-color:#9b773e;color:#f4eadb}
+body.dark-mode .language-button.active{background:#d6a84f;color:#071a33}
+body.dark-mode .theme-switcher{color:#f0c66f}
+body.dark-mode .hero{background:linear-gradient(135deg,#06152d,#12345d,#071a33)}
+body.dark-mode .hero h1{color:#efc36b}
+body.dark-mode .hero p{color:#eee5d8}
+body.dark-mode .product{background:linear-gradient(135deg,#102541,#0b1d36,#142e4d);box-shadow:0 5px 22px #0005}
+body.dark-mode .product-info h2{color:#e5b85e}
+body.dark-mode .price-title{color:#d8b77c}
+body.dark-mode .prices{color:#f4eadb}
+body.dark-mode .pagination a{background:#102746;color:#f4eadb;border-color:#d6a84f}
+body.dark-mode .pagination .current{background:#d6a84f;color:#071a33}
+body.dark-mode footer{background:linear-gradient(135deg,#020b19,#071a33,#020b19);color:#f4eadb}
+body.dark-mode .footer-qr{color:#f4eadb}
+body.dark-mode .music-button{background:#071a33;border-color:#d6a84f;color:#f0c66f}
+body.dark-mode .music-button .music-icon{color:#f0c66f}
 
-body.dark-mode {
-  background:
-    radial-gradient(ellipse at 15% 15%, rgba(24,83,145,.65) 0%, transparent 38%),
-    radial-gradient(ellipse at 85% 30%, rgba(18,65,125,.65) 0%, transparent 42%),
-    radial-gradient(ellipse at 50% 75%, rgba(15,75,135,.48) 0%, transparent 45%),
-    radial-gradient(ellipse at 5% 90%, rgba(25,55,105,.55) 0%, transparent 38%),
-    linear-gradient(135deg, #020d20 0%, #071c3b 35%, #0a2c55 65%, #031329 100%);
-  background-attachment: fixed;
-  color: #f4eadb;
+/* AGENT BUTTON */
+.agent-avatar-button{
+position:fixed;bottom:78px;left:18px;z-index:10000;
+width:66px;height:66px;padding:0;border:2px solid #d8bd8e;
+border-radius:50%;background:#fff;overflow:hidden;
+box-shadow:0 3px 14px #0003;cursor:pointer}
+.agent-avatar-button img{width:100%;height:100%;object-fit:contain;display:block}
+html[lang="ar"] .agent-avatar-button{left:auto;right:18px}
+
+/* CHAT WINDOW */
+.agent-window{
+display:none;position:fixed;inset:0;z-index:10001;
+background:rgba(10,15,20,.48);align-items:center;
+justify-content:center;padding:12px}
+.agent-window.open{display:flex}
+.agent-panel{
+width:100%;max-width:410px;height:min(650px,90dvh);
+display:flex;flex-direction:column;overflow:hidden;
+border-radius:18px;background:#fffaf2;color:#30231d;
+box-shadow:0 12px 45px #0004;border:1px solid #e5d4b8;
+font-family:Arial,sans-serif}
+
+/* CHAT HEADER */
+.agent-header{
+display:flex;align-items:center;gap:10px;padding:12px 14px;
+background:#392719;color:#f5ead5;min-height:67px}
+.agent-header img{
+width:43px;height:43px;border-radius:50%;object-fit:contain;
+background:#fff;border:1px solid #d8bd8e;padding:2px}
+.agent-heading{flex:1;min-width:0}
+.agent-heading strong{display:block;font-size:16px}
+.agent-heading small{display:block;margin-top:4px;font-size:11px;opacity:.85}
+.agent-close{border:0;background:transparent;color:white;font-size:28px;cursor:pointer;padding:2px 7px}
+
+/* CHAT IMAGE */
+.agent-banner{padding:7px 12px;text-align:center;background:#f1e9d9;border-bottom:1px solid #e8dccb}
+.agent-banner img{width:150px;max-width:100%;height:48px;object-fit:contain;display:block;margin:auto}
+
+/* MESSAGES */
+.agent-messages{
+flex:1;overflow-y:auto;padding:16px 13px;
+display:flex;flex-direction:column;gap:13px;
+scroll-behavior:smooth;background:#fffaf2}
+.agent-message{
+max-width:86%;padding:11px 14px;border-radius:16px;
+font-size:14px;line-height:1.7;white-space:pre-wrap;
+overflow-wrap:anywhere;box-shadow:0 1px 3px #0000000c}
+.agent-message.bot{
+align-self:flex-start;background:#f0e6d5;color:#392719;
+border-bottom-left-radius:4px}
+.agent-message.user{
+align-self:flex-end;background:#392719;color:#fffaf2;
+border-bottom-right-radius:4px}
+.agent-message .message-label{
+display:block;font-size:11px;font-weight:bold;opacity:.7;margin-bottom:4px}
+
+/* INPUT AREA */
+.agent-input-area{
+padding:11px;border-top:1px solid #e8dccb;background:#fff}
+.agent-input-row{display:flex;align-items:center;gap:7px}
+.agent-input{
+flex:1;min-width:0;border:1px solid #d9c8ae;border-radius:22px;
+padding:12px 14px;outline:none;font-size:14px;
+background:#fff;color:#30231d}
+.agent-input:focus{border-color:#a77b45}
+.agent-send,.agent-mic{
+flex:0 0 42px;width:42px;height:42px;border:0;
+border-radius:50%;background:#392719;color:white;
+font-size:18px;cursor:pointer}
+.agent-mic{background:#b58b5a}
+.agent-mic.listening{background:#9b3f35;animation:micPulse 1s infinite}
+.agent-status{min-height:17px;margin-top:7px;text-align:center;color:#806b55;font-size:11px}
+@keyframes micPulse{50%{transform:scale(1.08);opacity:.7}}
+
+/* DARK CHAT */
+body.dark-mode .agent-panel{background:#0b1d36;color:#f4eadb;border-color:#345477}
+body.dark-mode .agent-header{background:#06152d}
+body.dark-mode .agent-banner{background:#102746;border-color:#345477}
+body.dark-mode .agent-messages{background:#0b1d36}
+body.dark-mode .agent-message.bot{background:#183654;color:#f4eadb}
+body.dark-mode .agent-message.user{background:#d6a84f;color:#071a33}
+body.dark-mode .agent-input-area{background:#102541;border-color:#345477}
+body.dark-mode .agent-input{background:#071a33;color:#fff;border-color:#54708e}
+body.dark-mode .agent-status{color:#d6c6aa}
+
+@media(max-width:380px){
+.footer-inner{gap:12px}
+.footer-qr img{width:74px;height:74px}
+.footer-qr span{font-size:9px}
+footer strong{font-size:20px}
+.language-button{padding:7px 12px}
+.social-icons{gap:5px}
+.social-icons svg{width:17px;height:17px}
+.agent-avatar-button{width:58px;height:58px}
+.agent-panel{height:91dvh}
 }
-
-body.dark-mode header {
-  background:
-    radial-gradient(ellipse at 50% 100%, rgba(27,82,140,.45), transparent 70%),
-    linear-gradient(120deg, #06152d, #102d50, #06152d);
-  border-bottom-color: #29476b;
-}
-
-body.dark-mode header p {
-  color: #e2b65e;
-}
-
-body.dark-mode .language-button {
-  background: #102746;
-  border-color: #9b773e;
-  color: #f4eadb;
-}
-
-body.dark-mode .language-button.active {
-  background: #d6a84f;
-  border-color: #f0c66f;
-  color: #071a33;
-}
-
-body.dark-mode .theme-switcher {
-  color: #f0c66f;
-}
-
-body.dark-mode .theme-toggle {
-  background: #b58b3f;
-  border-color: #e3b85d;
-}
-
-body.dark-mode .theme-toggle::before {
-  background: #071a33;
-}
-
-body.dark-mode .theme-switcher input:checked + .theme-toggle::before {
-  background: #fff;
-}
-
-body.dark-mode .hero {
-  background:
-    radial-gradient(ellipse at 20% 20%, rgba(38,104,170,.55), transparent 55%),
-    radial-gradient(ellipse at 85% 80%, rgba(20,76,137,.65), transparent 55%),
-    linear-gradient(135deg, #06152d, #12345d, #071a33);
-}
-
-body.dark-mode .hero h1 {
-  color: #efc36b;
-}
-
-body.dark-mode .hero p {
-  color: #eee5d8;
-}
-
-body.dark-mode .product {
-  background:
-    radial-gradient(ellipse at 90% 0%, rgba(29,76,125,.35), transparent 65%),
-    linear-gradient(135deg, #102541, #0b1d36, #142e4d);
-  box-shadow:
-    0 5px 22px rgba(0,0,0,.28),
-    0 0 18px rgba(31,91,150,.12);
-}
-
-body.dark-mode .product-info h2 {
-  color: #e5b85e;
-}
-
-body.dark-mode .price-title {
-  color: #d8b77c;
-}
-
-body.dark-mode .prices {
-  color: #f4eadb;
-}
-
-body.dark-mode .pagination a {
-  background: #102746;
-  color: #f4eadb;
-  border-color: #d6a84f;
-}
-
-body.dark-mode .pagination .current {
-  background: #d6a84f;
-  color: #071a33;
-}
-
-body.dark-mode footer {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(23,72,125,.55), transparent 65%),
-    linear-gradient(135deg, #020b19, #071a33, #020b19);
-  color: #f4eadb;
-}
-
-body.dark-mode .footer-qr {
-  color: #f4eadb;
-}
-
-body.dark-mode .music-button {
-  background: #071a33;
-  border-color: #d6a84f;
-  color: #f0c66f;
-}
-
-body.dark-mode .music-button .music-icon {
-  color: #f0c66f;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 380px) {
-  .footer-inner {
-    gap: 12px;
-  }
-
-  .footer-qr img {
-    width: 74px;
-    height: 74px;
-  }
-
-  .footer-qr span {
-    font-size: 9px;
-  }
-
-  footer strong {
-    font-size: 20px;
-  }
-
-  .language-button {
-    padding: 7px 12px;
-  }
-
-  .social-icons {
-    gap: 5px;
-  }
-
-  .social-icons svg {
-    width: 17px;
-    height: 17px;
-  }
-}
-
-@media (min-width: 700px) {
-  header img {
-    width: 190px;
-  }
-
-  .products {
-    padding-top: 25px;
-  }
-
-  .product {
-    margin: 28px 0;
-  }
-
-  .product-info {
-    padding: 28px 35px;
-  }
-}
-
-/* ===== ADDITION: AGENT AI DESIGN ===== */
-
-.agent-avatar-button {
-  position: fixed;
-  bottom: 78px;
-  left: 18px;
-  z-index: 10000;
-  width: 66px;
-  height: 66px;
-  padding: 0;
-  border: 2px solid #d8bd8e;
-  border-radius: 50%;
-  background: #fff;
-  overflow: hidden;
-  box-shadow: 0 3px 14px rgba(0,0,0,.2);
-  cursor: pointer;
-}
-
-.agent-avatar-button img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-html[lang="ar"] .agent-avatar-button {
-  left: auto;
-  right: 18px;
-}
-
-.agent-window {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 10001;
-  background: rgba(0,0,0,.48);
-  align-items: center;
-  justify-content: center;
-  padding: 14px;
-}
-
-.agent-window.open {
-  display: flex;
-}
-
-.agent-panel {
-  width: 100%;
-  max-width: 410px;
-  height: min(650px, 88dvh);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 16px;
-  background: #fffaf2;
-  color: #30231d;
-  box-shadow: 0 12px 45px rgba(0,0,0,.28);
-  border: 1px solid #e5d4b8;
-  font-family: Arial, sans-serif;
-}
-
-.agent-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  background: #392719;
-  color: #f5ead5;
-}
-
-.agent-header img {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid #d8bd8e;
-}
-
-.agent-heading {
-  flex: 1;
-  min-width: 0;
-}
-
-.agent-heading strong {
-  display: block;
-  font-size: 16px;
-}
-
-.agent-heading small {
-  display: block;
-  margin-top: 4px;
-  font-size: 11px;
-  opacity: .85;
-}
-
-.agent-close {
-  border: 0;
-  background: transparent;
-  color: white;
-  font-size: 27px;
-  cursor: pointer;
-  padding: 2px 7px;
-}
-
-.agent-banner {
-  padding: 9px 12px;
-  text-align: center;
-  background: #f1e9d9;
-}
-
-.agent-banner img {
-  max-width: 100%;
-  width: 175px;
-  max-height: 65px;
-  object-fit: contain;
-  display: block;
-  margin: auto;
-}
-
-.agent-messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  scroll-behavior: smooth;
-}
-
-.agent-message {
-  max-width: 88%;
-  padding: 10px 12px;
-  border-radius: 12px;
-  font-size: 14px;
-  line-height: 1.65;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.agent-message.bot {
-  align-self: flex-start;
-  background: #f0e6d5;
-  color: #392719;
-  border-bottom-left-radius: 3px;
-}
-
-.agent-message.user {
-  align-self: flex-end;
-  background: #392719;
-  color: #fffaf2;
-  border-bottom-right-radius: 3px;
-}
-
-.agent-message .message-label {
-  display: block;
-  font-size: 11px;
-  font-weight: bold;
-  opacity: .7;
-  margin-bottom: 4px;
-}
-
-.agent-input-area {
-  padding: 11px;
-  border-top: 1px solid #e8dccb;
-  background: #fff;
-}
-
-.agent-input-row {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.agent-input {
-  flex: 1;
-  min-width: 0;
-  border: 1px solid #d9c8ae;
-  border-radius: 22px;
-  padding: 11px 13px;
-  outline: none;
-  font-size: 14px;
-  background: #fff;
-  color: #30231d;
-}
-
-.agent-input:focus {
-  border-color: #a77b45;
-}
-
-.agent-send,
-.agent-mic {
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  border: 0;
-  border-radius: 50%;
-  background: #392719;
-  color: white;
-  font-size: 18px;
-  cursor: pointer;
-}
-
-.agent-mic {
-  background: #b58b5a;
-}
-
-.agent-mic.listening {
-  background: #9b3f35;
-}
-
-.agent-status {
-  min-height: 17px;
-  margin-top: 7px;
-  text-align: center;
-  color: #806b55;
-  font-size: 11px;
-}
-
-body.dark-mode .agent-panel {
-  background: #0b1d36;
-  color: #f4eadb;
-  border-color: #345477;
-}
-
-body.dark-mode .agent-header {
-  background: #06152d;
-}
-
-body.dark-mode .agent-banner {
-  background: #102746;
-}
-
-body.dark-mode .agent-message.bot {
-  background: #183654;
-  color: #f4eadb;
-}
-
-body.dark-mode .agent-message.user {
-  background: #d6a84f;
-  color: #071a33;
-}
-
-body.dark-mode .agent-input-area {
-  background: #102541;
-  border-color: #345477;
-}
-
-body.dark-mode .agent-input {
-  background: #071a33;
-  color: #fff;
-  border-color: #54708e;
-}
-
-body.dark-mode .agent-status {
-  color: #d6c6aa;
-}
-
-@media (max-width: 380px) {
-  .agent-avatar-button {
-    width: 58px;
-    height: 58px;
-  }
-
-  .agent-panel {
-    height: 90dvh;
-  }
+@media(min-width:700px){
+header img{width:190px}
+.products{padding-top:25px}
+.product{margin:28px 0}
+.product-info{padding:28px 35px}
 }
 </style>
 </head>
@@ -838,1119 +184,728 @@ body.dark-mode .agent-status {
 <body>
 
 <header>
-  <img src="logo.png" alt="Logo Para Miello">
+<img src="logo.png" alt="Logo Para Miello">
+<p data-fr="Pur · Brut · Naturel" data-en="Pure · Raw · Natural" data-ar="نقي · خام · طبيعي">Pur · Brut · Naturel</p>
 
-  <p data-fr="Pur · Brut · Naturel"
-     data-en="Pure · Raw · Natural"
-     data-ar="نقي · خام · طبيعي">
-    Pur · Brut · Naturel
-  </p>
+<div class="language-switcher">
+<button class="language-button active" id="frButton" type="button" onclick="changeLanguage('fr')">🇫🇷 FR</button>
+<button class="language-button" id="enButton" type="button" onclick="changeLanguage('en')">🇬🇧 EN</button>
+<button class="language-button" id="arButton" type="button" onclick="changeLanguage('ar')">🇹🇳 AR</button>
+</div>
 
-  <div class="language-switcher">
-    <button class="language-button active" id="frButton" type="button" onclick="changeLanguage('fr')">🇫🇷 FR</button>
-    <button class="language-button" id="enButton" type="button" onclick="changeLanguage('en')">🇬🇧 EN</button>
-    <button class="language-button" id="arButton" type="button" onclick="changeLanguage('ar')">🇹🇳 AR</button>
-  </div>
-
-  <label class="theme-switcher" for="darkModeToggle">
-    <input type="checkbox" id="darkModeToggle" role="switch" aria-checked="false">
-    <span class="theme-toggle" aria-hidden="true"></span>
-    <span id="themeModeLabel">Mode sombre</span>
-  </label>
+<label class="theme-switcher" for="darkModeToggle">
+<input type="checkbox" id="darkModeToggle" role="switch" aria-checked="false">
+<span class="theme-toggle"></span>
+<span id="themeModeLabel">Mode sombre</span>
+</label>
 </header>
 
 <section class="hero">
-  <h1>Para Miello</h1>
-  <p data-fr="Découvrez les saveurs authentiques de la nature|Un miel naturel, pur et authentique"
-     data-en="Discover the authentic flavors of nature|Natural, pure and authentic honey"
-     data-ar="اكتشفوا النكهات الأصيلة للطبيعة|عسل طبيعي، نقي وأصيل">
-    Découvrez les saveurs authentiques de la nature<br>
-    Un miel naturel, pur et authentique
-  </p>
+<h1>Para Miello</h1>
+<p data-fr="Découvrez les saveurs authentiques de la nature|Un miel naturel, pur et authentique"
+data-en="Discover the authentic flavors of nature|Natural, pure and authentic honey"
+data-ar="اكتشفوا النكهات الأصيلة للطبيعة|عسل طبيعي، نقي وأصيل">
+Découvrez les saveurs authentiques de la nature<br>Un miel naturel, pur et authentique
+</p>
 </section>
 
 <main class="products">
 
-  <!-- Tamaris -->
-  <article class="product">
-    <img src="tamaris.jpg" alt="Miel de Tamaris"
-         data-alt-fr="Miel de Tamaris" data-alt-en="Tamarisk Honey" data-alt-ar="عسل الأثل">
-    <div class="product-info">
-      <h2 data-fr="Miel de Tamaris" data-en="Tamarisk Honey" data-ar="عسل الأثل">Miel de Tamaris</h2>
-      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
-      <div class="prices"
-           data-fr="Pot de 250 g à 35 DT|Pot de 500 g à 70 DT|Pot de 1 kg à 140 DT"
-           data-en="250 g jar – 35 DT|500 g jar – 70 DT|1 kg jar – 140 DT"
-           data-ar="علبة 250 غرام بـ 35 دينار|علبة 500 غرام بـ 70 دينار|علبة 1 كغ بـ 140 دينار">
-        Pot de 250 g à 35 DT<br>Pot de 500 g à 70 DT<br>Pot de 1 kg à 140 DT
-      </div>
-    </div>
-  </article>
+<article class="product">
+<img src="tamaris.jpg" alt="Miel de Tamaris" data-alt-fr="Miel de Tamaris" data-alt-en="Tamarisk Honey" data-alt-ar="عسل الأثل">
+<div class="product-info">
+<h2 data-fr="Miel de Tamaris" data-en="Tamarisk Honey" data-ar="عسل الأثل">Miel de Tamaris</h2>
+<p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
+<div class="prices" data-fr="Pot de 250 g à 35 DT|Pot de 500 g à 70 DT|Pot de 1 kg à 140 DT" data-en="250 g jar – 35 DT|500 g jar – 70 DT|1 kg jar – 140 DT" data-ar="علبة 250 غرام بـ 35 دينار|علبة 500 غرام بـ 70 دينار|علبة 1 كغ بـ 140 دينار">Pot de 250 g à 35 DT<br>Pot de 500 g à 70 DT<br>Pot de 1 kg à 140 DT</div>
+</div>
+</article>
 
-  <div class="product-divider" aria-hidden="true"></div>
+<div class="product-divider"></div>
 
-  <!-- Thym -->
-  <article class="product">
-    <img src="thym.jpg" alt="Miel de Thym"
-         data-alt-fr="Miel de Thym" data-alt-en="Thyme Honey" data-alt-ar="عسل الزعتر">
-    <div class="product-info">
-      <h2 data-fr="Miel de Thym" data-en="Thyme Honey" data-ar="عسل الزعتر">Miel de Thym</h2>
-      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
-      <div class="prices"
-           data-fr="Pot de 250 g à 25 DT|Pot de 500 g à 50 DT|Pot de 1 kg à 100 DT"
-           data-en="250 g jar – 25 DT|500 g jar – 50 DT|1 kg jar – 100 DT"
-           data-ar="علبة 250 غرام بـ 25 دينار|علبة 500 غرام بـ 50 دينار|علبة 1 كغ بـ 100 دينار">
-        Pot de 250 g à 25 DT<br>Pot de 500 g à 50 DT<br>Pot de 1 kg à 100 DT
-      </div>
-    </div>
-  </article>
+<article class="product">
+<img src="thym.jpg" alt="Miel de Thym" data-alt-fr="Miel de Thym" data-alt-en="Thyme Honey" data-alt-ar="عسل الزعتر">
+<div class="product-info">
+<h2 data-fr="Miel de Thym" data-en="Thyme Honey" data-ar="عسل الزعتر">Miel de Thym</h2>
+<p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
+<div class="prices" data-fr="Pot de 250 g à 25 DT|Pot de 500 g à 50 DT|Pot de 1 kg à 100 DT" data-en="250 g jar – 25 DT|500 g jar – 50 DT|1 kg jar – 100 DT" data-ar="علبة 250 غرام بـ 25 دينار|علبة 500 غرام بـ 50 دينار|علبة 1 كغ بـ 100 دينار">Pot de 250 g à 25 DT<br>Pot de 500 g à 50 DT<br>Pot de 1 kg à 100 DT</div>
+</div>
+</article>
 
-  <div class="product-divider" aria-hidden="true"></div>
+<div class="product-divider"></div>
 
-  <!-- Eucalyptus -->
-  <article class="product">
-    <img src="eucalyptus.jpg" alt="Miel d'Eucalyptus"
-         data-alt-fr="Miel d'Eucalyptus" data-alt-en="Eucalyptus Honey" data-alt-ar="عسل الكاليتوس">
-    <div class="product-info">
-      <h2 data-fr="Miel d’Eucalyptus" data-en="Eucalyptus Honey" data-ar="عسل الكاليتوس">Miel d’Eucalyptus</h2>
-      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
-      <div class="prices"
-           data-fr="Pot de 250 g à 25 DT|Pot de 500 g à 50 DT|Pot de 1 kg à 100 DT"
-           data-en="250 g jar – 25 DT|500 g jar – 50 DT|1 kg jar – 100 DT"
-           data-ar="علبة 250 غرام بـ 25 دينار|علبة 500 غرام بـ 50 دينار|علبة 1 كغ بـ 100 دينار">
-        Pot de 250 g à 25 DT<br>Pot de 500 g à 50 DT<br>Pot de 1 kg à 100 DT
-      </div>
-    </div>
-  </article>
+<article class="product">
+<img src="eucalyptus.jpg" alt="Miel d'Eucalyptus" data-alt-fr="Miel d'Eucalyptus" data-alt-en="Eucalyptus Honey" data-alt-ar="عسل الكاليتوس">
+<div class="product-info">
+<h2 data-fr="Miel d’Eucalyptus" data-en="Eucalyptus Honey" data-ar="عسل الكاليتوس">Miel d’Eucalyptus</h2>
+<p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
+<div class="prices" data-fr="Pot de 250 g à 25 DT|Pot de 500 g à 50 DT|Pot de 1 kg à 100 DT" data-en="250 g jar – 25 DT|500 g jar – 50 DT|1 kg jar – 100 DT" data-ar="علبة 250 غرام بـ 25 دينار|علبة 500 غرام بـ 50 دينار|علبة 1 كغ بـ 100 دينار">Pot de 250 g à 25 DT<br>Pot de 500 g à 50 DT<br>Pot de 1 kg à 100 DT</div>
+</div>
+</article>
 
-  <div class="product-divider" aria-hidden="true"></div>
+<div class="product-divider"></div>
 
-  <!-- Romarin -->
-  <article class="product">
-    <img src="romarin.jpg" alt="Miel de Romarin"
-         data-alt-fr="Miel de Romarin" data-alt-en="Rosemary Honey" data-alt-ar="عسل إكليل الجبل">
-    <div class="product-info">
-      <h2 data-fr="Miel de Romarin" data-en="Rosemary Honey" data-ar="عسل إكليل الجبل">Miel de Romarin</h2>
-      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
-      <div class="prices"
-           data-fr="Pot de 250 g à 25 DT|Pot de 500 g à 50 DT|Pot de 1 kg à 100 DT"
-           data-en="250 g jar – 25 DT|500 g jar – 50 DT|1 kg jar – 100 DT"
-           data-ar="علبة 250 غرام بـ 25 دينار|علبة 500 غرام بـ 50 دينار|علبة 1 كغ بـ 100 دينار">
-        Pot de 250 g à 25 DT<br>Pot de 500 g à 50 DT<br>Pot de 1 kg à 100 DT
-      </div>
-    </div>
-  </article>
+<article class="product">
+<img src="romarin.jpg" alt="Miel de Romarin" data-alt-fr="Miel de Romarin" data-alt-en="Rosemary Honey" data-alt-ar="عسل إكليل الجبل">
+<div class="product-info">
+<h2 data-fr="Miel de Romarin" data-en="Rosemary Honey" data-ar="عسل إكليل الجبل">Miel de Romarin</h2>
+<p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
+<div class="prices" data-fr="Pot de 250 g à 25 DT|Pot de 500 g à 50 DT|Pot de 1 kg à 100 DT" data-en="250 g jar – 25 DT|500 g jar – 50 DT|1 kg jar – 100 DT" data-ar="علبة 250 غرام بـ 25 دينار|علبة 500 غرام بـ 50 دينار|علبة 1 كغ بـ 100 دينار">Pot de 250 g à 25 DT<br>Pot de 500 g à 50 DT<br>Pot de 1 kg à 100 DT</div>
+</div>
+</article>
 
-  <div class="product-divider" aria-hidden="true"></div>
+<div class="product-divider"></div>
 
-  <!-- Coriandre et Nigelle -->
-  <article class="product">
-    <img src="coriandre.jpg" alt="Miel de Coriandre et Nigelle"
-         data-alt-fr="Miel de Coriandre et Nigelle"
-         data-alt-en="Coriander & Black Seed Honey"
-         data-alt-ar="عسل التابل والحبة السوداء">
-    <div class="product-info">
-      <h2 data-fr="Miel de Coriandre & Nigelle"
-          data-en="Coriander & Black Seed Honey"
-          data-ar="عسل التابل والحبة السوداء">Miel de Coriandre & Nigelle</h2>
-      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
-      <div class="prices"
-           data-fr="Pot de 250 g à 30 DT|Pot de 500 g à 60 DT|Pot de 1 kg à 120 DT"
-           data-en="250 g jar – 30 DT|500 g jar – 60 DT|1 kg jar – 120 DT"
-           data-ar="علبة 250 غرام بـ 30 دينار|علبة 500 غرام بـ 60 دينار|علبة 1 كغ بـ 120 دينار">
-        Pot de 250 g à 30 DT<br>Pot de 500 g à 60 DT<br>Pot de 1 kg à 120 DT
-      </div>
-    </div>
-  </article>
+<article class="product">
+<img src="coriandre.jpg" alt="Miel de Coriandre et Nigelle" data-alt-fr="Miel de Coriandre et Nigelle" data-alt-en="Coriander & Black Seed Honey" data-alt-ar="عسل التابل والحبة السوداء">
+<div class="product-info">
+<h2 data-fr="Miel de Coriandre & Nigelle" data-en="Coriander & Black Seed Honey" data-ar="عسل التابل والحبة السوداء">Miel de Coriandre & Nigelle</h2>
+<p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
+<div class="prices" data-fr="Pot de 250 g à 30 DT|Pot de 500 g à 60 DT|Pot de 1 kg à 120 DT" data-en="250 g jar – 30 DT|500 g jar – 60 DT|1 kg jar – 120 DT" data-ar="علبة 250 غرام بـ 30 دينار|علبة 500 غرام بـ 60 دينار|علبة 1 كغ بـ 120 دينار">Pot de 250 g à 30 DT<br>Pot de 500 g à 60 DT<br>Pot de 1 kg à 120 DT</div>
+</div>
+</article>
 
-  <div class="product-divider" aria-hidden="true"></div>
+<div class="product-divider"></div>
 
-  <!-- Jujubier Royal -->
-  <article class="product">
-    <img src="jujubier.jpg" alt="Miel de Jujubier Royal"
-         data-alt-fr="Miel de Jujubier Royal"
-         data-alt-en="Royal Sidr Honey"
-         data-alt-ar="عسل السدر الملكي">
-    <div class="product-info">
-      <h2 data-fr="Miel de Jujubier Royal"
-          data-en="Royal Sidr Honey"
-          data-ar="عسل السدر الملكي">Miel de Jujubier Royal</h2>
-      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
-      <div class="prices"
-           data-fr="Pot de 250 g à 50 DT|Pot de 500 g à 100 DT|Pot de 1 kg à 200 DT"
-           data-en="250 g jar – 50 DT|500 g jar – 100 DT|1 kg jar – 200 DT"
-           data-ar="علبة 250 غرام بـ 50 دينار|علبة 500 غرام بـ 100 دينار|علبة 1 كغ بـ 200 دينار">
-        Pot de 250 g à 50 DT<br>Pot de 500 g à 100 DT<br>Pot de 1 kg à 200 DT
-      </div>
-    </div>
-  </article>
+<article class="product">
+<img src="jujubier.jpg" alt="Miel de Jujubier Royal" data-alt-fr="Miel de Jujubier Royal" data-alt-en="Royal Sidr Honey" data-alt-ar="عسل السدر الملكي">
+<div class="product-info">
+<h2 data-fr="Miel de Jujubier Royal" data-en="Royal Sidr Honey" data-ar="عسل السدر الملكي">Miel de Jujubier Royal</h2>
+<p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
+<div class="prices" data-fr="Pot de 250 g à 50 DT|Pot de 500 g à 100 DT|Pot de 1 kg à 200 DT" data-en="250 g jar – 50 DT|500 g jar – 100 DT|1 kg jar – 200 DT" data-ar="علبة 250 غرام بـ 50 دينار|علبة 500 غرام بـ 100 دينار|علبة 1 كغ بـ 200 دينار">Pot de 250 g à 50 DT<br>Pot de 500 g à 100 DT<br>Pot de 1 kg à 200 DT</div>
+</div>
+</article>
 
-  <!-- PAGINATION -->
-  <nav class="pagination" aria-label="Pagination">
-    <span class="current" aria-current="page">1</span>
-    <a href="page-2.html">2</a>
-    <a href="page-3.html">3</a>
-    <a href="page-2.html" aria-label="Page suivante">❯</a>
-  </nav>
+<nav class="pagination" aria-label="Pagination">
+<span class="current" aria-current="page">1</span>
+<a href="page-2.html">2</a>
+<a href="page-3.html">3</a>
+<a href="page-2.html" aria-label="Page suivante">❯</a>
+</nav>
 
 </main>
 <footer>
-  <div class="footer-inner">
+<div class="footer-inner">
+<div class="footer-brand">
+<strong>Para Miello</strong>
+<p data-fr="Pur · Brut · Naturel" data-en="Pure · Raw · Natural" data-ar="نقي · خام · طبيعي">Pur · Brut · Naturel</p>
+<p data-fr="Un miel naturel issu des trésors de la nature" data-en="Natural honey from the treasures of nature" data-ar="عسل طبيعي من كنوز الطبيعة">Un miel naturel issu des trésors de la nature</p>
+<p>© 2026 Para Miello</p>
+</div>
 
-    <div class="footer-brand">
-      <strong>Para Miello</strong>
+<a class="footer-qr" href="contact.html" aria-label="Contacter Para Miello">
+<img src="contact-qr.png" alt="QR Code Para Miello">
+<span data-fr="Cliquez ou scannez pour nous contacter" data-en="Click or scan to contact us" data-ar="اضغط أو امسح الرمز للتواصل معنا">Cliquez ou scannez pour nous contacter</span>
 
-      <p data-fr="Pur · Brut · Naturel"
-         data-en="Pure · Raw · Natural"
-         data-ar="نقي · خام · طبيعي">
-        Pur · Brut · Naturel
-      </p>
-
-      <p data-fr="Un miel naturel issu des trésors de la nature"
-         data-en="Natural honey from the treasures of nature"
-         data-ar="عسل طبيعي من كنوز الطبيعة">
-        Un miel naturel issu des trésors de la nature
-      </p>
-
-      <p>© 2026 Para Miello</p>
-    </div>
-
-    <a class="footer-qr"
-       href="contact.html"
-       aria-label="Contacter Para Miello">
-
-      <img src="contact-qr.png" alt="QR Code Para Miello">
-
-      <span data-fr="Cliquez ou scannez pour nous contacter"
-            data-en="Click or scan to contact us"
-            data-ar="اضغط أو امسح الرمز للتواصل معنا">
-        Cliquez ou scannez pour nous contacter
-      </span>
-
-      <div class="social-icons" aria-hidden="true">
-
-        <!-- Facebook -->
-        <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="12" fill="#1877F2"/>
-          <path fill="#fff" d="M13.6 20v-7.3h2.45l.37-2.85H13.6V8.03c0-.83.23-1.4 1.42-1.4h1.51V4.08c-.26-.04-1.15-.11-2.2-.11-2.18 0-3.67 1.33-3.67 3.77v2.1H8.2v2.85h2.46V20z"/>
-        </svg>
-
-        <!-- Instagram -->
-        <svg viewBox="0 0 24 24">
-          <defs>
-            <linearGradient id="instaGradient" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0" stop-color="#FEDA75"/>
-              <stop offset=".35" stop-color="#FA7E1E"/>
-              <stop offset=".65" stop-color="#D62976"/>
-              <stop offset="1" stop-color="#4F5BD5"/>
-            </linearGradient>
-          </defs>
-          <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instaGradient)"/>
-          <rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/>
-          <circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/>
-          <circle cx="17.1" cy="6.9" r="1.1" fill="#fff"/>
-        </svg>
-
-        <!-- TikTok -->
-        <svg viewBox="0 0 24 24">
-          <rect x="1" y="1" width="22" height="22" rx="6" fill="#111"/>
-          <path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#25F4EE" transform="translate(-.5 .3)"/>
-          <path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#FE2C55" transform="translate(.35 -.15)"/>
-          <path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#fff"/>
-        </svg>
-
-        <!-- WhatsApp -->
-        <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="12" fill="#25D366"/>
-          <path fill="#fff" d="M17.35 14.15c-.29-.15-1.7-.84-1.97-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.14-.17.19-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.64-1.55-.88-2.13-.23-.56-.47-.49-.64-.5h-.55c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.08 3.17 5.04 4.44.7.3 1.25.48 1.68.61.71.22 1.35.19 1.86.12.57-.09 1.7-.7 1.94-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/>
-          <path d="M12 3.2a8.65 8.65 0 0 0-7.43 13.07L3.4 20.6l4.46-1.17A8.65 8.65 0 1 0 12 3.2z" fill="none" stroke="#fff" stroke-width="1.3"/>
-        </svg>
-
-      </div>
-    </a>
-
-  </div>
+<div class="social-icons" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="12" fill="#1877F2"/>
+<path fill="#fff" d="M13.6 20v-7.3h2.45l.37-2.85H13.6V8.03c0-.83.23-1.4 1.42-1.4h1.51V4.08c-.26-.04-1.15-.11-2.2-.11-2.18 0-3.67 1.33-3.67 3.77v2.1H8.2v2.85h2.46V20z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<defs><linearGradient id="instaGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs>
+<rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instaGradient)"/>
+<rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/>
+<circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+<circle cx="17.1" cy="6.9" r="1.1" fill="#fff"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<rect x="1" y="1" width="22" height="22" rx="6" fill="#111"/>
+<path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#25F4EE" transform="translate(-.5 .3)"/>
+<path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#FE2C55" transform="translate(.35 -.15)"/>
+<path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#fff"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="12" fill="#25D366"/>
+<path fill="#fff" d="M17.35 14.15c-.29-.15-1.7-.84-1.97-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.14-.17.19-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.64-1.55-.88-2.13-.23-.56-.47-.49-.64-.5h-.55c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.08 3.17 5.04 4.44.7.3 1.25.48 1.68.61.71.22 1.35.19 1.86.12.57-.09 1.7-.7 1.94-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/>
+<path d="M12 3.2a8.65 8.65 0 0 0-7.43 13.07L3.4 20.6l4.46-1.17A8.65 8.65 0 1 0 12 3.2z" fill="none" stroke="#fff" stroke-width="1.3"/>
+</svg>
+</div>
+</a>
+</div>
 </footer>
 
-<!-- MUSIC PLAYER -->
-
+<!-- MUSIC -->
 <audio id="siteMusic" loop preload="auto" playsinline>
-  <source src="atlasaudio-relaxing-meditation-621594.mp3" type="audio/mpeg">
+<source src="atlasaudio-relaxing-meditation-621594.mp3" type="audio/mpeg">
 </audio>
 
 <button class="music-button" id="musicButton" type="button" aria-label="Activer la musique">
-  <span class="music-icon" id="musicIcon">▶</span>
+<span class="music-icon" id="musicIcon">▶</span>
 </button>
 
-<!-- PARA MIELLO AI ASSISTANT -->
-
-<button class="agent-avatar-button" id="agentOpenButton"
-        type="button" aria-label="Open Agent AI">
-  <img src="agent-ai.png" alt="Para Miello Agent AI">
+<!-- AGENT AI BUTTON -->
+<button class="agent-avatar-button" id="agentOpenButton" type="button" aria-label="Open Agent AI">
+<img src="agent-ai.png" alt="Para Miello Agent AI">
 </button>
 
+<!-- CHAT WINDOW -->
 <div class="agent-window" id="agentWindow" aria-hidden="true">
-  <section class="agent-panel" role="dialog"
-           aria-modal="true" aria-label="Para Miello Agent AI">
+<section class="agent-panel" role="dialog" aria-modal="true" aria-label="Para Miello Agent AI">
 
-    <div class="agent-header">
-      <img src="agent-ai.png" alt="Agent AI">
+<div class="agent-header">
+<img src="agent-ai.png" alt="Agent AI">
+<div class="agent-heading">
+<strong>Para Miello</strong>
+<small id="agentSubtitle">Agent AI · Assistant</small>
+</div>
+<button class="agent-close" id="agentCloseButton" type="button" aria-label="Close">×</button>
+</div>
 
-      <div class="agent-heading">
-        <strong>Para Miello</strong>
-        <small id="agentSubtitle">Agent AI · Assistant</small>
-      </div>
+<div class="agent-banner">
+<img src="chat-interface.png" alt="Chat interface">
+</div>
 
-      <button class="agent-close" id="agentCloseButton"
-              type="button" aria-label="Close">×</button>
-    </div>
+<div class="agent-messages" id="agentMessages" aria-live="polite"></div>
 
-    <div class="agent-banner">
-      <img src="chat-interface.png" alt="Chat interface">
-    </div>
+<div class="agent-input-area">
+<div class="agent-input-row">
+<input class="agent-input" id="agentInput" type="text" autocomplete="off" placeholder="Écrivez votre message...">
+<button class="agent-mic" id="agentMicButton" type="button" aria-label="Voice message">🎙</button>
+<button class="agent-send" id="agentSendButton" type="button" aria-label="Send message">➤</button>
+</div>
+<div class="agent-status" id="agentStatus"></div>
+</div>
 
-    <div class="agent-messages" id="agentMessages"
-         aria-live="polite"></div>
-
-    <div class="agent-input-area">
-      <div class="agent-input-row">
-
-        <input class="agent-input" id="agentInput"
-               type="text" autocomplete="off"
-               placeholder="Écrivez votre message...">
-
-        <button class="agent-mic" id="agentMicButton"
-                type="button" aria-label="Voice message">🎙</button>
-
-        <button class="agent-send" id="agentSendButton"
-                type="button" aria-label="Send message">➤</button>
-
-      </div>
-
-      <div class="agent-status" id="agentStatus"></div>
-    </div>
-
-  </section>
+</section>
 </div>
 
 <script>
-
-/* TRANSLATIONS */
-
-const translations = {
-  fr: {
-    title: "Para Miello | Miel Pur, Brut et Naturel",
-    description: "Para Miello - Découvrez les meilleures variétés de miel naturel tunisien.",
-    activateMusic: "Activer la musique",
-    stopMusic: "Arrêter la musique",
-    contact: "Contacter Para Miello",
-    darkMode: "Mode sombre",
-    lightMode: "Mode clair"
-  },
-  en: {
-    title: "Para Miello | Pure, Raw and Natural Honey",
-    description: "Para Miello - Discover the finest varieties of natural Tunisian honey.",
-    activateMusic: "Enable music",
-    stopMusic: "Stop music",
-    contact: "Contact Para Miello",
-    darkMode: "Dark mode",
-    lightMode: "Light mode"
-  },
-  ar: {
-    title: "Para Miello | عسل نقي وخام وطبيعي",
-    description: "Para Miello - اكتشفوا أفضل أنواع العسل التونسي الطبيعي.",
-    activateMusic: "تشغيل الموسيقى",
-    stopMusic: "إيقاف الموسيقى",
-    contact: "التواصل مع Para Miello",
-    darkMode: "الوضع الداكن",
-    lightMode: "الوضع الفاتح"
-  }
+/* LANGUAGE TRANSLATIONS */
+const translations={
+fr:{
+title:"Para Miello | Miel Pur, Brut et Naturel",
+description:"Para Miello - Découvrez les meilleures variétés de miel naturel tunisien.",
+activateMusic:"Activer la musique",stopMusic:"Arrêter la musique",
+contact:"Contacter Para Miello",darkMode:"Mode sombre",lightMode:"Mode clair"
+},
+en:{
+title:"Para Miello | Pure, Raw and Natural Honey",
+description:"Para Miello - Discover the finest varieties of natural Tunisian honey.",
+activateMusic:"Enable music",stopMusic:"Stop music",
+contact:"Contact Para Miello",darkMode:"Dark mode",lightMode:"Light mode"
+},
+ar:{
+title:"Para Miello | عسل نقي وخام وطبيعي",
+description:"Para Miello - اكتشفوا أفضل أنواع العسل التونسي الطبيعي.",
+activateMusic:"تشغيل الموسيقى",stopMusic:"إيقاف الموسيقى",
+contact:"التواصل مع Para Miello",darkMode:"الوضع الداكن",lightMode:"الوضع الفاتح"
+}
 };
 
-/* THEME SYSTEM */
-
-function updateThemeLabel() {
-  const language = document.documentElement.lang || "fr";
-  const isDark = document.body.classList.contains("dark-mode");
-  const label = document.getElementById("themeModeLabel");
-  const toggle = document.getElementById("darkModeToggle");
-
-  label.textContent = isDark
-    ? translations[language].lightMode
-    : translations[language].darkMode;
-
-  toggle.setAttribute("aria-checked", String(isDark));
+/* THEME */
+function updateThemeLabel(){
+const lang=document.documentElement.lang||"fr";
+const dark=document.body.classList.contains("dark-mode");
+document.getElementById("themeModeLabel").textContent=dark?translations[lang].lightMode:translations[lang].darkMode;
+document.getElementById("darkModeToggle").setAttribute("aria-checked",String(dark));
 }
 
-function setDarkMode(isDark) {
-  document.body.classList.toggle("dark-mode", isDark);
-  document.getElementById("darkModeToggle").checked = isDark;
-
-  try {
-    localStorage.setItem("paraMielloDarkMode", isDark ? "true" : "false");
-  } catch (error) {}
-
-  updateThemeLabel();
+function setDarkMode(isDark){
+document.body.classList.toggle("dark-mode",isDark);
+document.getElementById("darkModeToggle").checked=isDark;
+try{localStorage.setItem("paraMielloDarkMode",isDark?"true":"false")}catch(e){}
+updateThemeLabel();
 }
 
-/* RESTORE DARK MODE */
+try{
+if(localStorage.getItem("paraMielloDarkMode")==="true"){
+document.body.classList.add("dark-mode");
+document.getElementById("darkModeToggle").checked=true;
+}
+}catch(e){}
 
-try {
-  const savedTheme = localStorage.getItem("paraMielloDarkMode");
-  if (savedTheme === "true") {
-    document.body.classList.add("dark-mode");
-    document.getElementById("darkModeToggle").checked = true;
-  }
-} catch (error) {}
-
-document.getElementById("darkModeToggle").addEventListener("change", function() {
-  setDarkMode(this.checked);
+document.getElementById("darkModeToggle").addEventListener("change",function(){
+setDarkMode(this.checked);
 });
 
-/* MUSIC PLAYER INITIALIZATION */
+/* MUSIC */
+const music=document.getElementById("siteMusic");
+const musicButton=document.getElementById("musicButton");
+const musicIcon=document.getElementById("musicIcon");
+let musicEnabled=true;
+let savedMusicTime=0;
+let musicTimeRestored=false;
 
-const music = document.getElementById("siteMusic");
-const musicButton = document.getElementById("musicButton");
-const musicIcon = document.getElementById("musicIcon");
+try{
+musicEnabled=localStorage.getItem("paraMielloMusic")!=="false";
+savedMusicTime=parseFloat(sessionStorage.getItem("paraMielloMusicTime")||"0")||0;
+}catch(e){}
 
-let musicEnabled = true;
-let savedMusicTime = 0;
-let musicTimeRestored = false;
-
-/* RESTORE MUSIC PREFERENCE */
-
-try {
-  musicEnabled = localStorage.getItem("paraMielloMusic") !== "false";
-  savedMusicTime = parseFloat(
-    sessionStorage.getItem("paraMielloMusicTime") || "0"
-  ) || 0;
-} catch (error) {}
-
-/* MUSIC BUTTON LABEL */
-
-function updateMusicButton() {
-  const language = document.documentElement.lang || "fr";
-
-  if (music.paused) {
-    musicIcon.textContent = "▶";
-    musicButton.setAttribute("aria-label", translations[language].activateMusic);
-  } else {
-    musicIcon.textContent = "⏸";
-    musicButton.setAttribute("aria-label", translations[language].stopMusic);
-  }
+function updateMusicButton(){
+const lang=document.documentElement.lang||"fr";
+if(music.paused){
+musicIcon.textContent="▶";
+musicButton.setAttribute("aria-label",translations[lang].activateMusic);
+}else{
+musicIcon.textContent="⏸";
+musicButton.setAttribute("aria-label",translations[lang].stopMusic);
+}
 }
 
-/* RESTORE MUSIC POSITION */
+function restoreMusicPosition(){
+if(musicTimeRestored)return;
+if(savedMusicTime>0&&savedMusicTime<music.duration){
+music.currentTime=savedMusicTime;
+}
+musicTimeRestored=true;
+}
+music.addEventListener("loadedmetadata",restoreMusicPosition);
 
-function restoreMusicPosition() {
-  if (musicTimeRestored) return;
-
-  if (savedMusicTime > 0 && savedMusicTime < music.duration) {
-    music.currentTime = savedMusicTime;
-  }
-
-  musicTimeRestored = true;
+function startMusic(){
+if(!musicEnabled||!music.paused)return;
+if(music.readyState>=1)restoreMusicPosition();
+music.play().then(updateMusicButton).catch(updateMusicButton);
 }
 
-music.addEventListener("loadedmetadata", restoreMusicPosition);
-
-/* START MUSIC */
-
-function startMusic() {
-  if (!musicEnabled || !music.paused) return;
-
-  if (music.readyState >= 1) {
-    restoreMusicPosition();
-  }
-
-  music.play().then(function() {
-    updateMusicButton();
-  }).catch(function() {
-    updateMusicButton();
-  });
+function saveMusicPosition(){
+try{
+if(music.currentTime>0){
+sessionStorage.setItem("paraMielloMusicTime",String(music.currentTime));
 }
-
-/* SAVE MUSIC POSITION */
-
-function saveMusicPosition() {
-  try {
-    if (music.currentTime > 0) {
-      sessionStorage.setItem("paraMielloMusicTime", String(music.currentTime));
-    }
-  } catch (error) {}
+}catch(e){}
 }
+music.addEventListener("timeupdate",saveMusicPosition);
+window.addEventListener("pagehide",saveMusicPosition);
 
-music.addEventListener("timeupdate", saveMusicPosition);
-window.addEventListener("pagehide", saveMusicPosition);
-
-/* AUTOMATIC MUSIC START */
-
-window.addEventListener("load", function() {
-  if (musicEnabled) startMusic();
+window.addEventListener("load",function(){
+if(musicEnabled)startMusic();
 });
 
-/* PAGE VISIBILITY */
-
-document.addEventListener("visibilitychange", function() {
-  if (!document.hidden && musicEnabled && music.paused) {
-    startMusic();
-  }
+document.addEventListener("visibilitychange",function(){
+if(!document.hidden&&musicEnabled&&music.paused)startMusic();
 });
 
-/* FIRST INTERACTION */
-
-function firstInteraction() {
-  if (musicEnabled) startMusic();
+function firstInteraction(){
+if(musicEnabled)startMusic();
 }
+document.addEventListener("pointerdown",firstInteraction,{once:true});
+document.addEventListener("keydown",firstInteraction,{once:true});
 
-document.addEventListener("pointerdown", firstInteraction, { once: true });
-document.addEventListener("keydown", firstInteraction, { once: true });
-
-/* MUSIC BUTTON CLICK */
-
-musicButton.addEventListener("click", function(event) {
-  event.stopPropagation();
-
-  if (music.paused) {
-    musicEnabled = true;
-
-    try {
-      localStorage.setItem("paraMielloMusic", "true");
-    } catch (error) {}
-
-    startMusic();
-  } else {
-    musicEnabled = false;
-
-    try {
-      localStorage.setItem("paraMielloMusic", "false");
-    } catch (error) {}
-
-    saveMusicPosition();
-    music.pause();
-    updateMusicButton();
-  }
+musicButton.addEventListener("click",function(event){
+event.stopPropagation();
+if(music.paused){
+musicEnabled=true;
+try{localStorage.setItem("paraMielloMusic","true")}catch(e){}
+startMusic();
+}else{
+musicEnabled=false;
+try{localStorage.setItem("paraMielloMusic","false")}catch(e){}
+saveMusicPosition();
+music.pause();
+updateMusicButton();
+}
 });
-
-music.addEventListener("play", updateMusicButton);
-music.addEventListener("pause", updateMusicButton);
+music.addEventListener("play",updateMusicButton);
+music.addEventListener("pause",updateMusicButton);
 
 /* LANGUAGE SYSTEM */
+function changeLanguage(language){
+if(!translations[language])return;
 
-function changeLanguage(language) {
-  if (!translations[language]) return;
+const html=document.documentElement;
+html.lang=language;
+html.dir=language==="ar"?"rtl":"ltr";
 
-  const html = document.documentElement;
-  html.lang = language;
-  html.dir = language === "ar" ? "rtl" : "ltr";
+document.querySelectorAll("[data-fr][data-en][data-ar]").forEach(function(element){
+const content=element.getAttribute("data-"+language);
+if(content===null)return;
 
-  document.querySelectorAll("[data-fr][data-en][data-ar]").forEach(function(element) {
-    const content = element.getAttribute("data-" + language);
-    if (content === null) return;
-
-    if (element.classList.contains("prices")) {
-      element.innerHTML = content.split("|").join("<br>");
-    } else if (element.closest(".hero") && element.tagName === "P") {
-      element.innerHTML = content.split("|").join("<br>");
-    } else {
-      element.textContent = content;
-    }
-  });
-
-  document.querySelectorAll(".product img[data-alt-fr]").forEach(function(img) {
-    img.alt = img.getAttribute("data-alt-" + language);
-  });
-
-  document.title = translations[language].title;
-
-  document.querySelector('meta[name="description"]')
-    .setAttribute("content", translations[language].description);
-
-  document.querySelector(".footer-qr")
-    .setAttribute("aria-label", translations[language].contact);
-
-  document.getElementById("frButton").classList.toggle("active", language === "fr");
-  document.getElementById("enButton").classList.toggle("active", language === "en");
-  document.getElementById("arButton").classList.toggle("active", language === "ar");
-
-  try {
-    localStorage.setItem("paraMielloLanguage", language);
-  } catch (error) {}
-
-  updateMusicButton();
-  updateThemeLabel();
-
-  // Update Agent AI language
-  if (window.updateAgentLanguage) {
-    window.updateAgentLanguage(language);
-  }
+if(element.classList.contains("prices")){
+element.innerHTML=content.split("|").join("<br>");
+}else if(element.closest(".hero")&&element.tagName==="P"){
+element.innerHTML=content.split("|").join("<br>");
+}else{
+element.textContent=content;
 }
+});
 
-/* RESTORE LANGUAGE */
+document.querySelectorAll(".product img[data-alt-fr]").forEach(function(img){
+img.alt=img.getAttribute("data-alt-"+language);
+});
 
-let savedLanguage = "fr";
+document.title=translations[language].title;
+document.querySelector('meta[name="description"]').setAttribute("content",translations[language].description);
+document.querySelector(".footer-qr").setAttribute("aria-label",translations[language].contact);
 
-try {
-  savedLanguage = localStorage.getItem("paraMielloLanguage") || "fr";
-} catch (error) {}
+document.getElementById("frButton").classList.toggle("active",language==="fr");
+document.getElementById("enButton").classList.toggle("active",language==="en");
+document.getElementById("arButton").classList.toggle("active",language==="ar");
 
-if (!translations[savedLanguage]) savedLanguage = "fr";
-
-changeLanguage(savedLanguage);
+try{localStorage.setItem("paraMielloLanguage",language)}catch(e){}
 
 updateMusicButton();
 updateThemeLabel();
 
+if(window.updateAgentLanguage)window.updateAgentLanguage(language);
+}
 
-/* =====================================
-   PARA MIELLO - AGENT AI
+let savedLanguage="fr";
+try{savedLanguage=localStorage.getItem("paraMielloLanguage")||"fr"}catch(e){}
+if(!translations[savedLanguage])savedLanguage="fr";
+changeLanguage(savedLanguage);
+updateMusicButton();
+updateThemeLabel();
+
+/* ==================================
+   PARA MIELLO AGENT AI
    Browser-only assistant
-===================================== */
-
-(function () {
-
-  const openButton = document.getElementById("agentOpenButton");
-  const closeButton = document.getElementById("agentCloseButton");
-  const windowBox = document.getElementById("agentWindow");
-  const messagesBox = document.getElementById("agentMessages");
-  const input = document.getElementById("agentInput");
-  const sendButton = document.getElementById("agentSendButton");
-  const micButton = document.getElementById("agentMicButton");
-  const statusBox = document.getElementById("agentStatus");
-  const subtitle = document.getElementById("agentSubtitle");
-
-  const STORAGE_KEY = "paraMielloAgentChatV1";
-
-  const welcomeMessages = {
-    fr: "Bonjour et bienvenue chez Para Miello ! Je suis votre assistant. Je peux vous renseigner sur nos produits et leurs prix. Comment puis-je vous aider ?",
-    en: "Hello and welcome to Para Miello! I am your assistant. I can help you discover our products and prices. How can I help you?",
-    ar: "مرحبًا بكم في Para Miello! أنا مساعدكم الذكي. يمكنني مساعدتكم في التعرف على منتجاتنا وأسعارها. كيف يمكنني مساعدتكم؟"
-  };
-
-  const contactMessages = {
-    fr: "Pour commander un produit ou obtenir plus d'informations, veuillez contacter Para Miello au : 55004303.",
-    en: "To order a product or get more information, please contact Para Miello at: 55004303.",
-    ar: "للطلب أو للحصول على معلومات إضافية، يمكنك التواصل مباشرة مع متجر Para Miello على الرقم: 55004303. مرحبًا بك!"
-  };
-
-  const products = [
-    {
-      names: ["tamaris", "tamarisk", "athl", "أثل", "الاثل"],
-      fr: "Miel de Tamaris",
-      en: "Tamarisk Honey",
-      ar: "عسل الأثل",
-      prices: ["250 g : 35 DT", "500 g : 70 DT", "1 kg : 140 DT"]
-    },
-    {
-      names: ["thym", "thyme", "zaatar", "زعتر"],
-      fr: "Miel de Thym",
-      en: "Thyme Honey",
-      ar: "عسل الزعتر",
-      prices: ["250 g : 25 DT", "500 g : 50 DT", "1 kg : 100 DT"]
-    },
-    {
-      names: ["eucalyptus", "eucal", "calyptus", "kalytos", "كاليبتوس", "كاليتوس"],
-      fr: "Miel d’Eucalyptus",
-      en: "Eucalyptus Honey",
-      ar: "عسل الكاليتوس",
-      prices: ["250 g : 25 DT", "500 g : 50 DT", "1 kg : 100 DT"]
-    },
-    {
-      names: ["romarin", "rosemary", "iklil", "إكليل", "اكليل", "الجبل"],
-      fr: "Miel de Romarin",
-      en: "Rosemary Honey",
-      ar: "عسل إكليل الجبل",
-      prices: ["250 g : 25 DT", "500 g : 50 DT", "1 kg : 100 DT"]
-    },
-    {
-      names: ["coriandre", "nigelle", "coriander", "black seed", "تابل", "حبة سوداء", "الحبة السوداء"],
-      fr: "Miel de Coriandre & Nigelle",
-      en: "Coriander & Black Seed Honey",
-      ar: "عسل التابل والحبة السوداء",
-      prices: ["250 g : 30 DT", "500 g : 60 DT", "1 kg : 120 DT"]
-    },
-    {
-      names: ["jujubier", "sidr", "sidre", "السدر", "سدر"],
-      fr: "Miel de Jujubier Royal",
-      en: "Royal Sidr Honey",
-      ar: "عسل السدر الملكي",
-      prices: ["250 g : 50 DT", "500 g : 100 DT", "1 kg : 200 DT"]
-    },
-    {
-      names: ["fruits secs", "fruit sec", "fakia", "فاكية", "الفاكية"],
-      fr: "Miel aux Fruits Secs",
-      en: "Dried Fruits Honey",
-      ar: "عسل الفاكهية",
-      prices: ["250 g : 30 DT", "500 g : 60 DT", "1 kg : 120 DT"]
-    },
-    {
-      names: ["honeycomb", "comb honey", "شهد", "الشهد"],
-      fr: "Rayon de miel",
-      en: "Honeycomb",
-      ar: "شهد العسل",
-      prices: ["100 g : 20 DT"]
-    },
-    {
-      names: ["pollen", "حبوب اللقاح"],
-      fr: "Pollen",
-      en: "Pollen",
-      ar: "حبوب اللقاح",
-      prices: ["60 g : 20 DT"]
-    },
-    {
-      names: ["propolis", "العكبر"],
-      fr: "Propolis",
-      en: "Propolis",
-      ar: "العكبر",
-      prices: ["20 g : 80 DT"]
-    },
-    {
-      names: ["كنز المناعة", "immunite", "immunity"],
-      fr: "Mélange Trésor de l’Immunité",
-      en: "Immunity Treasure Blend",
-      ar: "خلطة كنز المناعة",
-      prices: ["250 g : 35 DT"]
-    },
-    {
-      names: ["النافعة", "nafaa"],
-      fr: "Mélange An-Nafaa",
-      en: "An-Nafaa Blend",
-      ar: "خلطة النافعة",
-      prices: ["250 g : 35 DT"]
-    },
-    {
-      names: ["القوة", "force", "power blend"],
-      fr: "Mélange Force",
-      en: "Power Blend",
-      ar: "خلطة القوة",
-      prices: ["250 g : 120 DT"]
-    },
-    {
-      names: ["cacahuete", "cacahuète", "cacahuet", "كاكاوات", "كاكاو"],
-      fr: "Cacahuète",
-      en: "Peanut",
-      ar: "كاكاوات",
-      prices: ["200 g : 20 DT"]
-    },
-    {
-      names: ["sesamo", "sesame", "sésame", "سيزامو", "سمسم"],
-      fr: "Sesamo",
-      en: "Sesame",
-      ar: "سيزامو",
-      prices: ["200 g : 20 DT"]
-    },
-    {
-      names: ["noisella", "noisette", "نوازلا", "نويزلا"],
-      fr: "Noisella",
-      en: "Noisella",
-      ar: "نوازلا",
-      prices: ["200 g : 30 DT"]
-    },
-    {
-      names: ["amandino", "amande", "amandine", "أماندينو"],
-      fr: "Amandino",
-      en: "Amandino",
-      ar: "أماندينو",
-      prices: ["200 g : 30 DT"]
-    },
-    {
-      names: ["zrir noisella", "zrir", "زرير"],
-      fr: "Zrir Noisella",
-      en: "Zrir Noisella",
-      ar: "زرير نوازلا",
-      prices: ["200 g : 25 DT"]
-    },
-    {
-      names: ["pistachio", "pistache", "فستق", "بيستاشيو"],
-      fr: "Pistachio",
-      en: "Pistachio",
-      ar: "بيستاشيو",
-      prices: ["200 g : 40 DT"]
-    }
-  ];
-
-  let chatHistory = [];
-  let recognition = null;
-  let isListening = false;
-
-  function currentLanguage() {
-    return document.documentElement.lang || "fr";
-  }
-
-  function normalize(text) {
-    return String(text)
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[أإآ]/g, "ا")
-      .replace(/ة/g, "ه")
-      .replace(/[ًٌٍَُِّْـ]/g, "")
-      .replace(/[^\p{L}\p{N}\s]/gu, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-  }
-
-  function detectLanguage(text) {
-    if (/[\u0600-\u06FF]/.test(text)) return "ar";
-
-    const value = normalize(text);
-
-    if (/\b(the|price|prices|how much|hello|hi|honey|product|products|please|thank you|what|where)\b/.test(value)) {
-      return "en";
-    }
-
-    if (/\b(le|la|les|bonjour|salut|prix|combien|miel|produit|produits|merci|comment|quel|quelle|vous|votre)\b/.test(value)) {
-      return "fr";
-    }
-
-    return currentLanguage();
-  }
-
-  function saveHistory() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(chatHistory));
-    } catch (error) {}
-  }
-
-  function addMessage(type, text, label) {
-    const message = {
-      type: type,
-      text: text,
-      label: label || "",
-      time: Date.now()
-    };
-
-    chatHistory.push(message);
-    saveHistory();
-    renderMessage(message);
-  }
-
-  function renderMessage(message) {
-    const bubble = document.createElement("div");
-    bubble.className = "agent-message " + message.type;
-
-    if (message.label) {
-      const label = document.createElement("span");
-      label.className = "message-label";
-      label.textContent = message.label;
-      bubble.appendChild(label);
-    }
-
-    const content = document.createElement("span");
-    content.textContent = message.text;
-    bubble.appendChild(content);
-
-    messagesBox.appendChild(bubble);
-    messagesBox.scrollTop = messagesBox.scrollHeight;
-  }
-
-  function renderHistory() {
-    messagesBox.innerHTML = "";
-    chatHistory.forEach(renderMessage);
-    messagesBox.scrollTop = messagesBox.scrollHeight;
-  }
-
-  function speak(text, language) {
-    if (!("speechSynthesis" in window)) return;
-
-    window.speechSynthesis.cancel();
-
-    const speech = new SpeechSynthesisUtterance(text);
-
-    const voiceLanguage = {
-      fr: "fr-FR",
-      en: "en-US",
-      ar: "ar"
-    };
-
-    speech.lang = voiceLanguage[language] || "fr-FR";
-    speech.rate = 0.92;
-    speech.pitch = 1;
-
-    const voices = window.speechSynthesis.getVoices();
-
-    const matchingVoice = voices.find(function (voice) {
-      return voice.lang.toLowerCase().startsWith(language);
-    });
-
-    if (matchingVoice) {
-      speech.voice = matchingVoice;
-    }
-
-    window.speechSynthesis.speak(speech);
-  }
-
-  function openChat() {
-    windowBox.classList.add("open");
-    windowBox.setAttribute("aria-hidden", "false");
-    input.focus();
-
-    if (chatHistory.length === 0) {
-      const language = currentLanguage();
-      const welcome = welcomeMessages[language] || welcomeMessages.fr;
-
-      addMessage("bot", welcome);
-      speak(welcome, language);
-    } else {
-      renderHistory();
-    }
-  }
-
-  function closeChat() {
-    windowBox.classList.remove("open");
-    windowBox.setAttribute("aria-hidden", "true");
-
-    if (recognition && isListening) {
-      recognition.stop();
-    }
-
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-  }
-
-  function findProduct(text) {
-    const value = normalize(text);
-
-    return products.find(function (product) {
-      return product.names.some(function (name) {
-        return value.includes(normalize(name));
-      });
-    });
-  }
-
-  function productAnswer(product, language) {
-    const name = product[language] || product.fr;
-
-    if (language === "ar") {
-      return name + "\n" +
-        product.prices.map(function (price) {
-          const parts = price.split(":");
-          return parts[0].trim() + " بـ " + parts[1].trim();
-        }).join("\n");
-    }
-
-    if (language === "en") {
-      return name + "\n" +
-        product.prices.map(function (price) {
-          return price.replace(":", " –");
-        }).join("\n");
-    }
-
-    return name + "\n" +
-      product.prices.map(function (price) {
-        return price.replace(":", " à");
-      }).join("\n");
-  }
-
-  function answerQuestion(question) {
-    const language = detectLanguage(question);
-    const value = normalize(question);
-
-    const product = findProduct(question);
-
-    if (product) {
-      return productAnswer(product, language);
-    }
-
-    if (/bonjour|salut|hello|hi|مرحبا|سلام|السلام عليكم/.test(value)) {
-      if (language === "ar") return "مرحبًا بك في Para Miello! كيف يمكنني مساعدتك؟";
-      if (language === "en") return "Welcome to Para Miello! How can I help you?";
-      return "Bienvenue chez Para Miello ! Comment puis-je vous aider ?";
-    }
-
-    if (/contact|telephone|phone|whatsapp|numero|رقم|اتصال|تواصل|واتساب|طلب|commande|order/.test(value)) {
-      return contactMessages[language];
-    }
-
-    if (/prix|price|prices|combien|cost|how much|اسعار|سعر|بقداش|قداش|بكم/.test(value)) {
-      if (language === "ar") {
-        return "يمكنني إعطاؤك سعر أي منتج من منتجاتنا. اكتب اسم المنتج الذي تريد معرفة سعره، مثل عسل الأثل أو عسل الزعتر.";
-      }
-
-      if (language === "en") {
-        return "I can give you the price of any product. Please tell me which product you are interested in, such as Tamarisk Honey or Thyme Honey.";
-      }
-
-      return "Je peux vous donner le prix de nos produits. Indiquez-moi le produit qui vous intéresse, par exemple le miel de Tamaris ou le miel de Thym.";
-    }
-
-    if (/livraison|delivery|توصيل|التوصيل/.test(value)) {
-      if (language === "ar") return "للحصول على معلومات دقيقة حول التوصيل، يرجى التواصل مع متجر Para Miello على الرقم 55004303.";
-      if (language === "en") return "For accurate delivery information, please contact Para Miello at 55004303.";
-      return "Pour obtenir des informations précises sur la livraison, contactez Para Miello au 55004303.";
-    }
-
-    if (/merci|thank you|thanks|شكرا|يعطيك الصحة/.test(value)) {
-      if (language === "ar") return "العفو! يسعدنا تواصلك مع Para Miello.";
-      if (language === "en") return "You're welcome! Thank you for contacting Para Miello.";
-      return "Avec plaisir ! Merci d'avoir contacté Para Miello.";
-    }
-
-    return contactMessages[language];
-  }
-
-  function sendMessage(text, voiceInput) {
-    const question = text.trim();
-    if (!question) return;
-
-    const language = detectLanguage(question);
-
-    addMessage(
-      "user",
-      question,
-      voiceInput
-        ? (language === "ar" ? "رسالتك الصوتية" : "Voice message")
-        : ""
-    );
-
-    input.value = "";
-
-    const answer = answerQuestion(question);
-
-    addMessage("bot", answer);
-
-    // Only voice messages cause the answer to be spoken.
-    if (voiceInput) {
-      speak(answer, language);
-    }
-  }
-
-  function sendTypedMessage() {
-    sendMessage(input.value, false);
-  }
-
-  function startVoiceMessage() {
-    const SpeechRecognition =
-      window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    if (!SpeechRecognition) {
-      statusBox.textContent =
-        currentLanguage() === "ar"
-          ? "التعرف على الصوت غير متاح في هذا المتصفح. جرّب Google Chrome."
-          : currentLanguage() === "en"
-            ? "Voice recognition is not supported in this browser. Try Google Chrome."
-            : "La reconnaissance vocale n'est pas disponible dans ce navigateur. Essayez Google Chrome.";
-      return;
-    }
-
-    if (isListening) {
-      recognition.stop();
-      return;
-    }
-
-    recognition = new SpeechRecognition();
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-
-    recognition.lang = {
-      fr: "fr-FR",
-      en: "en-US",
-      ar: "ar-TN"
-    }[currentLanguage()] || "fr-FR";
-
-    recognition.onstart = function () {
-      isListening = true;
-      micButton.classList.add("listening");
-
-      statusBox.textContent =
-        currentLanguage() === "ar"
-          ? "أستمع إليك الآن..."
-          : currentLanguage() === "en"
-            ? "Listening..."
-            : "Je vous écoute...";
-    };
-
-    recognition.onresult = function (event) {
-      const transcript = event.results[0][0].transcript;
-      input.value = transcript;
-      sendMessage(transcript, true);
-    };
-
-    recognition.onerror = function () {
-      statusBox.textContent =
-        currentLanguage() === "ar"
-          ? "لم أتمكن من سماع الرسالة. حاول مرة أخرى."
-          : currentLanguage() === "en"
-            ? "I couldn't recognize the voice message. Please try again."
-            : "Je n'ai pas pu reconnaître le message vocal. Réessayez.";
-    };
-
-    recognition.onend = function () {
-      isListening = false;
-      micButton.classList.remove("listening");
-    };
-
-    try {
-      recognition.start();
-    } catch (error) {
-      statusBox.textContent = "Please try again.";
-    }
-  }
-
-  openButton.addEventListener("click", openChat);
-  closeButton.addEventListener("click", closeChat);
-
-  windowBox.addEventListener("click", function (event) {
-    if (event.target === windowBox) closeChat();
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && windowBox.classList.contains("open")) {
-      closeChat();
-    }
-  });
-
-  sendButton.addEventListener("click", sendTypedMessage);
-
-  input.addEventListener("keydown", function (event) {
-    if (event.key === "Enter") {
-      sendTypedMessage();
-    }
-  });
-
-  micButton.addEventListener("click", startVoiceMessage);
-
-  /* RESTORE PREVIOUS CONVERSATION */
-
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-
-    if (saved) {
-      const parsed = JSON.parse(saved);
-
-      if (Array.isArray(parsed)) {
-        chatHistory = parsed;
-      }
-    }
-  } catch (error) {
-    chatHistory = [];
-  }
-
-  renderHistory();
-
-  /* UPDATE ASSISTANT LANGUAGE */
-
-  window.updateAgentLanguage = function (language) {
-    input.placeholder = {
-      fr: "Écrivez votre message...",
-      en: "Write your message...",
-      ar: "اكتب رسالتك هنا..."
-    }[language] || "Écrivez votre message...";
-
-    subtitle.textContent = {
-      fr: "Agent AI · Assistant",
-      en: "Agent AI · Assistant",
-      ar: "المساعد الذكي"
-    }[language] || "Agent AI · Assistant";
-
-    statusBox.textContent = "";
-  };
-
-  window.updateAgentLanguage(currentLanguage());
+================================== */
+(function(){
+
+const openButton=document.getElementById("agentOpenButton");
+const closeButton=document.getElementById("agentCloseButton");
+const windowBox=document.getElementById("agentWindow");
+const messagesBox=document.getElementById("agentMessages");
+const input=document.getElementById("agentInput");
+const sendButton=document.getElementById("agentSendButton");
+const micButton=document.getElementById("agentMicButton");
+const statusBox=document.getElementById("agentStatus");
+const subtitle=document.getElementById("agentSubtitle");
+
+const STORAGE_KEY="paraMielloAgentChatV1";
+
+const welcomeMessages={
+fr:"Bonjour et bienvenue chez Para Miello ! Je suis votre assistant. Je peux vous renseigner sur nos produits et leurs prix. Comment puis-je vous aider ?",
+en:"Hello and welcome to Para Miello! I am your assistant. I can help you discover our products and prices. How can I help you?",
+ar:"مرحبًا بكم في Para Miello! أنا مساعدكم الذكي. يمكنني مساعدتكم في التعرف على منتجاتنا وأسعارها. كيف يمكنني مساعدتكم؟"
+};
+
+const contactMessages={
+fr:"Pour commander un produit ou obtenir plus d'informations, veuillez contacter Para Miello au : 55004303.",
+en:"To order a product or get more information, please contact Para Miello at: 55004303.",
+ar:"للطلب أو للحصول على معلومات إضافية، يمكنك التواصل مباشرة مع متجر Para Miello على الرقم: 55004303. مرحبًا بك!"
+};
+
+const products=[
+{names:["tamaris","tamarisk","athl","أثل","الاثل"],fr:"Miel de Tamaris",en:"Tamarisk Honey",ar:"عسل الأثل",prices:["250 g : 35 DT","500 g : 70 DT","1 kg : 140 DT"]},
+{names:["thym","thyme","zaatar","زعتر"],fr:"Miel de Thym",en:"Thyme Honey",ar:"عسل الزعتر",prices:["250 g : 25 DT","500 g : 50 DT","1 kg : 100 DT"]},
+{names:["eucalyptus","eucal","calyptus","kalytos","كاليبتوس","كاليتوس"],fr:"Miel d’Eucalyptus",en:"Eucalyptus Honey",ar:"عسل الكاليتوس",prices:["250 g : 25 DT","500 g : 50 DT","1 kg : 100 DT"]},
+{names:["romarin","rosemary","iklil","إكليل","اكليل","الجبل"],fr:"Miel de Romarin",en:"Rosemary Honey",ar:"عسل إكليل الجبل",prices:["250 g : 25 DT","500 g : 50 DT","1 kg : 100 DT"]},
+{names:["coriandre","nigelle","coriander","black seed","تابل","حبة سوداء","الحبة السوداء"],fr:"Miel de Coriandre & Nigelle",en:"Coriander & Black Seed Honey",ar:"عسل التابل والحبة السوداء",prices:["250 g : 30 DT","500 g : 60 DT","1 kg : 120 DT"]},
+{names:["jujubier","sidr","sidre","السدر","سدر"],fr:"Miel de Jujubier Royal",en:"Royal Sidr Honey",ar:"عسل السدر الملكي",prices:["250 g : 50 DT","500 g : 100 DT","1 kg : 200 DT"]},
+{names:["fruits secs","fruit sec","fakia","فاكية","الفاكية"],fr:"Miel aux Fruits Secs",en:"Dried Fruits Honey",ar:"عسل الفاكهية",prices:["250 g : 30 DT","500 g : 60 DT","1 kg : 120 DT"]},
+{names:["honeycomb","comb honey","شهد","الشهد"],fr:"Rayon de miel",en:"Honeycomb",ar:"شهد العسل",prices:["100 g : 20 DT"]},
+{names:["pollen","حبوب اللقاح"],fr:"Pollen",en:"Pollen",ar:"حبوب اللقاح",prices:["60 g : 20 DT"]},
+{names:["propolis","العكبر"],fr:"Propolis",en:"Propolis",ar:"العكبر",prices:["20 g : 80 DT"]},
+{names:["كنز المناعة","immunite","immunity"],fr:"Mélange Trésor de l’Immunité",en:"Immunity Treasure Blend",ar:"خلطة كنز المناعة",prices:["250 g : 35 DT"]},
+{names:["النافعة","nafaa"],fr:"Mélange An-Nafaa",en:"An-Nafaa Blend",ar:"خلطة النافعة",prices:["250 g : 35 DT"]},
+{names:["القوة","force","power blend"],fr:"Mélange Force",en:"Power Blend",ar:"خلطة القوة",prices:["250 g : 120 DT"]},
+{names:["cacahuete","cacahuète","cacahuet","كاكاوات","كاكاو"],fr:"Cacahuète",en:"Peanut",ar:"كاكاوات",prices:["200 g : 20 DT"]},
+{names:["sesamo","sesame","sésame","سيزامو","سمسم"],fr:"Sesamo",en:"Sesame",ar:"سيزامو",prices:["200 g : 20 DT"]},
+{names:["noisella","noisette","نوازلا","نويزلا"],fr:"Noisella",en:"Noisella",ar:"نوازلا",prices:["200 g : 30 DT"]},
+{names:["amandino","amande","amandine","أماندينو"],fr:"Amandino",en:"Amandino",ar:"أماندينو",prices:["200 g : 30 DT"]},
+{names:["zrir noisella","zrir","زرير"],fr:"Zrir Noisella",en:"Zrir Noisella",ar:"زرير نوازلا",prices:["200 g : 25 DT"]},
+{names:["pistachio","pistache","فستق","بيستاشيو"],fr:"Pistachio",en:"Pistachio",ar:"بيستاشيو",prices:["200 g : 40 DT"]}
+];
+
+let chatHistory=[];
+let recognition=null;
+let isListening=false;
+
+function currentLanguage(){
+return document.documentElement.lang||"fr";
+}
+
+function normalize(text){
+return String(text).toLowerCase()
+.normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه")
+.replace(/[ًٌٍَُِّْـ]/g,"")
+.replace(/[^\p{L}\p{N}\s]/gu," ")
+.replace(/\s+/g," ").trim();
+}
+
+function detectLanguage(text){
+if(/[\u0600-\u06FF]/.test(text))return "ar";
+const value=normalize(text);
+
+if(/\b(the|price|prices|how much|hello|hi|honey|product|products|please|thank you|what|where)\b/.test(value))return "en";
+if(/\b(le|la|les|bonjour|salut|prix|combien|miel|produit|produits|merci|comment|quel|quelle|vous|votre)\b/.test(value))return "fr";
+return currentLanguage();
+}
+
+function saveHistory(){
+try{localStorage.setItem(STORAGE_KEY,JSON.stringify(chatHistory))}catch(e){}
+}
+
+function renderMessage(message){
+const bubble=document.createElement("div");
+bubble.className="agent-message "+message.type;
+
+if(message.label){
+const label=document.createElement("span");
+label.className="message-label";
+label.textContent=message.label;
+bubble.appendChild(label);
+}
+
+const content=document.createElement("span");
+content.textContent=message.text;
+bubble.appendChild(content);
+
+messagesBox.appendChild(bubble);
+messagesBox.scrollTop=messagesBox.scrollHeight;
+}
+
+function addMessage(type,text,label){
+const message={type,text,label:label||"",time:Date.now()};
+chatHistory.push(message);
+saveHistory();
+renderMessage(message);
+}
+
+function renderHistory(){
+messagesBox.innerHTML="";
+chatHistory.forEach(renderMessage);
+messagesBox.scrollTop=messagesBox.scrollHeight;
+}
+
+/* VOICE READING */
+function speak(text,language){
+if(!("speechSynthesis" in window))return;
+
+window.speechSynthesis.cancel();
+const speech=new SpeechSynthesisUtterance(text);
+
+const voiceLanguage={fr:"fr-FR",en:"en-US",ar:"ar"};
+speech.lang=voiceLanguage[language]||"fr-FR";
+speech.rate=.92;
+speech.pitch=1;
+
+const voices=window.speechSynthesis.getVoices();
+const matchingVoice=voices.find(function(voice){
+return voice.lang.toLowerCase().startsWith(language);
+});
+if(matchingVoice)speech.voice=matchingVoice;
+
+window.speechSynthesis.speak(speech);
+}
+
+/* OPEN CHAT */
+function openChat(){
+windowBox.classList.add("open");
+windowBox.setAttribute("aria-hidden","false");
+renderHistory();
+input.focus();
+
+if(chatHistory.length===0){
+const language=currentLanguage();
+const welcome=welcomeMessages[language]||welcomeMessages.fr;
+addMessage("bot",welcome);
+speak(welcome,language);
+}
+}
+
+function closeChat(){
+windowBox.classList.remove("open");
+windowBox.setAttribute("aria-hidden","true");
+
+if(recognition&&isListening)recognition.stop();
+if("speechSynthesis" in window)window.speechSynthesis.cancel();
+}
+
+/* FIND PRODUCT */
+function findProduct(text){
+const value=normalize(text);
+return products.find(function(product){
+return product.names.some(function(name){
+return value.includes(normalize(name));
+});
+});
+}
+
+function productAnswer(product,language){
+const name=product[language]||product.fr;
+
+if(language==="ar"){
+return name+"\n"+product.prices.map(function(price){
+const parts=price.split(":");
+return parts[0].trim()+" بـ "+parts[1].trim();
+}).join("\n");
+}
+
+if(language==="en"){
+return name+"\n"+product.prices.map(function(price){
+return price.replace(":"," –");
+}).join("\n");
+}
+
+return name+"\n"+product.prices.map(function(price){
+return price.replace(":"," à");
+}).join("\n");
+}
+
+/* ANSWER QUESTIONS */
+function answerQuestion(question){
+const language=detectLanguage(question);
+const value=normalize(question);
+const product=findProduct(question);
+
+if(product)return productAnswer(product,language);
+
+if(/bonjour|salut|hello|hi|مرحبا|سلام|السلام عليكم/.test(value)){
+if(language==="ar")return "مرحبًا بك في Para Miello! كيف يمكنني مساعدتك؟";
+if(language==="en")return "Welcome to Para Miello! How can I help you?";
+return "Bienvenue chez Para Miello ! Comment puis-je vous aider ?";
+}
+
+if(/contact|telephone|phone|whatsapp|numero|رقم|اتصال|تواصل|واتساب|طلب|commande|order/.test(value)){
+return contactMessages[language];
+}
+
+if(/prix|price|prices|combien|cost|how much|اسعار|سعر|بقداش|قداش|بكم/.test(value)){
+if(language==="ar")return "يمكنني إعطاؤك سعر أي منتج من منتجاتنا. اكتب اسم المنتج الذي تريد معرفة سعره، مثل عسل الأثل أو عسل الزعتر.";
+if(language==="en")return "I can give you the price of any product. Please tell me which product you are interested in, such as Tamarisk Honey or Thyme Honey.";
+return "Je peux vous donner le prix de nos produits. Indiquez-moi le produit qui vous intéresse, par exemple le miel de Tamaris ou le miel de Thym.";
+}
+
+if(/livraison|delivery|توصيل|التوصيل/.test(value)){
+if(language==="ar")return "للحصول على معلومات دقيقة حول التوصيل، يرجى التواصل مع متجر Para Miello على الرقم 55004303.";
+if(language==="en")return "For accurate delivery information, please contact Para Miello at 55004303.";
+return "Pour obtenir des informations précises sur la livraison, contactez Para Miello au 55004303.";
+}
+
+if(/merci|thank you|thanks|شكرا|يعطيك الصحة/.test(value)){
+if(language==="ar")return "العفو! يسعدنا تواصلك مع Para Miello.";
+if(language==="en")return "You're welcome! Thank you for contacting Para Miello.";
+return "Avec plaisir ! Merci d'avoir contacté Para Miello.";
+}
+
+return contactMessages[language];
+}
+
+/* SEND MESSAGE */
+function sendMessage(text,voiceInput){
+const question=text.trim();
+if(!question)return;
+
+const language=detectLanguage(question);
+
+addMessage(
+"user",
+question,
+voiceInput?(language==="ar"?"رسالتك الصوتية":"Voice message"):""
+);
+
+input.value="";
+const answer=answerQuestion(question);
+addMessage("bot",answer);
+
+/* READ ANSWER ONLY WHEN THE MESSAGE WAS VOICE */
+if(voiceInput)speak(answer,language);
+}
+
+function sendTypedMessage(){
+sendMessage(input.value,false);
+}
+
+/* VOICE MESSAGE RECOGNITION */
+function startVoiceMessage(){
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+if(!SpeechRecognition){
+statusBox.textContent=
+currentLanguage()==="ar"
+?"التعرف على الصوت غير متاح في هذا المتصفح. جرّب Google Chrome."
+:currentLanguage()==="en"
+?"Voice recognition is not supported in this browser. Try Google Chrome."
+:"La reconnaissance vocale n'est pas disponible dans ce navigateur. Essayez Google Chrome.";
+return;
+}
+
+if(isListening){
+recognition.stop();
+return;
+}
+
+recognition=new SpeechRecognition();
+recognition.interimResults=false;
+recognition.maxAlternatives=1;
+recognition.lang={fr:"fr-FR",en:"en-US",ar:"ar-TN"}[currentLanguage()]||"fr-FR";
+
+recognition.onstart=function(){
+isListening=true;
+micButton.classList.add("listening");
+statusBox.textContent=
+currentLanguage()==="ar"?"أستمع إليك الآن...":
+currentLanguage()==="en"?"Listening...":"Je vous écoute...";
+};
+
+recognition.onresult=function(event){
+const transcript=event.results[0][0].transcript;
+input.value=transcript;
+sendMessage(transcript,true);
+};
+
+recognition.onerror=function(){
+statusBox.textContent=
+currentLanguage()==="ar"?"لم أتمكن من سماع الرسالة. حاول مرة أخرى.":
+currentLanguage()==="en"?"I couldn't recognize the voice message. Please try again.":
+"Je n'ai pas pu reconnaître le message vocal. Réessayez.";
+};
+
+recognition.onend=function(){
+isListening=false;
+micButton.classList.remove("listening");
+};
+
+try{
+recognition.start();
+}catch(error){
+statusBox.textContent="Please try again.";
+}
+}
+
+/* BUTTONS */
+openButton.addEventListener("click",openChat);
+closeButton.addEventListener("click",closeChat);
+
+windowBox.addEventListener("click",function(event){
+if(event.target===windowBox)closeChat();
+});
+
+document.addEventListener("keydown",function(event){
+if(event.key==="Escape"&&windowBox.classList.contains("open"))closeChat();
+});
+
+sendButton.addEventListener("click",sendTypedMessage);
+input.addEventListener("keydown",function(event){
+if(event.key==="Enter")sendTypedMessage();
+});
+micButton.addEventListener("click",startVoiceMessage);
+
+/* RESTORE CHAT HISTORY */
+try{
+const saved=localStorage.getItem(STORAGE_KEY);
+if(saved){
+const parsed=JSON.parse(saved);
+if(Array.isArray(parsed))chatHistory=parsed;
+}
+}catch(e){
+chatHistory=[];
+}
+renderHistory();
+
+/* UPDATE CHAT LANGUAGE */
+window.updateAgentLanguage=function(language){
+input.placeholder={
+fr:"Écrivez votre message...",
+en:"Write your message...",
+ar:"اكتب رسالتك هنا..."
+}[language]||"Écrivez votre message...";
+
+subtitle.textContent={
+fr:"Agent AI · Assistant",
+en:"Agent AI · Assistant",
+ar:"المساعد الذكي"
+}[language]||"Agent AI · Assistant";
+
+statusBox.textContent="";
+};
+
+window.updateAgentLanguage(currentLanguage());
 
 })();
-
 </script>
 
 </body>
