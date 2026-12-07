@@ -96,24 +96,21 @@ width:100%;
 height:100%;
 height:100dvh;
 background:#f7f5ef;
-align-items:stretch;
-justify-content:stretch;
 padding:0;
 }
-.agent-window.open{display:flex}
+.agent-window.open{display:block}
 
 .agent-panel{
 position:relative;
 width:100%;
 height:100%;
-max-height:100%;
-aspect-ratio:auto;
+height:100dvh;
 overflow:hidden;
 background:#fff;
 border:0;
 border-radius:0;
 box-shadow:none;
-font-family:Arial,sans-serif;
+font-family:Arial,sans-serif
 }
 
 /* CHAT BACKGROUND IMAGE */
@@ -125,6 +122,7 @@ height:100%;
 object-fit:fill;
 display:block;
 z-index:1;
+pointer-events:none
 }
 
 /* CLOSE BUTTON */
@@ -142,28 +140,29 @@ color:white;
 font-size:29px;
 line-height:1;
 cursor:pointer;
-box-shadow:0 2px 8px #0003;
+box-shadow:0 2px 8px #0003
 }
 
-/* REAL CHAT MESSAGES */
+/* CHAT MESSAGES */
 .agent-messages{
 position:absolute;
 z-index:3;
-left:8%;
-top:16%;
-width:84%;
-height:58%;
+left:5%;
+top:17%;
+width:90%;
+height:59%;
 overflow-y:auto;
 display:flex;
 flex-direction:column;
 gap:10px;
 padding:12px;
-background:rgba(255,255,255,.88);
-border:1px solid #e4d5bd;
+background:transparent;
+border:0;
 border-radius:14px;
 scroll-behavior:smooth;
-overscroll-behavior:contain;
+overscroll-behavior:contain
 }
+
 .agent-message{
 max-width:95%;
 padding:10px 13px;
@@ -172,42 +171,45 @@ font-size:15px;
 line-height:1.6;
 white-space:pre-wrap;
 overflow-wrap:anywhere;
-box-shadow:0 2px 5px #59351b18;
+box-shadow:0 2px 5px #59351b18
 }
+
 .agent-message.bot{
 align-self:flex-start;
 background:#f1e6d3;
 color:#392719;
-border:1px solid #d9b77e;
+border:1px solid #d9b77e
 }
+
 .agent-message.user{
 align-self:flex-end;
 background:#392719;
-color:white;
+color:white
 }
+
 .agent-message .message-label{
 display:block;
 font-size:11px;
 font-weight:bold;
-margin-bottom:4px;
+margin-bottom:4px
 }
 
 /* MESSAGE INPUT */
 .agent-input{
 position:absolute;
 z-index:5;
-left:8%;
-top:78%;
-width:68%;
+left:7%;
+top:79.5%;
+width:74%;
 height:7%;
-border:1px solid #d8bd8e;
-border-radius:12px;
+border:0;
+border-radius:40px;
 outline:none;
-background:#fff;
+background:transparent;
 color:#392719;
 font-size:16px;
-padding:10px;
-text-align:left;
+padding:10px 15px;
+text-align:left
 }
 .agent-input::placeholder{color:#59616a;opacity:1}
 
@@ -215,39 +217,37 @@ text-align:left;
 .agent-send{
 position:absolute;
 z-index:6;
-left:78%;
-top:78%;
-width:14%;
+left:83%;
+top:79.5%;
+width:13%;
 height:7%;
 border:0;
-border-radius:12px;
-background:#553018;
-color:white;
-font-size:14px;
-font-weight:bold;
-cursor:pointer;
+border-radius:50%;
+background:transparent;
+color:transparent;
+font-size:0;
+cursor:pointer
 }
 
 /* VOICE BUTTON */
 .agent-mic{
 position:absolute;
 z-index:6;
-left:8%;
-top:88%;
-width:84%;
+left:56%;
+top:89.5%;
+width:40%;
 height:7%;
-border:1px solid #b58b5a;
-border-radius:12px;
-background:#f1e6d3;
-color:#553018;
-font-size:15px;
-font-weight:bold;
-cursor:pointer;
+border:0;
+border-radius:40px;
+background:transparent;
+color:transparent;
+font-size:0;
+cursor:pointer
 }
 .agent-mic.listening{
-background:#9b3f3530;
+background:rgba(155,63,53,.18);
 outline:3px solid #9b3f35;
-animation:micPulse 1s infinite;
+animation:micPulse 1s infinite
 }
 .agent-status{
 position:absolute;
@@ -258,49 +258,27 @@ width:84%;
 text-align:center;
 font-size:12px;
 color:#69421e;
+pointer-events:none
 }
 @keyframes micPulse{50%{opacity:.5}}
 
 /* DARK CHAT */
 body.dark-mode .agent-window{background:#071a33}
 body.dark-mode .agent-panel{background:#071a33}
-body.dark-mode .agent-messages{
-background:rgba(7,26,51,.94);
-border-color:#9b773e;
-}
-body.dark-mode .agent-message.bot{
-background:#183654;
-color:#f4eadb;
-}
-body.dark-mode .agent-message.user{
-background:#392719;
-color:white;
-}
-body.dark-mode .agent-input{
-background:#102746;
-color:#f4eadb;
-border-color:#9b773e;
-}
-body.dark-mode .agent-input::placeholder{color:#d6c8b5}
-body.dark-mode .agent-send{background:#d6a84f;color:#071a33}
-body.dark-mode .agent-mic{background:#183654;color:#f4eadb;border-color:#d6a84f}
+body.dark-mode .agent-message.bot{background:#183654;color:#f4eadb}
+body.dark-mode .agent-message.user{background:#392719;color:white}
+body.dark-mode .agent-input{color:#392719}
 body.dark-mode .agent-status{color:#e5c58e}
 
 @media(max-width:480px){
-.agent-messages{
-left:5%;
-width:90%;
-top:14%;
-height:61%;
-padding:9px;
-}
+.agent-messages{left:5%;width:90%;top:17%;height:59%;padding:9px}
 .agent-message{font-size:14px;padding:9px 11px}
 .agent-close{top:10px;right:10px}
-.agent-input{left:5%;width:68%;top:78%;font-size:15px}
-.agent-send{left:75%;width:20%;top:78%}
-.agent-mic{left:5%;width:90%;top:87%}
-.agent-status{left:5%;width:90%}
+.agent-input{left:7%;width:74%;top:79.5%;font-size:15px}
+.agent-send{left:83%;width:13%;top:79.5%}
+.agent-mic{left:56%;width:40%;top:89.5%}
 }
+
 @media(max-width:380px){
 .footer-inner{gap:12px}
 .footer-qr img{width:74px;height:74px}
@@ -311,15 +289,16 @@ footer strong{font-size:20px}
 .social-icons svg{width:17px;height:17px}
 .agent-avatar-button{width:58px;height:58px}
 }
+
 @media(min-width:700px){
 header img{width:190px}
 .products{padding-top:25px}
 .product{margin:28px 0}
 .product-info{padding:28px 35px}
-.agent-messages{left:20%;width:60%;top:15%;height:62%}
-.agent-input{left:20%;width:49%;top:80%}
-.agent-send{left:71%;width:9%;top:80%}
-.agent-mic{left:20%;width:60%;top:89%}
+.agent-messages{left:20%;width:60%;top:17%;height:59%}
+.agent-input{left:27%;width:48%;top:79.5%}
+.agent-send{left:76%;width:9%;top:79.5%}
+.agent-mic{left:57%;width:30%;top:89.5%}
 .agent-status{left:20%;width:60%}
 }
 </style>
@@ -428,7 +407,6 @@ Découvrez les saveurs authentiques de la nature<br>Un miel naturel, pur et auth
 
 </main>
 
-
 <footer>
 <div class="footer-inner">
 <div class="footer-brand">
@@ -488,7 +466,7 @@ Découvrez les saveurs authentiques de la nature<br>Un miel naturel, pur et auth
 <div class="agent-window" id="agentWindow" aria-hidden="true">
 <section class="agent-panel" role="dialog" aria-modal="true" aria-label="Para Miello Agent AI">
 
-<img class="agent-background" src="chat-interface.png" alt="Para Miello Agent AI">
+<img class="agent-background" src="chat-interface2.png" alt="Para Miello Agent AI">
 
 <button class="agent-close" id="agentCloseButton" type="button" aria-label="Close">×</button>
 
