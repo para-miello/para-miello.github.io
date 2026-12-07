@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -24,6 +25,7 @@ body {
 /* HEADER */
 
 header {
+  position: relative;
   background: #fff;
   text-align: center;
   padding: 0 0 10px;
@@ -42,15 +44,18 @@ header > img {
   margin: 0 auto;
 }
 
-/* أزرار اللغات عمودية في أقصى اليمين */
+/* أزرار اللغات عمودية في أقصى اليمين فوق الشعار */
 
 .language-switcher {
+  position: absolute;
+  top: 10px;
+  right: 15px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-end;
   gap: 6px;
-  margin: 10px 15px 0;
+  margin: 0;
 }
 
 .language-button {
@@ -78,12 +83,15 @@ header > img {
 /* زر الوضع: أيقونة الشمس أو الهلال فقط */
 
 .theme-switcher {
+  position: absolute;
+  top: 125px;
+  right: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 38px;
   height: 38px;
-  margin: 7px 15px 0 auto;
+  margin: 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   border-radius: 50%;
@@ -538,7 +546,7 @@ body.dark-mode .music-button .music-icon {
 @media (min-width: 700px) {
   .language-switcher,
   .theme-switcher {
-    margin-right: 25px;
+    right: 25px;
   }
 
   .products {
@@ -847,6 +855,7 @@ body.dark-mode .agent-status {
     Pur · Brut · Naturel
   </p>
 </header>
+
 <section class="hero">
   <h1>Para Miello</h1>
   <p data-fr="Découvrez les saveurs authentiques de la nature|Un miel naturel, pur et authentique"
