@@ -41,14 +41,17 @@ header > img {
   margin: 0 auto;
 }
 
+/* LANGUAGE BUTTONS - LEFT SIDE */
+
 .language-switcher {
   position: absolute;
   top: 10px;
-  right: 15px;
+  left: 15px;
+  right: auto;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 6px;
   margin: 0;
 }
@@ -75,10 +78,13 @@ header > img {
   transform: scale(.96);
 }
 
+/* THEME BUTTON - LEFT SIDE */
+
 .theme-switcher {
   position: absolute;
   top: 125px;
-  right: 15px;
+  left: 15px;
+  right: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -539,7 +545,8 @@ body.dark-mode .music-button .music-icon {
 @media (min-width: 700px) {
   .language-switcher,
   .theme-switcher {
-    right: 25px;
+    left: 25px;
+    right: auto;
   }
 
   .products {
@@ -825,7 +832,6 @@ body.dark-mode .agent-status {
 </head>
 
 <body>
-
 <header>
   <img src="logo-wide.jpg" alt="Logo Para Miello">
 
@@ -1123,6 +1129,7 @@ body.dark-mode .agent-status {
 
   </section>
 </div>
+
 <script>
 /* TRANSLATIONS */
 
