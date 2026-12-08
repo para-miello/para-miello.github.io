@@ -2032,4 +2032,1375 @@ musicButton.addEventListener("click", function(event) {
 
     saveMusicPosition();
     music.pause();
-    updateMusicButto
+    updateMusicButton();
+  }
+});
+
+music.addEventListener("play", updateMusicButton);
+music.addEventListener("pause", updateMusicButton);
+
+/* =====================================
+   LANGUAGE SYSTEM
+===================================== */
+
+function changeLanguage(language) {
+  if (!translations[language]) return;
+
+  const html = document.documentElement;
+
+  html.lang = language;
+  html.dir = language === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-fr][data-en][data-ar]").forEach(function(element) {
+    const content = element.getAttribute("data-" + language);
+
+    if (content === null) return;
+
+    if (element.classList.contains("prices")) {
+      element.innerHTML = content.split("|").join("<br>");
+    } else if (element.closest(".hero") && element.tagName === "P") {
+      element.innerHTML = content.split("|").join("<br>");
+    } else {
+      element.textContent = content;
+    }
+  });
+
+  document.querySelectorAll(".product img[data-alt-fr]").forEach(function(img) {
+    img.alt = img.getAttribute("data-alt-" + language);
+  });
+
+  document.title = translations[language].title;
+
+  document.querySelector('meta[name="description"]')
+    .setAttribute("content", translations[language].description);
+
+  document.querySelector(".footer-qr")
+    .setAttribute("aria-label", translations[language].contact);
+
+  document.getElementById("frButton").classList.toggle("active", language === "fr");
+  document.getElementById("enButton").classList.toggle("active", language === "en");
+  document.getElementById("arButton").classList.toggle("active", language === "ar");
+
+  try {
+    localStorage.setItem("paraMielloLanguage", language);
+  } catch (error) {}
+
+  updateMusicButton();
+  updateThemeLabel();
+
+  if (window.updateAgentLanguage) {
+    window.updateAgentLanguage(language);
+  }
+
+  // تحديث لغة السلة وأزرار الإضافة
+  if (window.updateCartLanguage) {
+    window.updateCartLanguage();
+  }
+}
+
+/* RESTORE LANGUAGE */
+
+let savedLanguage = "fr";
+
+try {
+  savedLanguage = localStorage.getItem("paraMielloLanguage") || "fr";
+} catch (error) {}
+
+if (!translations[savedLanguage]) savedLanguage = "fr";
+
+changeLanguage(savedLanguage);
+
+updateMusicButton();
+updateThemeLabel();
+
+/* =====================================
+   PARA MIELLO - AGENT AI
+===================================== */
+
+(function () {
+
+  const openButton = document.getElementById("agentOpenButton");
+  const closeButton = document.getElementById("agentCloseButton");
+  const windowBox = document.getElementById("agentWindow");
+  const messagesBox = document.getElementById("agentMessages");
+  const input = document.getElementById("agentInput");
+  const sendButton = document.getElementById("agentSendButton");
+  const micButton = document.getElementById("agentMicButton");
+  const statusBox = document.getElementById("agentStatus");
+  const subtitle = document.getElementById("agentSubtitle");
+
+  const STORAGE_KEY = "paraMielloAgentChatV1";
+
+  const welcomeMessages = {
+    fr: "Bonjour et bienvenue chez Para Miello ! Je suis votre assistant. Je peux vous renseigner sur nos produits et leurs prix. Comment puis-je vous aider ?",
+    en: "Hello and welcome to Para Miello! I am your assistant. I can help you discover our products and prices. How can I help you?",
+    ar: "مرحبًا بكم في Para Miello! أنا مساعدكم الذكي. يمكنني مساعدتكم في التعرف على منتجاتنا وأسعارها. كيف يمكنني مساعدتكم؟"
+  };
+
+  const contactMessages = {
+    fr: "Pour commander un produit ou obtenir plus d'informations, veuillez contacter Para Miello au : 55004303.",
+    en: "To order a product or get more information, please contact Para Miello at: 55004303.",
+    ar: "للطلب أو للحصول على معلومات إضافية، يمكنك التواصل مباشرة مع متجر Para Miello على الرقم: 55004303. مرحبًا بك!"
+  };
+
+  const products = [
+    {
+      names: ["tamaris", "tamarisk", "athl", "أثل", "الاثل"],
+      fr: "Miel de Tamaris",
+      en: "Tamarisk Honey",
+      ar: "عسل الأثل",
+      prices: ["250 g : 35 DT", "500 g : 70 DT", "1 kg : 140 DT"]
+    },
+    {
+      names: ["thym", "thyme", "zaatar", "زعتر"],
+      fr: "Miel de Thym",
+      en: "Thyme Honey",
+      ar: "عسل الزعتر",
+      prices: ["250 g : 25 DT", "500 g : 50 DT", "1 kg : 100 DT"]
+    },
+    {
+      names: ["eucalyptus", "eucal", "calyptus", "kalytos", "كاليبتوس", "كاليتوس"],
+      fr: "Miel d’Eucalyptus",
+      en: "Eucalyptus Honey",
+      ar: "عسل الكاليتوس",
+      prices: ["250 g : 25 DT", "500 g : 50 DT", "1 kg : 100 DT"]
+    },
+    {
+      names: ["romarin", "rosemary", "iklil", "إكليل", "اكليل", "الجبل"],
+      fr: "Miel de Romarin",
+      en: "Rosemary Honey",
+      ar: "عسل إكليل الجبل",
+      prices: ["250 g : 25 DT", "500 g : 50 DT", "1 kg : 100 DT"]
+    },
+    {
+      names: ["coriandre", "nigelle", "coriander", "black seed", "تابل", "حبة سوداء", "الحبة السوداء"],
+      fr: "Miel de Coriandre & Nigelle",
+      en: "Coriander & Black Seed Honey",
+      ar: "عسل التابل والحبة السوداء",
+      prices: ["250 g : 30 DT", "500 g : 60 DT", "1 kg : 120 DT"]
+    },
+    {
+      names: ["jujubier", "sidr", "sidre", "السدر", "سدر"],
+      fr: "Miel de Jujubier Royal",
+      en: "Royal Sidr Honey",
+      ar: "عسل السدر الملكي",
+      prices: ["250 g : 50 DT", "500 g : 100 DT", "1 kg : 200 DT"]
+    },
+    {
+      names: ["fruits secs", "fruit sec", "fakia", "فاكية", "الفاكية"],
+      fr: "Miel aux Fruits Secs",
+      en: "Dried Fruits Honey",
+      ar: "عسل الفاكهية",
+      prices: ["250 g : 30 DT", "500 g : 60 DT", "1 kg : 120 DT"]
+    },
+    {
+      names: ["honeycomb", "comb honey", "شهد", "الشهد"],
+      fr: "Rayon de miel",
+      en: "Honeycomb",
+      ar: "شهد العسل",
+      prices: ["100 g : 20 DT"]
+    },
+    {
+      names: ["pollen", "حبوب اللقاح"],
+      fr: "Pollen",
+      en: "Pollen",
+      ar: "حبوب اللقاح",
+      prices: ["60 g : 20 DT"]
+    },
+    {
+      names: ["propolis", "العكبر"],
+      fr: "Propolis",
+      en: "Propolis",
+      ar: "العكبر",
+      prices: ["20 g : 80 DT"]
+    },
+    {
+      names: ["كنز المناعة", "immunite", "immunity"],
+      fr: "Mélange Trésor de l’Immunité",
+      en: "Immunity Treasure Blend",
+      ar: "خلطة كنز المناعة",
+      prices: ["250 g : 35 DT"]
+    },
+    {
+      names: ["النافعة", "nafaa"],
+      fr: "Mélange An-Nafaa",
+      en: "An-Nafaa Blend",
+      ar: "خلطة النافعة",
+      prices: ["250 g : 35 DT"]
+    },
+    {
+      names: ["القوة", "force", "power blend"],
+      fr: "Mélange Force",
+      en: "Power Blend",
+      ar: "خلطة القوة",
+      prices: ["250 g : 120 DT"]
+    },
+    {
+      names: ["cacahuete", "cacahuète", "cacahuet", "كاكاوات", "كاكاو"],
+      fr: "Cacahuète",
+      en: "Peanut",
+      ar: "كاكاوات",
+      prices: ["200 g : 20 DT"]
+    },
+    {
+      names: ["sesamo", "sesame", "sésame", "سيزامو", "سمسم"],
+      fr: "Sesamo",
+      en: "Sesame",
+      ar: "سيزامو",
+      prices: ["200 g : 20 DT"]
+    },
+    {
+      names: ["noisella", "noisette", "نوازلا", "نويزلا"],
+      fr: "Noisella",
+      en: "Noisella",
+      ar: "نوازلا",
+      prices: ["200 g : 30 DT"]
+    },
+    {
+      names: ["amandino", "amande", "amandine", "أماندينو"],
+      fr: "Amandino",
+      en: "Amandino",
+      ar: "أماندينو",
+      prices: ["200 g : 30 DT"]
+    },
+    {
+      names: ["zrir noisella", "zrir", "زرير"],
+      fr: "Zrir Noisella",
+      en: "Zrir Noisella",
+      ar: "زرير نوازلا",
+      prices: ["200 g : 25 DT"]
+    },
+    {
+      names: ["pistachio", "pistache", "فستق", "بيستاشيو"],
+      fr: "Pistachio",
+      en: "Pistachio",
+      ar: "بيستاشيو",
+      prices: ["200 g : 40 DT"]
+    }
+  ];
+
+  let chatHistory = [];
+  let recognition = null;
+  let isListening = false;
+
+  function currentLanguage() {
+    return document.documentElement.lang || "fr";
+  }
+
+  function normalize(text) {
+    return String(text)
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ة/g, "ه")
+      .replace(/[ًٌٍَُِّْـ]/g, "")
+      .replace(/[^\p{L}\p{N}\s]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function detectLanguage(text) {
+    if (/[\u0600-\u06FF]/.test(text)) return "ar";
+
+    const value = normalize(text);
+
+    if (/\b(the|price|prices|how much|hello|hi|honey|product|products|please|thank you|what|where)\b/.test(value)) {
+      return "en";
+    }
+
+    if (/\b(le|la|les|bonjour|salut|prix|combien|miel|produit|produits|merci|comment|quel|quelle|vous|votre)\b/.test(value)) {
+      return "fr";
+    }
+
+    return currentLanguage();
+  }
+
+  function saveHistory() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(chatHistory));
+    } catch (error) {}
+  }
+
+  function addMessage(type, text, label) {
+    const message = {
+      type: type,
+      text: text,
+      label: label || "",
+      time: Date.now()
+    };
+
+    chatHistory.push(message);
+    saveHistory();
+    renderMessage(message);
+  }
+
+  function renderMessage(message) {
+    const bubble = document.createElement("div");
+    bubble.className = "agent-message " + message.type;
+
+    if (message.label) {
+      const label = document.createElement("span");
+      label.className = "message-label";
+      label.textContent = message.label;
+      bubble.appendChild(label);
+    }
+
+    const content = document.createElement("span");
+    content.textContent = message.text;
+    bubble.appendChild(content);
+
+    messagesBox.appendChild(bubble);
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+  }
+
+  function renderHistory() {
+    messagesBox.innerHTML = "";
+    chatHistory.forEach(renderMessage);
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+  }
+
+  function speak(text, language) {
+    if (!("speechSynthesis" in window)) return;
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(text);
+
+    const voiceLanguage = {
+      fr: "fr-FR",
+      en: "en-US",
+      ar: "ar"
+    };
+
+    speech.lang = voiceLanguage[language] || "fr-FR";
+    speech.rate = 0.92;
+    speech.pitch = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const matchingVoice = voices.find(function (voice) {
+      return voice.lang.toLowerCase().startsWith(language);
+    });
+
+    if (matchingVoice) {
+      speech.voice = matchingVoice;
+    }
+
+    window.speechSynthesis.speak(speech);
+  }
+
+  function openChat() {
+    windowBox.classList.add("open");
+    windowBox.setAttribute("aria-hidden", "false");
+    input.focus();
+
+    if (chatHistory.length === 0) {
+      const language = currentLanguage();
+      const welcome = welcomeMessages[language] || welcomeMessages.fr;
+
+      addMessage("bot", welcome);
+      speak(welcome, language);
+    } else {
+      renderHistory();
+    }
+  }
+
+  function closeChat() {
+    windowBox.classList.remove("open");
+    windowBox.setAttribute("aria-hidden", "true");
+
+    if (recognition && isListening) {
+      recognition.stop();
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function findProduct(text) {
+    const value = normalize(text);
+
+    return products.find(function (product) {
+      return product.names.some(function (name) {
+        return value.includes(normalize(name));
+      });
+    });
+  }
+
+  function productAnswer(product, language) {
+    const name = product[language] || product.fr;
+
+    if (language === "ar") {
+      return name + "\n" +
+        product.prices.map(function (price) {
+          const parts = price.split(":");
+          return parts[0].trim() + " بـ " + parts[1].trim();
+        }).join("\n");
+    }
+
+    if (language === "en") {
+      return name + "\n" +
+        product.prices.map(function (price) {
+          return price.replace(":", " –");
+        }).join("\n");
+    }
+
+    return name + "\n" +
+      product.prices.map(function (price) {
+        return price.replace(":", " à");
+      }).join("\n");
+  }
+
+  function answerQuestion(question) {
+    const language = detectLanguage(question);
+    const value = normalize(question);
+
+    const product = findProduct(question);
+
+    if (product) {
+      return productAnswer(product, language);
+    }
+
+    if (/bonjour|salut|hello|hi|مرحبا|سلام|السلام عليكم/.test(value)) {
+      if (language === "ar") return "مرحبًا بك في Para Miello! كيف يمكنني مساعدتك؟";
+      if (language === "en") return "Welcome to Para Miello! How can I help you?";
+      return "Bienvenue chez Para Miello ! Comment puis-je vous aider ?";
+    }
+
+    if (/contact|telephone|phone|whatsapp|numero|رقم|اتصال|تواصل|واتساب|طلب|commande|order/.test(value)) {
+      return contactMessages[language];
+    }
+
+    if (/prix|price|prices|combien|cost|how much|اسعار|سعر|بقداش|قداش|بكم/.test(value)) {
+      if (language === "ar") {
+        return "يمكنني إعطاؤك سعر أي منتج من منتجاتنا. اكتب اسم المنتج الذي تريد معرفة سعره، مثل عسل الأثل أو عسل الزعتر.";
+      }
+
+      if (language === "en") {
+        return "I can give you the price of any product. Please tell me which product you are interested in, such as Tamarisk Honey or Thyme Honey.";
+      }
+
+      return "Je peux vous donner le prix de nos produits. Indiquez-moi le produit qui vous intéresse, par exemple le miel de Tamaris ou le miel de Thym.";
+    }
+
+    if (/livraison|delivery|توصيل|التوصيل/.test(value)) {
+      if (language === "ar") return "معلوم التوصيل هو 9 دنانير تونسية.";
+      if (language === "en") return "The delivery fee is 9 Tunisian dinars.";
+      return "Les frais de livraison sont de 9 DT.";
+    }
+
+    if (/merci|thank you|thanks|شكرا|يعطيك الصحة/.test(value)) {
+      if (language === "ar") return "العفو! يسعدنا تواصلك مع Para Miello.";
+      if (language === "en") return "You're welcome! Thank you for contacting Para Miello.";
+      return "Avec plaisir ! Merci d'avoir contacté Para Miello.";
+    }
+
+    return contactMessages[language];
+  }
+
+  function sendMessage(text, voiceInput) {
+    const question = text.trim();
+    if (!question) return;
+
+    const language = detectLanguage(question);
+
+    addMessage(
+      "user",
+      question,
+      voiceInput
+        ? (language === "ar" ? "رسالتك الصوتية" : "Voice message")
+        : ""
+    );
+
+    input.value = "";
+
+    const answer = answerQuestion(question);
+
+    addMessage("bot", answer);
+
+    if (voiceInput) {
+      speak(answer, language);
+    }
+  }
+
+  function sendTypedMessage() {
+    sendMessage(input.value, false);
+  }
+
+  function startVoiceMessage() {
+    const SpeechRecognition =
+      window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      statusBox.textContent =
+        currentLanguage() === "ar"
+          ? "التعرف على الصوت غير متاح في هذا المتصفح. جرّب Google Chrome."
+          : currentLanguage() === "en"
+            ? "Voice recognition is not supported in this browser. Try Google Chrome."
+            : "La reconnaissance vocale n'est pas disponible dans ce navigateur. Essayez Google Chrome.";
+      return;
+    }
+
+    if (isListening) {
+      recognition.stop();
+      return;
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.lang = {
+      fr: "fr-FR",
+      en: "en-US",
+      ar: "ar-TN"
+    }[currentLanguage()] || "fr-FR";
+
+    recognition.onstart = function () {
+      isListening = true;
+      micButton.classList.add("listening");
+
+      statusBox.textContent =
+        currentLanguage() === "ar"
+          ? "أستمع إليك الآن..."
+          : currentLanguage() === "en"
+            ? "Listening..."
+            : "Je vous écoute...";
+    };
+
+    recognition.onresult = function (event) {
+      const transcript = event.results[0][0].transcript;
+      input.value = transcript;
+      sendMessage(transcript, true);
+    };
+
+    recognition.onerror = function () {
+      statusBox.textContent =
+        currentLanguage() === "ar"
+          ? "لم أتمكن من سماع الرسالة. حاول مرة أخرى."
+          : currentLanguage() === "en"
+            ? "I couldn't recognize the voice message. Please try again."
+            : "Je n'ai pas pu reconnaître le message vocal. Réessayez.";
+    };
+
+    recognition.onend = function () {
+      isListening = false;
+      micButton.classList.remove("listening");
+    };
+
+    try {
+      recognition.start();
+    } catch (error) {
+      statusBox.textContent = "Please try again.";
+    }
+  }
+
+  openButton.addEventListener("click", openChat);
+  closeButton.addEventListener("click", closeChat);
+
+  windowBox.addEventListener("click", function (event) {
+    if (event.target === windowBox) closeChat();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && windowBox.classList.contains("open")) {
+      closeChat();
+    }
+  });
+
+  sendButton.addEventListener("click", sendTypedMessage);
+
+  input.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+      sendTypedMessage();
+    }
+  });
+
+  micButton.addEventListener("click", startVoiceMessage);
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (saved) {
+      const parsed = JSON.parse(saved);
+
+      if (Array.isArray(parsed)) {
+        chatHistory = parsed;
+      }
+    }
+  } catch (error) {
+    chatHistory = [];
+  }
+
+  renderHistory();
+
+  window.updateAgentLanguage = function (language) {
+    input.placeholder = {
+      fr: "Écrivez votre message...",
+      en: "Write your message...",
+      ar: "اكتب رسالتك هنا..."
+    }[language] || "Écrivez votre message...";
+
+    subtitle.textContent = {
+      fr: "Votre Assistant Intelligent Para Miello",
+      en: "Your Intelligent Assistant Para Miello",
+      ar: "مساعد Para Miello الذكي"
+    }[language] || "Votre Assistant Intelligent Para Miello";
+
+    const onlineText = document.getElementById("agentOnlineText");
+
+    if (onlineText) {
+      onlineText.textContent = {
+        fr: "En ligne",
+        en: "Online",
+        ar: "متصل"
+      }[language] || "En ligne";
+    }
+
+    statusBox.textContent = "";
+  };
+
+  window.updateAgentLanguage(document.documentElement.lang || "fr");
+
+})();
+
+/* =====================================
+   PARA MIELLO - SHOPPING CART
+   Shared storage for all 3 pages
+===================================== */
+
+(function () {
+
+  const CART_KEY = "paraMielloCartV1";
+  const DELIVERY_FEE = 9;
+  const WHATSAPP_NUMBER = "21655004303";
+
+  const cartBar = document.getElementById("cartBar");
+  const cartBarTitle = document.getElementById("cartBarTitle");
+  const cartBarTotal = document.getElementById("cartBarTotal");
+  const cartBarCount = document.getElementById("cartBarCount");
+
+  const cartModal = document.getElementById("cartModal");
+  const cartClose = document.getElementById("cartClose");
+  const cartItemsBox = document.getElementById("cartItems");
+  const cartEmpty = document.getElementById("cartEmpty");
+
+  const cartSubtotal = document.getElementById("cartSubtotal");
+  const cartDelivery = document.getElementById("cartDelivery");
+  const cartGrandTotal = document.getElementById("cartGrandTotal");
+
+  const checkoutForm = document.getElementById("checkoutForm");
+
+  let cart = [];
+  let currentLanguage = document.documentElement.lang || "fr";
+
+  const words = {
+    fr: {
+      cart: "🛒 Mon panier",
+      total: "Total",
+      empty: "Votre panier est vide.",
+      add: "🛒 Ajouter",
+      choose: "Choisir la quantité",
+      quantity: "Quantité",
+      cancel: "Annuler",
+      confirmAdd: "Ajouter au panier",
+      subtotal: "Sous-total des produits",
+      delivery: "Frais de livraison",
+      grandTotal: "Total à payer",
+      checkoutTitle: "Informations du client",
+      firstName: "Prénom",
+      lastName: "Nom",
+      phone: "Numéro de téléphone",
+      address: "Adresse de livraison",
+      note: "Note supplémentaire (facultatif)",
+      confirm: "Confirmer la commande sur WhatsApp",
+      remove: "Supprimer",
+      item: "article(s)",
+      required: "Veuillez remplir les champs obligatoires.",
+      noItems: "Ajoutez au moins un produit à votre panier.",
+      order: "NOUVELLE COMMANDE - PARA MIELLO",
+      customer: "Informations du client",
+      products: "Détails de la commande",
+      name: "Nom",
+      phoneLabel: "Téléphone",
+      addressLabel: "Adresse",
+      noteLabel: "Note",
+      productTotal: "Sous-total des produits",
+      deliveryLine: "Livraison",
+      final: "TOTAL À PAYER"
+    },
+
+    en: {
+      cart: "🛒 My Cart",
+      total: "Total",
+      empty: "Your cart is empty.",
+      add: "🛒 Add",
+      choose: "Choose quantity",
+      quantity: "Quantity",
+      cancel: "Cancel",
+      confirmAdd: "Add to cart",
+      subtotal: "Products subtotal",
+      delivery: "Delivery fee",
+      grandTotal: "Total to pay",
+      checkoutTitle: "Customer information",
+      firstName: "First name",
+      lastName: "Last name",
+      phone: "Phone number",
+      address: "Delivery address",
+      note: "Additional note (optional)",
+      confirm: "Confirm order on WhatsApp",
+      remove: "Remove",
+      item: "item(s)",
+      required: "Please fill in all required fields.",
+      noItems: "Please add at least one product to your cart.",
+      order: "NEW ORDER - PARA MIELLO",
+      customer: "Customer information",
+      products: "Order details",
+      name: "Name",
+      phoneLabel: "Phone",
+      addressLabel: "Address",
+      noteLabel: "Note",
+      productTotal: "Products subtotal",
+      deliveryLine: "Delivery",
+      final: "TOTAL TO PAY"
+    },
+
+    ar: {
+      cart: "🛒 سلة المشتريات",
+      total: "المجموع",
+      empty: "سلة المشتريات فارغة.",
+      add: "🛒 أضف للسلة",
+      choose: "اختر الكمية",
+      quantity: "الكمية",
+      cancel: "إلغاء",
+      confirmAdd: "إضافة إلى السلة",
+      subtotal: "مجموع المنتجات",
+      delivery: "معلوم التوصيل",
+      grandTotal: "المجموع النهائي",
+      checkoutTitle: "بيانات الحريف",
+      firstName: "الاسم",
+      lastName: "اللقب",
+      phone: "رقم الهاتف",
+      address: "عنوان التوصيل",
+      note: "ملاحظة إضافية (اختياري)",
+      confirm: "تأكيد الطلب عبر WhatsApp",
+      remove: "حذف",
+      item: "منتج",
+      required: "يرجى ملء الخانات المطلوبة.",
+      noItems: "يرجى إضافة منتج واحد على الأقل إلى السلة.",
+      order: "طلبية جديدة - PARA MIELLO",
+      customer: "بيانات الحريف",
+      products: "تفاصيل الطلبية",
+      name: "الاسم واللقب",
+      phoneLabel: "الهاتف",
+      addressLabel: "العنوان",
+      noteLabel: "ملاحظة",
+      productTotal: "مجموع المنتجات",
+      deliveryLine: "التوصيل",
+      final: "المجموع النهائي للدفع"
+    }
+  };
+
+  function t(key) {
+    return (words[currentLanguage] || words.fr)[key] || words.fr[key] || key;
+  }
+
+  function money(value) {
+    return Number(value).toFixed(0) + " DT";
+  }
+
+  function readCart() {
+    try {
+      const saved = localStorage.getItem(CART_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      cart = Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+      cart = [];
+    }
+  }
+
+  function saveCart() {
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    } catch (error) {}
+
+    renderCart();
+  }
+
+  function productName(product) {
+    return product["name" + currentLanguage.toUpperCase()] ||
+           product.nameFr ||
+           product.nameEn ||
+           product.nameAr ||
+           "";
+  }
+
+  function cartCount() {
+    return cart.reduce(function(total, item) {
+      return total + Number(item.qty || 0);
+    }, 0);
+  }
+
+  function subtotalValue() {
+    return cart.reduce(function(total, item) {
+      return total + Number(item.price) * Number(item.qty);
+    }, 0);
+  }
+
+  function deliveryValue() {
+    return cart.length ? DELIVERY_FEE : 0;
+  }
+
+  function grandTotalValue() {
+    return subtotalValue() + deliveryValue();
+  }
+
+  function renderCart() {
+    const count = cartCount();
+    const subtotal = subtotalValue();
+    const delivery = deliveryValue();
+    const grandTotal = grandTotalValue();
+
+    cartBarTitle.textContent = t("cart");
+    cartBarTotal.textContent = t("total") + " : " + money(grandTotal);
+    cartBarCount.textContent = count;
+
+    cartSubtotal.textContent = money(subtotal);
+    cartDelivery.textContent = money(delivery);
+    cartGrandTotal.textContent = money(grandTotal);
+
+    cartEmpty.style.display = cart.length ? "none" : "block";
+    cartItemsBox.innerHTML = "";
+
+    cart.forEach(function(item, index) {
+      const row = document.createElement("div");
+      row.className = "cart-item";
+
+      const top = document.createElement("div");
+      top.className = "cart-item-top";
+
+      const details = document.createElement("div");
+
+      const name = document.createElement("div");
+      name.className = "cart-item-name";
+      name.textContent = productName(item);
+
+      const price = document.createElement("div");
+      price.className = "cart-item-price";
+      price.textContent = item.size + " · " + money(item.price);
+
+      details.appendChild(name);
+      details.appendChild(price);
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "cart-remove";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", t("remove"));
+      remove.addEventListener("click", function() {
+        cart.splice(index, 1);
+        saveCart();
+      });
+
+      top.appendChild(details);
+      top.appendChild(remove);
+
+      const controls = document.createElement("div");
+      controls.className = "cart-item-controls";
+
+      const minus = document.createElement("button");
+      minus.type = "button";
+      minus.className = "cart-qty-button";
+      minus.textContent = "−";
+      minus.addEventListener("click", function() {
+        item.qty = Number(item.qty) - 1;
+
+        if (item.qty <= 0) {
+          cart.splice(index, 1);
+        }
+
+        saveCart();
+      });
+
+      const quantity = document.createElement("span");
+      quantity.className = "cart-qty";
+      quantity.textContent = item.qty;
+
+      const plus = document.createElement("button");
+      plus.type = "button";
+      plus.className = "cart-qty-button";
+      plus.textContent = "+";
+      plus.addEventListener("click", function() {
+        item.qty = Number(item.qty) + 1;
+        saveCart();
+      });
+
+      const lineTotal = document.createElement("span");
+      lineTotal.className = "cart-line-total";
+      lineTotal.textContent = money(Number(item.price) * Number(item.qty));
+
+      controls.appendChild(minus);
+      controls.appendChild(quantity);
+      controls.appendChild(plus);
+      controls.appendChild(lineTotal);
+
+      row.appendChild(top);
+      row.appendChild(controls);
+
+      cartItemsBox.appendChild(row);
+    });
+  }
+
+  function openCart() {
+    cartModal.classList.add("open");
+    cartModal.setAttribute("aria-hidden", "false");
+    renderCart();
+  }
+
+  function closeCart() {
+    cartModal.classList.remove("open");
+    cartModal.setAttribute("aria-hidden", "true");
+  }
+
+  cartBar.addEventListener("click", openCart);
+  cartClose.addEventListener("click", closeCart);
+
+  cartModal.addEventListener("click", function(event) {
+    if (event.target === cartModal) closeCart();
+  });
+
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && cartModal.classList.contains("open")) {
+      closeCart();
+    }
+  });
+
+  /* =====================================
+     QUANTITY WINDOW
+  ===================================== */
+
+  const quantityStyle = document.createElement("style");
+
+  quantityStyle.textContent = `
+    .quantity-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10020;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      background: rgba(0,0,0,.55);
+    }
+
+    .quantity-overlay.open {
+      display: flex;
+    }
+
+    .quantity-box {
+      width: 100%;
+      max-width: 320px;
+      padding: 20px;
+      border-radius: 14px;
+      background: #fffaf2;
+      color: #30231d;
+      box-shadow: 0 10px 35px rgba(0,0,0,.3);
+      text-align: center;
+    }
+
+    .quantity-box h3 {
+      margin-bottom: 12px;
+      color: #765438;
+      font-size: 18px;
+    }
+
+    .quantity-box p {
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 15px 0 20px;
+    }
+
+    .quantity-controls button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #d8bd8e;
+      border-radius: 8px;
+      background: #f6eddf;
+      color: #55341f;
+      font-size: 23px;
+      cursor: pointer;
+    }
+
+    .quantity-number {
+      min-width: 35px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .quantity-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .quantity-actions button {
+      flex: 1;
+      min-height: 42px;
+      border: 0;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .quantity-cancel {
+      background: #e8dfd2;
+      color: #55341f;
+    }
+
+    .quantity-confirm {
+      background: #765438;
+      color: white;
+    }
+
+    body.dark-mode .quantity-box {
+      background: #102541;
+      color: #f4eadb;
+    }
+
+    body.dark-mode .quantity-box h3 {
+      color: #efc36b;
+    }
+
+    body.dark-mode .quantity-controls button {
+      background: #102746;
+      border-color: #d6a84f;
+      color: #f4eadb;
+    }
+
+    body.dark-mode .quantity-cancel {
+      background: #345477;
+      color: #fff;
+    }
+  `;
+
+  document.head.appendChild(quantityStyle);
+
+  const quantityOverlay = document.createElement("div");
+  quantityOverlay.className = "quantity-overlay";
+
+  quantityOverlay.innerHTML = `
+    <div class="quantity-box" role="dialog" aria-modal="true">
+      <h3 id="quantityTitle"></h3>
+      <p id="quantityProduct"></p>
+
+      <div class="quantity-controls">
+        <button type="button" id="quantityMinus">−</button>
+        <span class="quantity-number" id="quantityNumber">1</span>
+        <button type="button" id="quantityPlus">+</button>
+      </div>
+
+      <div class="quantity-actions">
+        <button type="button" class="quantity-cancel" id="quantityCancel"></button>
+        <button type="button" class="quantity-confirm" id="quantityConfirm"></button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(quantityOverlay);
+
+  let selectedProduct = null;
+  let selectedQuantity = 1;
+
+  const quantityTitle = quantityOverlay.querySelector("#quantityTitle");
+  const quantityProduct = quantityOverlay.querySelector("#quantityProduct");
+  const quantityNumber = quantityOverlay.querySelector("#quantityNumber");
+
+  function closeQuantityWindow() {
+    quantityOverlay.classList.remove("open");
+    selectedProduct = null;
+  }
+
+  function updateQuantityWindowLanguage() {
+    quantityTitle.textContent = t("choose");
+    quantityOverlay.querySelector("#quantityCancel").textContent = t("cancel");
+    quantityOverlay.querySelector("#quantityConfirm").textContent = t("confirmAdd");
+  }
+
+  function showQuantityWindow(product) {
+    selectedProduct = product;
+    selectedQuantity = 1;
+
+    quantityProduct.textContent =
+      productName(product) + " · " + product.size + " · " + money(product.price);
+
+    quantityNumber.textContent = selectedQuantity;
+    updateQuantityWindowLanguage();
+
+    quantityOverlay.classList.add("open");
+  }
+
+  quantityOverlay.querySelector("#quantityMinus").addEventListener("click", function() {
+    selectedQuantity = Math.max(1, selectedQuantity - 1);
+    quantityNumber.textContent = selectedQuantity;
+  });
+
+  quantityOverlay.querySelector("#quantityPlus").addEventListener("click", function() {
+    selectedQuantity = Math.min(99, selectedQuantity + 1);
+    quantityNumber.textContent = selectedQuantity;
+  });
+
+  quantityOverlay.querySelector("#quantityCancel").addEventListener("click", closeQuantityWindow);
+
+  quantityOverlay.addEventListener("click", function(event) {
+    if (event.target === quantityOverlay) closeQuantityWindow();
+  });
+
+  quantityOverlay.querySelector("#quantityConfirm").addEventListener("click", function() {
+    if (!selectedProduct) return;
+
+    const existing = cart.find(function(item) {
+      return item.key === selectedProduct.key;
+    });
+
+    if (existing) {
+      existing.qty = Number(existing.qty) + selectedQuantity;
+    } else {
+      cart.push({
+        key: selectedProduct.key,
+        nameFr: selectedProduct.nameFr,
+        nameEn: selectedProduct.nameEn,
+        nameAr: selectedProduct.nameAr,
+        size: selectedProduct.size,
+        price: Number(selectedProduct.price),
+        qty: selectedQuantity
+      });
+    }
+
+    saveCart();
+    closeQuantityWindow();
+  });
+
+  /* =====================================
+     CREATE PRODUCT ADD BUTTONS
+  ===================================== */
+
+  function getProductPriceOptions(productElement) {
+    const nameElement = productElement.querySelector("h2");
+    const pricesElement = productElement.querySelector(".prices");
+
+    if (!nameElement || !pricesElement) return [];
+
+    const names = {
+      fr: nameElement.getAttribute("data-fr") || nameElement.textContent,
+      en: nameElement.getAttribute("data-en") || nameElement.textContent,
+      ar: nameElement.getAttribute("data-ar") || nameElement.textContent
+    };
+
+    const frenchPrices = (pricesElement.getAttribute("data-fr") || "").split("|");
+
+    return frenchPrices.map(function(line, index) {
+      const sizeMatch = line.match(/(\d+(?:[.,]\d+)?)\s*(kg|g)/i);
+      const priceMatch = line.match(/(\d+(?:[.,]\d+)?)\s*DT/i);
+
+      if (!sizeMatch || !priceMatch) return null;
+
+      const sizeNumber = sizeMatch[1].replace(",", ".");
+      const sizeUnit = sizeMatch[2].toLowerCase();
+
+      const size = sizeNumber + " " + sizeUnit;
+      const price = Number(priceMatch[1].replace(",", "."));
+
+      const key = [
+        names.fr.toLowerCase().replace(/\s+/g, "-"),
+        size.toLowerCase().replace(/\s+/g, "")
+      ].join("-");
+
+      return {
+        key: key,
+        nameFr: names.fr,
+        nameEn: names.en,
+        nameAr: names.ar,
+        size: size,
+        price: price,
+        index: index
+      };
+    }).filter(Boolean);
+  }
+
+  function createProductButtons() {
+    document.querySelectorAll(".product").forEach(function(productElement) {
+      if (productElement.querySelector(".product-cart-options")) return;
+
+      const options = getProductPriceOptions(productElement);
+      if (!options.length) return;
+
+      const container = document.createElement("div");
+      container.className = "product-cart-options";
+
+      options.forEach(function(product) {
+        const row = document.createElement("div");
+        row.className = "product-cart-row";
+
+        const label = document.createElement("span");
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "add-cart-button";
+
+        function updateRowLanguage() {
+          const lang = currentLanguage;
+
+          let sizeLabel = product.size;
+
+          if (lang === "ar") {
+            sizeLabel = product.size.replace("kg", "كغ").replace("g", "غ");
+            label.textContent = sizeLabel + " · " + product.price + " د.ت";
+          } else {
+            label.textContent = sizeLabel + " · " + product.price + " DT";
+          }
+
+          button.textContent = t("add");
+        }
+
+        updateRowLanguage();
+
+        button.addEventListener("click", function() {
+          showQuantityWindow(product);
+        });
+
+        row.appendChild(label);
+        row.appendChild(button);
+        container.appendChild(row);
+      });
+
+      productElement.querySelector(".product-info").appendChild(container);
+    });
+  }
+
+  /* =====================================
+     UPDATE ALL CART TEXT AFTER LANGUAGE CHANGE
+  ===================================== */
+
+  function updateCartLanguage() {
+    currentLanguage = document.documentElement.lang || "fr";
+
+    document.getElementById("cartTitle").textContent = t("cart");
+    cartEmpty.textContent = t("empty");
+
+    document.getElementById("cartSubtotalLabel").textContent = t("subtotal");
+    document.getElementById("cartDeliveryLabel").textContent = t("delivery");
+    document.getElementById("cartGrandTotalLabel").textContent = t("grandTotal");
+
+    document.getElementById("checkoutTitle").textContent = t("checkoutTitle");
+
+    document.getElementById("customerFirstName").placeholder = t("firstName");
+    document.getElementById("customerLastName").placeholder = t("lastName");
+    document.getElementById("customerPhone").placeholder = t("phone");
+    document.getElementById("customerAddress").placeholder = t("address");
+    document.getElementById("customerNote").placeholder = t("note");
+
+    document.getElementById("checkoutSubmit").textContent = t("confirm");
+
+    createProductButtons();
+    updateQuantityWindowLanguage();
+    renderCart();
+  }
+
+  window.updateCartLanguage = updateCartLanguage;
+
+  /* =====================================
+     CHECKOUT TO WHATSAPP
+  ===================================== */
+
+  checkoutForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!cart.length) {
+      alert(t("noItems"));
+      return;
+    }
+
+    const firstName = document.getElementById("customerFirstName").value.trim();
+    const lastName = document.getElementById("customerLastName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const address = document.getElementById("customerAddress").value.trim();
+    const note = document.getElementById("customerNote").value.trim();
+
+    if (!firstName || !lastName || !phone || !address) {
+      alert(t("required"));
+      return;
+    }
+
+    const language = currentLanguage;
+    const labels = words[language];
+
+    let message = "🍯 " + labels.order + "\n\n";
+
+    message += "👤 " + labels.customer + "\n";
+    message += labels.name + ": " + firstName + " " + lastName + "\n";
+    message += labels.phoneLabel + ": " + phone + "\n";
+    message += labels.addressLabel + ": " + address + "\n";
+
+    if (note) {
+      message += labels.noteLabel + ": " + note + "\n";
+    }
+
+    message += "\n🛒 " + labels.products + "\n";
+
+    cart.forEach(function(item, index) {
+      const itemName = productName(item);
+      const lineTotal = Number(item.price) * Number(item.qty);
+
+      message +=
+        (index + 1) + ". " +
+        itemName + " - " +
+        item.size + "\n" +
+        "   " + item.qty + " × " +
+        money(item.price) + " = " +
+        money(lineTotal) + "\n";
+    });
+
+    message += "\n";
+    message += labels.productTotal + ": " + money(subtotalValue()) + "\n";
+    message += labels.deliveryLine + ": " + money(DELIVERY_FEE) + "\n";
+    message += "-------------------------\n";
+    message += "💰 " + labels.final + ": " + money(grandTotalValue());
+
+    const whatsappURL =
+      "https://wa.me/" + WHATSAPP_NUMBER +
+      "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+  });
+
+  /* =====================================
+     CROSS-PAGE / CROSS-TAB CART UPDATES
+  ===================================== */
+
+  window.addEventListener("storage", function(event) {
+    if (event.key === CART_KEY) {
+      readCart();
+      renderCart();
+    }
+  });
+
+  /* INITIALIZATION */
+
+  readCart();
+  createProductButtons();
+  updateCartLanguage();
+  renderCart();
+
+})();
+</script>
+
+</body>
+</html>
