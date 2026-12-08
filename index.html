@@ -141,6 +141,8 @@ header p {
   border-radius: 50%;
 }
 
+/* HERO */
+
 .hero {
   text-align: center;
   padding: 22px 15px;
@@ -162,6 +164,8 @@ header p {
   line-height: 1.8;
   transition: color .3s ease;
 }
+
+/* PRODUCTS */
 
 .products {
   max-width: 850px;
@@ -243,10 +247,7 @@ html[lang="ar"] header p {
   letter-spacing: 0;
 }
 
-html[lang="ar"] .footer-brand {
-  direction: rtl;
-}
-
+html[lang="ar"] .footer-brand,
 html[lang="ar"] .footer-qr {
   direction: rtl;
 }
@@ -581,7 +582,11 @@ body.dark-mode .music-button .music-icon {
   }
 }
 
-/* AGENT AI DESIGN - BEE IMAGE */
+/* =========================================
+   PARA MIELLO AI - NEW CHAT DESIGN
+========================================= */
+
+/* FLOATING BEE BUTTON */
 
 .agent-avatar-button {
   position: fixed;
@@ -612,6 +617,8 @@ html[lang="ar"] .agent-avatar-button {
   right: 18px;
 }
 
+/* CHAT WINDOW */
+
 .agent-window {
   display: none;
   position: fixed;
@@ -634,7 +641,7 @@ html[lang="ar"] .agent-avatar-button {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 18px;
   background: #fffaf2;
   color: #30231d;
   box-shadow: 0 12px 45px rgba(0,0,0,.28);
@@ -642,16 +649,18 @@ html[lang="ar"] .agent-avatar-button {
   font-family: Arial, sans-serif;
 }
 
+/* CHAT HEADER */
+
 .agent-header {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   padding: 12px 14px;
-  background: #392719;
+  min-height: 78px;
+  background: linear-gradient(120deg, #392719, #523923);
   color: #f5ead5;
+  flex-shrink: 0;
 }
-
-/* BEE IN CHAT HEADER - NO CIRCLE */
 
 .agent-header img {
   display: block;
@@ -672,111 +681,150 @@ html[lang="ar"] .agent-avatar-button {
 .agent-heading strong {
   display: block;
   font-size: 16px;
+  letter-spacing: .2px;
 }
 
 .agent-heading small {
   display: block;
   margin-top: 4px;
   font-size: 11px;
-  opacity: .85;
+  opacity: .9;
+}
+
+.agent-online {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #e6e0d3;
+}
+
+.agent-online-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #75c98b;
+  box-shadow: 0 0 7px rgba(117,201,139,.45);
 }
 
 .agent-close {
+  flex-shrink: 0;
   border: 0;
   background: transparent;
   color: white;
   font-size: 27px;
   cursor: pointer;
   padding: 2px 7px;
+  line-height: 1;
 }
 
-/* BEE IN CHAT BANNER - FULL IMAGE */
-
-.agent-banner {
-  padding: 9px 12px;
-  text-align: center;
-  background: #f1e9d9;
-}
-
-.agent-banner img {
-  display: block;
-  width: 175px;
-  max-width: 100%;
-  height: auto;
-  max-height: 100px;
-  object-fit: contain;
-  object-position: center;
-  margin: auto;
-}
+/* DECORATIVE CHAT BACKGROUND */
 
 .agent-messages {
+  position: relative;
+  isolation: isolate;
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  padding: 14px;
+  padding: 18px 14px;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 12px;
   scroll-behavior: smooth;
+  background: #eee8dc;
 }
 
+.agent-messages::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(198,158,99,.16), transparent 42%),
+    radial-gradient(ellipse at 88% 35%, rgba(216,187,139,.20), transparent 45%),
+    radial-gradient(ellipse at 35% 85%, rgba(180,143,91,.13), transparent 44%),
+    repeating-linear-gradient(
+      145deg,
+      transparent 0,
+      transparent 38px,
+      rgba(169,137,94,.045) 39px,
+      transparent 41px,
+      transparent 78px
+    );
+}
+
+/* MESSAGE BUBBLES */
+
 .agent-message {
+  position: relative;
   max-width: 88%;
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: 11px 14px;
+  border-radius: 15px;
   font-size: 14px;
-  line-height: 1.65;
+  line-height: 1.7;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  box-shadow: 0 2px 7px rgba(65,45,25,.07);
 }
 
 .agent-message.bot {
   align-self: flex-start;
-  background: #f0e6d5;
+  background: #fffaf1;
   color: #392719;
-  border-bottom-left-radius: 3px;
+  border: 1px solid rgba(181,139,90,.18);
+  border-bottom-left-radius: 4px;
 }
 
 .agent-message.user {
   align-self: flex-end;
-  background: #392719;
+  background: #765438;
   color: #fffaf2;
-  border-bottom-right-radius: 3px;
+  border-bottom-right-radius: 4px;
 }
 
 .agent-message .message-label {
   display: block;
   font-size: 11px;
   font-weight: bold;
-  opacity: .7;
-  margin-bottom: 4px;
+  opacity: .72;
+  margin-bottom: 5px;
 }
 
+/* INPUT AREA */
+
 .agent-input-area {
-  padding: 11px;
-  border-top: 1px solid #e8dccb;
-  background: #fff;
+  padding: 12px;
+  border-top: 1px solid #e5d7c3;
+  background: #fffaf2;
+  flex-shrink: 0;
 }
 
 .agent-input-row {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 
 .agent-input {
   flex: 1;
   min-width: 0;
+  height: 44px;
   border: 1px solid #d9c8ae;
-  border-radius: 22px;
-  padding: 11px 13px;
+  border-radius: 24px;
+  padding: 0 15px;
   outline: none;
   font-size: 14px;
   background: #fff;
   color: #30231d;
+  transition: border-color .2s, box-shadow .2s;
 }
 
 .agent-input:focus {
   border-color: #a77b45;
+  box-shadow: 0 0 0 3px rgba(167,123,69,.12);
 }
 
 .agent-send,
@@ -784,12 +832,22 @@ html[lang="ar"] .agent-avatar-button {
   flex: 0 0 42px;
   width: 42px;
   height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
   border-radius: 50%;
   background: #392719;
   color: white;
   font-size: 18px;
   cursor: pointer;
+  transition: transform .2s, background .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.agent-send:active,
+.agent-mic:active {
+  transform: scale(.93);
 }
 
 .agent-mic {
@@ -798,6 +856,12 @@ html[lang="ar"] .agent-avatar-button {
 
 .agent-mic.listening {
   background: #9b3f35;
+  animation: micPulse 1.2s infinite;
+}
+
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(155,63,53,.25); }
+  50% { box-shadow: 0 0 0 7px rgba(155,63,53,0); }
 }
 
 .agent-status {
@@ -808,6 +872,8 @@ html[lang="ar"] .agent-avatar-button {
   font-size: 11px;
 }
 
+/* DARK MODE - CHAT */
+
 body.dark-mode .agent-panel {
   background: #0b1d36;
   color: #f4eadb;
@@ -815,16 +881,32 @@ body.dark-mode .agent-panel {
 }
 
 body.dark-mode .agent-header {
-  background: #06152d;
+  background: linear-gradient(120deg, #06152d, #12345d);
 }
 
-body.dark-mode .agent-banner {
-  background: #102746;
+body.dark-mode .agent-messages {
+  background: #0c2340;
+}
+
+body.dark-mode .agent-messages::before {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(49,105,158,.22), transparent 42%),
+    radial-gradient(ellipse at 88% 35%, rgba(35,91,145,.24), transparent 45%),
+    radial-gradient(ellipse at 35% 85%, rgba(23,73,125,.22), transparent 44%),
+    repeating-linear-gradient(
+      145deg,
+      transparent 0,
+      transparent 38px,
+      rgba(107,157,202,.055) 39px,
+      transparent 41px,
+      transparent 78px
+    );
 }
 
 body.dark-mode .agent-message.bot {
   background: #183654;
   color: #f4eadb;
+  border-color: rgba(126,164,197,.15);
 }
 
 body.dark-mode .agent-message.user {
@@ -843,9 +925,72 @@ body.dark-mode .agent-input {
   border-color: #54708e;
 }
 
+body.dark-mode .agent-input::placeholder {
+  color: #aebdd0;
+}
+
+body.dark-mode .agent-input:focus {
+  border-color: #d6a84f;
+  box-shadow: 0 0 0 3px rgba(214,168,79,.12);
+}
+
+body.dark-mode .agent-send {
+  background: #d6a84f;
+  color: #071a33;
+}
+
+body.dark-mode .agent-mic {
+  background: #547da5;
+  color: #fff;
+}
+
+body.dark-mode .agent-mic.listening {
+  background: #b6534b;
+}
+
 body.dark-mode .agent-status {
   color: #d6c6aa;
 }
+
+/* CHAT RTL */
+
+html[lang="ar"] .agent-header {
+  direction: rtl;
+}
+
+html[lang="ar"] .agent-heading {
+  text-align: right;
+}
+
+html[lang="ar"] .agent-messages {
+  direction: rtl;
+}
+
+html[lang="ar"] .agent-message {
+  text-align: right;
+}
+
+html[lang="ar"] .agent-message.bot {
+  align-self: flex-start;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 4px;
+}
+
+html[lang="ar"] .agent-message.user {
+  align-self: flex-end;
+  border-bottom-right-radius: 15px;
+  border-bottom-left-radius: 4px;
+}
+
+html[lang="ar"] .agent-input-row {
+  direction: rtl;
+}
+
+html[lang="ar"] .agent-input {
+  text-align: right;
+}
+
+/* CHAT RESPONSIVE */
 
 @media (max-width: 380px) {
   .agent-avatar-button {
@@ -856,11 +1001,47 @@ body.dark-mode .agent-status {
   .agent-panel {
     height: 90dvh;
   }
+
+  .agent-header {
+    padding: 10px 12px;
+  }
+
+  .agent-header img {
+    width: 43px;
+    height: 43px;
+  }
+
+  .agent-message {
+    max-width: 92%;
+    font-size: 13px;
+  }
+
+  .agent-input-area {
+    padding: 9px;
+  }
+
+  .agent-input-row {
+    gap: 6px;
+  }
+
+  .agent-send,
+  .agent-mic {
+    flex-basis: 39px;
+    width: 39px;
+    height: 39px;
+  }
+}
+
+@media (min-width: 700px) {
+  .agent-panel {
+    max-width: 430px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <header>
   <img src="logo-wide.jpg" alt="Logo Para Miello">
 
@@ -1029,6 +1210,7 @@ body.dark-mode .agent-status {
   </nav>
 
 </main>
+
 <footer>
   <div class="footer-inner">
 
@@ -1112,7 +1294,6 @@ body.dark-mode .agent-status {
 <audio id="siteMusic" loop preload="auto" playsinline>
   <source src="atlasaudio-relaxing-meditation-621594.mp3" type="audio/mpeg">
 </audio>
-
 <button class="music-button" id="musicButton" type="button" aria-label="Activer la musique">
   <span class="music-icon" id="musicIcon">▶</span>
 </button>
@@ -1128,24 +1309,31 @@ body.dark-mode .agent-status {
   <section class="agent-panel" role="dialog"
            aria-modal="true" aria-label="Para Miello Agent AI">
 
+    <!-- CHAT HEADER -->
+
     <div class="agent-header">
       <img src="para-miello-bee.png" alt="Para Miello Bee">
 
       <div class="agent-heading">
         <strong>Para Miello</strong>
-        <small id="agentSubtitle">Agent AI · Assistant</small>
+        <small id="agentSubtitle">Votre Assistant Intelligent Para Miello</small>
+
+        <span class="agent-online">
+          <i class="agent-online-dot"></i>
+          <span id="agentOnlineText">En ligne</span>
+        </span>
       </div>
 
       <button class="agent-close" id="agentCloseButton"
               type="button" aria-label="Close">×</button>
     </div>
 
-    <div class="agent-banner">
-      <img src="para-miello-bee.png" alt="Para Miello Bee">
-    </div>
+    <!-- MESSAGES -->
 
     <div class="agent-messages" id="agentMessages"
          aria-live="polite"></div>
+
+    <!-- INPUT -->
 
     <div class="agent-input-area">
       <div class="agent-input-row">
@@ -1932,6 +2120,8 @@ updateThemeLabel();
     }
   }
 
+  /* EVENT LISTENERS */
+
   openButton.addEventListener("click", openChat);
   closeButton.addEventListener("click", closeChat);
 
@@ -1983,10 +2173,20 @@ updateThemeLabel();
     }[language] || "Écrivez votre message...";
 
     subtitle.textContent = {
-      fr: "Agent AI · Assistant",
-      en: "Agent AI · Assistant",
-      ar: "المساعد الذكي"
-    }[language] || "Agent AI · Assistant";
+      fr: "Votre Assistant Intelligent Para Miello",
+      en: "Your Intelligent Assistant Para Miello",
+      ar: "مساعد Para Miello الذكي"
+    }[language] || "Votre Assistant Intelligent Para Miello";
+
+    const onlineText = document.getElementById("agentOnlineText");
+
+    if (onlineText) {
+      onlineText.textContent = {
+        fr: "En ligne",
+        en: "Online",
+        ar: "متصل"
+      }[language] || "En ligne";
+    }
 
     statusBox.textContent = "";
   };
