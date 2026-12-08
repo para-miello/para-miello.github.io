@@ -19,6 +19,7 @@ body {
   color: #30231d;
   font-family: Arial, sans-serif;
   transition: background-color .3s ease, color .3s ease;
+  padding-bottom: 90px;
 }
 
 /* HEADER */
@@ -220,6 +221,48 @@ header p {
   color: #30231d;
 }
 
+/* CART ADD BUTTONS */
+
+.product-cart-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.product-cart-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid #eadcc8;
+  border-radius: 8px;
+  background: #fffaf2;
+  color: #55341f;
+  font-size: 14px;
+}
+
+.product-cart-row span {
+  font-weight: bold;
+}
+
+.add-cart-button {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 7px;
+  padding: 8px 12px;
+  background: #765438;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-cart-button:active {
+  transform: scale(.96);
+}
+
 /* ARABIC */
 
 html[lang="ar"] .product-info {
@@ -255,6 +298,10 @@ html[lang="ar"] .footer-qr {
 html[lang="ar"] .music-button {
   left: auto;
   right: 18px;
+}
+
+html[lang="ar"] .product-cart-row {
+  direction: rtl;
 }
 
 .product-divider {
@@ -993,11 +1040,6 @@ html[lang="ar"] .agent-input {
 /* CHAT RESPONSIVE */
 
 @media (max-width: 380px) {
-  .agent-avatar-button {
-    width: 58px;
-    height: 58px;
-  }
-
   .agent-panel {
     height: 90dvh;
   }
@@ -1035,6 +1077,383 @@ html[lang="ar"] .agent-input {
 @media (min-width: 700px) {
   .agent-panel {
     max-width: 430px;
+  }
+}
+
+/* =========================================
+   SHOPPING CART - PARA MIELLO
+========================================= */
+
+.cart-bar {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  z-index: 10002;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 15px;
+  border: 1px solid #d8bd8e;
+  border-radius: 13px;
+  background: #392719;
+  color: #fffaf2;
+  box-shadow: 0 4px 18px rgba(0,0,0,.25);
+  cursor: pointer;
+}
+
+.cart-bar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.cart-bar-title {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.cart-bar-total {
+  font-size: 13px;
+  color: #e6c58e;
+}
+
+.cart-bar-count {
+  min-width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e6c58e;
+  color: #392719;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.cart-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10010;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(0,0,0,.58);
+}
+
+.cart-modal.open {
+  display: flex;
+}
+
+.cart-panel {
+  width: 100%;
+  max-width: 520px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: #fffaf2;
+  color: #30231d;
+  padding: 18px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.3);
+}
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e7d8c1;
+}
+
+.cart-header h2 {
+  font-size: 21px;
+  color: #765438;
+}
+
+.cart-close {
+  border: 0;
+  background: transparent;
+  color: #765438;
+  font-size: 28px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.cart-empty {
+  padding: 24px 8px;
+  text-align: center;
+  color: #806b55;
+  font-size: 14px;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0;
+}
+
+.cart-item {
+  padding: 11px;
+  border: 1px solid #eadcc8;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.cart-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cart-item-name {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.cart-item-price {
+  color: #80613e;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.cart-remove {
+  border: 0;
+  background: transparent;
+  color: #a33c32;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cart-qty-button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #d8bd8e;
+  border-radius: 7px;
+  background: #f6eddf;
+  color: #55341f;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.cart-qty {
+  min-width: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.cart-line-total {
+  margin-left: auto;
+  font-weight: bold;
+  color: #55341f;
+}
+
+.cart-summary {
+  border-top: 1px solid #e7d8c1;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cart-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.cart-summary-row.delivery {
+  color: #80613e;
+}
+
+.cart-summary-row.grand-total {
+  padding-top: 9px;
+  border-top: 1px dashed #d8bd8e;
+  font-size: 17px;
+  font-weight: bold;
+  color: #55341f;
+}
+
+.checkout-title {
+  margin: 17px 0 10px;
+  color: #765438;
+  font-size: 17px;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #d9c8ae;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #30231d;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.checkout-form textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.checkout-form input:focus,
+.checkout-form textarea:focus {
+  border-color: #a77b45;
+  box-shadow: 0 0 0 3px rgba(167,123,69,.1);
+}
+
+.checkout-submit {
+  width: 100%;
+  min-height: 47px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 9px;
+  background: #1f9d55;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.checkout-submit:active {
+  transform: scale(.98);
+}
+
+body.dark-mode .cart-bar {
+  background: #071a33;
+  border-color: #d6a84f;
+}
+
+body.dark-mode .cart-bar-total {
+  color: #f0c66f;
+}
+
+body.dark-mode .cart-bar-count {
+  background: #d6a84f;
+  color: #071a33;
+}
+
+body.dark-mode .cart-panel {
+  background: #102541;
+  color: #f4eadb;
+}
+
+body.dark-mode .cart-header {
+  border-color: #345477;
+}
+
+body.dark-mode .cart-header h2,
+body.dark-mode .cart-close,
+body.dark-mode .checkout-title {
+  color: #efc36b;
+}
+
+body.dark-mode .cart-empty {
+  color: #d6c6aa;
+}
+
+body.dark-mode .cart-item {
+  background: #183654;
+  border-color: #345477;
+}
+
+body.dark-mode .cart-item-price,
+body.dark-mode .cart-summary-row.delivery {
+  color: #d6c6aa;
+}
+
+body.dark-mode .cart-qty-button {
+  background: #102746;
+  border-color: #d6a84f;
+  color: #f4eadb;
+}
+
+body.dark-mode .cart-line-total,
+body.dark-mode .cart-summary-row.grand-total {
+  color: #efc36b;
+}
+
+body.dark-mode .cart-summary {
+  border-color: #345477;
+}
+
+body.dark-mode .cart-summary-row.grand-total {
+  border-color: #54708e;
+}
+
+body.dark-mode .checkout-form input,
+body.dark-mode .checkout-form textarea {
+  background: #071a33;
+  border-color: #54708e;
+  color: #fff;
+}
+
+body.dark-mode .checkout-form input::placeholder,
+body.dark-mode .checkout-form textarea::placeholder {
+  color: #aebdd0;
+}
+
+html[lang="ar"] .cart-panel {
+  direction: rtl;
+}
+
+html[lang="ar"] .cart-header,
+html[lang="ar"] .cart-item-top,
+html[lang="ar"] .cart-summary-row {
+  direction: rtl;
+}
+
+html[lang="ar"] .cart-item-controls {
+  direction: rtl;
+}
+
+html[lang="ar"] .cart-line-total {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+html[lang="ar"] .checkout-form input,
+html[lang="ar"] .checkout-form textarea {
+  text-align: right;
+}
+
+@media (max-width: 380px) {
+  .cart-bar {
+    left: 7px;
+    right: 7px;
+    bottom: 6px;
+    padding: 9px 12px;
+  }
+
+  .cart-panel {
+    padding: 14px;
+  }
+
+  .cart-header h2 {
+    font-size: 19px;
   }
 }
 </style>
@@ -1289,6 +1708,79 @@ html[lang="ar"] .agent-input {
   </div>
 </footer>
 
+<!-- SHOPPING CART BAR -->
+
+<button class="cart-bar" id="cartBar" type="button">
+  <span class="cart-bar-info">
+    <span class="cart-bar-title" id="cartBarTitle">🛒 Mon panier</span>
+    <span class="cart-bar-total" id="cartBarTotal">Total : 0 DT</span>
+  </span>
+  <span class="cart-bar-count" id="cartBarCount">0</span>
+</button>
+
+<!-- SHOPPING CART WINDOW -->
+
+<div class="cart-modal" id="cartModal" aria-hidden="true">
+  <section class="cart-panel" role="dialog" aria-modal="true"
+           aria-labelledby="cartTitle">
+
+    <div class="cart-header">
+      <h2 id="cartTitle">Mon panier</h2>
+      <button class="cart-close" id="cartClose" type="button"
+              aria-label="Close">×</button>
+    </div>
+
+    <div class="cart-empty" id="cartEmpty">
+      Votre panier est vide.
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-summary">
+      <div class="cart-summary-row">
+        <span id="cartSubtotalLabel">Sous-total des produits</span>
+        <strong id="cartSubtotal">0 DT</strong>
+      </div>
+
+      <div class="cart-summary-row delivery">
+        <span id="cartDeliveryLabel">Frais de livraison</span>
+        <strong id="cartDelivery">9 DT</strong>
+      </div>
+
+      <div class="cart-summary-row grand-total">
+        <span id="cartGrandTotalLabel">Total à payer</span>
+        <strong id="cartGrandTotal">9 DT</strong>
+      </div>
+    </div>
+
+    <h3 class="checkout-title" id="checkoutTitle">
+      Informations du client
+    </h3>
+
+    <form class="checkout-form" id="checkoutForm">
+      <input id="customerFirstName" type="text" required
+             autocomplete="given-name" placeholder="Prénom">
+
+      <input id="customerLastName" type="text" required
+             autocomplete="family-name" placeholder="Nom">
+
+      <input id="customerPhone" type="tel" required
+             autocomplete="tel" placeholder="Numéro de téléphone">
+
+      <input id="customerAddress" type="text" required
+             autocomplete="street-address" placeholder="Adresse de livraison">
+
+      <textarea id="customerNote"
+                placeholder="Note supplémentaire (facultatif)"></textarea>
+
+      <button class="checkout-submit" id="checkoutSubmit" type="submit">
+        Confirmer la commande sur WhatsApp
+      </button>
+    </form>
+
+  </section>
+</div>
+
 <!-- MUSIC PLAYER -->
 
 <audio id="siteMusic" loop preload="auto" playsinline>
@@ -1309,8 +1801,6 @@ html[lang="ar"] .agent-input {
   <section class="agent-panel" role="dialog"
            aria-modal="true" aria-label="Para Miello Agent AI">
 
-    <!-- CHAT HEADER -->
-
     <div class="agent-header">
       <img src="para-miello-bee.png" alt="Para Miello Bee">
 
@@ -1328,12 +1818,8 @@ html[lang="ar"] .agent-input {
               type="button" aria-label="Close">×</button>
     </div>
 
-    <!-- MESSAGES -->
-
     <div class="agent-messages" id="agentMessages"
          aria-live="polite"></div>
-
-    <!-- INPUT -->
 
     <div class="agent-input-area">
       <div class="agent-input-row">
@@ -1355,9 +1841,10 @@ html[lang="ar"] .agent-input {
 
   </section>
 </div>
-
 <script>
-/* TRANSLATIONS */
+/* =====================================
+   TRANSLATIONS
+===================================== */
 
 const translations = {
   fr: {
@@ -1389,7 +1876,9 @@ const translations = {
   }
 };
 
-/* THEME SYSTEM */
+/* =====================================
+   THEME SYSTEM
+===================================== */
 
 function updateThemeLabel() {
   const isDark = document.body.classList.contains("dark-mode");
@@ -1398,7 +1887,6 @@ function updateThemeLabel() {
   const language = document.documentElement.lang || "fr";
 
   icon.textContent = isDark ? "☾" : "☀";
-
   toggle.setAttribute("aria-checked", String(isDark));
 
   document.querySelector(".theme-switcher").setAttribute(
@@ -1435,7 +1923,9 @@ document.getElementById("darkModeToggle").addEventListener("change", function() 
   setDarkMode(this.checked);
 });
 
-/* MUSIC PLAYER INITIALIZATION */
+/* =====================================
+   MUSIC PLAYER
+===================================== */
 
 const music = document.getElementById("siteMusic");
 const musicButton = document.getElementById("musicButton");
@@ -1445,8 +1935,6 @@ let musicEnabled = true;
 let savedMusicTime = 0;
 let musicTimeRestored = false;
 
-/* RESTORE MUSIC PREFERENCE */
-
 try {
   musicEnabled = localStorage.getItem("paraMielloMusic") !== "false";
 
@@ -1454,8 +1942,6 @@ try {
     sessionStorage.getItem("paraMielloMusicTime") || "0"
   ) || 0;
 } catch (error) {}
-
-/* MUSIC BUTTON LABEL */
 
 function updateMusicButton() {
   const language = document.documentElement.lang || "fr";
@@ -1469,8 +1955,6 @@ function updateMusicButton() {
   }
 }
 
-/* RESTORE MUSIC POSITION */
-
 function restoreMusicPosition() {
   if (musicTimeRestored) return;
 
@@ -1482,8 +1966,6 @@ function restoreMusicPosition() {
 }
 
 music.addEventListener("loadedmetadata", restoreMusicPosition);
-
-/* START MUSIC */
 
 function startMusic() {
   if (!musicEnabled || !music.paused) return;
@@ -1499,8 +1981,6 @@ function startMusic() {
   });
 }
 
-/* SAVE MUSIC POSITION */
-
 function saveMusicPosition() {
   try {
     if (music.currentTime > 0) {
@@ -1515,13 +1995,9 @@ function saveMusicPosition() {
 music.addEventListener("timeupdate", saveMusicPosition);
 window.addEventListener("pagehide", saveMusicPosition);
 
-/* AUTOMATIC MUSIC START */
-
 window.addEventListener("load", function() {
   if (musicEnabled) startMusic();
 });
-
-/* PAGE VISIBILITY */
 
 document.addEventListener("visibilitychange", function() {
   if (!document.hidden && musicEnabled && music.paused) {
@@ -1529,16 +2005,12 @@ document.addEventListener("visibilitychange", function() {
   }
 });
 
-/* FIRST INTERACTION */
-
 function firstInteraction() {
   if (musicEnabled) startMusic();
 }
 
 document.addEventListener("pointerdown", firstInteraction, { once: true });
 document.addEventListener("keydown", firstInteraction, { once: true });
-
-/* MUSIC BUTTON CLICK */
 
 musicButton.addEventListener("click", function(event) {
   event.stopPropagation();
@@ -1560,642 +2032,4 @@ musicButton.addEventListener("click", function(event) {
 
     saveMusicPosition();
     music.pause();
-    updateMusicButton();
-  }
-});
-
-music.addEventListener("play", updateMusicButton);
-music.addEventListener("pause", updateMusicButton);
-
-/* LANGUAGE SYSTEM */
-
-function changeLanguage(language) {
-  if (!translations[language]) return;
-
-  const html = document.documentElement;
-
-  html.lang = language;
-  html.dir = language === "ar" ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-fr][data-en][data-ar]").forEach(function(element) {
-    const content = element.getAttribute("data-" + language);
-
-    if (content === null) return;
-
-    if (element.classList.contains("prices")) {
-      element.innerHTML = content.split("|").join("<br>");
-    } else if (element.closest(".hero") && element.tagName === "P") {
-      element.innerHTML = content.split("|").join("<br>");
-    } else {
-      element.textContent = content;
-    }
-  });
-
-  document.querySelectorAll(".product img[data-alt-fr]").forEach(function(img) {
-    img.alt = img.getAttribute("data-alt-" + language);
-  });
-
-  document.title = translations[language].title;
-
-  document.querySelector('meta[name="description"]')
-    .setAttribute("content", translations[language].description);
-
-  document.querySelector(".footer-qr")
-    .setAttribute("aria-label", translations[language].contact);
-
-  document.getElementById("frButton").classList.toggle("active", language === "fr");
-  document.getElementById("enButton").classList.toggle("active", language === "en");
-  document.getElementById("arButton").classList.toggle("active", language === "ar");
-
-  try {
-    localStorage.setItem("paraMielloLanguage", language);
-  } catch (error) {}
-
-  updateMusicButton();
-  updateThemeLabel();
-
-  if (window.updateAgentLanguage) {
-    window.updateAgentLanguage(language);
-  }
-}
-
-/* RESTORE LANGUAGE */
-
-let savedLanguage = "fr";
-
-try {
-  savedLanguage = localStorage.getItem("paraMielloLanguage") || "fr";
-} catch (error) {}
-
-if (!translations[savedLanguage]) savedLanguage = "fr";
-
-changeLanguage(savedLanguage);
-
-updateMusicButton();
-updateThemeLabel();
-
-
-/* =====================================
-   PARA MIELLO - AGENT AI
-   Browser-only assistant
-===================================== */
-
-(function () {
-
-  const openButton = document.getElementById("agentOpenButton");
-  const closeButton = document.getElementById("agentCloseButton");
-  const windowBox = document.getElementById("agentWindow");
-  const messagesBox = document.getElementById("agentMessages");
-  const input = document.getElementById("agentInput");
-  const sendButton = document.getElementById("agentSendButton");
-  const micButton = document.getElementById("agentMicButton");
-  const statusBox = document.getElementById("agentStatus");
-  const subtitle = document.getElementById("agentSubtitle");
-
-  const STORAGE_KEY = "paraMielloAgentChatV1";
-
-  const welcomeMessages = {
-    fr: "Bonjour et bienvenue chez Para Miello ! Je suis votre assistant. Je peux vous renseigner sur nos produits et leurs prix. Comment puis-je vous aider ?",
-    en: "Hello and welcome to Para Miello! I am your assistant. I can help you discover our products and prices. How can I help you?",
-    ar: "مرحبًا بكم في Para Miello! أنا مساعدكم الذكي. يمكنني مساعدتكم في التعرف على منتجاتنا وأسعارها. كيف يمكنني مساعدتكم؟"
-  };
-
-  const contactMessages = {
-    fr: "Pour commander un produit ou obtenir plus d'informations, veuillez contacter Para Miello au : 55004303.",
-    en: "To order a product or get more information, please contact Para Miello at: 55004303.",
-    ar: "للطلب أو للحصول على معلومات إضافية، يمكنك التواصل مباشرة مع متجر Para Miello على الرقم: 55004303. مرحبًا بك!"
-  };
-
-  const products = [
-    {
-      names: ["tamaris", "tamarisk", "athl", "أثل", "الاثل"],
-      fr: "Miel de Tamaris",
-      en: "Tamarisk Honey",
-      ar: "عسل الأثل",
-      prices: ["250 g : 35 DT", "500 g : 70 DT", "1 kg : 140 DT"]
-    },
-    {
-      names: ["thym", "thyme", "zaatar", "زعتر"],
-      fr: "Miel de Thym",
-      en: "Thyme Honey",
-      ar: "عسل الزعتر",
-      prices: ["250 g : 25 DT", "500 g : 50 DT", "1 kg : 100 DT"]
-    },
-    {
-      names: ["eucalyptus", "eucal", "calyptus", "kalytos", "كاليبتوس", "كاليتوس"],
-      fr: "Miel d’Eucalyptus",
-      en: "Eucalyptus Honey",
-      ar: "عسل الكاليتوس",
-      prices: ["250 g : 25 DT", "500 g : 50 DT", "1 kg : 100 DT"]
-    },
-    {
-      names: ["romarin", "rosemary", "iklil", "إكليل", "اكليل", "الجبل"],
-      fr: "Miel de Romarin",
-      en: "Rosemary Honey",
-      ar: "عسل إكليل الجبل",
-      prices: ["250 g : 25 DT", "500 g : 50 DT", "1 kg : 100 DT"]
-    },
-    {
-      names: ["coriandre", "nigelle", "coriander", "black seed", "تابل", "حبة سوداء", "الحبة السوداء"],
-      fr: "Miel de Coriandre & Nigelle",
-      en: "Coriander & Black Seed Honey",
-      ar: "عسل التابل والحبة السوداء",
-      prices: ["250 g : 30 DT", "500 g : 60 DT", "1 kg : 120 DT"]
-    },
-    {
-      names: ["jujubier", "sidr", "sidre", "السدر", "سدر"],
-      fr: "Miel de Jujubier Royal",
-      en: "Royal Sidr Honey",
-      ar: "عسل السدر الملكي",
-      prices: ["250 g : 50 DT", "500 g : 100 DT", "1 kg : 200 DT"]
-    },
-    {
-      names: ["fruits secs", "fruit sec", "fakia", "فاكية", "الفاكية"],
-      fr: "Miel aux Fruits Secs",
-      en: "Dried Fruits Honey",
-      ar: "عسل الفاكهية",
-      prices: ["250 g : 30 DT", "500 g : 60 DT", "1 kg : 120 DT"]
-    },
-    {
-      names: ["honeycomb", "comb honey", "شهد", "الشهد"],
-      fr: "Rayon de miel",
-      en: "Honeycomb",
-      ar: "شهد العسل",
-      prices: ["100 g : 20 DT"]
-    },
-    {
-      names: ["pollen", "حبوب اللقاح"],
-      fr: "Pollen",
-      en: "Pollen",
-      ar: "حبوب اللقاح",
-      prices: ["60 g : 20 DT"]
-    },
-    {
-      names: ["propolis", "العكبر"],
-      fr: "Propolis",
-      en: "Propolis",
-      ar: "العكبر",
-      prices: ["20 g : 80 DT"]
-    },
-    {
-      names: ["كنز المناعة", "immunite", "immunity"],
-      fr: "Mélange Trésor de l’Immunité",
-      en: "Immunity Treasure Blend",
-      ar: "خلطة كنز المناعة",
-      prices: ["250 g : 35 DT"]
-    },
-    {
-      names: ["النافعة", "nafaa"],
-      fr: "Mélange An-Nafaa",
-      en: "An-Nafaa Blend",
-      ar: "خلطة النافعة",
-      prices: ["250 g : 35 DT"]
-    },
-    {
-      names: ["القوة", "force", "power blend"],
-      fr: "Mélange Force",
-      en: "Power Blend",
-      ar: "خلطة القوة",
-      prices: ["250 g : 120 DT"]
-    },
-    {
-      names: ["cacahuete", "cacahuète", "cacahuet", "كاكاوات", "كاكاو"],
-      fr: "Cacahuète",
-      en: "Peanut",
-      ar: "كاكاوات",
-      prices: ["200 g : 20 DT"]
-    },
-    {
-      names: ["sesamo", "sesame", "sésame", "سيزامو", "سمسم"],
-      fr: "Sesamo",
-      en: "Sesame",
-      ar: "سيزامو",
-      prices: ["200 g : 20 DT"]
-    },
-    {
-      names: ["noisella", "noisette", "نوازلا", "نويزلا"],
-      fr: "Noisella",
-      en: "Noisella",
-      ar: "نوازلا",
-      prices: ["200 g : 30 DT"]
-    },
-    {
-      names: ["amandino", "amande", "amandine", "أماندينو"],
-      fr: "Amandino",
-      en: "Amandino",
-      ar: "أماندينو",
-      prices: ["200 g : 30 DT"]
-    },
-    {
-      names: ["zrir noisella", "zrir", "زرير"],
-      fr: "Zrir Noisella",
-      en: "Zrir Noisella",
-      ar: "زرير نوازلا",
-      prices: ["200 g : 25 DT"]
-    },
-    {
-      names: ["pistachio", "pistache", "فستق", "بيستاشيو"],
-      fr: "Pistachio",
-      en: "Pistachio",
-      ar: "بيستاشيو",
-      prices: ["200 g : 40 DT"]
-    }
-  ];
-
-  let chatHistory = [];
-  let recognition = null;
-  let isListening = false;
-
-  function currentLanguage() {
-    return document.documentElement.lang || "fr";
-  }
-
-  function normalize(text) {
-    return String(text)
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[أإآ]/g, "ا")
-      .replace(/ة/g, "ه")
-      .replace(/[ًٌٍَُِّْـ]/g, "")
-      .replace(/[^\p{L}\p{N}\s]/gu, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-  }
-
-  function detectLanguage(text) {
-    if (/[\u0600-\u06FF]/.test(text)) return "ar";
-
-    const value = normalize(text);
-
-    if (/\b(the|price|prices|how much|hello|hi|honey|product|products|please|thank you|what|where)\b/.test(value)) {
-      return "en";
-    }
-
-    if (/\b(le|la|les|bonjour|salut|prix|combien|miel|produit|produits|merci|comment|quel|quelle|vous|votre)\b/.test(value)) {
-      return "fr";
-    }
-
-    return currentLanguage();
-  }
-
-  function saveHistory() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(chatHistory));
-    } catch (error) {}
-  }
-
-  function addMessage(type, text, label) {
-    const message = {
-      type: type,
-      text: text,
-      label: label || "",
-      time: Date.now()
-    };
-
-    chatHistory.push(message);
-    saveHistory();
-    renderMessage(message);
-  }
-
-  function renderMessage(message) {
-    const bubble = document.createElement("div");
-    bubble.className = "agent-message " + message.type;
-
-    if (message.label) {
-      const label = document.createElement("span");
-      label.className = "message-label";
-      label.textContent = message.label;
-      bubble.appendChild(label);
-    }
-
-    const content = document.createElement("span");
-    content.textContent = message.text;
-    bubble.appendChild(content);
-
-    messagesBox.appendChild(bubble);
-    messagesBox.scrollTop = messagesBox.scrollHeight;
-  }
-
-  function renderHistory() {
-    messagesBox.innerHTML = "";
-    chatHistory.forEach(renderMessage);
-    messagesBox.scrollTop = messagesBox.scrollHeight;
-  }
-
-  function speak(text, language) {
-    if (!("speechSynthesis" in window)) return;
-
-    window.speechSynthesis.cancel();
-
-    const speech = new SpeechSynthesisUtterance(text);
-
-    const voiceLanguage = {
-      fr: "fr-FR",
-      en: "en-US",
-      ar: "ar"
-    };
-
-    speech.lang = voiceLanguage[language] || "fr-FR";
-    speech.rate = 0.92;
-    speech.pitch = 1;
-
-    const voices = window.speechSynthesis.getVoices();
-
-    const matchingVoice = voices.find(function (voice) {
-      return voice.lang.toLowerCase().startsWith(language);
-    });
-
-    if (matchingVoice) {
-      speech.voice = matchingVoice;
-    }
-
-    window.speechSynthesis.speak(speech);
-  }
-
-  function openChat() {
-    windowBox.classList.add("open");
-    windowBox.setAttribute("aria-hidden", "false");
-    input.focus();
-
-    if (chatHistory.length === 0) {
-      const language = currentLanguage();
-      const welcome = welcomeMessages[language] || welcomeMessages.fr;
-
-      addMessage("bot", welcome);
-      speak(welcome, language);
-    } else {
-      renderHistory();
-    }
-  }
-
-  function closeChat() {
-    windowBox.classList.remove("open");
-    windowBox.setAttribute("aria-hidden", "true");
-
-    if (recognition && isListening) {
-      recognition.stop();
-    }
-
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-  }
-
-  function findProduct(text) {
-    const value = normalize(text);
-
-    return products.find(function (product) {
-      return product.names.some(function (name) {
-        return value.includes(normalize(name));
-      });
-    });
-  }
-
-  function productAnswer(product, language) {
-    const name = product[language] || product.fr;
-
-    if (language === "ar") {
-      return name + "\n" +
-        product.prices.map(function (price) {
-          const parts = price.split(":");
-          return parts[0].trim() + " بـ " + parts[1].trim();
-        }).join("\n");
-    }
-
-    if (language === "en") {
-      return name + "\n" +
-        product.prices.map(function (price) {
-          return price.replace(":", " –");
-        }).join("\n");
-    }
-
-    return name + "\n" +
-      product.prices.map(function (price) {
-        return price.replace(":", " à");
-      }).join("\n");
-  }
-
-  function answerQuestion(question) {
-    const language = detectLanguage(question);
-    const value = normalize(question);
-
-    const product = findProduct(question);
-
-    if (product) {
-      return productAnswer(product, language);
-    }
-
-    if (/bonjour|salut|hello|hi|مرحبا|سلام|السلام عليكم/.test(value)) {
-      if (language === "ar") return "مرحبًا بك في Para Miello! كيف يمكنني مساعدتك؟";
-      if (language === "en") return "Welcome to Para Miello! How can I help you?";
-      return "Bienvenue chez Para Miello ! Comment puis-je vous aider ?";
-    }
-
-    if (/contact|telephone|phone|whatsapp|numero|رقم|اتصال|تواصل|واتساب|طلب|commande|order/.test(value)) {
-      return contactMessages[language];
-    }
-
-    if (/prix|price|prices|combien|cost|how much|اسعار|سعر|بقداش|قداش|بكم/.test(value)) {
-      if (language === "ar") {
-        return "يمكنني إعطاؤك سعر أي منتج من منتجاتنا. اكتب اسم المنتج الذي تريد معرفة سعره، مثل عسل الأثل أو عسل الزعتر.";
-      }
-
-      if (language === "en") {
-        return "I can give you the price of any product. Please tell me which product you are interested in, such as Tamarisk Honey or Thyme Honey.";
-      }
-
-      return "Je peux vous donner le prix de nos produits. Indiquez-moi le produit qui vous intéresse, par exemple le miel de Tamaris ou le miel de Thym.";
-    }
-
-    if (/livraison|delivery|توصيل|التوصيل/.test(value)) {
-      if (language === "ar") return "للحصول على معلومات دقيقة حول التوصيل، يرجى التواصل مع متجر Para Miello على الرقم 55004303.";
-      if (language === "en") return "For accurate delivery information, please contact Para Miello at 55004303.";
-      return "Pour obtenir des informations précises sur la livraison, contactez Para Miello au 55004303.";
-    }
-
-    if (/merci|thank you|thanks|شكرا|يعطيك الصحة/.test(value)) {
-      if (language === "ar") return "العفو! يسعدنا تواصلك مع Para Miello.";
-      if (language === "en") return "You're welcome! Thank you for contacting Para Miello.";
-      return "Avec plaisir ! Merci d'avoir contacté Para Miello.";
-    }
-
-    return contactMessages[language];
-  }
-
-  function sendMessage(text, voiceInput) {
-    const question = text.trim();
-    if (!question) return;
-
-    const language = detectLanguage(question);
-
-    addMessage(
-      "user",
-      question,
-      voiceInput
-        ? (language === "ar" ? "رسالتك الصوتية" : "Voice message")
-        : ""
-    );
-
-    input.value = "";
-
-    const answer = answerQuestion(question);
-
-    addMessage("bot", answer);
-
-    if (voiceInput) {
-      speak(answer, language);
-    }
-  }
-
-  function sendTypedMessage() {
-    sendMessage(input.value, false);
-  }
-
-  function startVoiceMessage() {
-    const SpeechRecognition =
-      window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    if (!SpeechRecognition) {
-      statusBox.textContent =
-        currentLanguage() === "ar"
-          ? "التعرف على الصوت غير متاح في هذا المتصفح. جرّب Google Chrome."
-          : currentLanguage() === "en"
-            ? "Voice recognition is not supported in this browser. Try Google Chrome."
-            : "La reconnaissance vocale n'est pas disponible dans ce navigateur. Essayez Google Chrome.";
-      return;
-    }
-
-    if (isListening) {
-      recognition.stop();
-      return;
-    }
-
-    recognition = new SpeechRecognition();
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-
-    recognition.lang = {
-      fr: "fr-FR",
-      en: "en-US",
-      ar: "ar-TN"
-    }[currentLanguage()] || "fr-FR";
-
-    recognition.onstart = function () {
-      isListening = true;
-      micButton.classList.add("listening");
-
-      statusBox.textContent =
-        currentLanguage() === "ar"
-          ? "أستمع إليك الآن..."
-          : currentLanguage() === "en"
-            ? "Listening..."
-            : "Je vous écoute...";
-    };
-
-    recognition.onresult = function (event) {
-      const transcript = event.results[0][0].transcript;
-      input.value = transcript;
-      sendMessage(transcript, true);
-    };
-
-    recognition.onerror = function () {
-      statusBox.textContent =
-        currentLanguage() === "ar"
-          ? "لم أتمكن من سماع الرسالة. حاول مرة أخرى."
-          : currentLanguage() === "en"
-            ? "I couldn't recognize the voice message. Please try again."
-            : "Je n'ai pas pu reconnaître le message vocal. Réessayez.";
-    };
-
-    recognition.onend = function () {
-      isListening = false;
-      micButton.classList.remove("listening");
-    };
-
-    try {
-      recognition.start();
-    } catch (error) {
-      statusBox.textContent = "Please try again.";
-    }
-  }
-
-  /* EVENT LISTENERS */
-
-  openButton.addEventListener("click", openChat);
-  closeButton.addEventListener("click", closeChat);
-
-  windowBox.addEventListener("click", function (event) {
-    if (event.target === windowBox) closeChat();
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && windowBox.classList.contains("open")) {
-      closeChat();
-    }
-  });
-
-  sendButton.addEventListener("click", sendTypedMessage);
-
-  input.addEventListener("keydown", function (event) {
-    if (event.key === "Enter") {
-      sendTypedMessage();
-    }
-  });
-
-  micButton.addEventListener("click", startVoiceMessage);
-
-  /* RESTORE PREVIOUS CONVERSATION */
-
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-
-    if (saved) {
-      const parsed = JSON.parse(saved);
-
-      if (Array.isArray(parsed)) {
-        chatHistory = parsed;
-      }
-    }
-  } catch (error) {
-    chatHistory = [];
-  }
-
-  renderHistory();
-
-  /* UPDATE ASSISTANT LANGUAGE */
-
-  window.updateAgentLanguage = function (language) {
-    input.placeholder = {
-      fr: "Écrivez votre message...",
-      en: "Write your message...",
-      ar: "اكتب رسالتك هنا..."
-    }[language] || "Écrivez votre message...";
-
-    subtitle.textContent = {
-      fr: "Votre Assistant Intelligent Para Miello",
-      en: "Your Intelligent Assistant Para Miello",
-      ar: "مساعد Para Miello الذكي"
-    }[language] || "Votre Assistant Intelligent Para Miello";
-
-    const onlineText = document.getElementById("agentOnlineText");
-
-    if (onlineText) {
-      onlineText.textContent = {
-        fr: "En ligne",
-        en: "Online",
-        ar: "متصل"
-      }[language] || "En ligne";
-    }
-
-    statusBox.textContent = "";
-  };
-
-  window.updateAgentLanguage(currentLanguage());
-
-})();
-
-</script>
-
-</body>
-</html>
+    updateMusicButto
