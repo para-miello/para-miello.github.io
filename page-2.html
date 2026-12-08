@@ -23,10 +23,12 @@ body {
 }
 
 header {
+  position: relative;
   background: #fff;
   text-align: center;
   padding: 18px 12px;
   border-bottom: 1px solid #eee4d5;
+  min-height: 185px;
 }
 
 header img {
@@ -42,21 +44,34 @@ header p {
   letter-spacing: 2px;
 }
 
-.language-switcher {
+/* أدوات اللغة والوضع الليلي في الجهة اليسرى */
+.header-controls {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
   gap: 10px;
-  margin-top: 15px;
+  z-index: 5;
+}
+
+.language-switcher {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
 }
 
 .language-button {
+  min-width: 65px;
   border: 1px solid #e5d8c5;
   border-radius: 6px;
   background: #fff;
   color: #55341f;
-  padding: 8px 15px;
-  font-size: 14px;
+  padding: 7px 10px;
+  font-size: 13px;
   font-weight: bold;
   cursor: pointer;
 }
@@ -68,15 +83,14 @@ header p {
 
 .theme-switcher {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 15px auto 2px;
+  gap: 5px;
   color: #55341f;
-  font-size: 14px;
+  font-size: 11px;
   font-weight: bold;
   cursor: pointer;
-  width: fit-content;
+  text-align: center;
 }
 
 .theme-switcher input {
@@ -89,8 +103,8 @@ header p {
 .theme-toggle {
   position: relative;
   display: inline-block;
-  width: 46px;
-  height: 25px;
+  width: 42px;
+  height: 23px;
   border-radius: 30px;
   background: #d8c8ad;
   border: 1px solid #b58b5a;
@@ -100,8 +114,8 @@ header p {
 .theme-toggle::before {
   content: "";
   position: absolute;
-  width: 17px;
-  height: 17px;
+  width: 15px;
+  height: 15px;
   top: 3px;
   left: 4px;
   border-radius: 50%;
@@ -114,7 +128,7 @@ header p {
 }
 
 .theme-switcher input:checked + .theme-toggle::before {
-  transform: translateX(20px);
+  transform: translateX(17px);
   background: #071a33;
 }
 
@@ -212,6 +226,7 @@ html[lang="ar"] header p {
   margin: 5px auto;
 }
 
+/* ترقيم الصفحات العلوي والسفلي بنفس التصميم */
 .pagination {
   display: flex;
   justify-content: center;
@@ -241,6 +256,11 @@ html[lang="ar"] header p {
   background: #392719;
   color: #f5ead5;
   border-color: #392719;
+}
+
+/* مساحة الترقيم الموجود فوق المنتج الأول */
+.top-pagination {
+  margin: 10px auto 25px;
 }
 
 footer {
@@ -328,6 +348,7 @@ html[lang="ar"] .music-button {
   right: 18px;
 }
 
+/* الوضع الليلي */
 body.dark-mode {
   background:
     radial-gradient(ellipse at 15% 15%, rgba(24,83,145,.65), transparent 38%),
@@ -417,6 +438,47 @@ body.dark-mode .music-button {
 }
 
 @media (max-width: 380px) {
+  header {
+    min-height: 165px;
+  }
+
+  .header-controls {
+    left: 8px;
+    gap: 7px;
+  }
+
+  .language-switcher {
+    gap: 5px;
+  }
+
+  .language-button {
+    min-width: 53px;
+    padding: 6px 5px;
+    font-size: 11px;
+  }
+
+  .theme-switcher {
+    font-size: 9px;
+  }
+
+  .theme-toggle {
+    width: 38px;
+    height: 22px;
+  }
+
+  .theme-toggle::before {
+    width: 14px;
+    height: 14px;
+  }
+
+  .theme-switcher input:checked + .theme-toggle::before {
+    transform: translateX(15px);
+  }
+
+  header img {
+    width: 135px;
+  }
+
   .footer-inner {
     gap: 12px;
   }
@@ -442,15 +504,15 @@ body.dark-mode .music-button {
   footer strong {
     font-size: 20px;
   }
-
-  .language-button {
-    padding: 7px 12px;
-  }
 }
 
 @media (min-width: 700px) {
   header img {
     width: 190px;
+  }
+
+  .header-controls {
+    left: 28px;
   }
 
   .products {
@@ -479,17 +541,21 @@ body.dark-mode .music-button {
     Pur · Brut · Naturel
   </p>
 
-  <div class="language-switcher">
-    <button class="language-button active" id="frButton" onclick="changeLanguage('fr')">🇫🇷 FR</button>
-    <button class="language-button" id="enButton" onclick="changeLanguage('en')">🇬🇧 EN</button>
-    <button class="language-button" id="arButton" onclick="changeLanguage('ar')">🇹🇳 AR</button>
-  </div>
+  <div class="header-controls">
 
-  <label class="theme-switcher" for="darkModeToggle">
-    <input type="checkbox" id="darkModeToggle">
-    <span class="theme-toggle"></span>
-    <span id="themeModeLabel">Mode sombre</span>
-  </label>
+    <div class="language-switcher">
+      <button class="language-button active" id="frButton" onclick="changeLanguage('fr')">🇫🇷 FR</button>
+      <button class="language-button" id="enButton" onclick="changeLanguage('en')">🇬🇧 EN</button>
+      <button class="language-button" id="arButton" onclick="changeLanguage('ar')">🇹🇳 AR</button>
+    </div>
+
+    <label class="theme-switcher" for="darkModeToggle">
+      <input type="checkbox" id="darkModeToggle">
+      <span class="theme-toggle"></span>
+      <span id="themeModeLabel">Mode sombre</span>
+    </label>
+
+  </div>
 </header>
 
 <section class="hero">
@@ -505,8 +571,16 @@ body.dark-mode .music-button {
 
 <main class="products" id="products">
 
-  <!-- 1. PISTACHIO -->
+  <!-- ترقيم الصفحات العلوي -->
+  <nav class="pagination top-pagination" aria-label="Pagination supérieure">
+    <a href="index.html" aria-label="Page précédente">❮</a>
+    <a href="index.html">1</a>
+    <span class="current" aria-current="page">2</span>
+    <a href="page-3.html">3</a>
+    <a href="page-3.html" aria-label="Page suivante">❯</a>
+  </nav>
 
+  <!-- 1. PISTACHIO -->
   <article class="product">
     <img src="pistachio-new.jpg"
          alt="Pistachio"
@@ -534,7 +608,6 @@ body.dark-mode .music-button {
   </article>
 
   <!-- 2. NOISSELA -->
-
   <article class="product">
     <img src="nawazla-new.jpg"
          alt="Noissela"
@@ -562,7 +635,6 @@ body.dark-mode .music-button {
   </article>
 
   <!-- 3. AMANDINO -->
-
   <article class="product">
     <img src="amandino-new.jpg"
          alt="Amandino"
@@ -590,7 +662,6 @@ body.dark-mode .music-button {
   </article>
 
   <!-- 4. ZRIR NOISSELA -->
-
   <article class="product">
     <img src="zrir-nawazla-new.jpg"
          alt="Zrir Noissela"
@@ -618,7 +689,6 @@ body.dark-mode .music-button {
   </article>
 
   <!-- 5. SESAMO -->
-
   <article class="product">
     <img src="sesamo-new.jpg"
          alt="Sesamo"
@@ -646,7 +716,6 @@ body.dark-mode .music-button {
   </article>
 
   <!-- 6. CACAHUÈTE -->
-
   <article class="product">
     <img src="kakawet-new.jpg"
          alt="Cacahuète"
@@ -674,7 +743,6 @@ body.dark-mode .music-button {
   </article>
 
   <!-- 7. MIEL AUX FRUITS SECS -->
-
   <article class="product">
     <img src="miel-fakia.jpg"
          alt="Miel aux fruits secs"
@@ -705,8 +773,8 @@ body.dark-mode .music-button {
 
 </main>
 
-<!-- Pagination : page 2 -->
-<nav class="pagination" aria-label="Pagination">
+<!-- ترقيم الصفحات السفلي -->
+<nav class="pagination" aria-label="Pagination inférieure">
   <a href="index.html" aria-label="Page précédente">❮</a>
   <a href="index.html">1</a>
   <span class="current" aria-current="page">2</span>
