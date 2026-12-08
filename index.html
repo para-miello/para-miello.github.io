@@ -233,30 +233,34 @@ header p {
 .product-cart-row {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
-  min-height: 36px;
-  padding: 2px 0;
+  direction: ltr;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 48px;
+  padding: 3px 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: #30231d;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .product-cart-row span {
+  flex: 1;
+  font-size: 19px;
   font-weight: bold;
   line-height: 1.5;
 }
 
 .add-cart-button {
   flex-shrink: 0;
+  min-height: 44px;
   border: 0;
-  border-radius: 6px;
-  padding: 6px 10px;
+  border-radius: 8px;
+  padding: 9px 14px;
   background: #765438;
   color: #fff;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: bold;
   cursor: pointer;
   white-space: nowrap;
@@ -304,8 +308,13 @@ html[lang="ar"] .music-button {
 }
 
 html[lang="ar"] .product-cart-row {
+  direction: ltr;
+  justify-content: space-between;
+}
+
+html[lang="ar"] .product-cart-row span {
   direction: rtl;
-  justify-content: flex-start;
+  text-align: right;
 }
 
 .product-divider {
@@ -625,13 +634,19 @@ body.dark-mode .music-button .music-icon {
   }
 
   .product-cart-row {
-    gap: 8px;
-    font-size: 14px;
+    gap: 10px;
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  .product-cart-row span {
+    font-size: 17px;
   }
 
   .add-cart-button {
-    padding: 6px 8px;
-    font-size: 11px;
+    min-height: 42px;
+    padding: 8px 11px;
+    font-size: 13px;
   }
 }
 
@@ -3317,10 +3332,10 @@ updateThemeLabel();
           showQuantityWindow(product);
         });
 
-        /* زر الإضافة بجانب سطر السعر */
+        /* السعر على اليسار وزر الإضافة على اليمين */
 
-        row.appendChild(button);
         row.appendChild(label);
+        row.appendChild(button);
         container.appendChild(row);
       });
 
