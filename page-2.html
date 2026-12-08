@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -25,12 +26,11 @@ body {
 header {
   background: #fff;
   text-align: center;
-  padding: 0 0 12px;
+  padding: 0;
   border-bottom: 1px solid #eee4d5;
   width: 100%;
 }
 
-/* الشعار العريض */
 header img {
   display: block;
   width: 100%;
@@ -40,14 +40,16 @@ header img {
   margin: 0 auto;
 }
 
+/* الشريط الأبيض */
 header p {
   color: #94733e;
   font-size: 13px;
   margin-top: 12px;
+  padding: 0 10px 12px;
   letter-spacing: 3px;
 }
 
-/* أدوات اللغة والإضاءة أفقياً */
+/* أدوات اللغة والإضاءة في الخلفية البيج */
 .header-controls {
   display: flex;
   flex-direction: row;
@@ -55,7 +57,8 @@ header p {
   align-items: center;
   gap: 12px;
   width: 100%;
-  padding: 12px 10px 0;
+  padding: 16px 10px 0;
+  background: #f1e9d9;
   z-index: 5;
 }
 
@@ -133,7 +136,6 @@ header p {
   outline-offset: 3px;
 }
 
-/* إخفاء النص مع الاحتفاظ بإمكانية الوصول */
 .theme-label {
   position: absolute;
   width: 1px;
@@ -380,6 +382,11 @@ body.dark-mode header {
 
 body.dark-mode header p {
   color: #e2b65e;
+  background: #fff;
+}
+
+body.dark-mode .header-controls {
+  background: linear-gradient(135deg,#06152d,#12345d,#071a33);
 }
 
 body.dark-mode .language-button {
@@ -514,7 +521,7 @@ body.dark-mode .music-button {
   }
 
   .header-controls {
-    padding-top: 15px;
+    padding-top: 16px;
   }
 
   .products {
@@ -536,7 +543,6 @@ body.dark-mode .music-button {
 
 <header>
 
-  <!-- الشعار العريض -->
   <img src="logo-wide.jpg" alt="Logo Para Miello">
 
   <p data-fr="Pur · Brut · Naturel"
@@ -545,50 +551,49 @@ body.dark-mode .music-button {
     Pur · Brut · Naturel
   </p>
 
-  <!-- أزرار اللغة والإضاءة أفقياً -->
-  <div class="header-controls">
+</header>
 
-    <div class="language-switcher">
+<!-- أدوات اللغة والإضاءة في الخلفية البيج -->
+<div class="header-controls">
 
-      <button class="language-button active"
-              id="frButton"
-              onclick="changeLanguage('fr')">
-        🇫🇷 FR
-      </button>
+  <div class="language-switcher">
 
-      <button class="language-button"
-              id="enButton"
-              onclick="changeLanguage('en')">
-        🇬🇧 EN
-      </button>
+    <button class="language-button active"
+            id="frButton"
+            onclick="changeLanguage('fr')">
+      🇫🇷 FR
+    </button>
 
-      <button class="language-button"
-              id="arButton"
-              onclick="changeLanguage('ar')">
-        🇹🇳 AR
-      </button>
+    <button class="language-button"
+            id="enButton"
+            onclick="changeLanguage('en')">
+      🇬🇧 EN
+    </button>
 
-    </div>
-
-    <!-- زر الشمس والهلال -->
-    <label class="theme-switcher"
-           for="darkModeToggle"
-           id="themeSwitcher"
-           aria-label="Mode sombre">
-
-      <input type="checkbox" id="darkModeToggle">
-
-      <span class="theme-toggle"></span>
-
-      <span id="themeModeLabel" class="theme-label">
-        Mode sombre
-      </span>
-
-    </label>
+    <button class="language-button"
+            id="arButton"
+            onclick="changeLanguage('ar')">
+      🇹🇳 AR
+    </button>
 
   </div>
 
-</header>
+  <label class="theme-switcher"
+         for="darkModeToggle"
+         id="themeSwitcher"
+         aria-label="Mode sombre">
+
+    <input type="checkbox" id="darkModeToggle">
+
+    <span class="theme-toggle"></span>
+
+    <span id="themeModeLabel" class="theme-label">
+      Mode sombre
+    </span>
+
+  </label>
+
+</div>
 
 <!-- HERO -->
 <section class="hero">
