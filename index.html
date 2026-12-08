@@ -19,7 +19,7 @@ body {
   color: #30231d;
   font-family: Arial, sans-serif;
   transition: background-color .3s ease, color .3s ease;
-  padding-bottom: 90px;
+  padding-bottom: 75px;
 }
 
 /* HEADER */
@@ -221,42 +221,45 @@ header p {
   color: #30231d;
 }
 
-/* CART ADD BUTTONS */
+/* PRICE LINES WITH ADD BUTTONS */
 
 .product-cart-options {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 14px;
+  gap: 7px;
+  margin-top: 4px;
 }
 
 .product-cart-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 8px 10px;
-  border: 1px solid #eadcc8;
-  border-radius: 8px;
-  background: #fffaf2;
-  color: #55341f;
-  font-size: 14px;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 36px;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #30231d;
+  font-size: 16px;
 }
 
 .product-cart-row span {
   font-weight: bold;
+  line-height: 1.5;
 }
 
 .add-cart-button {
   flex-shrink: 0;
   border: 0;
-  border-radius: 7px;
-  padding: 8px 12px;
+  border-radius: 6px;
+  padding: 6px 10px;
   background: #765438;
   color: #fff;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: bold;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .add-cart-button:active {
@@ -302,6 +305,7 @@ html[lang="ar"] .music-button {
 
 html[lang="ar"] .product-cart-row {
   direction: rtl;
+  justify-content: flex-start;
 }
 
 .product-divider {
@@ -539,8 +543,14 @@ body.dark-mode .price-title {
   color: #d8b77c;
 }
 
-body.dark-mode .prices {
+body.dark-mode .prices,
+body.dark-mode .product-cart-row {
   color: #f4eadb;
+}
+
+body.dark-mode .add-cart-button {
+  background: #d6a84f;
+  color: #071a33;
 }
 
 body.dark-mode .pagination a {
@@ -612,6 +622,16 @@ body.dark-mode .music-button .music-icon {
   .social-icons svg {
     width: 17px;
     height: 17px;
+  }
+
+  .product-cart-row {
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .add-cart-button {
+    padding: 6px 8px;
+    font-size: 11px;
   }
 }
 
@@ -1086,50 +1106,57 @@ html[lang="ar"] .agent-input {
 
 .cart-bar {
   position: fixed;
-  left: 10px;
   right: 10px;
-  bottom: 8px;
+  left: auto;
+  bottom: 10px;
   z-index: 10002;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 11px 15px;
+  gap: 8px;
+  width: calc(100% - 86px);
+  max-width: 330px;
+  padding: 6px 10px;
   border: 1px solid #d8bd8e;
-  border-radius: 13px;
+  border-radius: 10px;
   background: #392719;
   color: #fffaf2;
-  box-shadow: 0 4px 18px rgba(0,0,0,.25);
+  box-shadow: 0 3px 12px rgba(0,0,0,.2);
   cursor: pointer;
+}
+
+html[lang="ar"] .cart-bar {
+  left: 10px;
+  right: auto;
 }
 
 .cart-bar-info {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 1px;
   min-width: 0;
 }
 
 .cart-bar-title {
-  font-size: 14px;
+  font-size: 12px;
   font-weight: bold;
 }
 
 .cart-bar-total {
-  font-size: 13px;
+  font-size: 11px;
   color: #e6c58e;
 }
 
 .cart-bar-count {
-  min-width: 35px;
-  height: 35px;
+  min-width: 27px;
+  height: 27px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   background: #e6c58e;
   color: #392719;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: bold;
 }
 
@@ -1442,10 +1469,22 @@ html[lang="ar"] .checkout-form textarea {
 
 @media (max-width: 380px) {
   .cart-bar {
-    left: 7px;
-    right: 7px;
-    bottom: 6px;
-    padding: 9px 12px;
+    bottom: 10px;
+    width: calc(100% - 82px);
+    padding: 5px 8px;
+  }
+
+  .cart-bar-title {
+    font-size: 11px;
+  }
+
+  .cart-bar-total {
+    font-size: 10px;
+  }
+
+  .cart-bar-count {
+    min-width: 25px;
+    height: 25px;
   }
 
   .cart-panel {
@@ -1841,6 +1880,7 @@ html[lang="ar"] .checkout-form textarea {
 
   </section>
 </div>
+
 <script>
 /* =====================================
    TRANSLATIONS
@@ -2092,7 +2132,6 @@ function changeLanguage(language) {
     window.updateAgentLanguage(language);
   }
 
-  // تحديث لغة السلة وأزرار الإضافة
   if (window.updateCartLanguage) {
     window.updateCartLanguage();
   }
@@ -3189,7 +3228,7 @@ updateThemeLabel();
   });
 
   /* =====================================
-     CREATE PRODUCT ADD BUTTONS
+     CREATE ADD BUTTONS BESIDE PRICE LINES
   ===================================== */
 
   function getProductPriceOptions(productElement) {
@@ -3204,9 +3243,13 @@ updateThemeLabel();
       ar: nameElement.getAttribute("data-ar") || nameElement.textContent
     };
 
-    const frenchPrices = (pricesElement.getAttribute("data-fr") || "").split("|");
+    const priceLines = {
+      fr: (pricesElement.getAttribute("data-fr") || "").split("|"),
+      en: (pricesElement.getAttribute("data-en") || "").split("|"),
+      ar: (pricesElement.getAttribute("data-ar") || "").split("|")
+    };
 
-    return frenchPrices.map(function(line, index) {
+    return priceLines.fr.map(function(line, index) {
       const sizeMatch = line.match(/(\d+(?:[.,]\d+)?)\s*(kg|g)/i);
       const priceMatch = line.match(/(\d+(?:[.,]\d+)?)\s*DT/i);
 
@@ -3230,7 +3273,11 @@ updateThemeLabel();
         nameAr: names.ar,
         size: size,
         price: price,
-        index: index
+        labels: {
+          fr: priceLines.fr[index] || line,
+          en: priceLines.en[index] || line,
+          ar: priceLines.ar[index] || line
+        }
       };
     }).filter(Boolean);
   }
@@ -3242,6 +3289,8 @@ updateThemeLabel();
       const options = getProductPriceOptions(productElement);
       if (!options.length) return;
 
+      const pricesElement = productElement.querySelector(".prices");
+
       const container = document.createElement("div");
       container.className = "product-cart-options";
 
@@ -3249,23 +3298,15 @@ updateThemeLabel();
         const row = document.createElement("div");
         row.className = "product-cart-row";
 
-        const label = document.createElement("span");
-
         const button = document.createElement("button");
         button.type = "button";
         button.className = "add-cart-button";
 
+        const label = document.createElement("span");
+
         function updateRowLanguage() {
-          const lang = currentLanguage;
-
-          let sizeLabel = product.size;
-
-          if (lang === "ar") {
-            sizeLabel = product.size.replace("kg", "كغ").replace("g", "غ");
-            label.textContent = sizeLabel + " · " + product.price + " د.ت";
-          } else {
-            label.textContent = sizeLabel + " · " + product.price + " DT";
-          }
+          label.textContent =
+            product.labels[currentLanguage] || product.labels.fr;
 
           button.textContent = t("add");
         }
@@ -3276,10 +3317,16 @@ updateThemeLabel();
           showQuantityWindow(product);
         });
 
-        row.appendChild(label);
+        /* زر الإضافة بجانب سطر السعر */
+
         row.appendChild(button);
+        row.appendChild(label);
         container.appendChild(row);
       });
+
+      /* إخفاء قائمة الأسعار القديمة بعد نقل أسطرها إلى العرض الجديد */
+
+      pricesElement.style.display = "none";
 
       productElement.querySelector(".product-info").appendChild(container);
     });
@@ -3310,6 +3357,34 @@ updateThemeLabel();
     document.getElementById("checkoutSubmit").textContent = t("confirm");
 
     createProductButtons();
+
+    /* تحديث لغة أزرار الإضافة الموجودة */
+
+    document.querySelectorAll(".product-cart-options").forEach(function(container) {
+      const productElement = container.closest(".product");
+      if (!productElement) return;
+
+      const options = getProductPriceOptions(productElement);
+      const rows = container.querySelectorAll(".product-cart-row");
+
+      rows.forEach(function(row, index) {
+        const product = options[index];
+        if (!product) return;
+
+        const label = row.querySelector("span");
+        const button = row.querySelector("button");
+
+        if (label) {
+          label.textContent =
+            product.labels[currentLanguage] || product.labels.fr;
+        }
+
+        if (button) {
+          button.textContent = t("add");
+        }
+      });
+    });
+
     updateQuantityWindowLanguage();
     renderCart();
   }
