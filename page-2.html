@@ -35,22 +35,53 @@ header p{color:#94733e;font-size:13px;margin-top:12px;padding:0 10px 12px;letter
 .product-info{padding:23px 22px 25px;text-align:left}
 .product-info h2{font-size:24px;color:#B58B5A;margin-bottom:18px}
 .price-title{font-size:18px;font-weight:bold;color:#8B6745;margin-bottom:10px}
-.prices{line-height:1.8;font-size:18px;font-weight:bold;color:#30231d}
-.product-buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px;flex-wrap:wrap}
-.product-buy .product-price{font-size:16px;font-weight:bold;color:#8B6745}
-.add-cart-btn{border:0;border-radius:5px;background:#392719;color:#f5ead5;padding:11px 19px;font-size:14px;font-weight:bold;cursor:pointer;transition:.2s}
+
+/* توحيد عرض السعر مع زر الإضافة */
+.product-buy{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+margin-top:17px;
+flex-wrap:nowrap;
+}
+.product-buy .product-price{
+flex:1;
+min-width:0;
+font-size:18px;
+line-height:1.5;
+font-weight:bold;
+color:#30231d;
+}
+.add-cart-btn{
+flex-shrink:0;
+border:0;
+border-radius:5px;
+background:#392719;
+color:#f5ead5;
+padding:13px 19px;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+transition:.2s;
+min-width:125px;
+}
 .add-cart-btn:active{transform:scale(.96)}
 .add-cart-btn:hover{background:#8B6745}
+
+/* تعديلات العربية */
 html[lang="ar"] .product-info{direction:rtl;text-align:right}
-html[lang="ar"] .product-info h2,html[lang="ar"] .price-title,html[lang="ar"] .prices{text-align:right}
-html[lang="ar"] .prices{line-height:2}
+html[lang="ar"] .product-info h2,
+html[lang="ar"] .price-title{text-align:right}
 html[lang="ar"] .hero p{line-height:2}
 html[lang="ar"] header p{letter-spacing:0}
 html[lang="ar"] .product-buy{flex-direction:row-reverse}
+
 .pagination{display:flex;justify-content:center;align-items:center;gap:10px;margin:10px auto 35px;direction:ltr}
 .pagination a,.pagination span{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid #d8c5a5;border-radius:5px;background:white;color:#55341f;text-decoration:none;font-size:16px;font-weight:bold}
 .pagination .current{background:#392719;color:#f5ead5;border-color:#392719}
 .top-pagination{margin:10px auto 25px}
+
 footer{background:#392719;color:#f5ead5;text-align:center;padding:28px 15px;line-height:2}
 footer strong{font-family:Georgia,serif;font-size:22px}
 .footer-inner{display:flex;align-items:center;justify-content:center;gap:22px;max-width:550px;margin:auto}
@@ -60,11 +91,14 @@ footer strong{font-family:Georgia,serif;font-size:22px}
 .footer-qr span{font-size:10px;margin-top:6px;white-space:nowrap}
 .social-icons{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:9px}
 .social-icons svg{width:19px;height:19px;display:block;flex-shrink:0}
+
 .music-button{position:fixed;bottom:18px;left:18px;z-index:9999;width:48px;height:48px;border:1px solid #d8bd8e;border-radius:50%;background:#392719;color:#e6c58e;font-size:21px;cursor:pointer}
 html[lang="ar"] .music-button{left:auto;right:18px}
+
 .cart-bar{position:fixed;bottom:18px;right:18px;z-index:9998;display:flex;align-items:center;gap:12px;border:1px solid #d8bd8e;border-radius:30px;padding:12px 18px;background:#392719;color:#f5ead5;box-shadow:0 4px 18px rgba(0,0,0,.2);cursor:pointer;font-weight:bold;font-size:14px}
 .cart-count{min-width:23px;height:23px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#e5bd78;color:#392719;font-size:12px}
 html[lang="ar"] .cart-bar{right:auto;left:18px}
+
 .cart-modal{display:none;position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.62);padding:15px;overflow-y:auto}
 .cart-modal.open{display:flex;align-items:center;justify-content:center}
 .cart-panel{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:#fff;color:#30231d;border-radius:10px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
@@ -87,6 +121,7 @@ html[lang="ar"] .cart-bar{right:auto;left:18px}
 .checkout-form input,.checkout-form textarea{width:100%;padding:12px;border:1px solid #d8c5a5;border-radius:5px;font:inherit;background:#fff;color:#30231d}
 .checkout-form textarea{min-height:75px;resize:vertical}
 .checkout-btn{width:100%;border:0;border-radius:5px;padding:14px;background:#25a75a;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+
 .quantity-overlay{position:fixed;inset:0;z-index:10020;display:none;align-items:center;justify-content:center;padding:15px;background:rgba(0,0,0,.55)}
 .quantity-overlay.open{display:flex}
 .quantity-box{width:100%;max-width:320px;padding:20px;border-radius:14px;background:#fffaf2;color:#30231d;box-shadow:0 10px 35px rgba(0,0,0,.3);text-align:center}
@@ -99,6 +134,8 @@ html[lang="ar"] .cart-bar{right:auto;left:18px}
 .quantity-actions button{flex:1;min-height:42px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
 .quantity-cancel{background:#e8dfd2;color:#55341f}
 .quantity-confirm{background:#765438;color:white}
+
+/* الوضع الليلي */
 body.dark-mode .cart-bar{background:#071a33;border-color:#d6a84f;color:#f4eadb}
 body.dark-mode .cart-count{background:#d6a84f;color:#071a33}
 body.dark-mode .cart-panel{background:#102541;color:#f4eadb}
@@ -113,7 +150,12 @@ body.dark-mode .quantity-box{background:#102541;color:#f4eadb}
 body.dark-mode .quantity-box h3{color:#efc36b}
 body.dark-mode .quantity-controls button{background:#102746;border-color:#d6a84f;color:#f4eadb}
 body.dark-mode .quantity-cancel{background:#345477;color:#fff}
-body.dark-mode{background:radial-gradient(ellipse at 15% 15%,rgba(24,83,145,.65),transparent 38%),radial-gradient(ellipse at 85% 30%,rgba(18,65,125,.65),transparent 42%),linear-gradient(135deg,#020d20,#071c3b,#0a2c55,#031329);background-attachment:fixed;color:#f4eadb}
+
+body.dark-mode{
+background:radial-gradient(ellipse at 15% 15%,rgba(24,83,145,.65),transparent 38%),radial-gradient(ellipse at 85% 30%,rgba(18,65,125,.65),transparent 42%),linear-gradient(135deg,#020d20,#071c3b,#0a2c55,#031329);
+background-attachment:fixed;
+color:#f4eadb
+}
 body.dark-mode header{background:linear-gradient(120deg,#06152d,#102d50,#06152d);border-bottom-color:#29476b}
 body.dark-mode header p{color:#e2b65e;background:#fff}
 body.dark-mode .header-controls{background:linear-gradient(135deg,#06152d,#12345d,#071a33)}
@@ -126,35 +168,50 @@ body.dark-mode .hero p{color:#eee5d8}
 body.dark-mode .product{background:linear-gradient(135deg,#102541,#0b1d36,#142e4d);box-shadow:0 5px 22px rgba(0,0,0,.28)}
 body.dark-mode .product-info h2{color:#e5b85e}
 body.dark-mode .price-title{color:#d8b77c}
-body.dark-mode .prices{color:#f4eadb}
-body.dark-mode .product-price{color:#e5b85e!important}
+body.dark-mode .product-price{color:#f4eadb}
+body.dark-mode .add-cart-btn{background:#392719;color:#f5ead5}
 body.dark-mode .pagination a,body.dark-mode .pagination span{background:#102746;color:#f4eadb;border-color:#9b773e}
 body.dark-mode .pagination .current{background:#d6a84f;color:#071a33}
 body.dark-mode footer{background:linear-gradient(135deg,#020b19,#071a33,#020b19)}
 body.dark-mode .footer-qr{color:#f4eadb}
 body.dark-mode .music-button{background:#071a33;border-color:#d6a84f;color:#f0c66f}
+
 html[lang="ar"] .cart-panel{direction:rtl}
 html[lang="ar"] .cart-heading,html[lang="ar"] .cart-summary-row{direction:rtl}
 html[lang="ar"] .checkout-form input,html[lang="ar"] .checkout-form textarea{text-align:right}
+
 @media(max-width:380px){
 .header-controls{gap:7px;padding-left:5px;padding-right:5px}
 .language-switcher{gap:5px}
 .language-button{min-width:53px;padding:7px 5px;font-size:11px}
 .theme-toggle{width:38px;height:38px;font-size:21px}
-.footer-inner{gap:12px}.footer-qr img{width:74px;height:74px}.footer-qr span{font-size:9px}
-.social-icons{gap:5px}.social-icons svg{width:17px;height:17px}footer strong{font-size:20px}
+.footer-inner{gap:12px}
+.footer-qr img{width:74px;height:74px}
+.footer-qr span{font-size:9px}
+.social-icons{gap:5px}
+.social-icons svg{width:17px;height:17px}
+footer strong{font-size:20px}
 .cart-bar{bottom:12px;right:12px;padding:10px 13px;font-size:12px}
 html[lang="ar"] .cart-bar{right:auto;left:12px}
 .music-button{bottom:12px;left:12px;width:43px;height:43px}
 html[lang="ar"] .music-button{left:auto;right:12px}
 .cart-panel{padding:15px}
+.product-info{padding:22px 18px}
+.product-buy{gap:8px}
+.product-buy .product-price{font-size:16px}
+.add-cart-btn{min-width:105px;padding:12px 12px;font-size:13px}
 }
+
 @media(min-width:700px){
-header img{max-width:100%}.header-controls{padding-top:16px}
-.products{padding-top:25px}.product{margin:70px 0}.product-info{padding:28px 35px}
+header img{max-width:100%}
+.header-controls{padding-top:16px}
+.products{padding-top:25px}
+.product{margin:70px 0}
+.product-info{padding:28px 35px}
 }
 </style>
 </head>
+
 <body>
 <header>
 <img src="logo-wide.jpg" alt="Logo Para Miello">
@@ -168,7 +225,9 @@ header img{max-width:100%}.header-controls{padding-top:16px}
 <button class="language-button" id="arButton" onclick="changeLanguage('ar')">🇹🇳 AR</button>
 </div>
 <label class="theme-switcher" for="darkModeToggle" id="themeSwitcher" aria-label="Mode sombre">
-<input type="checkbox" id="darkModeToggle"><span class="theme-toggle"></span><span id="themeModeLabel" class="theme-label">Mode sombre</span>
+<input type="checkbox" id="darkModeToggle">
+<span class="theme-toggle"></span>
+<span id="themeModeLabel" class="theme-label">Mode sombre</span>
 </label>
 </div>
 
@@ -178,92 +237,184 @@ header img{max-width:100%}.header-controls{padding-top:16px}
 </section>
 
 <main class="products" id="products">
+
 <nav class="pagination top-pagination" aria-label="Pagination supérieure">
-<a href="index.html" aria-label="Page précédente">❮</a><a href="index.html">1</a><span class="current" aria-current="page">2</span><a href="page-3.html">3</a><a href="page-3.html" aria-label="Page suivante">❯</a>
+<a href="index.html" aria-label="Page précédente">❮</a>
+<a href="index.html">1</a>
+<span class="current" aria-current="page">2</span>
+<a href="page-3.html">3</a>
+<a href="page-3.html" aria-label="Page suivante">❯</a>
 </nav>
 
+<!-- Pistachio -->
 <article class="product">
 <img src="pistachio-new.jpg" alt="Pistachio" data-alt-fr="Pistachio" data-alt-en="Pistachio" data-alt-ar="بيستاشيو">
-<div class="product-info"><h2 data-fr="Pistachio" data-en="Pistachio" data-ar="بيستاشيو">Pistachio</h2><p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p><div class="prices" data-fr="Pot de 200 g : 40 DT" data-en="200 g jar: 40 TND" data-ar="علبة 200 غرام: 40 دينار">Pot de 200 g : 40 DT</div>
-<div class="product-buy"><span class="product-price">40 DT · 200 g</span><button class="add-cart-btn" onclick="addProduct('p2-pistachio')" data-fr="Ajouter" data-en="Add" data-ar="أضف">Ajouter</button></div></div>
+<div class="product-info">
+<h2 data-fr="Pistachio" data-en="Pistachio" data-ar="بيستاشيو">Pistachio</h2>
+<p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
+<div class="product-buy">
+<span class="product-price" data-fr="Pot de 200 g : 40 DT" data-en="200 g jar: 40 TND" data-ar="علبة 200 غرام: 40 دينار">Pot de 200 g : 40 DT</span>
+<button class="add-cart-btn" onclick="addProduct('p2-pistachio')" data-fr="🛒 Ajouter" data-en="🛒 Add" data-ar="🛒 أضف">🛒 Ajouter</button>
+</div>
+</div>
 </article>
 
+<!-- Noissela -->
 <article class="product">
 <img src="nawazla-new.jpg" alt="Noissela" data-alt-fr="Noissela" data-alt-en="Noissela" data-alt-ar="نوازلا">
-<div class="product-info"><h2 data-fr="Noissela" data-en="Noissela" data-ar="نوازلا">Noissela</h2><p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p><div class="prices" data-fr="Pot de 200 g : 30 DT" data-en="200 g jar: 30 TND" data-ar="علبة 200 غرام: 30 دينار">Pot de 200 g : 30 DT</div>
-<div class="product-buy"><span class="product-price">30 DT · 200 g</span><button class="add-cart-btn" onclick="addProduct('p2-noissela')" data-fr="Ajouter" data-en="Add" data-ar="أضف">Ajouter</button></div></div>
+<div class="product-info">
+<h2 data-fr="Noissela" data-en="Noissela" data-ar="نوازلا">Noissela</h2>
+<p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
+<div class="product-buy">
+<span class="product-price" data-fr="Pot de 200 g : 30 DT" data-en="200 g jar: 30 TND" data-ar="علبة 200 غرام: 30 دينار">Pot de 200 g : 30 DT</span>
+<button class="add-cart-btn" onclick="addProduct('p2-noissela')" data-fr="🛒 Ajouter" data-en="🛒 Add" data-ar="🛒 أضف">🛒 Ajouter</button>
+</div>
+</div>
 </article>
 
+<!-- Amandino -->
 <article class="product">
 <img src="amandino-new.jpg" alt="Amandino" data-alt-fr="Amandino" data-alt-en="Amandino" data-alt-ar="أماندينو">
-<div class="product-info"><h2 data-fr="Amandino" data-en="Amandino" data-ar="أماندينو">Amandino</h2><p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p><div class="prices" data-fr="Pot de 200 g : 30 DT" data-en="200 g jar: 30 TND" data-ar="علبة 200 غرام: 30 دينار">Pot de 200 g : 30 DT</div>
-<div class="product-buy"><span class="product-price">30 DT · 200 g</span><button class="add-cart-btn" onclick="addProduct('p2-amandino')" data-fr="Ajouter" data-en="Add" data-ar="أضف">Ajouter</button></div></div>
+<div class="product-info">
+<h2 data-fr="Amandino" data-en="Amandino" data-ar="أماندينو">Amandino</h2>
+<p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
+<div class="product-buy">
+<span class="product-price" data-fr="Pot de 200 g : 30 DT" data-en="200 g jar: 30 TND" data-ar="علبة 200 غرام: 30 دينار">Pot de 200 g : 30 DT</span>
+<button class="add-cart-btn" onclick="addProduct('p2-amandino')" data-fr="🛒 Ajouter" data-en="🛒 Add" data-ar="🛒 أضف">🛒 Ajouter</button>
+</div>
+</div>
 </article>
 
+<!-- Zrir Noissela -->
 <article class="product">
 <img src="zrir-nawazla-new.jpg" alt="Zrir Noissela" data-alt-fr="Zrir Noissela" data-alt-en="Zrir Noissela" data-alt-ar="زرير نوازلا">
-<div class="product-info"><h2 data-fr="Zrir Noissela" data-en="Zrir Noissela" data-ar="زرير نوازلا">Zrir Noissela</h2><p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p><div class="prices" data-fr="Pot de 200 g : 25 DT" data-en="200 g jar: 25 TND" data-ar="علبة 200 غرام: 25 دينار">Pot de 200 g : 25 DT</div>
-<div class="product-buy"><span class="product-price">25 DT · 200 g</span><button class="add-cart-btn" onclick="addProduct('p2-zrir-noissela')" data-fr="Ajouter" data-en="Add" data-ar="أضف">Ajouter</button></div></div>
+<div class="product-info">
+<h2 data-fr="Zrir Noissela" data-en="Zrir Noissela" data-ar="زرير نوازلا">Zrir Noissela</h2>
+<p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
+<div class="product-buy">
+<span class="product-price" data-fr="Pot de 200 g : 25 DT" data-en="200 g jar: 25 TND" data-ar="علبة 200 غرام: 25 دينار">Pot de 200 g : 25 DT</span>
+<button class="add-cart-btn" onclick="addProduct('p2-zrir-noissela')" data-fr="🛒 Ajouter" data-en="🛒 Add" data-ar="🛒 أضف">🛒 Ajouter</button>
+</div>
+</div>
 </article>
 
+<!-- Sesamo -->
 <article class="product">
 <img src="sesamo-new.jpg" alt="Sesamo" data-alt-fr="Sesamo" data-alt-en="Sesamo" data-alt-ar="سيزامو">
-<div class="product-info"><h2 data-fr="Sesamo" data-en="Sesamo" data-ar="سيزامو">Sesamo</h2><p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p><div class="prices" data-fr="Pot de 200 g : 20 DT" data-en="200 g jar: 20 TND" data-ar="علبة 200 غرام: 20 دينار">Pot de 200 g : 20 DT</div>
-<div class="product-buy"><span class="product-price">20 DT · 200 g</span><button class="add-cart-btn" onclick="addProduct('p2-sesamo')" data-fr="Ajouter" data-en="Add" data-ar="أضف">Ajouter</button></div></div>
+<div class="product-info">
+<h2 data-fr="Sesamo" data-en="Sesamo" data-ar="سيزامو">Sesamo</h2>
+<p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
+<div class="product-buy">
+<span class="product-price" data-fr="Pot de 200 g : 20 DT" data-en="200 g jar: 20 TND" data-ar="علبة 200 غرام: 20 دينار">Pot de 200 g : 20 DT</span>
+<button class="add-cart-btn" onclick="addProduct('p2-sesamo')" data-fr="🛒 Ajouter" data-en="🛒 Add" data-ar="🛒 أضف">🛒 Ajouter</button>
+</div>
+</div>
 </article>
 
+<!-- Cacahuète -->
 <article class="product">
 <img src="kakawet-new.jpg" alt="Cacahuète" data-alt-fr="Cacahuète" data-alt-en="Peanut" data-alt-ar="كاكوات">
-<div class="product-info"><h2 data-fr="Cacahuète" data-en="Peanut" data-ar="كاكوات">Cacahuète</h2><p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p><div class="prices" data-fr="Pot de 200 g : 20 DT" data-en="200 g jar: 20 TND" data-ar="علبة 200 غرام: 20 دينار">Pot de 200 g : 20 DT</div>
-<div class="product-buy"><span class="product-price">20 DT · 200 g</span><button class="add-cart-btn" onclick="addProduct('p2-cacahuete')" data-fr="Ajouter" data-en="Add" data-ar="أضف">Ajouter</button></div></div>
+<div class="product-info">
+<h2 data-fr="Cacahuète" data-en="Peanut" data-ar="كاكوات">Cacahuète</h2>
+<p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
+<div class="product-buy">
+<span class="product-price" data-fr="Pot de 200 g : 20 DT" data-en="200 g jar: 20 TND" data-ar="علبة 200 غرام: 20 دينار">Pot de 200 g : 20 DT</span>
+<button class="add-cart-btn" onclick="addProduct('p2-cacahuete')" data-fr="🛒 Ajouter" data-en="🛒 Add" data-ar="🛒 أضف">🛒 Ajouter</button>
+</div>
+</div>
 </article>
 
+<!-- Miel aux fruits secs -->
 <article class="product">
 <img src="miel-fakia.jpg" alt="Miel aux fruits secs" data-alt-fr="Miel aux fruits secs" data-alt-en="Honey with dried fruits" data-alt-ar="عسل الفاكية">
-<div class="product-info"><h2 data-fr="Miel aux fruits secs" data-en="Honey with dried fruits" data-ar="عسل الفاكية">Miel aux fruits secs</h2><p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
-<div class="prices" data-fr="Pot de 250 g : 30 DT|Pot de 500 g : 60 DT|Pot de 1 kg : 120 DT" data-en="250 g jar: 30 TND|500 g jar: 60 TND|1 kg jar: 120 TND" data-ar="علبة 250 غرام: 30 دينار|علبة 500 غرام: 60 دينار|علبة 1 كيلوغرام: 120 دينار">Pot de 250 g : 30 DT<br>Pot de 500 g : 60 DT<br>Pot de 1 kg : 120 DT</div>
-<div class="product-buy"><span class="product-price">250 g · 30 DT</span><button class="add-cart-btn" onclick="addProduct('p2-miel-250')" data-fr="Ajouter" data-en="Add" data-ar="أضف">Ajouter</button></div>
-<div class="product-buy"><span class="product-price">500 g · 60 DT</span><button class="add-cart-btn" onclick="addProduct('p2-miel-500')" data-fr="Ajouter" data-en="Add" data-ar="أضف">Ajouter</button></div>
-<div class="product-buy"><span class="product-price">1 kg · 120 DT</span><button class="add-cart-btn" onclick="addProduct('p2-miel-1000')" data-fr="Ajouter" data-en="Add" data-ar="أضف">Ajouter</button></div>
-</div></article>
+<div class="product-info">
+
+<h2 data-fr="Miel aux fruits secs" data-en="Honey with dried fruits" data-ar="عسل الفاكية">Miel aux fruits secs</h2>
+<p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
+
+<div class="product-buy">
+<span class="product-price" data-fr="Pot de 250 g : 30 DT" data-en="250 g jar: 30 TND" data-ar="علبة 250 غرام: 30 دينار">Pot de 250 g : 30 DT</span>
+<button class="add-cart-btn" onclick="addProduct('p2-miel-250')" data-fr="🛒 Ajouter" data-en="🛒 Add" data-ar="🛒 أضف">🛒 Ajouter</button>
+</div>
+
+<div class="product-buy">
+<span class="product-price" data-fr="Pot de 500 g : 60 DT" data-en="500 g jar: 60 TND" data-ar="علبة 500 غرام: 60 دينار">Pot de 500 g : 60 DT</span>
+<button class="add-cart-btn" onclick="addProduct('p2-miel-500')" data-fr="🛒 Ajouter" data-en="🛒 Add" data-ar="🛒 أضف">🛒 Ajouter</button>
+</div>
+
+<div class="product-buy">
+<span class="product-price" data-fr="Pot de 1 kg : 120 DT" data-en="1 kg jar: 120 TND" data-ar="علبة 1 كيلوغرام: 120 دينار">Pot de 1 kg : 120 DT</span>
+<button class="add-cart-btn" onclick="addProduct('p2-miel-1000')" data-fr="🛒 Ajouter" data-en="🛒 Add" data-ar="🛒 أضف">🛒 Ajouter</button>
+</div>
+
+</div>
+</article>
+
 </main>
 
 <nav class="pagination" aria-label="Pagination inférieure">
-<a href="index.html" aria-label="Page précédente">❮</a><a href="index.html">1</a><span class="current" aria-current="page">2</span><a href="page-3.html">3</a><a href="page-3.html" aria-label="Page suivante">❯</a>
+<a href="index.html" aria-label="Page précédente">❮</a>
+<a href="index.html">1</a>
+<span class="current" aria-current="page">2</span>
+<a href="page-3.html">3</a>
+<a href="page-3.html" aria-label="Page suivante">❯</a>
 </nav>
 
-<footer><div class="footer-inner">
-<div class="footer-brand"><strong>Para Miello</strong>
+<footer>
+<div class="footer-inner">
+<div class="footer-brand">
+<strong>Para Miello</strong>
 <p data-fr="Pur · Brut · Naturel" data-en="Pure · Raw · Natural" data-ar="نقي · خام · طبيعي">Pur · Brut · Naturel</p>
 <p data-fr="Un miel naturel issu des trésors de la nature" data-en="Natural honey from the treasures of nature" data-ar="عسل طبيعي من كنوز الطبيعة">Un miel naturel issu des trésors de la nature</p>
-<p>© 2026 Para Miello</p></div>
+<p>© 2026 Para Miello</p>
+</div>
+
 <a class="footer-qr" href="contact.html" aria-label="Contacter Para Miello">
 <img src="contact-qr.png" alt="QR Code Para Miello">
 <span data-fr="Cliquez ou scannez pour nous contacter" data-en="Click or scan to contact us" data-ar="اضغط أو امسح الرمز للتواصل معنا">Cliquez ou scannez pour nous contacter</span>
+
 <div class="social-icons" aria-hidden="true">
 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.6 20v-7.3h2.45l.37-2.85H13.6V8.03c0-.83.23-1.4 1.42-1.4h1.51V4.08c-.26-.04-1.15-.11-2.2-.11-2.18 0-3.67 1.33-3.67 3.77v2.1H8.2v2.85h2.46V20z"/></svg>
 <svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#D62976"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
 <svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#111"/><path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#fff"/></svg>
 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#fff" d="M17.35 14.15c-.29-.15-1.7-.84-1.97-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.14-.17.19-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.64-1.55-.88-2.13-.23-.56-.47-.49-.64-.5h-.55c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.08 3.17 5.04 4.44.7.3 1.25.48 1.68.61.71.22 1.35.19 1.86.12.57-.09 1.7-.7 1.94-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/></svg>
-</div></a></div></footer>
+</div>
+</a>
+</div>
+</footer>
 
-<audio id="siteMusic" loop preload="auto" playsinline><source src="atlasaudio-relaxing-meditation-621594.mp3" type="audio/mpeg"></audio>
-<button class="music-button" id="musicButton" type="button"><span id="musicIcon">▶</span></button>
+<audio id="siteMusic" loop preload="auto" playsinline>
+<source src="atlasaudio-relaxing-meditation-621594.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-button" id="musicButton" type="button">
+<span id="musicIcon">▶</span>
+</button>
 
 <button class="cart-bar" id="cartBar" type="button">
-<span id="cartBarTitle">Mon panier</span><span class="cart-count" id="cartBarCount">0</span><span id="cartBarTotal">0 DT</span>
+<span id="cartBarTitle">Mon panier</span>
+<span class="cart-count" id="cartBarCount">0</span>
+<span id="cartBarTotal">0 DT</span>
 </button>
 
 <div class="cart-modal" id="cartModal">
 <div class="cart-panel">
-<div class="cart-heading"><h2 id="cartTitle">Mon panier</h2><button class="cart-close" id="cartClose" type="button">&times;</button></div>
-<div id="cartItems"></div><div class="cart-empty" id="cartEmpty">Votre panier est vide.</div>
+<div class="cart-heading">
+<h2 id="cartTitle">Mon panier</h2>
+<button class="cart-close" id="cartClose" type="button">&times;</button>
+</div>
+
+<div id="cartItems"></div>
+<div class="cart-empty" id="cartEmpty">Votre panier est vide.</div>
+
 <div class="cart-summary">
 <div class="cart-summary-row"><span id="cartSubtotalLabel">Sous-total</span><strong id="cartSubtotal">0 DT</strong></div>
 <div class="cart-summary-row"><span id="cartDeliveryLabel">Livraison</span><strong id="cartDelivery">9 DT</strong></div>
 <div class="cart-summary-row total"><span id="cartGrandLabel">Total</span><strong id="cartGrandTotal">0 DT</strong></div>
 </div>
+
 <h3 class="checkout-title" id="checkoutTitle">Informations du client</h3>
+
 <form class="checkout-form" id="checkoutForm">
 <input id="customerFirstName" type="text" required autocomplete="given-name" placeholder="Prénom">
 <input id="customerLastName" type="text" required autocomplete="family-name" placeholder="Nom">
@@ -272,29 +423,34 @@ header img{max-width:100%}.header-controls{padding-top:16px}
 <textarea id="customerNote" placeholder="Note supplémentaire (facultatif)"></textarea>
 <button class="checkout-btn" id="checkoutButton" type="submit">Confirmer la commande sur WhatsApp</button>
 </form>
-</div></div>
+</div>
+</div>
 
 <script>
 const translations={
-fr:{title:"Para Miello | Nos Produits",description:"Découvrez les produits naturels de Para Miello.",activateMusic:"Activer la musique",stopMusic:"Arrêter la musique",contact:"Contacter Para Miello",darkMode:"Mode sombre",lightMode:"Mode clair",add:"Ajouter"},
-en:{title:"Para Miello | Our Products",description:"Discover Para Miello natural products.",activateMusic:"Enable music",stopMusic:"Stop music",contact:"Contact Para Miello",darkMode:"Dark mode",lightMode:"Light mode",add:"Add"},
-ar:{title:"Para Miello | منتجاتنا",description:"اكتشفوا منتجات Para Miello الطبيعية.",activateMusic:"تشغيل الموسيقى",stopMusic:"إيقاف الموسيقى",contact:"التواصل مع Para Miello",darkMode:"الوضع الداكن",lightMode:"الوضع الفاتح",add:"أضف"}
+fr:{title:"Para Miello | Nos Produits",description:"Découvrez les produits naturels de Para Miello.",activateMusic:"Activer la musique",stopMusic:"Arrêter la musique",contact:"Contacter Para Miello",darkMode:"Mode sombre",lightMode:"Mode clair",add:"🛒 Ajouter"},
+en:{title:"Para Miello | Our Products",description:"Discover Para Miello natural products.",activateMusic:"Enable music",stopMusic:"Stop music",contact:"Contact Para Miello",darkMode:"Dark mode",lightMode:"Light mode",add:"🛒 Add"},
+ar:{title:"Para Miello | منتجاتنا",description:"اكتشفوا منتجات Para Miello الطبيعية.",activateMusic:"تشغيل الموسيقى",stopMusic:"إيقاف الموسيقى",contact:"التواصل مع Para Miello",darkMode:"الوضع الداكن",lightMode:"الوضع الفاتح",add:"🛒 أضف"}
 };
 
 const music=document.getElementById("siteMusic");
 const musicButton=document.getElementById("musicButton");
 const musicIcon=document.getElementById("musicIcon");
 
-/* Shared cart: same storage key and item structure as page 1 */
+/* نظام السلة المشترك */
 (function(){
 const CART_KEY="paraMielloCartV1";
 const DELIVERY_FEE=9;
 const WHATSAPP_NUMBER="21655004303";
+
 const words={
 fr:{cart:"🛒 Mon panier",total:"Total",empty:"Votre panier est vide.",add:"🛒 Ajouter",choose:"Choisir la quantité",quantity:"Quantité",cancel:"Annuler",confirmAdd:"Ajouter au panier",subtotal:"Sous-total des produits",delivery:"Frais de livraison",grandTotal:"Total à payer",checkoutTitle:"Informations du client",firstName:"Prénom",lastName:"Nom",phone:"Numéro de téléphone",address:"Adresse de livraison",note:"Note supplémentaire (facultatif)",confirm:"Confirmer la commande sur WhatsApp",remove:"Supprimer",required:"Veuillez remplir les champs obligatoires.",noItems:"Ajoutez au moins un produit à votre panier.",order:"NOUVELLE COMMANDE - PARA MIELLO",customer:"Informations du client",products:"Détails de la commande",name:"Nom",phoneLabel:"Téléphone",addressLabel:"Adresse",noteLabel:"Note",productTotal:"Sous-total des produits",deliveryLine:"Livraison",final:"TOTAL À PAYER"},
+
 en:{cart:"🛒 My Cart",total:"Total",empty:"Your cart is empty.",add:"🛒 Add",choose:"Choose quantity",quantity:"Quantity",cancel:"Cancel",confirmAdd:"Add to cart",subtotal:"Products subtotal",delivery:"Delivery fee",grandTotal:"Total to pay",checkoutTitle:"Customer information",firstName:"First name",lastName:"Last name",phone:"Phone number",address:"Delivery address",note:"Additional note (optional)",confirm:"Confirm order on WhatsApp",remove:"Remove",required:"Please fill in all required fields.",noItems:"Please add at least one product to your cart.",order:"NEW ORDER - PARA MIELLO",customer:"Customer information",products:"Order details",name:"Name",phoneLabel:"Phone",addressLabel:"Address",noteLabel:"Note",productTotal:"Products subtotal",deliveryLine:"Delivery",final:"TOTAL TO PAY"},
+
 ar:{cart:"🛒 سلة المشتريات",total:"المجموع",empty:"سلة المشتريات فارغة.",add:"🛒 أضف للسلة",choose:"اختر الكمية",quantity:"الكمية",cancel:"إلغاء",confirmAdd:"إضافة إلى السلة",subtotal:"مجموع المنتجات",delivery:"معلوم التوصيل",grandTotal:"المجموع النهائي",checkoutTitle:"بيانات الحريف",firstName:"الاسم",lastName:"اللقب",phone:"رقم الهاتف",address:"عنوان التوصيل",note:"ملاحظة إضافية (اختياري)",confirm:"تأكيد الطلب عبر WhatsApp",remove:"حذف",required:"يرجى ملء الخانات المطلوبة.",noItems:"يرجى إضافة منتج واحد على الأقل إلى السلة.",order:"طلبية جديدة - PARA MIELLO",customer:"بيانات الحريف",products:"تفاصيل الطلبية",name:"الاسم واللقب",phoneLabel:"الهاتف",addressLabel:"العنوان",noteLabel:"ملاحظة",productTotal:"مجموع المنتجات",deliveryLine:"التوصيل",final:"المجموع النهائي للدفع"}
 };
+
 const products={
 "p2-pistachio":{key:"pistachio-200g",nameFr:"Pistachio",nameEn:"Pistachio",nameAr:"بيستاشيو",size:"200 g",price:40},
 "p2-noissela":{key:"noissela-200g",nameFr:"Noissela",nameEn:"Noissela",nameAr:"نوازلا",size:"200 g",price:30},
@@ -306,135 +462,386 @@ const products={
 "p2-miel-500":{key:"miel-aux-fruits-secs-500g",nameFr:"Miel aux fruits secs",nameEn:"Honey with dried fruits",nameAr:"عسل الفاكية",size:"500 g",price:60},
 "p2-miel-1000":{key:"miel-aux-fruits-secs-1kg",nameFr:"Miel aux fruits secs",nameEn:"Honey with dried fruits",nameAr:"عسل الفاكية",size:"1 kg",price:120}
 };
+
 let cart=[];
 let language=document.documentElement.lang||"fr";
 const $=id=>document.getElementById(id);
 const t=k=>(words[language]||words.fr)[k]||words.fr[k]||k;
 const money=n=>Number(n).toFixed(0)+" DT";
-function readCart(){try{const v=JSON.parse(localStorage.getItem(CART_KEY)||"[]");cart=Array.isArray(v)?v:[]}catch(e){cart=[]}}
-function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart))}catch(e){}renderCart()}
-function productName(p){return p["name"+language.toUpperCase()]||p.nameFr||p.nameEn||p.nameAr||""}
+
+function readCart(){
+try{
+const v=JSON.parse(localStorage.getItem(CART_KEY)||"[]");
+cart=Array.isArray(v)?v:[];
+}catch(e){cart=[]}
+}
+
+function saveCart(){
+try{localStorage.setItem(CART_KEY,JSON.stringify(cart))}catch(e){}
+renderCart();
+}
+
+function productName(p){
+return p["name"+language.toUpperCase()]||p.nameFr||p.nameEn||p.nameAr||"";
+}
+
 function count(){return cart.reduce((s,p)=>s+Number(p.qty||0),0)}
 function subtotal(){return cart.reduce((s,p)=>s+Number(p.price||0)*Number(p.qty||0),0)}
 function delivery(){return cart.length?DELIVERY_FEE:0}
 function grand(){return subtotal()+delivery()}
+
 function renderCart(){
-$("cartBarTitle").textContent=t("cart");$("cartTitle").textContent=t("cart");
-$("cartEmpty").textContent=t("empty");$("cartSubtotalLabel").textContent=t("subtotal");
-$("cartDeliveryLabel").textContent=t("delivery");$("cartGrandLabel").textContent=t("grandTotal");
-$("checkoutTitle").textContent=t("checkoutTitle");$("checkoutButton").textContent=t("confirm");
-$("customerFirstName").placeholder=t("firstName");$("customerLastName").placeholder=t("lastName");
-$("customerPhone").placeholder=t("phone");$("customerAddress").placeholder=t("address");$("customerNote").placeholder=t("note");
-$("cartBarCount").textContent=count();$("cartBarTotal").textContent=t("total")+" : "+money(grand());
-$("cartSubtotal").textContent=money(subtotal());$("cartDelivery").textContent=money(delivery());$("cartGrandTotal").textContent=money(grand());
+$("cartBarTitle").textContent=t("cart");
+$("cartTitle").textContent=t("cart");
+$("cartEmpty").textContent=t("empty");
+$("cartSubtotalLabel").textContent=t("subtotal");
+$("cartDeliveryLabel").textContent=t("delivery");
+$("cartGrandLabel").textContent=t("grandTotal");
+$("checkoutTitle").textContent=t("checkoutTitle");
+$("checkoutButton").textContent=t("confirm");
+$("customerFirstName").placeholder=t("firstName");
+$("customerLastName").placeholder=t("lastName");
+$("customerPhone").placeholder=t("phone");
+$("customerAddress").placeholder=t("address");
+$("customerNote").placeholder=t("note");
+
+$("cartBarCount").textContent=count();
+$("cartBarTotal").textContent=t("total")+" : "+money(grand());
+$("cartSubtotal").textContent=money(subtotal());
+$("cartDelivery").textContent=money(delivery());
+$("cartGrandTotal").textContent=money(grand());
 $("cartEmpty").style.display=cart.length?"none":"block";
-const box=$("cartItems");box.innerHTML="";
+
+const box=$("cartItems");
+box.innerHTML="";
+
 cart.forEach((item,index)=>{
-const row=document.createElement("div");row.className="cart-line";
-const info=document.createElement("div");info.className="cart-line-info";
-const name=document.createElement("div");name.className="cart-line-name";name.textContent=productName(item)+" · "+item.size;
-const price=document.createElement("div");price.className="cart-line-price";price.textContent=money(item.price)+" × "+item.qty;
+const row=document.createElement("div");
+row.className="cart-line";
+
+const info=document.createElement("div");
+info.className="cart-line-info";
+
+const name=document.createElement("div");
+name.className="cart-line-name";
+name.textContent=productName(item)+" · "+item.size;
+
+const price=document.createElement("div");
+price.className="cart-line-price";
+price.textContent=money(item.price)+" × "+item.qty;
+
 info.append(name,price);
-const actions=document.createElement("div");actions.className="cart-line-actions";
-const minus=document.createElement("button");minus.type="button";minus.className="qty-btn";minus.textContent="−";minus.onclick=()=>changeQty(index,-1);
-const qty=document.createElement("strong");qty.textContent=item.qty;
-const plus=document.createElement("button");plus.type="button";plus.className="qty-btn";plus.textContent="+";plus.onclick=()=>changeQty(index,1);
-const remove=document.createElement("button");remove.type="button";remove.className="remove-btn";remove.textContent="×";remove.title=t("remove");remove.onclick=()=>{cart.splice(index,1);saveCart()};
-actions.append(minus,qty,plus,remove);row.append(info,actions);box.appendChild(row);
+
+const actions=document.createElement("div");
+actions.className="cart-line-actions";
+
+const minus=document.createElement("button");
+minus.type="button";
+minus.className="qty-btn";
+minus.textContent="−";
+minus.onclick=()=>changeQty(index,-1);
+
+const qty=document.createElement("strong");
+qty.textContent=item.qty;
+
+const plus=document.createElement("button");
+plus.type="button";
+plus.className="qty-btn";
+plus.textContent="+";
+plus.onclick=()=>changeQty(index,1);
+
+const remove=document.createElement("button");
+remove.type="button";
+remove.className="remove-btn";
+remove.textContent="×";
+remove.title=t("remove");
+remove.onclick=()=>{cart.splice(index,1);saveCart()};
+
+actions.append(minus,qty,plus,remove);
+row.append(info,actions);
+box.appendChild(row);
 });
 }
-function changeQty(index,amount){if(!cart[index])return;cart[index].qty=Number(cart[index].qty)+amount;if(cart[index].qty<=0)cart.splice(index,1);saveCart()}
+
+function changeQty(index,amount){
+if(!cart[index])return;
+cart[index].qty=Number(cart[index].qty)+amount;
+if(cart[index].qty<=0)cart.splice(index,1);
+saveCart();
+}
+
 let selected=null,selectedQty=1;
-const overlay=document.createElement("div");overlay.className="quantity-overlay";
+
+const overlay=document.createElement("div");
+overlay.className="quantity-overlay";
+
 overlay.innerHTML='<div class="quantity-box" role="dialog" aria-modal="true"><h3 id="quantityTitle"></h3><p id="quantityProduct"></p><div class="quantity-controls"><button type="button" id="quantityMinus">−</button><span class="quantity-number" id="quantityNumber">1</span><button type="button" id="quantityPlus">+</button></div><div class="quantity-actions"><button type="button" class="quantity-cancel" id="quantityCancel"></button><button type="button" class="quantity-confirm" id="quantityConfirm"></button></div></div>';
+
 document.body.appendChild(overlay);
-function updateQuantityText(){$("quantityTitle").textContent=t("choose");$("quantityCancel").textContent=t("cancel");$("quantityConfirm").textContent=t("confirmAdd")}
-function closeQuantity(){overlay.classList.remove("open");selected=null}
-function showQuantity(p){selected=p;selectedQty=1;$("quantityProduct").textContent=productName(p)+" · "+p.size+" · "+money(p.price);$("quantityNumber").textContent="1";updateQuantityText();overlay.classList.add("open")}
-$("quantityMinus").onclick=()=>{$("quantityNumber").textContent=selectedQty=Math.max(1,selectedQty-1)};
-$("quantityPlus").onclick=()=>{$("quantityNumber").textContent=selectedQty=Math.min(99,selectedQty+1)};
+
+function updateQuantityText(){
+$("quantityTitle").textContent=t("choose");
+$("quantityCancel").textContent=t("cancel");
+$("quantityConfirm").textContent=t("confirmAdd");
+}
+
+function closeQuantity(){
+overlay.classList.remove("open");
+selected=null;
+}
+
+function showQuantity(p){
+selected=p;
+selectedQty=1;
+$("quantityProduct").textContent=productName(p)+" · "+p.size+" · "+money(p.price);
+$("quantityNumber").textContent="1";
+updateQuantityText();
+overlay.classList.add("open");
+}
+
+$("quantityMinus").onclick=()=>{
+$("quantityNumber").textContent=selectedQty=Math.max(1,selectedQty-1);
+};
+
+$("quantityPlus").onclick=()=>{
+$("quantityNumber").textContent=selectedQty=Math.min(99,selectedQty+1);
+};
+
 $("quantityCancel").onclick=closeQuantity;
-overlay.addEventListener("click",e=>{if(e.target===overlay)closeQuantity()});
+
+overlay.addEventListener("click",e=>{
+if(e.target===overlay)closeQuantity();
+});
+
 $("quantityConfirm").onclick=()=>{
 if(!selected)return;
 const old=cart.find(p=>p.key===selected.key);
 if(old)old.qty=Number(old.qty)+selectedQty;
-else cart.push({key:selected.key,nameFr:selected.nameFr,nameEn:selected.nameEn,nameAr:selected.nameAr,size:selected.size,price:Number(selected.price),qty:selectedQty});
-saveCart();closeQuantity();
+else cart.push({
+key:selected.key,
+nameFr:selected.nameFr,
+nameEn:selected.nameEn,
+nameAr:selected.nameAr,
+size:selected.size,
+price:Number(selected.price),
+qty:selectedQty
+});
+saveCart();
+closeQuantity();
 };
-window.addProduct=id=>{if(products[id])showQuantity(products[id])};
-window.updateCartLanguage=()=>{language=document.documentElement.lang||"fr";renderCart();updateQuantityText();document.querySelectorAll(".add-cart-btn").forEach(b=>b.textContent=t("add"))};
-$("cartBar").onclick=()=>{readCart();renderCart();$("cartModal").classList.add("open")};
-$("cartClose").onclick=()=>$("cartModal").classList.remove("open");
-$("cartModal").addEventListener("click",e=>{if(e.target===$("cartModal"))$("cartModal").classList.remove("open")});
+
+window.addProduct=id=>{
+if(products[id])showQuantity(products[id]);
+};
+
+window.updateCartLanguage=()=>{
+language=document.documentElement.lang||"fr";
+renderCart();
+updateQuantityText();
+};
+
+$("cartBar").onclick=()=>{
+readCart();
+renderCart();
+$("cartModal").classList.add("open");
+};
+
+$("cartClose").onclick=()=>{
+$("cartModal").classList.remove("open");
+};
+
+$("cartModal").addEventListener("click",e=>{
+if(e.target===$("cartModal"))$("cartModal").classList.remove("open");
+});
+
 $("checkoutForm").addEventListener("submit",e=>{
-e.preventDefault();readCart();if(!cart.length){alert(t("noItems"));return}
-const first=$("customerFirstName").value.trim(),last=$("customerLastName").value.trim(),phone=$("customerPhone").value.trim(),address=$("customerAddress").value.trim(),note=$("customerNote").value.trim();
-if(!first||!last||!phone||!address){alert(t("required"));return}
-const w=words[language]||words.fr;let msg="🍯 "+w.order+"\n\n👤 "+w.customer+"\n"+w.name+": "+first+" "+last+"\n"+w.phoneLabel+": "+phone+"\n"+w.addressLabel+": "+address+"\n";
+e.preventDefault();
+readCart();
+
+if(!cart.length){
+alert(t("noItems"));
+return;
+}
+
+const first=$("customerFirstName").value.trim();
+const last=$("customerLastName").value.trim();
+const phone=$("customerPhone").value.trim();
+const address=$("customerAddress").value.trim();
+const note=$("customerNote").value.trim();
+
+if(!first||!last||!phone||!address){
+alert(t("required"));
+return;
+}
+
+const w=words[language]||words.fr;
+let msg="🍯 "+w.order+"\n\n👤 "+w.customer+"\n";
+msg+=w.name+": "+first+" "+last+"\n";
+msg+=w.phoneLabel+": "+phone+"\n";
+msg+=w.addressLabel+": "+address+"\n";
+
 if(note)msg+=w.noteLabel+": "+note+"\n";
+
 msg+="\n🛒 "+w.products+"\n";
-cart.forEach((p,i)=>{msg+=(i+1)+". "+productName(p)+" - "+p.size+"\n   "+p.qty+" × "+money(p.price)+" = "+money(p.price*p.qty)+"\n"});
-msg+="\n"+w.productTotal+": "+money(subtotal())+"\n"+w.deliveryLine+": "+money(delivery())+"\n-------------------------\n💰 "+w.final+": "+money(grand());
+
+cart.forEach((p,i)=>{
+msg+=(i+1)+". "+productName(p)+" - "+p.size+"\n";
+msg+="   "+p.qty+" × "+money(p.price)+" = "+money(p.price*p.qty)+"\n";
+});
+
+msg+="\n"+w.productTotal+": "+money(subtotal())+"\n";
+msg+=w.deliveryLine+": "+money(delivery())+"\n";
+msg+="-------------------------\n💰 "+w.final+": "+money(grand());
+
 window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
 });
-window.addEventListener("storage",e=>{if(e.key===CART_KEY){readCart();renderCart()}});
-readCart();renderCart();
+
+window.addEventListener("storage",e=>{
+if(e.key===CART_KEY){
+readCart();
+renderCart();
+}
+});
+
+readCart();
+renderCart();
 })();
 
-/* Theme */
+/* الوضع الليلي */
 function updateThemeLabel(){
-const language=document.documentElement.lang||"fr",dark=document.body.classList.contains("dark-mode");
+const language=document.documentElement.lang||"fr";
+const dark=document.body.classList.contains("dark-mode");
 const label=dark?translations[language].lightMode:translations[language].darkMode;
 document.getElementById("themeModeLabel").textContent=label;
 document.getElementById("themeSwitcher").setAttribute("aria-label",label);
 document.getElementById("darkModeToggle").setAttribute("aria-checked",String(dark));
 }
-function setDarkMode(isDark){document.body.classList.toggle("dark-mode",isDark);document.getElementById("darkModeToggle").checked=isDark;updateThemeLabel();try{localStorage.setItem("paraMielloDarkMode",String(isDark))}catch(e){}}
-document.getElementById("darkModeToggle").addEventListener("change",function(){setDarkMode(this.checked)});
 
-/* Language */
+function setDarkMode(isDark){
+document.body.classList.toggle("dark-mode",isDark);
+document.getElementById("darkModeToggle").checked=isDark;
+updateThemeLabel();
+try{localStorage.setItem("paraMielloDarkMode",String(isDark))}catch(e){}
+}
+
+document.getElementById("darkModeToggle").addEventListener("change",function(){
+setDarkMode(this.checked);
+});
+
+/* تغيير اللغة */
 function changeLanguage(language){
 if(!translations[language])return;
-document.documentElement.lang=language;document.documentElement.dir=language==="ar"?"rtl":"ltr";
+
+document.documentElement.lang=language;
+document.documentElement.dir=language==="ar"?"rtl":"ltr";
+
 document.querySelectorAll("[data-fr][data-en][data-ar]").forEach(el=>{
-const content=el.getAttribute("data-"+language);if(content===null)return;
-if(el.classList.contains("prices")||(el.closest(".hero")&&el.tagName==="P"))el.innerHTML=content.split("|").join("<br>");
-else el.textContent=content;
+const content=el.getAttribute("data-"+language);
+if(content===null)return;
+
+if(el.classList.contains("prices")||(el.closest(".hero")&&el.tagName==="P"))
+el.innerHTML=content.split("|").join("<br>");
+else
+el.textContent=content;
 });
-document.querySelectorAll(".product img[data-alt-fr]").forEach(img=>img.alt=img.getAttribute("data-alt-"+language));
+
+document.querySelectorAll(".product img[data-alt-fr]").forEach(img=>{
+img.alt=img.getAttribute("data-alt-"+language);
+});
+
 document.title=translations[language].title;
+
 document.querySelector('meta[name="description"]').setAttribute("content",translations[language].description);
+
 document.querySelector(".footer-qr").setAttribute("aria-label",translations[language].contact);
-["fr","en","ar"].forEach(l=>document.getElementById(l+"Button").classList.toggle("active",l===language));
+
+["fr","en","ar"].forEach(l=>{
+document.getElementById(l+"Button").classList.toggle("active",l===language);
+});
+
 try{localStorage.setItem("paraMielloLanguage",language)}catch(e){}
-updateMusicButton();updateThemeLabel();if(window.updateCartLanguage)window.updateCartLanguage();
+
+updateMusicButton();
+updateThemeLabel();
+
+if(window.updateCartLanguage)window.updateCartLanguage();
 }
 
-/* Music */
+/* الموسيقى */
 function updateMusicButton(){
-const language=document.documentElement.lang||"fr";musicIcon.textContent=music.paused?"▶":"⏸";
+const language=document.documentElement.lang||"fr";
+musicIcon.textContent=music.paused?"▶":"⏸";
 musicButton.setAttribute("aria-label",music.paused?translations[language].activateMusic:translations[language].stopMusic);
 }
-function saveMusicPosition(){if(!music.paused&&Number.isFinite(music.currentTime)){try{sessionStorage.setItem("paraMielloMusicTime",String(music.currentTime))}catch(e){}}}
-function saveMusicPreference(enabled){try{localStorage.setItem("paraMielloMusic",String(enabled))}catch(e){}}
-function startMusic(){music.play().then(()=>{saveMusicPreference(true);updateMusicButton()}).catch(updateMusicButton)}
-musicButton.addEventListener("click",()=>{if(music.paused)startMusic();else{music.pause();saveMusicPreference(false);updateMusicButton()}});
-music.addEventListener("play",updateMusicButton);music.addEventListener("pause",()=>{updateMusicButton();saveMusicPosition()});music.addEventListener("timeupdate",saveMusicPosition);
+
+function saveMusicPosition(){
+if(!music.paused&&Number.isFinite(music.currentTime)){
+try{sessionStorage.setItem("paraMielloMusicTime",String(music.currentTime))}catch(e){}
+}
+}
+
+function saveMusicPreference(enabled){
+try{localStorage.setItem("paraMielloMusic",String(enabled))}catch(e){}
+}
+
+function startMusic(){
+music.play().then(()=>{
+saveMusicPreference(true);
+updateMusicButton();
+}).catch(updateMusicButton);
+}
+
+musicButton.addEventListener("click",()=>{
+if(music.paused)startMusic();
+else{
+music.pause();
+saveMusicPreference(false);
+updateMusicButton();
+}
+});
+
+music.addEventListener("play",updateMusicButton);
+
+music.addEventListener("pause",()=>{
+updateMusicButton();
+saveMusicPosition();
+});
+
+music.addEventListener("timeupdate",saveMusicPosition);
+
 music.addEventListener("loadedmetadata",()=>{
-let saved=0;try{saved=Number(sessionStorage.getItem("paraMielloMusicTime")||0)}catch(e){}
-if(Number.isFinite(saved)&&saved>0&&saved<music.duration)music.currentTime=saved;
-updateMusicButton();let enabled=true;try{enabled=localStorage.getItem("paraMielloMusic")!=="false"}catch(e){}
+let saved=0;
+try{saved=Number(sessionStorage.getItem("paraMielloMusicTime")||0)}catch(e){}
+
+if(Number.isFinite(saved)&&saved>0&&saved<music.duration)
+music.currentTime=saved;
+
+updateMusicButton();
+
+let enabled=true;
+try{enabled=localStorage.getItem("paraMielloMusic")!=="false"}catch(e){}
+
 if(enabled)startMusic();
 });
+
 window.addEventListener("pagehide",saveMusicPosition);
 
-/* Load saved settings */
+/* تحميل الإعدادات المحفوظة */
 document.addEventListener("DOMContentLoaded",()=>{
-let lang="fr",theme=false;try{lang=localStorage.getItem("paraMielloLanguage")||"fr";theme=localStorage.getItem("paraMielloDarkMode")==="true"}catch(e){}
-changeLanguage(translations[lang]?lang:"fr");setDarkMode(theme);
+let lang="fr",theme=false;
+
+try{
+lang=localStorage.getItem("paraMielloLanguage")||"fr";
+theme=localStorage.getItem("paraMielloDarkMode")==="true";
+}catch(e){}
+
+changeLanguage(translations[lang]?lang:"fr");
+setDarkMode(theme);
 });
-updateMusicButton();updateThemeLabel();
+
+updateMusicButton();
+updateThemeLabel();
 </script>
+
 </body>
 </html>
