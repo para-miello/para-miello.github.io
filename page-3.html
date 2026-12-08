@@ -25,7 +25,7 @@ body {
 header {
   background: #fff;
   text-align: center;
-  padding: 18px 12px;
+  padding: 18px 12px 0;
   border-bottom: 1px solid #eee4d5;
 }
 
@@ -39,7 +39,15 @@ header p {
   color: #94733e;
   font-size: 13px;
   margin-top: 5px;
+  margin-bottom: 14px;
   letter-spacing: 2px;
+}
+
+/* شريط التحكم البيج */
+.header-controls {
+  background: #f1e9d9;
+  margin: 0 -12px;
+  padding: 12px 12px 14px;
 }
 
 .language-switcher {
@@ -47,7 +55,6 @@ header p {
   justify-content: center;
   align-items: center;
   gap: 10px;
-  margin-top: 15px;
 }
 
 .language-button {
@@ -62,8 +69,9 @@ header p {
 }
 
 .language-button.active {
-  background: #f1e9d9;
+  background: #fff;
   border-color: #B58B5A;
+  color: #8B6745;
 }
 
 .theme-switcher {
@@ -71,7 +79,7 @@ header p {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin: 15px auto 2px;
+  margin: 12px auto 0;
   color: #55341f;
   font-size: 14px;
   font-weight: bold;
@@ -386,6 +394,10 @@ body.dark-mode header p {
   color: #e2b65e;
 }
 
+body.dark-mode .header-controls {
+  background: linear-gradient(135deg,#06152d,#12345d,#071a33);
+}
+
 body.dark-mode .language-button {
   background: #102746;
   border-color: #9b773e;
@@ -511,7 +523,7 @@ body.dark-mode .music-button {
 <body>
 
 <header>
-  <img src="logo.png" alt="Logo Para Miello">
+  <img src="logo-wide.jpg" alt="Logo Para Miello">
 
   <p data-fr="Pur · Brut · Naturel"
      data-en="Pure · Raw · Natural"
@@ -519,17 +531,21 @@ body.dark-mode .music-button {
     Pur · Brut · Naturel
   </p>
 
-  <div class="language-switcher">
-    <button class="language-button active" id="frButton" onclick="changeLanguage('fr')">🇫🇷 FR</button>
-    <button class="language-button" id="enButton" onclick="changeLanguage('en')">🇬🇧 EN</button>
-    <button class="language-button" id="arButton" onclick="changeLanguage('ar')">🇹🇳 AR</button>
-  </div>
+  <div class="header-controls">
 
-  <label class="theme-switcher" for="darkModeToggle">
-    <input type="checkbox" id="darkModeToggle">
-    <span class="theme-toggle"></span>
-    <span id="themeModeLabel">Mode sombre</span>
-  </label>
+    <div class="language-switcher">
+      <button class="language-button active" id="frButton" onclick="changeLanguage('fr')">🇫🇷 FR</button>
+      <button class="language-button" id="enButton" onclick="changeLanguage('en')">🇬🇧 EN</button>
+      <button class="language-button" id="arButton" onclick="changeLanguage('ar')">🇹🇳 AR</button>
+    </div>
+
+    <label class="theme-switcher" for="darkModeToggle">
+      <input type="checkbox" id="darkModeToggle">
+      <span class="theme-toggle"></span>
+      <span id="themeModeLabel">Mode sombre</span>
+    </label>
+
+  </div>
 </header>
 
 <section class="hero">
