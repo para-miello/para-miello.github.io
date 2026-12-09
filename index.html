@@ -258,8 +258,8 @@ header p {
   border: 0;
   border-radius: 8px;
   padding: 9px 14px;
-  background: #392719;
-  color: #fffaf2;
+  background: #765438;
+  color: #fff;
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
@@ -361,9 +361,8 @@ html[lang="ar"] .product-cart-row span {
 }
 
 .pagination .current {
-  background: #392719;
-  color: #fffaf2;
-  border-color: #392719;
+  background: #B58B5A;
+  color: #fff;
 }
 
 /* FOOTER */
@@ -572,7 +571,6 @@ body.dark-mode .pagination a {
 body.dark-mode .pagination .current {
   background: #d6a84f;
   color: #071a33;
-  border-color: #d6a84f;
 }
 
 body.dark-mode footer {
@@ -2732,6 +2730,7 @@ updateThemeLabel();
   const CART_KEY = "paraMielloCartV1";
   const DELIVERY_FEE = 9;
   const WHATSAPP_NUMBER = "21655004303";
+  const N8N_WEBHOOK_URL = "https://omardavid.app.n8n.cloud/webhook-test/fdd55fbe-edcb-4539-b863-1bba21ea8058";
 
   const cartBar = document.getElementById("cartBar");
   const cartBarTitle = document.getElementById("cartBarTitle");
@@ -3470,7 +3469,47 @@ updateThemeLabel();
       "https://wa.me/" + WHATSAPP_NUMBER +
       "?text=" + encodeURIComponent(message);
 
+    /* بيانات الطلب التي سترسل إلى n8n */
+    const orderData = {
+      firstName: firstName,
+      lastName: lastName,
+      phone: phone,
+      address: address,
+      note: note,
+      language: language,
+      items: cart.map(function(item) {
+        return {
+          name: productName(item),
+          size: item.size,
+          qty: Number(item.qty),
+          price: Number(item.price)
+        };
+      }),
+      subtotal: subtotalValue(),
+      delivery: deliveryValue(),
+      total: grandTotalValue()
+    };
+
+    /* فتح WhatsApp مباشرة بعد ضغط الحريف */
     window.open(whatsappURL, "_blank");
+
+    /* إرسال نسخة من الطلب إلى n8n */
+    fetch(N8N_WEBHOOK_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(orderData)
+    }).then(function(response) {
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status);
+      }
+      return response.text();
+    }).then(function(result) {
+      console.log("Para Miello: commande envoyée à n8n.", result);
+    }).catch(function(error) {
+      console.error("Erreur lors de l'envoi de la commande à n8n:", error);
+    });
   });
 
   /* =====================================
