@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -195,7 +196,6 @@ font-weight:bold;
 color:#30231d
 }
 
-/* PRICE AND ADD BUTTON */
 .price-action-row{
 display:flex;
 align-items:center;
@@ -204,7 +204,6 @@ gap:12px;
 flex-wrap:wrap
 }
 
-/* BUTTON: ORIGINAL PAGE 3 COLORS */
 .add-cart-button{
 display:inline-flex;
 align-items:center;
@@ -225,14 +224,8 @@ transition:.2s;
 flex-shrink:0
 }
 
-.add-cart-button:active{
-transform:scale(.98)
-}
-
-.add-cart-button .cart-icon{
-font-size:15px;
-line-height:1
-}
+.add-cart-button:active{transform:scale(.98)}
+.add-cart-button .cart-icon{font-size:15px;line-height:1}
 
 html[lang="ar"] .product-info{
 direction:rtl;
@@ -246,14 +239,8 @@ text-align:right
 }
 
 html[lang="ar"] .prices{line-height:2}
-
 html[lang="ar"] .hero p{line-height:2}
-
 html[lang="ar"] header p{letter-spacing:0}
-
-html[lang="ar"] .price-action-row{
-flex-direction:row
-}
 
 .weight-label{
 display:block;
@@ -418,7 +405,6 @@ left:auto;
 right:18px
 }
 
-/* CART BAR */
 .cart-bar{
 position:fixed;
 bottom:18px;
@@ -615,7 +601,6 @@ font-weight:bold;
 cursor:pointer
 }
 
-/* QUANTITY WINDOW */
 .quantity-overlay{
 position:fixed;
 inset:0;
@@ -698,6 +683,7 @@ color:white
 }
 
 /* DARK MODE */
+
 body.dark-mode{
 background:
 radial-gradient(ellipse at 15% 15%,rgba(24,83,145,.65),transparent 38%),
@@ -855,6 +841,7 @@ html[lang="ar"] .checkout-form input,
 html[lang="ar"] .checkout-form textarea{text-align:right}
 
 @media(max-width:380px){
+
 .header-controls{
 gap:7px;
 padding-left:5px;
@@ -923,11 +910,13 @@ font-size:13px
 }
 
 @media(min-width:700px){
+
 header img{max-width:100%}
 .header-controls{padding-top:16px}
 .products{padding-top:25px}
 .product{margin:70px 0}
 .product-info{padding:28px 35px}
+
 }
 </style>
 </head>
@@ -940,6 +929,7 @@ header img{max-width:100%}
 </header>
 
 <div class="header-controls">
+
 <div class="language-switcher">
 <button class="language-button active" id="frButton" onclick="changeLanguage('fr')">🇫🇷 FR</button>
 <button class="language-button" id="enButton" onclick="changeLanguage('en')">🇬🇧 EN</button>
@@ -951,6 +941,7 @@ header img{max-width:100%}
 <span class="theme-toggle"></span>
 <span id="themeModeLabel" class="theme-label">Mode sombre</span>
 </label>
+
 </div>
 
 <section class="hero">
@@ -968,99 +959,141 @@ header img{max-width:100%}
 </nav>
 
 <!-- PRODUCT 1 -->
+
 <article class="product">
+
 <img src="khaltat-al-kowa.jpg" alt="Mélange Force" data-alt-fr="Mélange Force" data-alt-en="Power Blend" data-alt-ar="خلطة القوة">
 
 <div class="product-info">
+
 <h2 data-fr="Mélange Force" data-en="Power Blend" data-ar="خلطة القوة">Mélange Force</h2>
 
 <p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
 
 <div class="price-action-row">
+
 <div class="prices" data-fr="Pot de 250 g : 120 DT" data-en="250 g jar: 120 TND" data-ar="علبة 250 غرام: 120 دينار">Pot de 250 g : 120 DT</div>
+
 <button class="add-cart-button" onclick="addProduct('p3-khaltat-al-kowa')">
 <span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
 </button>
+
 </div>
 </div>
 </article>
 
 <!-- PRODUCT 2 -->
+
 <article class="product">
+
 <img src="khaltat-al-naf3a.jpg" alt="Mélange Bienfaisant" data-alt-fr="Mélange Bienfaisant" data-alt-en="Beneficial Blend" data-alt-ar="خلطة النافعة">
 
 <div class="product-info">
+
 <h2 data-fr="Mélange Bienfaisant" data-en="Beneficial Blend" data-ar="خلطة النافعة">Mélange Bienfaisant</h2>
 
 <p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
 
 <div class="price-action-row">
+
 <div class="prices" data-fr="Pot de 250 g : 35 DT" data-en="250 g jar: 35 TND" data-ar="علبة 250 غرام: 35 دينار">Pot de 250 g : 35 DT</div>
+
 <button class="add-cart-button" onclick="addProduct('p3-khaltat-al-naf3a')">
 <span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
 </button>
+
 </div>
 </div>
 </article>
 
 <!-- PRODUCT 3 -->
+
 <article class="product">
+
 <img src="kanz-al-mana3a.jpg" alt="Trésor Immunité" data-alt-fr="Trésor Immunité" data-alt-en="Immunity Treasure" data-alt-ar="خلطة كنز المناعة">
 
 <div class="product-info">
+
 <h2 data-fr="Trésor Immunité" data-en="Immunity Treasure" data-ar="خلطة كنز المناعة">Trésor Immunité</h2>
 
 <p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
 
 <div class="price-action-row">
+
 <div class="prices" data-fr="Pot de 250 g : 35 DT" data-en="250 g jar: 35 TND" data-ar="علبة 250 غرام: 35 دينار">Pot de 250 g : 35 DT</div>
+
 <button class="add-cart-button" onclick="addProduct('p3-kanz-al-mana3a')">
 <span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
 </button>
+
 </div>
 </div>
 </article>
 
-<!-- PRODUCT 4 -->
+<!-- PRODUCT 4: RAW PROPOLIS -->
+
 <article class="product">
-<img src="propolis.jpg" alt="Propolis" data-alt-fr="Propolis" data-alt-en="Propolis" data-alt-ar="عكبر">
+
+<img src="propolis.jpg"
+alt="Propolis brute"
+data-alt-fr="Propolis brute"
+data-alt-en="Raw Propolis"
+data-alt-ar="عكبر خام">
+
 <div class="product-info">
-<h2 data-fr="Propolis" data-en="Propolis" data-ar="عكبر">Propolis</h2>
+
+<h2 data-fr="Propolis brute" data-en="Raw Propolis" data-ar="عكبر خام">Propolis brute</h2>
 
 <p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
 
 <div class="price-action-row">
+
 <div class="prices" data-fr="Pot de 20 g : 80 DT" data-en="20 g jar: 80 TND" data-ar="علبة 20 غرام: 80 دينار">Pot de 20 g : 80 DT</div>
+
 <button class="add-cart-button" onclick="addProduct('p3-propolis')">
 <span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
 </button>
+
 </div>
 </div>
 </article>
 
-<!-- PRODUCT 5 -->
+<!-- PRODUCT 5: BEE POLLEN -->
+
 <article class="product">
-<img src="bee-pollen.jpg" alt="Grains de pollen" data-alt-fr="Grains de pollen" data-alt-en="Bee Pollen" data-alt-ar="حبات اللقاح">
+
+<img src="bee-pollen.jpg"
+alt="Grains de pollen"
+data-alt-fr="Grains de pollen"
+data-alt-en="Bee Pollen"
+data-alt-ar="حبوب اللقاح">
 
 <div class="product-info">
-<h2 data-fr="Grains de pollen" data-en="Bee Pollen" data-ar="حبات اللقاح">Grains de pollen</h2>
+
+<h2 data-fr="Grains de pollen" data-en="Bee Pollen" data-ar="حبوب اللقاح">Grains de pollen</h2>
 
 <p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
 
 <div class="price-action-row">
+
 <div class="prices" data-fr="Pot de 60 g : 20 DT" data-en="60 g jar: 20 TND" data-ar="علبة 60 غرام: 20 دينار">Pot de 60 g : 20 DT</div>
+
 <button class="add-cart-button" onclick="addProduct('p3-bee-pollen')">
 <span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
 </button>
+
 </div>
 </div>
 </article>
 
 <!-- PRODUCT 6: HONEYCOMB -->
+
 <article class="product">
+
 <img src="honeycomb.jpg" alt="Rayon de miel" data-alt-fr="Rayon de miel" data-alt-en="Honeycomb" data-alt-ar="علبة شهد العسل">
 
 <div class="product-info">
+
 <h2 data-fr="Rayon de miel" data-en="Honeycomb" data-ar="علبة شهد العسل">Rayon de miel</h2>
 
 <p class="price-title" data-fr="Prix selon le poids" data-en="Price according to weight" data-ar="السعر حسب الوزن">Prix selon le poids</p>
@@ -1070,10 +1103,13 @@ header img{max-width:100%}
 <input class="weight-input" type="number" id="honeyWeight" min="100" step="100" value="100" inputmode="numeric">
 
 <div class="price-action-row" style="margin-top:14px">
+
 <div class="weight-result" id="honeyPrice">100 g : 20 DT</div>
+
 <button class="add-cart-button" onclick="addHoneyToCart()">
 <span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
 </button>
+
 </div>
 
 <div class="prices" data-fr="Prix : 20 DT pour chaque 100 g" data-en="Price: 20 TND for every 100 g" data-ar="السعر: 20 دينار لكل 100 غرام">Prix : 20 DT pour chaque 100 g</div>
@@ -1082,7 +1118,9 @@ header img{max-width:100%}
 </article>
 
 <!-- PRODUCT 7: OLIVE WOOD HONEY DIPPER -->
+
 <article class="product">
+
 <img src="cuillere-miel-bois-olivier.jpg"
 alt="Cuillère à miel en bois d’olivier"
 data-alt-fr="Cuillère à miel en bois d’olivier"
@@ -1090,15 +1128,19 @@ data-alt-en="Olive Wood Honey Dipper"
 data-alt-ar="ملعقة عسل من خشب الزيتون">
 
 <div class="product-info">
+
 <h2 data-fr="Cuillère à miel en bois d’olivier" data-en="Olive Wood Honey Dipper" data-ar="ملعقة عسل من خشب الزيتون">Cuillère à miel en bois d’olivier</h2>
 
 <p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
 
 <div class="price-action-row">
+
 <div class="prices" data-fr="5 DT l’unité" data-en="5 TND each" data-ar="5 دنانير للواحدة">5 DT l’unité</div>
+
 <button class="add-cart-button" onclick="addProduct('p3-olive-wood-spoon')">
 <span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
 </button>
+
 </div>
 </div>
 </article>
@@ -1113,26 +1155,59 @@ data-alt-ar="ملعقة عسل من خشب الزيتون">
 </nav>
 
 <footer>
+
 <div class="footer-inner">
+
 <div class="footer-brand">
+
 <strong>Para Miello</strong>
+
 <p data-fr="Pur · Brut · Naturel" data-en="Pure · Raw · Natural" data-ar="نقي · خام · طبيعي">Pur · Brut · Naturel</p>
+
 <p data-fr="Un miel naturel issu des trésors de la nature" data-en="Natural honey from the treasures of nature" data-ar="عسل طبيعي من كنوز الطبيعة">Un miel naturel issu des trésors de la nature</p>
+
 <p>© 2026 Para Miello</p>
+
 </div>
 
 <a class="footer-qr" href="contact.html" aria-label="Contacter Para Miello">
+
 <img src="contact-qr.png" alt="QR Code Para Miello">
+
 <span data-fr="Cliquez ou scannez pour nous contacter" data-en="Click or scan to contact us" data-ar="اضغط أو امسح الرمز للتواصل معنا">Cliquez ou scannez pour nous contacter</span>
 
 <div class="social-icons" aria-hidden="true">
-<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.6 20v-7.3h2.45l.37-2.85H13.6V8.03c0-.83.23-1.4 1.42-1.4h1.51V4.08c-.26-.04-1.15-.11-2.2-.11-2.18 0-3.67 1.33-3.67 3.77v2.1H8.2v2.85h2.46V20z"/></svg>
 
-<svg viewBox="0 0 24 24"><defs><linearGradient id="instaGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instaGradient)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.1" cy="6.9" r="1.1" fill="#fff"/></svg>
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="12" fill="#1877F2"/>
+<path fill="#fff" d="M13.6 20v-7.3h2.45l.37-2.85H13.6V8.03c0-.83.23-1.4 1.42-1.4h1.51V4.08c-.26-.04-1.15-.11-2.2-.11-2.18 0-3.67 1.33-3.67 3.77v2.1H8.2v2.85h2.46V20z"/>
+</svg>
 
-<svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#111"/><path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#fff"/></svg>
+<svg viewBox="0 0 24 24">
+<defs>
+<linearGradient id="instaGradient" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#FEDA75"/>
+<stop offset=".35" stop-color="#FA7E1E"/>
+<stop offset=".65" stop-color="#D62976"/>
+<stop offset="1" stop-color="#4F5BD5"/>
+</linearGradient>
+</defs>
+<rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instaGradient)"/>
+<rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/>
+<circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+<circle cx="17.1" cy="6.9" r="1.1" fill="#fff"/>
+</svg>
 
-<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#fff" d="M17.35 14.15c-.29-.15-1.7-.84-1.97-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.14-.17.19-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.64-1.55-.88-2.13-.23-.56-.47-.49-.64-.5h-.55c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.08 3.17 5.04 4.44.7.3 1.25.48 1.68.61.71.22 1.35.19 1.86.12.57-.09 1.7-.7 1.94-1.38.24-.68.17-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/></svg>
+<svg viewBox="0 0 24 24">
+<rect x="1" y="1" width="22" height="22" rx="6" fill="#111"/>
+<path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#fff"/>
+</svg>
+
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="12" fill="#25D366"/>
+<path fill="#fff" d="M17.35 14.15c-.29-.15-1.7-.84-1.97-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.14-.17.19-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.64-1.55-.88-2.13-.23-.56-.47-.49-.64-.5h-.55c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.08 3.17 5.04 4.44.7.3 1.25.48 1.68.61.71.22 1.35.19 1.86.12.57-.09 1.7-.7 1.94-1.38.24-.68.17-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/>
+</svg>
+
 </div>
 </a>
 </div>
@@ -1147,6 +1222,7 @@ data-alt-ar="ملعقة عسل من خشب الزيتون">
 </button>
 
 <!-- CART BAR -->
+
 <button class="cart-bar" id="cartBar" type="button">
 <span id="cartBarTitle">Mon panier</span>
 <span class="cart-count" id="cartBarCount">0</span>
@@ -1154,7 +1230,9 @@ data-alt-ar="ملعقة عسل من خشب الزيتون">
 </button>
 
 <!-- CART MODAL -->
+
 <div class="cart-modal" id="cartModal">
+
 <div class="cart-panel">
 
 <div class="cart-heading">
@@ -1163,9 +1241,11 @@ data-alt-ar="ملعقة عسل من خشب الزيتون">
 </div>
 
 <div id="cartItems"></div>
+
 <div class="cart-empty" id="cartEmpty">Votre panier est vide.</div>
 
 <div class="cart-summary">
+
 <div class="cart-summary-row">
 <span id="cartSubtotalLabel">Sous-total</span>
 <strong id="cartSubtotal">0 DT</strong>
@@ -1180,24 +1260,34 @@ data-alt-ar="ملعقة عسل من خشب الزيتون">
 <span id="cartGrandLabel">Total</span>
 <strong id="cartGrandTotal">0 DT</strong>
 </div>
+
 </div>
 
 <h3 class="checkout-title" id="checkoutTitle">Informations du client</h3>
 
 <form class="checkout-form" id="checkoutForm">
+
 <input id="customerFirstName" type="text" required autocomplete="given-name" placeholder="Prénom">
+
 <input id="customerLastName" type="text" required autocomplete="family-name" placeholder="Nom">
+
 <input id="customerPhone" type="tel" required autocomplete="tel" placeholder="Numéro de téléphone">
+
 <input id="customerAddress" type="text" required autocomplete="street-address" placeholder="Adresse de livraison">
+
 <textarea id="customerNote" placeholder="Note supplémentaire (facultatif)"></textarea>
+
 <button class="checkout-btn" id="checkoutButton" type="submit">Confirmer la commande sur WhatsApp</button>
+
 </form>
 
 </div>
 </div>
 
 <script>
+
 const translations={
+
 fr:{
 title:"Para Miello | Nos Produits",
 description:"Découvrez les produits naturels de Para Miello.",
@@ -1209,6 +1299,7 @@ lightMode:"Mode clair",
 add:"Ajouter",
 minimum:"Le poids minimum est de 100 g"
 },
+
 en:{
 title:"Para Miello | Our Products",
 description:"Discover Para Miello natural products.",
@@ -1220,6 +1311,7 @@ lightMode:"Light mode",
 add:"Add",
 minimum:"Minimum weight is 100 g"
 },
+
 ar:{
 title:"Para Miello | منتجاتنا",
 description:"اكتشفوا منتجات Para Miello الطبيعية.",
@@ -1231,6 +1323,7 @@ lightMode:"الوضع الفاتح",
 add:"إضافة",
 minimum:"أقل وزن هو 100 غرام"
 }
+
 };
 
 const music=document.getElementById("siteMusic");
@@ -1238,6 +1331,7 @@ const musicButton=document.getElementById("musicButton");
 const musicIcon=document.getElementById("musicIcon");
 
 /* SHARED CART */
+
 (function(){
 
 const CART_KEY="paraMielloCartV1";
@@ -1245,6 +1339,7 @@ const DELIVERY_FEE=9;
 const WHATSAPP_NUMBER="21655004303";
 
 const words={
+
 fr:{
 cart:"🛒 Mon panier",
 total:"Total",
@@ -1278,6 +1373,7 @@ productTotal:"Sous-total des produits",
 deliveryLine:"Livraison",
 final:"TOTAL À PAYER"
 },
+
 en:{
 cart:"🛒 My Cart",
 total:"Total",
@@ -1311,6 +1407,7 @@ productTotal:"Products subtotal",
 deliveryLine:"Delivery",
 final:"TOTAL TO PAY"
 },
+
 ar:{
 cart:"🛒 سلة المشتريات",
 total:"المجموع",
@@ -1344,9 +1441,11 @@ productTotal:"مجموع المنتجات",
 deliveryLine:"التوصيل",
 final:"المجموع النهائي للدفع"
 }
+
 };
 
 const products={
+
 "p3-khaltat-al-kowa":{
 key:"p3-khaltat-al-kowa-250g",
 nameFr:"Mélange Force",
@@ -1355,6 +1454,7 @@ nameAr:"خلطة القوة",
 size:"250 g",
 price:120
 },
+
 "p3-khaltat-al-naf3a":{
 key:"p3-khaltat-al-naf3a-250g",
 nameFr:"Mélange Bienfaisant",
@@ -1363,6 +1463,7 @@ nameAr:"خلطة النافعة",
 size:"250 g",
 price:35
 },
+
 "p3-kanz-al-mana3a":{
 key:"p3-kanz-al-mana3a-250g",
 nameFr:"Trésor Immunité",
@@ -1371,22 +1472,25 @@ nameAr:"خلطة كنز المناعة",
 size:"250 g",
 price:35
 },
+
 "p3-propolis":{
 key:"p3-propolis-20g",
-nameFr:"Propolis",
-nameEn:"Propolis",
-nameAr:"عكبر",
+nameFr:"Propolis brute",
+nameEn:"Raw Propolis",
+nameAr:"عكبر خام",
 size:"20 g",
 price:80
 },
+
 "p3-bee-pollen":{
 key:"p3-bee-pollen-60g",
 nameFr:"Grains de pollen",
 nameEn:"Bee Pollen",
-nameAr:"حبات اللقاح",
+nameAr:"حبوب اللقاح",
 size:"60 g",
 price:20
 },
+
 "p3-olive-wood-spoon":{
 key:"p3-olive-wood-spoon",
 nameFr:"Cuillère à miel en bois d’olivier",
@@ -1395,16 +1499,20 @@ nameAr:"ملعقة عسل من خشب الزيتون",
 size:"1 pièce",
 price:5
 }
+
 };
 
 let cart=[];
 let language=document.documentElement.lang||"fr";
 
 const $=id=>document.getElementById(id);
+
 const t=k=>(words[language]||words.fr)[k]||words.fr[k]||k;
+
 const money=n=>Number(n).toFixed(0)+" DT";
 
 function readCart(){
+
 try{
 const value=JSON.parse(localStorage.getItem(CART_KEY)||"[]");
 cart=Array.isArray(value)?value:[];
@@ -1413,35 +1521,68 @@ cart=Array.isArray(value)?value:[];
 cart=cart.filter(item=>
 item&&item.key&&Number(item.price)>=0&&Number(item.qty)>0
 );
+
 }
 
 function saveCart(){
+
 try{
 localStorage.setItem(CART_KEY,JSON.stringify(cart));
 }catch(e){}
+
 renderCart();
+
 }
 
+/* FIX OLD SAVED PRODUCT NAMES */
+
 function productName(product){
+
+if(product.key==="p3-propolis-20g"){
+return{
+fr:"Propolis brute",
+en:"Raw Propolis",
+ar:"عكبر خام"
+}[language]||"Propolis brute";
+}
+
+if(product.key==="p3-bee-pollen-60g"){
+return{
+fr:"Grains de pollen",
+en:"Bee Pollen",
+ar:"حبوب اللقاح"
+}[language]||"Grains de pollen";
+}
+
 return product["name"+language.toUpperCase()]||
 product.nameFr||product.nameEn||product.nameAr||"";
+
 }
 
 function count(){
-return cart.reduce((sum,item)=>sum+Number(item.qty||0),0);
+
+return cart.reduce((sum,item)=>
+sum+Number(item.qty||0),0);
+
 }
 
 function subtotal(){
+
 return cart.reduce((sum,item)=>
 sum+Number(item.price||0)*Number(item.qty||0),0);
+
 }
 
 function delivery(){
+
 return cart.length?DELIVERY_FEE:0;
+
 }
 
 function grand(){
+
 return subtotal()+delivery();
+
 }
 
 function renderCart(){
@@ -1462,13 +1603,16 @@ $("customerAddress").placeholder=t("address");
 $("customerNote").placeholder=t("note");
 
 $("cartBarCount").textContent=count();
-$("cartBarTotal").textContent=t("total")+" : "+money(grand());
+
+$("cartBarTotal").textContent=
+t("total")+" : "+money(grand());
 
 $("cartSubtotal").textContent=money(subtotal());
 $("cartDelivery").textContent=money(delivery());
 $("cartGrandTotal").textContent=money(grand());
 
-$("cartEmpty").style.display=cart.length?"none":"block";
+$("cartEmpty").style.display=
+cart.length?"none":"block";
 
 const box=$("cartItems");
 box.innerHTML="";
@@ -1521,10 +1665,12 @@ saveCart();
 };
 
 actions.append(minus,qty,plus,remove);
+
 row.append(info,actions);
 box.appendChild(row);
 
 });
+
 }
 
 function changeQty(index,amount){
@@ -1538,6 +1684,7 @@ cart.splice(index,1);
 }
 
 saveCart();
+
 }
 
 /* QUANTITY WINDOW */
@@ -1549,33 +1696,50 @@ const overlay=document.createElement("div");
 overlay.className="quantity-overlay";
 
 overlay.innerHTML=`
+
 <div class="quantity-box" role="dialog" aria-modal="true">
+
 <h3 id="quantityTitle"></h3>
+
 <p id="quantityProduct"></p>
 
 <div class="quantity-controls">
+
 <button type="button" id="quantityMinus">−</button>
+
 <span class="quantity-number" id="quantityNumber">1</span>
+
 <button type="button" id="quantityPlus">+</button>
+
 </div>
 
 <div class="quantity-actions">
+
 <button type="button" class="quantity-cancel" id="quantityCancel"></button>
+
 <button type="button" class="quantity-confirm" id="quantityConfirm"></button>
+
 </div>
-</div>`;
+
+</div>
+
+`;
 
 document.body.appendChild(overlay);
 
 function updateQuantityText(){
+
 $("quantityTitle").textContent=t("choose");
 $("quantityCancel").textContent=t("cancel");
 $("quantityConfirm").textContent=t("confirmAdd");
+
 }
 
 function closeQuantity(){
+
 overlay.classList.remove("open");
 selected=null;
+
 }
 
 function showQuantity(product){
@@ -1589,23 +1753,33 @@ productName(product)+" · "+product.size+" · "+money(product.price);
 $("quantityNumber").textContent="1";
 
 updateQuantityText();
+
 overlay.classList.add("open");
+
 }
 
 $("quantityMinus").onclick=()=>{
+
 selectedQty=Math.max(1,selectedQty-1);
+
 $("quantityNumber").textContent=selectedQty;
+
 };
 
 $("quantityPlus").onclick=()=>{
+
 selectedQty=Math.min(99,selectedQty+1);
+
 $("quantityNumber").textContent=selectedQty;
+
 };
 
 $("quantityCancel").onclick=closeQuantity;
 
 overlay.addEventListener("click",event=>{
+
 if(event.target===overlay)closeQuantity();
+
 });
 
 $("quantityConfirm").onclick=()=>{
@@ -1621,25 +1795,32 @@ old.qty=Math.min(99,Number(old.qty)+selectedQty);
 }else{
 
 cart.push({
+
 key:selected.key,
+
 nameFr:selected.nameFr,
 nameEn:selected.nameEn,
 nameAr:selected.nameAr,
+
 size:selected.size,
 price:Number(selected.price),
 qty:selectedQty
+
 });
 
 }
 
 saveCart();
 closeQuantity();
+
 };
 
 /* ADD PRODUCTS */
 
 window.addProduct=function(id){
+
 if(products[id])showQuantity(products[id]);
+
 };
 
 /* HONEYCOMB: 20 DT PER 100 G */
@@ -1649,13 +1830,17 @@ window.addHoneyToCart=function(){
 const weight=Number($("honeyWeight").value);
 
 if(!Number.isFinite(weight)||weight<100){
+
 updateHoneyPrice();
 return;
+
 }
 
 if(!Number.isInteger(weight)||weight%100!==0){
 
-$("honeyWeight").value=Math.max(100,Math.floor(weight/100)*100);
+$("honeyWeight").value=
+Math.max(100,Math.floor(weight/100)*100);
+
 updateHoneyPrice();
 return;
 
@@ -1664,15 +1849,20 @@ return;
 const price=(weight/100)*20;
 
 const honeyProduct={
+
 key:"p3-honeycomb-"+weight+"g",
+
 nameFr:"Rayon de miel",
 nameEn:"Honeycomb",
 nameAr:"شهد العسل",
+
 size:weight+" g",
 price:price
+
 };
 
 showQuantity(honeyProduct);
+
 };
 
 /* UPDATE LANGUAGE */
@@ -1685,7 +1875,9 @@ renderCart();
 updateQuantityText();
 
 document.querySelectorAll(".add-cart-text").forEach(button=>{
+
 button.textContent=t("add");
+
 });
 
 };
@@ -1693,19 +1885,28 @@ button.textContent=t("add");
 /* OPEN AND CLOSE CART */
 
 $("cartBar").onclick=()=>{
+
 readCart();
 renderCart();
+
 $("cartModal").classList.add("open");
+
 };
 
 $("cartClose").onclick=()=>{
+
 $("cartModal").classList.remove("open");
+
 };
 
 $("cartModal").addEventListener("click",event=>{
+
 if(event.target===$("cartModal")){
+
 $("cartModal").classList.remove("open");
+
 }
+
 });
 
 /* SEND ORDER */
@@ -1713,11 +1914,14 @@ $("cartModal").classList.remove("open");
 $("checkoutForm").addEventListener("submit",event=>{
 
 event.preventDefault();
+
 readCart();
 
 if(!cart.length){
+
 alert(t("noItems"));
 return;
+
 }
 
 const first=$("customerFirstName").value.trim();
@@ -1727,8 +1931,10 @@ const address=$("customerAddress").value.trim();
 const note=$("customerNote").value.trim();
 
 if(!first||!last||!phone||!address){
+
 alert(t("required"));
 return;
+
 }
 
 const w=words[language]||words.fr;
@@ -1736,12 +1942,15 @@ const w=words[language]||words.fr;
 let message="🍯 "+w.order+"\n\n";
 
 message+="👤 "+w.customer+"\n";
+
 message+=w.name+": "+first+" "+last+"\n";
 message+=w.phoneLabel+": "+phone+"\n";
 message+=w.addressLabel+": "+address+"\n";
 
 if(note){
+
 message+=w.noteLabel+": "+note+"\n";
+
 }
 
 message+="\n🛒 "+w.products+"\n";
@@ -1755,8 +1964,11 @@ message+="   "+product.qty+" × "+money(product.price)+" = "+money(product.price
 });
 
 message+="\n"+w.productTotal+": "+money(subtotal())+"\n";
+
 message+=w.deliveryLine+": "+money(delivery())+"\n";
+
 message+="-------------------------\n";
+
 message+="💰 "+w.final+": "+money(grand());
 
 window.open(
@@ -1771,8 +1983,10 @@ window.open(
 window.addEventListener("storage",event=>{
 
 if(event.key===CART_KEY){
+
 readCart();
 renderCart();
+
 }
 
 });
@@ -1787,6 +2001,7 @@ renderCart();
 function updateThemeLabel(){
 
 const language=document.documentElement.lang||"fr";
+
 const dark=document.body.classList.contains("dark-mode");
 
 const label=dark?
@@ -1812,14 +2027,18 @@ document.getElementById("darkModeToggle").checked=isDark;
 updateThemeLabel();
 
 try{
+
 localStorage.setItem("paraMielloDarkMode",String(isDark));
+
 }catch(e){}
 
 }
 
 document.getElementById("darkModeToggle")
 .addEventListener("change",function(){
+
 setDarkMode(this.checked);
+
 });
 
 /* LANGUAGE */
@@ -1829,7 +2048,9 @@ function changeLanguage(language){
 if(!translations[language])return;
 
 document.documentElement.lang=language;
-document.documentElement.dir=language==="ar"?"rtl":"ltr";
+
+document.documentElement.dir=
+language==="ar"?"rtl":"ltr";
 
 document.querySelectorAll("[data-fr][data-en][data-ar]").forEach(element=>{
 
@@ -1853,7 +2074,9 @@ element.textContent=content;
 });
 
 document.querySelectorAll(".product img[data-alt-fr]").forEach(img=>{
+
 img.alt=img.getAttribute("data-alt-"+language);
+
 });
 
 document.title=translations[language].title;
@@ -1872,7 +2095,9 @@ document.getElementById(lang+"Button")
 });
 
 try{
+
 localStorage.setItem("paraMielloLanguage",language);
+
 }catch(e){}
 
 updateHoneyPrice();
@@ -1880,7 +2105,9 @@ updateMusicButton();
 updateThemeLabel();
 
 if(window.updateCartLanguage){
+
 window.updateCartLanguage();
+
 }
 
 }
@@ -1892,6 +2119,7 @@ function updateHoneyPrice(){
 const language=document.documentElement.lang||"fr";
 
 const weightInput=document.getElementById("honeyWeight");
+
 const result=document.getElementById("honeyPrice");
 
 let weight=Number(weightInput.value);
@@ -1905,13 +2133,17 @@ return;
 
 const price=weight/100*20;
 
-const formatted=Number.isInteger(price)?price:price.toFixed(2);
+const formatted=
+Number.isInteger(price)?price:price.toFixed(2);
 
 result.textContent=
+
 language==="ar"
 ?weight+" غرام : "+formatted+" دينار"
+
 :language==="en"
 ?weight+" g : "+formatted+" TND"
+
 :weight+" g : "+formatted+" DT";
 
 }
@@ -1941,7 +2173,9 @@ function saveMusicPosition(){
 if(!music.paused&&Number.isFinite(music.currentTime)){
 
 try{
+
 sessionStorage.setItem("paraMielloMusicTime",String(music.currentTime));
+
 }catch(e){}
 
 }
@@ -1951,7 +2185,9 @@ sessionStorage.setItem("paraMielloMusicTime",String(music.currentTime));
 function saveMusicPreference(enabled){
 
 try{
+
 localStorage.setItem("paraMielloMusic",String(enabled));
+
 }catch(e){}
 
 }
@@ -1999,11 +2235,15 @@ music.addEventListener("loadedmetadata",()=>{
 let saved=0;
 
 try{
+
 saved=Number(sessionStorage.getItem("paraMielloMusicTime")||0);
+
 }catch(e){}
 
 if(Number.isFinite(saved)&&saved>0&&saved<music.duration){
+
 music.currentTime=saved;
+
 }
 
 updateMusicButton();
@@ -2011,7 +2251,9 @@ updateMusicButton();
 let enabled=true;
 
 try{
+
 enabled=localStorage.getItem("paraMielloMusic")!=="false";
+
 }catch(e){}
 
 if(enabled)startMusic();
@@ -2030,6 +2272,7 @@ let theme=false;
 try{
 
 language=localStorage.getItem("paraMielloLanguage")||"fr";
+
 theme=localStorage.getItem("paraMielloDarkMode")==="true";
 
 }catch(e){}
