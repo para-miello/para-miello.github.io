@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -204,8 +205,16 @@ html[lang="ar"] .music-button{left:auto;right:12px}
 .add-cart-btn{min-width:105px;padding:12px 12px;font-size:13px}
 }
 
+/* تصغير الشعار على الحاسوب فقط */
 @media(min-width:700px){
-header img{max-width:100%}
+header img{
+display:block;
+width:100%;
+max-width:700px;
+height:auto;
+object-fit:contain;
+margin:0 auto;
+}
 .header-controls{padding-top:16px}
 .products{padding-top:25px}
 .product{margin:70px 0}
@@ -248,6 +257,7 @@ header img{max-width:100%}
 <a href="page-4.html">4</a>
 <a href="page-3.html" aria-label="Page suivante">❯</a>
 </nav>
+
 <!-- Pistachio -->
 <article class="product">
 <img src="pistachio-new.jpg" alt="Pistachio" data-alt-fr="Pistachio" data-alt-en="Pistachio" data-alt-ar="بيستاشيو">
