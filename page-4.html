@@ -1,0 +1,1369 @@
+
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Miello | Merci</title>
+<meta name="description" content="Merci pour votre confiance. Rejoignez la famille Para Miello.">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+background:#f7f5ef;
+color:#30231d;
+font-family:Arial,sans-serif;
+transition:background-color .3s ease,color .3s ease;
+}
+
+header{
+background:#fff;
+text-align:center;
+border-bottom:1px solid #eee4d5;
+width:100%;
+}
+
+header img{
+display:block;
+width:100%;
+height:auto;
+object-fit:contain;
+}
+
+header p{
+color:#94733e;
+font-size:13px;
+margin-top:12px;
+padding:0 10px 12px;
+letter-spacing:3px;
+}
+
+.header-controls{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:12px;
+width:100%;
+padding:16px 10px 0;
+background:#f1e9d9;
+}
+
+.language-switcher{
+display:flex;
+align-items:center;
+gap:9px;
+}
+
+.language-button{
+min-width:65px;
+border:1px solid #e5d8c5;
+border-radius:9px;
+background:#fff;
+color:#55341f;
+padding:9px 10px;
+font-size:13px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.language-button.active{
+background:#f1e9d9;
+border-color:#B58B5A;
+}
+
+.theme-switcher{
+display:flex;
+align-items:center;
+cursor:pointer;
+}
+
+.theme-switcher input{
+position:absolute;
+opacity:0;
+width:1px;
+height:1px;
+}
+
+.theme-toggle{
+width:42px;
+height:42px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+border:1px solid #d8c8ad;
+background:#f8f4eb;
+color:#94733e;
+font-size:23px;
+}
+
+.theme-toggle::before{content:"☀"}
+
+.theme-switcher input:checked+.theme-toggle{
+background:#102746;
+border-color:#b58b5a;
+color:#f0c66f;
+}
+
+.theme-switcher input:checked+.theme-toggle::before{
+content:"☾";
+}
+
+.theme-label{
+position:absolute;
+width:1px;
+height:1px;
+overflow:hidden;
+clip:rect(0,0,0,0);
+}
+
+.hero{
+text-align:center;
+padding:28px 15px;
+background:#f1e9d9;
+}
+
+.hero h1{
+font-family:Georgia,serif;
+font-size:27px;
+color:#55341f;
+margin-bottom:10px;
+}
+
+.hero p{
+font-size:15px;
+color:#78634e;
+line-height:1.9;
+}
+
+.main-content{
+max-width:850px;
+margin:auto;
+padding:25px 15px 40px;
+}
+
+.thank-image{
+display:block;
+width:100%;
+height:auto;
+border-radius:5px;
+box-shadow:0 4px 18px rgba(80,55,25,.12);
+}
+
+.thank-message{
+text-align:center;
+padding:35px 18px;
+margin:25px 0;
+background:#fff;
+border-radius:7px;
+box-shadow:0 3px 14px rgba(80,55,25,.07);
+}
+
+.thank-message h2{
+font-family:Georgia,serif;
+font-size:27px;
+color:#B58B5A;
+margin-bottom:20px;
+}
+
+.thank-message h3{
+font-size:21px;
+color:#8B6745;
+margin:20px 0 12px;
+}
+
+.thank-message p{
+font-size:17px;
+line-height:2;
+color:#66513e;
+}
+
+.thank-heart{
+font-size:25px;
+margin-top:12px;
+}
+
+.join-section{
+text-align:center;
+padding:28px 20px;
+background:#f1e9d9;
+border-radius:7px;
+margin-top:25px;
+}
+
+.join-section h2{
+font-family:Georgia,serif;
+font-size:25px;
+color:#79552f;
+margin-bottom:15px;
+}
+
+.join-section p{
+font-size:16px;
+color:#78634e;
+line-height:1.9;
+margin-bottom:15px;
+}
+
+.benefits{
+list-style:none;
+margin:15px auto 23px;
+max-width:440px;
+text-align:left;
+color:#66513e;
+line-height:2.2;
+}
+
+.benefits li::before{
+content:"✓";
+color:#B58B5A;
+font-weight:bold;
+margin-right:9px;
+}
+
+html[lang="ar"] .benefits{
+text-align:right;
+}
+
+html[lang="ar"] .benefits li::before{
+margin-right:0;
+margin-left:9px;
+}
+
+.open-form-button{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+min-width:210px;
+padding:14px 22px;
+border:0;
+border-radius:7px;
+background:#392719;
+color:#f5ead5;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:.25s;
+}
+
+.open-form-button:hover{
+background:#8B6745;
+}
+
+.open-form-button:active{
+transform:scale(.98);
+}
+
+.open-form-button .arrow{
+transition:transform .3s;
+}
+
+.open-form-button[aria-expanded="true"] .arrow{
+transform:rotate(180deg);
+}
+
+.registration-form{
+display:none;
+max-width:480px;
+margin:22px auto 0;
+padding:24px 20px;
+background:#fff;
+border:1px solid #e5d8c5;
+border-radius:8px;
+text-align:left;
+animation:formOpen .3s ease;
+}
+
+.registration-form.open{
+display:block;
+}
+
+@keyframes formOpen{
+from{opacity:0;transform:translateY(-10px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.registration-form h3{
+text-align:center;
+font-size:21px;
+color:#8B6745;
+margin-bottom:20px;
+}
+
+.form-group{
+margin-bottom:17px;
+}
+
+.form-group label{
+display:block;
+font-size:15px;
+font-weight:bold;
+color:#79552f;
+margin-bottom:8px;
+}
+
+.registration-form input[type="text"],
+.registration-form input[type="tel"]{
+width:100%;
+padding:13px;
+border:1px solid #d8c5a5;
+border-radius:5px;
+font-size:16px;
+font-family:Arial,sans-serif;
+background:#fff;
+color:#30231d;
+}
+
+.registration-form input:focus{
+outline:2px solid #B58B5A;
+border-color:transparent;
+}
+
+.consent{
+display:flex;
+align-items:flex-start;
+gap:10px;
+margin:20px 0;
+color:#66513e;
+font-size:13px;
+line-height:1.8;
+}
+
+.consent input{
+width:18px;
+height:18px;
+flex-shrink:0;
+margin-top:3px;
+accent-color:#8B6745;
+}
+
+.register-submit{
+width:100%;
+padding:14px;
+border:0;
+border-radius:5px;
+background:#25a75a;
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.register-submit:active{
+transform:scale(.99);
+}
+
+.form-note{
+margin-top:15px;
+font-size:12px;
+color:#8a7968;
+text-align:center;
+line-height:1.8;
+}
+
+.form-status{
+display:none;
+margin-top:15px;
+padding:12px;
+border-radius:5px;
+background:#f1e9d9;
+color:#79552f;
+text-align:center;
+font-size:14px;
+line-height:1.8;
+}
+
+.form-status.show{
+display:block;
+}
+
+html[lang="ar"] .thank-message,
+html[lang="ar"] .join-section{
+direction:rtl;
+}
+
+html[lang="ar"] .registration-form{
+direction:rtl;
+text-align:right;
+}
+
+html[lang="ar"] .registration-form input{
+text-align:right;
+}
+
+html[lang="ar"] .consent{
+direction:rtl;
+text-align:right;
+}
+
+.pagination{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+margin:10px auto 35px;
+direction:ltr;
+}
+
+.pagination a,.pagination span{
+width:42px;
+height:42px;
+display:flex;
+align-items:center;
+justify-content:center;
+border:1px solid #d8c5a5;
+border-radius:5px;
+background:white;
+color:#55341f;
+text-decoration:none;
+font-size:16px;
+font-weight:bold;
+}
+
+.pagination .current{
+background:#392719;
+color:#f5ead5;
+border-color:#392719;
+}
+
+.top-pagination{
+margin:10px auto 25px;
+}
+
+footer{
+background:#392719;
+color:#f5ead5;
+text-align:center;
+padding:28px 15px;
+line-height:2;
+}
+
+footer strong{
+font-family:Georgia,serif;
+font-size:22px;
+}
+
+.footer-inner{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:22px;
+max-width:550px;
+margin:auto;
+}
+
+.footer-brand{text-align:center}
+
+.footer-qr{
+display:flex;
+flex-direction:column;
+align-items:center;
+text-decoration:none;
+color:#f5ead5;
+line-height:1.4;
+}
+
+.footer-qr img{
+width:88px;
+height:88px;
+padding:5px;
+background:white;
+border-radius:7px;
+display:block;
+}
+
+.footer-qr span{
+font-size:10px;
+margin-top:6px;
+white-space:nowrap;
+}
+
+.social-icons{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+margin-top:9px;
+}
+
+.social-icons svg{
+width:19px;
+height:19px;
+display:block;
+flex-shrink:0;
+}
+
+.music-button{
+position:fixed;
+bottom:18px;
+left:18px;
+z-index:9999;
+width:48px;
+height:48px;
+border:1px solid #d8bd8e;
+border-radius:50%;
+background:#392719;
+color:#e6c58e;
+font-size:21px;
+cursor:pointer;
+}
+
+html[lang="ar"] .music-button{
+left:auto;
+right:18px;
+}
+
+/* DARK MODE */
+
+body.dark-mode{
+background:
+radial-gradient(ellipse at 15% 15%,rgba(24,83,145,.65),transparent 38%),
+radial-gradient(ellipse at 85% 30%,rgba(18,65,125,.65),transparent 42%),
+linear-gradient(135deg,#020d20,#071c3b,#0a2c55,#031329);
+background-attachment:fixed;
+color:#f4eadb;
+}
+
+body.dark-mode header{
+background:linear-gradient(120deg,#06152d,#102d50,#06152d);
+border-bottom-color:#29476b;
+}
+
+body.dark-mode header p{
+color:#e2b65e;
+background:#fff;
+}
+
+body.dark-mode .header-controls{
+background:linear-gradient(135deg,#06152d,#12345d,#071a33);
+}
+
+body.dark-mode .language-button{
+background:#102746;
+border-color:#9b773e;
+color:#f4eadb;
+}
+
+body.dark-mode .language-button.active{
+background:#d6a84f;
+color:#071a33;
+}
+
+body.dark-mode .theme-toggle{
+background:#102746;
+border-color:#9b773e;
+color:#f0c66f;
+}
+
+body.dark-mode .hero{
+background:linear-gradient(135deg,#06152d,#12345d,#071a33);
+}
+
+body.dark-mode .hero h1{
+color:#efc36b;
+}
+
+body.dark-mode .hero p{
+color:#eee5d8;
+}
+
+body.dark-mode .thank-message{
+background:linear-gradient(135deg,#102541,#0b1d36,#142e4d);
+}
+
+body.dark-mode .thank-message h2,
+body.dark-mode .thank-message h3{
+color:#e5b85e;
+}
+
+body.dark-mode .thank-message p{
+color:#f4eadb;
+}
+
+body.dark-mode .join-section{
+background:linear-gradient(135deg,#102541,#0b1d36,#142e4d);
+}
+
+body.dark-mode .join-section h2{
+color:#efc36b;
+}
+
+body.dark-mode .join-section p,
+body.dark-mode .benefits{
+color:#eee5d8;
+}
+
+body.dark-mode .open-form-button{
+background:#d6a84f;
+color:#071a33;
+}
+
+body.dark-mode .registration-form{
+background:#102541;
+border-color:#456080;
+}
+
+body.dark-mode .registration-form h3,
+body.dark-mode .form-group label{
+color:#efc36b;
+}
+
+body.dark-mode .registration-form input[type="text"],
+body.dark-mode .registration-form input[type="tel"]{
+background:#071a33;
+border-color:#9b773e;
+color:#fff;
+}
+
+body.dark-mode .consent{
+color:#eee5d8;
+}
+
+body.dark-mode .form-note{
+color:#d5c6b1;
+}
+
+body.dark-mode .form-status{
+background:#173e35;
+color:#d5f3dc;
+}
+
+body.dark-mode .pagination a,
+body.dark-mode .pagination span{
+background:#102746;
+color:#f4eadb;
+border-color:#9b773e;
+}
+
+body.dark-mode .pagination .current{
+background:#d6a84f;
+color:#071a33;
+}
+
+body.dark-mode footer{
+background:linear-gradient(135deg,#020b19,#071a33,#020b19);
+}
+
+body.dark-mode .footer-qr{
+color:#f4eadb;
+}
+
+body.dark-mode .music-button{
+background:#071a33;
+border-color:#d6a84f;
+color:#f0c66f;
+}
+
+@media(max-width:380px){
+
+.header-controls{
+gap:7px;
+padding-left:5px;
+padding-right:5px;
+}
+
+.language-switcher{gap:5px}
+
+.language-button{
+min-width:53px;
+padding:7px 5px;
+font-size:11px;
+}
+
+.theme-toggle{
+width:38px;
+height:38px;
+font-size:21px;
+}
+
+.footer-inner{gap:12px}
+
+.footer-qr img{
+width:74px;
+height:74px;
+}
+
+.footer-qr span{font-size:9px}
+
+.social-icons{gap:5px}
+.social-icons svg{width:17px;height:17px}
+
+footer strong{font-size:20px}
+
+.music-button{
+bottom:12px;
+left:12px;
+width:43px;
+height:43px;
+}
+
+html[lang="ar"] .music-button{
+left:auto;
+right:12px;
+}
+
+.main-content{
+padding-left:10px;
+padding-right:10px;
+}
+
+.thank-message{
+padding:28px 13px;
+}
+
+.thank-message h2{font-size:24px}
+
+.thank-message p{
+font-size:15px;
+}
+
+.join-section{
+padding:25px 13px;
+}
+
+}
+
+@media(min-width:700px){
+
+header img{max-width:100%}
+.header-controls{padding-top:16px}
+.main-content{padding-top:25px}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="logo-wide.jpg" alt="Logo Para Miello">
+<p data-fr="Pur · Brut · Naturel"
+   data-en="Pure · Raw · Natural"
+   data-ar="نقي · خام · طبيعي">Pur · Brut · Naturel</p>
+</header>
+
+<div class="header-controls">
+
+<div class="language-switcher">
+<button class="language-button active" id="frButton" onclick="changeLanguage('fr')">🇫🇷 FR</button>
+<button class="language-button" id="enButton" onclick="changeLanguage('en')">🇬🇧 EN</button>
+<button class="language-button" id="arButton" onclick="changeLanguage('ar')">🇹🇳 AR</button>
+</div>
+
+<label class="theme-switcher" for="darkModeToggle" id="themeSwitcher" aria-label="Mode sombre">
+<input type="checkbox" id="darkModeToggle">
+<span class="theme-toggle"></span>
+<span id="themeModeLabel" class="theme-label">Mode sombre</span>
+</label>
+
+</div>
+
+<section class="hero">
+<h1>Para Miello</h1>
+<p data-fr="Merci de faire partie de notre histoire"
+   data-en="Thank you for being part of our story"
+   data-ar="شكراً لكونكم جزءاً من قصتنا">
+Merci de faire partie de notre histoire
+</p>
+</section>
+
+<main class="main-content">
+
+<nav class="pagination top-pagination" aria-label="Pagination supérieure">
+<a href="page-3.html" aria-label="Page précédente">❮</a>
+<a href="index.html">1</a>
+<a href="page-2.html">2</a>
+<a href="page-3.html">3</a>
+<span class="current" aria-current="page">4</span>
+</nav>
+
+<!-- MAIN THANK YOU IMAGE -->
+
+<img
+class="thank-image"
+src="merci-para-miello.jpg"
+alt="Para Miello - Miel naturel"
+>
+
+<!-- THANK YOU MESSAGE -->
+
+<section class="thank-message">
+
+<h2
+data-fr="Merci pour votre confiance ❤️"
+data-en="Thank you for your trust ❤️"
+data-ar="شكراً لثقتكم بنا ❤️">
+Merci pour votre confiance ❤️
+</h2>
+
+<p
+data-fr="Merci à tous ceux qui ont visité notre site et à tous ceux qui ont choisi les produits Para Miello et nous ont fait confiance."
+data-en="Thank you to everyone who visited our website and to everyone who chose Para Miello products and placed their trust in us."
+data-ar="شكراً لكل من زار موقعنا، ولكل من اختار منتجات Para Miello ووضع ثقته فينا.">
+Merci à tous ceux qui ont visité notre site et à tous ceux qui ont choisi les produits Para Miello et nous ont fait confiance.
+</p>
+
+<h3
+data-fr="Vous êtes la raison de notre réussite"
+data-en="You are the reason for our success"
+data-ar="أنتم سر نجاحنا">
+Vous êtes la raison de notre réussite
+</h3>
+
+<p
+data-fr="Votre précieuse confiance est notre plus grande motivation pour continuer à vous proposer des produits naturels, purs et authentiques, avec amour et attention."
+data-en="Your precious trust is our greatest motivation to continue offering natural, pure and authentic products, with love and care."
+data-ar="ثقتكم الغالية هي أكبر حافز لنا لنواصل تقديم منتجات طبيعية، نقية وأصيلة، بكل حب واهتمام.">
+Votre précieuse confiance est notre plus grande motivation pour continuer à vous proposer des produits naturels, purs et authentiques, avec amour et attention.
+</p>
+
+<div class="thank-heart">❤️</div>
+
+</section>
+
+<!-- JOIN PARA MIELLO -->
+
+<section class="join-section">
+
+<h2
+data-fr="Rejoignez la famille Para Miello"
+data-en="Join the Para Miello family"
+data-ar="انضموا إلى عائلة Para Miello">
+Rejoignez la famille Para Miello
+</h2>
+
+<p
+data-fr="Restez informés de toutes nos nouveautés et actualités."
+data-en="Stay informed about all our news and updates."
+data-ar="ابقوا على اطلاع بكل جديد في عالم Para Miello.">
+Restez informés de toutes nos nouveautés et actualités.
+</p>
+
+<ul class="benefits">
+
+<li
+data-fr="Nos nouveaux produits"
+data-en="Our new products"
+data-ar="منتجاتنا الجديدة">
+Nos nouveaux produits
+</li>
+
+<li
+data-fr="Nos promotions et réductions"
+data-en="Our promotions and discounts"
+data-ar="تخفيضاتنا وعروضنا">
+Nos promotions et réductions
+</li>
+
+<li
+data-fr="Nos événements et actualités"
+data-en="Our events and news"
+data-ar="أحداثنا وأخبارنا">
+Nos événements et actualités
+</li>
+
+</ul>
+
+<button
+class="open-form-button"
+id="openRegistration"
+type="button"
+aria-expanded="false"
+aria-controls="registrationForm">
+
+<span
+data-fr="Inscrivez-vous"
+data-en="Register now"
+data-ar="سجلوا الآن">Inscrivez-vous</span>
+
+<span class="arrow">⌄</span>
+
+</button>
+
+<!-- REGISTRATION FORM: CLOSED BY DEFAULT -->
+
+<form class="registration-form" id="registrationForm">
+
+<h3
+data-fr="Votre inscription"
+data-en="Your registration"
+data-ar="استمارة التسجيل">
+Votre inscription
+</h3>
+
+<div class="form-group">
+
+<label for="subscriberName"
+data-fr="Nom et prénom"
+data-en="Full name"
+data-ar="الاسم واللقب">
+Nom et prénom
+</label>
+
+<input
+type="text"
+id="subscriberName"
+name="name"
+autocomplete="name"
+required
+placeholder="Nom et prénom"
+data-placeholder-fr="Nom et prénom"
+data-placeholder-en="Full name"
+data-placeholder-ar="الاسم واللقب">
+
+</div>
+
+<div class="form-group">
+
+<label for="subscriberPhone"
+data-fr="Numéro de téléphone"
+data-en="Phone number"
+data-ar="رقم الهاتف">
+Numéro de téléphone
+</label>
+
+<input
+type="tel"
+id="subscriberPhone"
+name="phone"
+autocomplete="tel"
+inputmode="tel"
+required
+placeholder="+216 XX XXX XXX"
+>
+
+</div>
+
+<label class="consent">
+
+<input type="checkbox" id="subscriberConsent" required>
+
+<span
+data-fr="J'accepte de recevoir les nouveautés, promotions et actualités de Para Miello par WhatsApp. Je peux me désinscrire à tout moment."
+data-en="I agree to receive Para Miello news, promotions and updates via WhatsApp. I can unsubscribe at any time."
+data-ar="أوافق على تلقي أخبار وعروض ومنتجات Para Miello عبر واتساب، ويمكنني إلغاء الاشتراك في أي وقت.">
+J'accepte de recevoir les nouveautés, promotions et actualités de Para Miello par WhatsApp. Je peux me désinscrire à tout moment.
+</span>
+
+</label>
+
+<button
+class="register-submit"
+type="submit"
+data-fr="Valider mon inscription"
+data-en="Submit my registration"
+data-ar="تأكيد التسجيل">
+Valider mon inscription
+</button>
+
+<p class="form-note"
+data-fr="Vos informations seront utilisées uniquement pour les communications de Para Miello et ne seront pas partagées avec des tiers."
+data-en="Your information will only be used for Para Miello communications and will not be shared with third parties."
+data-ar="سنستعمل بياناتكم فقط للتواصل بشأن أخبار Para Miello، ولن نشاركها مع أطراف أخرى.">
+Vos informations seront utilisées uniquement pour les communications de Para Miello et ne seront pas partagées avec des tiers.
+</p>
+
+<div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+</form>
+
+</section>
+
+</main>
+
+<nav class="pagination" aria-label="Pagination inférieure">
+<a href="page-3.html" aria-label="Page précédente">❮</a>
+<a href="index.html">1</a>
+<a href="page-2.html">2</a>
+<a href="page-3.html">3</a>
+<span class="current" aria-current="page">4</span>
+</nav>
+
+<footer>
+
+<div class="footer-inner">
+
+<div class="footer-brand">
+
+<strong>Para Miello</strong>
+
+<p data-fr="Pur · Brut · Naturel"
+data-en="Pure · Raw · Natural"
+data-ar="نقي · خام · طبيعي">Pur · Brut · Naturel</p>
+
+<p
+data-fr="Un miel naturel issu des trésors de la nature"
+data-en="Natural honey from the treasures of nature"
+data-ar="عسل طبيعي من كنوز الطبيعة">
+Un miel naturel issu des trésors de la nature
+</p>
+
+<p>© 2026 Para Miello</p>
+
+</div>
+
+<a class="footer-qr" href="contact.html" aria-label="Contacter Para Miello">
+
+<img src="contact-qr.png" alt="QR Code Para Miello">
+
+<span
+data-fr="Cliquez ou scannez pour nous contacter"
+data-en="Click or scan to contact us"
+data-ar="اضغط أو امسح الرمز للتواصل معنا">
+Cliquez ou scannez pour nous contacter
+</span>
+
+<div class="social-icons" aria-hidden="true">
+
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="12" fill="#1877F2"/>
+<path fill="#fff" d="M13.6 20v-7.3h2.45l.37-2.85H13.6V8.03c0-.83.23-1.4 1.42-1.4h1.51V4.08c-.26-.04-1.15-.11-2.2-.11-2.18 0-3.67 1.33-3.67 3.77v2.1H8.2v2.85h2.46V20z"/>
+</svg>
+
+<svg viewBox="0 0 24 24">
+<defs>
+<linearGradient id="instaGradient" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#FEDA75"/>
+<stop offset=".35" stop-color="#FA7E1E"/>
+<stop offset=".65" stop-color="#D62976"/>
+<stop offset="1" stop-color="#4F5BD5"/>
+</linearGradient>
+</defs>
+<rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instaGradient)"/>
+<rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/>
+<circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+<circle cx="17.1" cy="6.9" r="1.1" fill="#fff"/>
+</svg>
+
+<svg viewBox="0 0 24 24">
+<rect x="1" y="1" width="22" height="22" rx="6" fill="#111"/>
+<path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#fff"/>
+</svg>
+
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="12" fill="#25D366"/>
+<path fill="#fff" d="M17.35 14.15c-.29-.15-1.7-.84-1.97-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.14-.17.19-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.64-1.55-.88-2.13-.23-.56-.47-.49-.64-.5h-.55c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.08 3.17 5.04 4.44.7.3 1.25.48 1.68.61.71.22 1.35.19 1.86.12.57-.09 1.7-.7 1.94-1.38.24-.68.17-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/>
+</svg>
+
+</div>
+</a>
+</div>
+</footer>
+
+<audio id="siteMusic" loop preload="auto" playsinline>
+<source src="atlasaudio-relaxing-meditation-621594.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-button" id="musicButton" type="button">
+<span id="musicIcon">▶</span>
+</button>
+
+<script>
+
+/* TRANSLATIONS */
+
+const translations={
+
+fr:{
+title:"Para Miello | Merci",
+description:"Merci pour votre confiance. Rejoignez la famille Para Miello.",
+darkMode:"Mode sombre",
+lightMode:"Mode clair",
+activateMusic:"Activer la musique",
+stopMusic:"Arrêter la musique",
+contact:"Contacter Para Miello",
+registrationReady:"Le formulaire est prêt. L'enregistrement sera activé après sa connexion au système de gestion des inscriptions."
+},
+
+en:{
+title:"Para Miello | Thank You",
+description:"Thank you for your trust. Join the Para Miello family.",
+darkMode:"Dark mode",
+lightMode:"Light mode",
+activateMusic:"Enable music",
+stopMusic:"Stop music",
+contact:"Contact Para Miello",
+registrationReady:"The form is ready. Registration will be activated once it is connected to the registration system."
+},
+
+ar:{
+title:"Para Miello | شكراً لكم",
+description:"شكراً لثقتكم. انضموا إلى عائلة Para Miello.",
+darkMode:"الوضع الداكن",
+lightMode:"الوضع الفاتح",
+activateMusic:"تشغيل الموسيقى",
+stopMusic:"إيقاف الموسيقى",
+contact:"التواصل مع Para Miello",
+registrationReady:"الاستمارة جاهزة. سيتم تفعيل التسجيل بعد ربطها بنظام حفظ البيانات."
+}
+
+};
+
+/* LANGUAGE */
+
+function changeLanguage(language){
+
+if(!translations[language])return;
+
+document.documentElement.lang=language;
+document.documentElement.dir=language==="ar"?"rtl":"ltr";
+
+document.querySelectorAll("[data-fr][data-en][data-ar]").forEach(element=>{
+
+const content=element.getAttribute("data-"+language);
+
+if(content!==null){
+element.textContent=content;
+}
+
+});
+
+document.querySelectorAll("[data-placeholder-fr]").forEach(element=>{
+
+element.placeholder=element.getAttribute("data-placeholder-"+language);
+
+});
+
+document.title=translations[language].title;
+
+document.querySelector('meta[name="description"]')
+.setAttribute("content",translations[language].description);
+
+document.querySelector(".footer-qr")
+.setAttribute("aria-label",translations[language].contact);
+
+["fr","en","ar"].forEach(lang=>{
+
+document.getElementById(lang+"Button")
+.classList.toggle("active",lang===language);
+
+});
+
+updateThemeLabel();
+updateMusicButton();
+
+const status=document.getElementById("formStatus");
+
+if(status.classList.contains("show")){
+status.textContent=translations[language].registrationReady;
+}
+
+try{
+localStorage.setItem("paraMielloLanguage",language);
+}catch(e){}
+
+}
+
+/* REGISTRATION FORM OPEN/CLOSE */
+
+const openRegistration=document.getElementById("openRegistration");
+const registrationForm=document.getElementById("registrationForm");
+
+openRegistration.addEventListener("click",()=>{
+
+const isOpen=registrationForm.classList.toggle("open");
+
+openRegistration.setAttribute("aria-expanded",String(isOpen));
+
+if(isOpen){
+
+registrationForm.scrollIntoView({
+behavior:"smooth",
+block:"nearest"
+});
+
+}
+
+});
+
+/* FORM - NOT CONNECTED YET */
+
+registrationForm.addEventListener("submit",event=>{
+
+event.preventDefault();
+
+const language=document.documentElement.lang||"fr";
+
+document.getElementById("formStatus").textContent=
+translations[language].registrationReady;
+
+document.getElementById("formStatus").classList.add("show");
+
+});
+
+/* THEME */
+
+function updateThemeLabel(){
+
+const language=document.documentElement.lang||"fr";
+const dark=document.body.classList.contains("dark-mode");
+
+const label=dark?
+translations[language].lightMode:
+translations[language].darkMode;
+
+document.getElementById("themeModeLabel").textContent=label;
+
+document.getElementById("themeSwitcher")
+.setAttribute("aria-label",label);
+
+}
+
+function setDarkMode(isDark){
+
+document.body.classList.toggle("dark-mode",isDark);
+
+document.getElementById("darkModeToggle").checked=isDark;
+
+updateThemeLabel();
+
+try{
+localStorage.setItem("paraMielloDarkMode",String(isDark));
+}catch(e){}
+
+}
+
+document.getElementById("darkModeToggle")
+.addEventListener("change",function(){
+
+setDarkMode(this.checked);
+
+});
+
+/* MUSIC */
+
+const music=document.getElementById("siteMusic");
+const musicButton=document.getElementById("musicButton");
+const musicIcon=document.getElementById("musicIcon");
+
+function updateMusicButton(){
+
+const language=document.documentElement.lang||"fr";
+
+musicIcon.textContent=music.paused?"▶":"⏸";
+
+musicButton.setAttribute(
+"aria-label",
+music.paused
+?translations[language].activateMusic
+:translations[language].stopMusic
+);
+
+}
+
+function saveMusicPosition(){
+
+if(!music.paused&&Number.isFinite(music.currentTime)){
+
+try{
+sessionStorage.setItem("paraMielloMusicTime",String(music.currentTime));
+}catch(e){}
+
+}
+
+}
+
+function startMusic(){
+
+music.play().then(()=>{
+
+try{
+localStorage.setItem("paraMielloMusic","true");
+}catch(e){}
+
+updateMusicButton();
+
+}).catch(updateMusicButton);
+
+}
+
+musicButton.addEventListener("click",()=>{
+
+if(music.paused){
+
+startMusic();
+
+}else{
+
+music.pause();
+
+try{
+localStorage.setItem("paraMielloMusic","false");
+}catch(e){}
+
+updateMusicButton();
+
+}
+
+});
+
+music.addEventListener("play",updateMusicButton);
+
+music.addEventListener("pause",()=>{
+
+updateMusicButton();
+saveMusicPosition();
+
+});
+
+music.addEventListener("timeupdate",saveMusicPosition);
+
+music.addEventListener("loadedmetadata",()=>{
+
+let saved=0;
+
+try{
+saved=Number(sessionStorage.getItem("paraMielloMusicTime")||0);
+}catch(e){}
+
+if(Number.isFinite(saved)&&saved>0&&saved<music.duration){
+music.currentTime=saved;
+}
+
+updateMusicButton();
+
+let enabled=true;
+
+try{
+enabled=localStorage.getItem("paraMielloMusic")!=="false";
+}catch(e){}
+
+if(enabled)startMusic();
+
+});
+
+window.addEventListener("pagehide",saveMusicPosition);
+
+/* LOAD SAVED SETTINGS */
+
+document.addEventListener("DOMContentLoaded",()=>{
+
+let language="fr";
+let theme=false;
+
+try{
+
+language=localStorage.getItem("paraMielloLanguage")||"fr";
+
+theme=localStorage.getItem("paraMielloDarkMode")==="true";
+
+}catch(e){}
+
+changeLanguage(translations[language]?language:"fr");
+
+setDarkMode(theme);
+
+updateMusicButton();
+
+});
+
+updateMusicButton();
+updateThemeLabel();
+
+</script>
+
+</body>
+</html>
