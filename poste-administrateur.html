@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -8,262 +7,283 @@
 <title>Poste Administrateur | Para Miello</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:#f7f5ef;
+  color:#392719;
+  font-family:Arial,sans-serif;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #f7f5ef;
-  color: #392719;
-  font-family: Arial, sans-serif;
-}
-
-header {
+header{
   background:
-    linear-gradient(rgba(25,20,12,.45), rgba(25,20,12,.55)),
-    url('admin-hero.jpg') center center / cover no-repeat;
-  color: #e6c58e;
-  text-align: center;
-  padding: 35px 15px;
-  min-height: 220px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+    linear-gradient(rgba(25,20,12,.45),rgba(25,20,12,.55)),
+    url('admin-hero.jpg') center/cover no-repeat;
+  color:#e6c58e;
+  text-align:center;
+  padding:30px 15px;
+  min-height:190px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
 }
 
-header h1 {
-  margin: 0;
-  font-size: 27px;
+header h1{margin:0;font-size:25px}
+header p{margin:9px 0 0;font-size:14px}
+
+main{
+  width:100%;
+  max-width:850px;
+  margin:auto;
+  padding:22px 14px 45px;
 }
 
-header p {
-  margin: 10px 0 0;
-  font-size: 14px;
+.hidden{display:none!important}
+
+.login-box{
+  max-width:430px;
+  margin:25px auto;
+  background:white;
+  border:1px solid #eadcc6;
+  border-radius:15px;
+  padding:24px 18px;
+  box-shadow:0 3px 15px rgba(57,39,25,.07);
 }
 
-main {
-  width: 100%;
-  max-width: 850px;
-  margin: auto;
-  padding: 22px 14px 45px;
+.login-box h2{text-align:center;margin:0 0 10px}
+
+.login-box p{
+  text-align:center;
+  color:#8b6745;
+  font-size:13px;
+  margin-bottom:22px;
 }
 
-.dashboard-title {
-  text-align: center;
-  margin-bottom: 20px;
+.field-label{
+  display:block;
+  margin:14px 0 7px;
+  font-weight:bold;
+  font-size:14px;
 }
 
-.dashboard-title h2 {
-  font-size: 21px;
-  margin: 0 0 8px;
+.login-input{
+  width:100%;
+  height:49px;
+  padding:12px;
+  border:1px solid #d9c7ad;
+  border-radius:9px;
+  font-size:16px;
+  outline:none;
 }
 
-.dashboard-title p {
-  color: #8b6745;
-  font-size: 13px;
+.login-input:focus,.price-input:focus{
+  border-color:#b58b5a;
+  box-shadow:0 0 0 2px rgba(181,139,90,.15);
 }
 
-.summary {
-  background: #fff;
-  border: 1px solid #eadcc6;
-  border-radius: 13px;
-  padding: 16px;
-  margin-bottom: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 3px 12px rgba(57,39,25,.05);
+.login-button{
+  width:100%;
+  height:49px;
+  margin-top:20px;
+  border:0;
+  border-radius:9px;
+  background:#392719;
+  color:#e6c58e;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-.summary strong {
-  font-size: 24px;
-  color: #8b6745;
+.login-button:disabled{opacity:.55}
+
+.login-message{
+  margin-top:13px;
+  font-size:13px;
+  text-align:center;
+  line-height:1.5;
 }
 
-.summary span {
-  font-size: 13px;
-  color: #765b43;
+.dashboard-title{text-align:center;margin-bottom:20px}
+.dashboard-title h2{font-size:21px;margin:0 0 8px}
+.dashboard-title p{color:#8b6745;font-size:13px}
+
+.top-actions{
+  display:flex;
+  justify-content:flex-end;
+  margin-bottom:14px;
 }
 
-.search-box {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #d9c7ad;
-  border-radius: 10px;
-  background: #fff;
-  font-size: 15px;
-  margin-bottom: 18px;
-  outline: none;
+.logout-button{
+  border:1px solid #b58b5a;
+  border-radius:8px;
+  padding:9px 15px;
+  background:#f1e9d9;
+  color:#392719;
+  font-weight:bold;
 }
 
-.search-box:focus,
-.price-input:focus {
-  border-color: #b58b5a;
-  box-shadow: 0 0 0 2px rgba(181,139,90,.15);
+.summary{
+  background:white;
+  border:1px solid #eadcc6;
+  border-radius:13px;
+  padding:16px;
+  margin-bottom:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  box-shadow:0 3px 12px rgba(57,39,25,.05);
 }
 
-.product-card {
-  background: #fff;
-  border: 1px solid #eadcc6;
-  border-radius: 13px;
-  padding: 16px;
-  margin-bottom: 13px;
-  box-shadow: 0 3px 12px rgba(57,39,25,.05);
+.summary strong{font-size:24px;color:#8b6745}
+.summary span{font-size:13px;color:#765b43}
+
+.search-box{
+  width:100%;
+  padding:13px;
+  border:1px solid #d9c7ad;
+  border-radius:10px;
+  background:white;
+  font-size:15px;
+  margin-bottom:18px;
+  outline:none;
 }
 
-.product-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
+.product-card{
+  background:white;
+  border:1px solid #eadcc6;
+  border-radius:13px;
+  padding:16px;
+  margin-bottom:13px;
+  box-shadow:0 3px 12px rgba(57,39,25,.05);
 }
 
-.product-info h3 {
-  font-size: 16px;
-  margin: 0;
-  overflow-wrap: anywhere;
+.product-info{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
 }
 
-.product-id {
-  font-size: 11px;
-  color: #9a8063;
-  white-space: nowrap;
+.product-info h3{
+  font-size:16px;
+  margin:0;
+  overflow-wrap:anywhere;
 }
 
-.product-size {
-  display: inline-block;
-  margin-top: 7px;
-  font-size: 12px;
-  color: #8b6745;
-  background: #f7f0e5;
-  padding: 5px 9px;
-  border-radius: 20px;
+.product-id{
+  font-size:12px;
+  color:#9a8063;
+  white-space:nowrap;
 }
 
-.price-row {
-  display: flex;
-  align-items: center;
-  gap: 9px;
+.product-size{
+  display:inline-block;
+  margin-top:7px;
+  font-size:12px;
+  color:#8b6745;
+  background:#f7f0e5;
+  padding:5px 9px;
+  border-radius:20px;
 }
 
-.price-input {
-  width: 100%;
-  min-width: 0;
-  height: 45px;
-  padding: 10px;
-  border: 1px solid #d9c7ad;
-  border-radius: 9px;
-  font-size: 16px;
-  color: #392719;
-  background: #fcfaf6;
-  outline: none;
+.price-row{
+  display:flex;
+  align-items:center;
+  gap:9px;
 }
 
-.currency {
-  font-size: 13px;
-  font-weight: bold;
-  color: #8b6745;
+.price-input{
+  width:100%;
+  min-width:0;
+  height:48px;
+  padding:10px;
+  border:1px solid #d9c7ad;
+  border-radius:9px;
+  font-size:17px;
+  color:#392719;
+  background:#fcfaf6;
+  outline:none;
 }
 
-.save-button {
-  min-width: 105px;
-  height: 45px;
-  border: none;
-  border-radius: 9px;
-  background: #392719;
-  color: #e6c58e;
-  font-weight: bold;
-  font-size: 13px;
-  cursor: pointer;
-  padding: 0 12px;
+.currency{
+  font-size:14px;
+  font-weight:bold;
+  color:#8b6745;
 }
 
-.save-button:disabled {
-  background: #c8bba9;
-  color: #fff;
-  cursor: not-allowed;
+.save-button{
+  min-width:105px;
+  height:48px;
+  border:0;
+  border-radius:9px;
+  background:#392719;
+  color:#e6c58e;
+  font-weight:bold;
+  font-size:13px;
+  cursor:pointer;
+  padding:0 10px;
 }
 
-.save-button:not(:disabled):active {
-  transform: scale(.97);
+.save-button:disabled{
+  background:#c8bba9;
+  color:white;
+  cursor:not-allowed;
 }
 
-.product-message {
-  min-height: 18px;
-  margin-top: 9px;
-  font-size: 12px;
+.product-message{
+  min-height:18px;
+  margin-top:9px;
+  font-size:13px;
+  line-height:1.5;
 }
 
-.success {
-  color: #18834c;
+.success{color:#18834c}
+.error{color:#c0392b}
+
+.loading,.empty-message{
+  text-align:center;
+  padding:25px 12px;
+  color:#8b6745;
+  background:white;
+  border-radius:12px;
 }
 
-.error {
-  color: #c0392b;
+.refresh-button{
+  display:block;
+  margin:20px auto;
+  padding:13px 22px;
+  border:1px solid #b58b5a;
+  border-radius:9px;
+  background:#f1e9d9;
+  color:#392719;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-.loading,
-.empty-message {
-  text-align: center;
-  padding: 25px 12px;
-  color: #8b6745;
-  background: #fff;
-  border-radius: 12px;
+.refresh-button:disabled{opacity:.5}
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#94733e;
+  font-size:13px;
 }
 
-.refresh-button {
-  display: block;
-  margin: 20px auto;
-  padding: 12px 22px;
-  border: 1px solid #b58b5a;
-  border-radius: 9px;
-  background: #f1e9d9;
-  color: #392719;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.refresh-button:disabled {
-  opacity: .5;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #94733e;
-  font-size: 13px;
-}
-
-@media(max-width: 420px) {
-  header {
-    min-height: 190px;
-  }
-
-  header h1 {
-    font-size: 23px;
-  }
-
-  main {
-    padding: 18px 11px 35px;
-  }
-
-  .product-card {
-    padding: 13px;
-  }
-
-  .price-row {
-    gap: 6px;
-  }
-
-  .save-button {
-    min-width: 92px;
-    font-size: 12px;
-    padding: 0 7px;
+@media(max-width:420px){
+  header{min-height:170px}
+  header h1{font-size:23px}
+  main{padding:18px 11px 35px}
+  .product-card{padding:13px}
+  .price-row{gap:6px}
+  .save-button{
+    min-width:92px;
+    font-size:12px;
+    padding:0 7px;
   }
 }
 </style>
@@ -276,7 +296,65 @@ footer {
   <p>Para Miello | Espace Administration</p>
 </header>
 
-<main>
+<!-- LOGIN -->
+
+<main id="login-section">
+
+  <div class="login-box">
+
+    <h2>Connexion Administrateur</h2>
+
+    <p>Para Miello | Espace sécurisé</p>
+
+    <form id="login-form">
+
+      <label class="field-label" for="email">
+        Adresse e-mail
+      </label>
+
+      <input
+        class="login-input"
+        type="email"
+        id="email"
+        placeholder="Votre adresse e-mail"
+        autocomplete="username"
+        required
+      >
+
+      <label class="field-label" for="password">
+        Mot de passe
+      </label>
+
+      <input
+        class="login-input"
+        type="password"
+        id="password"
+        placeholder="Votre mot de passe"
+        autocomplete="current-password"
+        required
+      >
+
+      <button class="login-button" id="login-button">
+        Se connecter
+      </button>
+
+      <div id="login-message" class="login-message"></div>
+
+    </form>
+
+  </div>
+
+</main>
+
+<!-- DASHBOARD -->
+
+<main id="dashboard" class="hidden">
+
+  <div class="top-actions">
+    <button class="logout-button" id="logout-button">
+      Déconnexion
+    </button>
+  </div>
 
   <div class="dashboard-title">
     <h2>Gestion des produits</h2>
@@ -284,6 +362,7 @@ footer {
   </div>
 
   <div class="summary">
+
     <div>
       <span>Nombre de produits</span>
       <br>
@@ -295,6 +374,7 @@ footer {
       <br>
       <strong style="font-size:15px">Supabase</strong>
     </div>
+
   </div>
 
   <input
@@ -313,7 +393,6 @@ footer {
     type="button"
     class="refresh-button"
     id="refresh-button"
-    onclick="loadProducts()"
   >
     Actualiser les produits
   </button>
@@ -324,10 +403,14 @@ footer {
   © 2026 Para Miello
 </footer>
 
+<!-- SUPABASE LIBRARY -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 
 // ======================================
-// CONFIGURATION SUPABASE
+// CONFIGURATION
 // ======================================
 
 const SUPABASE_URL =
@@ -336,80 +419,246 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
   "sb_publishable_b0A6hoXZ8tTo79jL0ZAn1A_YXAI70Ea";
 
+const ADMIN_UID =
+  "9e1f2988-c2f6-4988-9d15-196deffea3f3";
+
 const TABLE = "products";
 
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth:{
+      persistSession:true,
+      autoRefreshToken:true,
+      detectSessionInUrl:true
+    }
+  }
+);
+
 // ======================================
-// HEADERS
+// ELEMENTS
 // ======================================
 
-function getHeaders() {
-  return {
-    "apikey": SUPABASE_KEY,
-    "Authorization": "Bearer " + SUPABASE_KEY,
-    "Content-Type": "application/json"
-  };
+const loginSection =
+  document.getElementById("login-section");
+
+const dashboard =
+  document.getElementById("dashboard");
+
+const loginForm =
+  document.getElementById("login-form");
+
+const loginButton =
+  document.getElementById("login-button");
+
+const loginMessage =
+  document.getElementById("login-message");
+
+const productsList =
+  document.getElementById("products-list");
+
+let allProducts = [];
+let currentUser = null;
+
+// ======================================
+// MESSAGES
+// ======================================
+
+function showLoginError(message){
+
+  loginMessage.textContent = message;
+  loginMessage.className = "login-message error";
+
+}
+
+function showLoginSuccess(message){
+
+  loginMessage.textContent = message;
+  loginMessage.className = "login-message success";
+
 }
 
 // ======================================
-// ERROR MESSAGE
+// CHECK ADMIN ACCOUNT
 // ======================================
 
-async function getError(response) {
-  const text = await response.text();
+async function checkAdmin(user){
 
-  try {
-    const data = JSON.parse(text);
-    return data.message || data.details || text;
-  } catch {
-    return text || "Erreur inconnue";
+  if(!user){
+    showLogin();
+    return false;
   }
+
+  if(user.id !== ADMIN_UID){
+
+    await db.auth.signOut();
+
+    showLoginError(
+      "Accès refusé : compte non autorisé."
+    );
+
+    showLogin();
+    return false;
+  }
+
+  currentUser = user;
+
+  showDashboard();
+
+  await loadProducts();
+
+  return true;
+
+}
+
+// ======================================
+// SHOW / HIDE SECTIONS
+// ======================================
+
+function showLogin(){
+
+  loginSection.classList.remove("hidden");
+  dashboard.classList.add("hidden");
+
+  currentUser = null;
+
+}
+
+function showDashboard(){
+
+  loginSection.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+
+}
+
+// ======================================
+// LOGIN
+// ======================================
+
+loginForm.addEventListener("submit",async function(e){
+
+  e.preventDefault();
+
+  loginButton.disabled = true;
+  loginButton.textContent = "Connexion...";
+  loginMessage.textContent = "";
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  try{
+
+    const {data,error} = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if(error) throw error;
+
+    if(!data.user || data.user.id !== ADMIN_UID){
+
+      await db.auth.signOut();
+
+      throw new Error(
+        "Ce compte n'est pas autorisé à administrer Para Miello."
+      );
+
+    }
+
+    showLoginSuccess("Connexion réussie.");
+
+    await checkAdmin(data.user);
+
+  }catch(error){
+
+    showLoginError(
+      "Erreur de connexion : " + error.message
+    );
+
+  }finally{
+
+    loginButton.disabled = false;
+    loginButton.textContent = "Se connecter";
+
+  }
+
+});
+
+// ======================================
+// LOGOUT
+// ======================================
+
+document.getElementById("logout-button")
+.addEventListener("click",async function(){
+
+  const {error} = await db.auth.signOut();
+
+  if(error){
+
+    alert("Erreur : " + error.message);
+    return;
+
+  }
+
+  allProducts = [];
+  productsList.innerHTML = "";
+  showLogin();
+
+});
+
+// ======================================
+// SAFE TEXT
+// ======================================
+
+function escapeHTML(value){
+
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+
 }
 
 // ======================================
 // LOAD PRODUCTS
 // ======================================
 
-let allProducts = [];
+async function loadProducts(){
 
-async function loadProducts() {
-
-  const list = document.getElementById("products-list");
-  const refresh = document.getElementById("refresh-button");
-
-  list.innerHTML =
+  productsList.innerHTML =
     '<div class="loading">Chargement des produits...</div>';
+
+  const refresh =
+    document.getElementById("refresh-button");
 
   refresh.disabled = true;
 
-  try {
+  try{
 
-    const params = new URLSearchParams({
-      select: "id,Name,Price,Size",
-      order: "id.asc"
-    });
+    const {data,error} = await db
+      .from(TABLE)
+      .select("id,Name,Price,Size")
+      .order("id",{ascending:true});
 
-    const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/${TABLE}?${params}`,
-      {
-        method: "GET",
-        headers: getHeaders()
-      }
-    );
+    if(error) throw error;
 
-    if (!response.ok) {
-      throw new Error(await getError(response));
-    }
+    allProducts = data || [];
 
-    allProducts = await response.json();
-
-    document.getElementById("product-count").textContent =
-      allProducts.length;
+    document.getElementById("product-count")
+      .textContent = allProducts.length;
 
     displayProducts(allProducts);
 
-  } catch (error) {
+  }catch(error){
 
-    list.innerHTML = `
+    productsList.innerHTML = `
       <div class="empty-message error">
         Impossible de charger les produits.
         <br><br>
@@ -417,46 +666,32 @@ async function loadProducts() {
       </div>
     `;
 
-  } finally {
+  }finally{
 
     refresh.disabled = false;
 
   }
-}
 
-// ======================================
-// SAFE TEXT
-// ======================================
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
 }
 
 // ======================================
 // DISPLAY PRODUCTS
 // ======================================
 
-function displayProducts(products) {
+function displayProducts(products){
 
-  const list = document.getElementById("products-list");
+  productsList.innerHTML = "";
 
-  list.innerHTML = "";
+  if(!products.length){
 
-  if (!products.length) {
-
-    list.innerHTML =
+    productsList.innerHTML =
       '<div class="empty-message">Aucun produit trouvé.</div>';
 
     return;
+
   }
 
-  products.forEach(product => {
+  products.forEach(product=>{
 
     const card = document.createElement("article");
     card.className = "product-card";
@@ -493,10 +728,6 @@ function displayProducts(products) {
     input.inputMode = "decimal";
     input.className = "price-input";
     input.value = product.Price ?? "";
-    input.setAttribute(
-      "aria-label",
-      "Prix de " + (product.Name ?? "produit")
-    );
 
     const currency = document.createElement("span");
     currency.className = "currency";
@@ -511,12 +742,14 @@ function displayProducts(products) {
     const message = document.createElement("div");
     message.className = "product-message";
 
-    function checkChange() {
+    function checkChange(){
 
       const value = input.value.trim();
-      const valid = value !== "" &&
-                    Number.isFinite(Number(value)) &&
-                    Number(value) >= 0;
+
+      const valid =
+        value !== "" &&
+        Number.isFinite(Number(value)) &&
+        Number(value) >= 0;
 
       button.disabled =
         !valid ||
@@ -524,13 +757,14 @@ function displayProducts(products) {
 
       message.textContent = "";
       message.className = "product-message";
+
     }
 
-    input.addEventListener("input", checkChange);
+    input.addEventListener("input",checkChange);
 
-    button.addEventListener("click", async () => {
+    button.addEventListener("click",async()=>{
 
-      await savePrice(product, input, button, message);
+      await savePrice(product,input,button,message);
 
     });
 
@@ -542,33 +776,37 @@ function displayProducts(products) {
     card.appendChild(row);
     card.appendChild(message);
 
-    list.appendChild(card);
+    productsList.appendChild(card);
 
   });
 
 }
 
 // ======================================
-// SAVE PRICE IN SUPABASE
+// SAVE PRICE
 // ======================================
 
-async function savePrice(product, input, button, message) {
+async function savePrice(product,input,button,message){
 
   const newPrice = Number(input.value);
 
-  if (
+  if(
     input.value.trim() === "" ||
     !Number.isFinite(newPrice) ||
     newPrice < 0
-  ) {
+  ){
 
-    message.textContent = "Veuillez saisir un prix valide.";
-    message.className = "product-message error";
+    message.textContent =
+      "Veuillez saisir un prix valide.";
+
+    message.className =
+      "product-message error";
 
     return;
+
   }
 
-  if (newPrice === Number(product.Price)) {
+  if(newPrice === Number(product.Price)){
     return;
   }
 
@@ -577,59 +815,71 @@ async function savePrice(product, input, button, message) {
 
   message.textContent = "";
 
-  try {
+  try{
 
-    const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${encodeURIComponent(product.id)}`,
-      {
-        method: "PATCH",
+    // تأكيد أن جلسة الإدارة لا تزال صالحة
 
-        headers: {
-          ...getHeaders(),
-          "Prefer": "return=representation"
-        },
+    const {data:sessionData,error:sessionError} =
+      await db.auth.getUser();
 
-        body: JSON.stringify({
-          Price: newPrice
-        })
-      }
-    );
+    if(sessionError) throw sessionError;
 
-    if (!response.ok) {
-      throw new Error(await getError(response));
-    }
+    if(
+      !sessionData.user ||
+      sessionData.user.id !== ADMIN_UID
+    ){
 
-    const updatedRows = await response.json();
-
-    if (!Array.isArray(updatedRows) || updatedRows.length === 0) {
       throw new Error(
-        "Aucune ligne modifiée. Vérifiez les autorisations Supabase."
+        "Session administrateur invalide. Reconnectez-vous."
       );
+
     }
 
-    product.Price = updatedRows[0].Price;
+    // تحديث السعر في قاعدة البيانات
 
-    input.value = product.Price;
+    const {data,error} = await db
+      .from(TABLE)
+      .update({Price:newPrice})
+      .eq("id",product.id)
+      .select("id,Price");
 
-    message.textContent = "✓ Prix enregistré avec succès !";
-    message.className = "product-message success";
+    if(error) throw error;
 
-  } catch (error) {
+    if(!data || data.length === 0){
+
+      throw new Error(
+        "Aucune ligne modifiée. Vérifiez la politique UPDATE et le compte connecté."
+      );
+
+    }
+
+    product.Price = data[0].Price;
+
+    input.value = data[0].Price;
+
+    message.textContent =
+      "✓ Prix enregistré avec succès !";
+
+    message.className =
+      "product-message success";
+
+  }catch(error){
 
     message.textContent =
       "Erreur : " + error.message;
 
-    message.className = "product-message error";
+    message.className =
+      "product-message error";
 
-  } finally {
+  }finally{
 
     button.textContent = "Enregistrer";
 
     button.disabled =
-      Number(input.value) === Number(product.Price) ||
       input.value.trim() === "" ||
       !Number.isFinite(Number(input.value)) ||
-      Number(input.value) < 0;
+      Number(input.value) < 0 ||
+      Number(input.value) === Number(product.Price);
 
   }
 
@@ -639,32 +889,67 @@ async function savePrice(product, input, button, message) {
 // SEARCH
 // ======================================
 
-document.getElementById("search").addEventListener(
-  "input",
-  function() {
+document.getElementById("search")
+.addEventListener("input",function(){
 
-    const term = this.value.toLowerCase().trim();
+  const term = this.value.toLowerCase().trim();
 
-    const filtered = allProducts.filter(product => {
+  const filtered = allProducts.filter(product=>{
 
-      return (
-        String(product.Name ?? "").toLowerCase().includes(term) ||
-        String(product.Size ?? "").toLowerCase().includes(term) ||
-        String(product.id).includes(term)
-      );
+    return (
+      String(product.Name ?? "").toLowerCase().includes(term) ||
+      String(product.Size ?? "").toLowerCase().includes(term) ||
+      String(product.id).includes(term)
+    );
 
-    });
+  });
 
-    displayProducts(filtered);
+  displayProducts(filtered);
+
+});
+
+// ======================================
+// REFRESH
+// ======================================
+
+document.getElementById("refresh-button")
+.addEventListener("click",loadProducts);
+
+// ======================================
+// START / RESTORE SESSION
+// ======================================
+
+async function start(){
+
+  try{
+
+    const {data,error} = await db.auth.getSession();
+
+    if(error) throw error;
+
+    if(data.session){
+
+      await checkAdmin(data.session.user);
+
+    }else{
+
+      showLogin();
+
+    }
+
+  }catch(error){
+
+    showLogin();
+
+    showLoginError(
+      "Erreur : " + error.message
+    );
 
   }
-);
 
-// ======================================
-// START
-// ======================================
+}
 
-loadProducts();
+start();
 
 </script>
 
