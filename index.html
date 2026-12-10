@@ -1510,6 +1510,73 @@ html[lang="ar"] .checkout-form textarea {
     font-size: 19px;
   }
 }
+
+
+/* ADMINISTRATOR ACCESS BUTTON AND CODE WINDOW */
+.admin-access-button {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10020;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d8bd8e;
+  border-radius: 50%;
+  background: #392719;
+  color: #e6c58e;
+  box-shadow: 0 3px 12px rgba(0,0,0,.22);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.admin-access-button:active { transform: scale(.94); }
+.admin-access-button svg { width: 25px; height: 25px; display: block; }
+.admin-code-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10030;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0,0,0,.58);
+}
+.admin-code-overlay.open { display: flex; }
+.admin-code-box {
+  width: 100%;
+  max-width: 340px;
+  padding: 24px 20px;
+  border: 1px solid #d8bd8e;
+  border-radius: 15px;
+  background: #fffaf2;
+  color: #392719;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(0,0,0,.28);
+}
+.admin-code-box h2 { margin: 0 0 8px; font-size: 20px; color: #765438; }
+.admin-code-box p { margin: 0 0 16px; font-size: 13px; color: #806b55; }
+.admin-code-box input {
+  width: 100%; height: 44px; padding: 0 12px;
+  border: 1px solid #d9c8ae; border-radius: 8px;
+  background: #fff; color: #30231d; font-size: 15px;
+  text-align: center; outline: none;
+}
+.admin-code-actions { display: flex; gap: 9px; margin-top: 13px; }
+.admin-code-actions button {
+  flex: 1; min-height: 42px; border: 0; border-radius: 8px;
+  font-weight: bold; cursor: pointer;
+}
+.admin-code-submit { background: #392719; color: #e6c58e; }
+.admin-code-cancel { background: #eee4d5; color: #55341f; }
+.admin-code-error { min-height: 18px; margin-top: 10px; color: #a33c32; font-size: 12px; }
+body.dark-mode .admin-code-box { background: #102541; color: #f4eadb; border-color: #d6a84f; }
+body.dark-mode .admin-code-box h2 { color: #efc36b; }
+body.dark-mode .admin-code-box p { color: #d6c6aa; }
+body.dark-mode .admin-code-box input { background: #071a33; color: #fff; border-color: #54708e; }
+body.dark-mode .admin-code-cancel { background: #29476b; color: #f4eadb; }
+
 </style>
 </head>
 
@@ -3530,6 +3597,73 @@ updateThemeLabel();
   updateCartLanguage();
   renderCart();
 
+})();
+</script>
+
+
+
+<!-- ADMINISTRATOR ACCESS -->
+<button class="admin-access-button" id="adminAccessButton" type="button" aria-label="Poste Administrateur" title="Poste Administrateur">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path d="M16 2.8 27 7v8.1c0 7-4.5 11.8-11 14.1C9.5 26.9 5 22.1 5 15.1V7l11-4.2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="13" cy="14" r="3" stroke="currentColor" stroke-width="2"/>
+    <path d="m15.2 16.2 5.5 5.5m-1.9-1.9 2-2m-4.1-.1 2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<div class="admin-code-overlay" id="adminCodeOverlay" aria-hidden="true">
+  <form class="admin-code-box" id="adminCodeForm">
+    <h2>Poste Administrateur</h2>
+    <p>Veuillez saisir votre code d’accès</p>
+    <input id="adminCodeInput" type="password" placeholder="Code d’accès" autocomplete="off" required>
+    <div class="admin-code-actions">
+      <button class="admin-code-submit" type="submit">Valider</button>
+      <button class="admin-code-cancel" id="adminCodeCancel" type="button">Annuler</button>
+    </div>
+    <div class="admin-code-error" id="adminCodeError" role="alert"></div>
+  </form>
+</div>
+
+<script>
+(function () {
+  /* Change the administrator code here when needed. */
+  const ADMIN_CODE = "parachaima318miello";
+  const ADMIN_PAGE = "poste-administrateur.html";
+  const openButton = document.getElementById("adminAccessButton");
+  const overlay = document.getElementById("adminCodeOverlay");
+  const form = document.getElementById("adminCodeForm");
+  const input = document.getElementById("adminCodeInput");
+  const error = document.getElementById("adminCodeError");
+  const cancel = document.getElementById("adminCodeCancel");
+
+  function closeDialog() {
+    overlay.classList.remove("open");
+    overlay.setAttribute("aria-hidden", "true");
+    input.value = "";
+    error.textContent = "";
+  }
+
+  openButton.addEventListener("click", function () {
+    overlay.classList.add("open");
+    overlay.setAttribute("aria-hidden", "false");
+    input.focus();
+  });
+
+  cancel.addEventListener("click", closeDialog);
+  overlay.addEventListener("click", function (event) {
+    if (event.target === overlay) closeDialog();
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (input.value === ADMIN_CODE) {
+      window.location.href = ADMIN_PAGE;
+    } else {
+      error.textContent = "Code incorrect. Veuillez réessayer.";
+      input.value = "";
+      input.focus();
+    }
+  });
 })();
 </script>
 
