@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Poste Administrateur | Para Miello</title>
 
 <style>
@@ -21,12 +22,12 @@ body {
 
 header {
   background:
-    linear-gradient(rgba(25, 20, 12, 0.25), rgba(25, 20, 12, 0.35)),
+    linear-gradient(rgba(25,20,12,.45), rgba(25,20,12,.55)),
     url('admin-hero.jpg') center center / cover no-repeat;
   color: #e6c58e;
   text-align: center;
-  padding: 25px 15px;
-  min-height: 420px;
+  padding: 35px 15px;
+  min-height: 220px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -35,19 +36,200 @@ header {
 
 header h1 {
   margin: 0;
-  font-size: 25px;
+  font-size: 27px;
 }
 
 header p {
-  margin: 8px 0 0;
-  font-size: 13px;
+  margin: 10px 0 0;
+  font-size: 14px;
 }
 
 main {
-  min-height: 70vh;
-  padding: 25px 15px;
-  max-width: 1000px;
+  width: 100%;
+  max-width: 850px;
   margin: auto;
+  padding: 22px 14px 45px;
+}
+
+.dashboard-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.dashboard-title h2 {
+  font-size: 21px;
+  margin: 0 0 8px;
+}
+
+.dashboard-title p {
+  color: #8b6745;
+  font-size: 13px;
+}
+
+.summary {
+  background: #fff;
+  border: 1px solid #eadcc6;
+  border-radius: 13px;
+  padding: 16px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 3px 12px rgba(57,39,25,.05);
+}
+
+.summary strong {
+  font-size: 24px;
+  color: #8b6745;
+}
+
+.summary span {
+  font-size: 13px;
+  color: #765b43;
+}
+
+.search-box {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d9c7ad;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 15px;
+  margin-bottom: 18px;
+  outline: none;
+}
+
+.search-box:focus,
+.price-input:focus {
+  border-color: #b58b5a;
+  box-shadow: 0 0 0 2px rgba(181,139,90,.15);
+}
+
+.product-card {
+  background: #fff;
+  border: 1px solid #eadcc6;
+  border-radius: 13px;
+  padding: 16px;
+  margin-bottom: 13px;
+  box-shadow: 0 3px 12px rgba(57,39,25,.05);
+}
+
+.product-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.product-info h3 {
+  font-size: 16px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.product-id {
+  font-size: 11px;
+  color: #9a8063;
+  white-space: nowrap;
+}
+
+.product-size {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 12px;
+  color: #8b6745;
+  background: #f7f0e5;
+  padding: 5px 9px;
+  border-radius: 20px;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.price-input {
+  width: 100%;
+  min-width: 0;
+  height: 45px;
+  padding: 10px;
+  border: 1px solid #d9c7ad;
+  border-radius: 9px;
+  font-size: 16px;
+  color: #392719;
+  background: #fcfaf6;
+  outline: none;
+}
+
+.currency {
+  font-size: 13px;
+  font-weight: bold;
+  color: #8b6745;
+}
+
+.save-button {
+  min-width: 105px;
+  height: 45px;
+  border: none;
+  border-radius: 9px;
+  background: #392719;
+  color: #e6c58e;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0 12px;
+}
+
+.save-button:disabled {
+  background: #c8bba9;
+  color: #fff;
+  cursor: not-allowed;
+}
+
+.save-button:not(:disabled):active {
+  transform: scale(.97);
+}
+
+.product-message {
+  min-height: 18px;
+  margin-top: 9px;
+  font-size: 12px;
+}
+
+.success {
+  color: #18834c;
+}
+
+.error {
+  color: #c0392b;
+}
+
+.loading,
+.empty-message {
+  text-align: center;
+  padding: 25px 12px;
+  color: #8b6745;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.refresh-button {
+  display: block;
+  margin: 20px auto;
+  padding: 12px 22px;
+  border: 1px solid #b58b5a;
+  border-radius: 9px;
+  background: #f1e9d9;
+  color: #392719;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.refresh-button:disabled {
+  opacity: .5;
 }
 
 footer {
@@ -55,6 +237,34 @@ footer {
   padding: 20px;
   color: #94733e;
   font-size: 13px;
+}
+
+@media(max-width: 420px) {
+  header {
+    min-height: 190px;
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
+
+  main {
+    padding: 18px 11px 35px;
+  }
+
+  .product-card {
+    padding: 13px;
+  }
+
+  .price-row {
+    gap: 6px;
+  }
+
+  .save-button {
+    min-width: 92px;
+    font-size: 12px;
+    padding: 0 7px;
+  }
 }
 </style>
 </head>
@@ -67,11 +277,396 @@ footer {
 </header>
 
 <main>
+
+  <div class="dashboard-title">
+    <h2>Gestion des produits</h2>
+    <p>Modifier et enregistrer les prix de vos produits</p>
+  </div>
+
+  <div class="summary">
+    <div>
+      <span>Nombre de produits</span>
+      <br>
+      <strong id="product-count">--</strong>
+    </div>
+
+    <div style="text-align:right">
+      <span>Base de données</span>
+      <br>
+      <strong style="font-size:15px">Supabase</strong>
+    </div>
+  </div>
+
+  <input
+    type="search"
+    id="search"
+    class="search-box"
+    placeholder="Rechercher un produit..."
+    autocomplete="off"
+  >
+
+  <div id="products-list">
+    <div class="loading">Chargement des produits...</div>
+  </div>
+
+  <button
+    type="button"
+    class="refresh-button"
+    id="refresh-button"
+    onclick="loadProducts()"
+  >
+    Actualiser les produits
+  </button>
+
 </main>
 
 <footer>
   © 2026 Para Miello
 </footer>
+
+<script>
+
+// ======================================
+// CONFIGURATION SUPABASE
+// ======================================
+
+const SUPABASE_URL =
+  "https://lcnbdwcltwyvvtzpyaos.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_b0A6hoXZ8tTo79jL0ZAn1A_YXAI70Ea";
+
+const TABLE = "products";
+
+// ======================================
+// HEADERS
+// ======================================
+
+function getHeaders() {
+  return {
+    "apikey": SUPABASE_KEY,
+    "Authorization": "Bearer " + SUPABASE_KEY,
+    "Content-Type": "application/json"
+  };
+}
+
+// ======================================
+// ERROR MESSAGE
+// ======================================
+
+async function getError(response) {
+  const text = await response.text();
+
+  try {
+    const data = JSON.parse(text);
+    return data.message || data.details || text;
+  } catch {
+    return text || "Erreur inconnue";
+  }
+}
+
+// ======================================
+// LOAD PRODUCTS
+// ======================================
+
+let allProducts = [];
+
+async function loadProducts() {
+
+  const list = document.getElementById("products-list");
+  const refresh = document.getElementById("refresh-button");
+
+  list.innerHTML =
+    '<div class="loading">Chargement des produits...</div>';
+
+  refresh.disabled = true;
+
+  try {
+
+    const params = new URLSearchParams({
+      select: "id,Name,Price,Size",
+      order: "id.asc"
+    });
+
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/${TABLE}?${params}`,
+      {
+        method: "GET",
+        headers: getHeaders()
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(await getError(response));
+    }
+
+    allProducts = await response.json();
+
+    document.getElementById("product-count").textContent =
+      allProducts.length;
+
+    displayProducts(allProducts);
+
+  } catch (error) {
+
+    list.innerHTML = `
+      <div class="empty-message error">
+        Impossible de charger les produits.
+        <br><br>
+        ${escapeHTML(error.message)}
+      </div>
+    `;
+
+  } finally {
+
+    refresh.disabled = false;
+
+  }
+}
+
+// ======================================
+// SAFE TEXT
+// ======================================
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+// ======================================
+// DISPLAY PRODUCTS
+// ======================================
+
+function displayProducts(products) {
+
+  const list = document.getElementById("products-list");
+
+  list.innerHTML = "";
+
+  if (!products.length) {
+
+    list.innerHTML =
+      '<div class="empty-message">Aucun produit trouvé.</div>';
+
+    return;
+  }
+
+  products.forEach(product => {
+
+    const card = document.createElement("article");
+    card.className = "product-card";
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const details = document.createElement("div");
+
+    const name = document.createElement("h3");
+    name.textContent = product.Name ?? "Sans nom";
+
+    const size = document.createElement("span");
+    size.className = "product-size";
+    size.textContent = product.Size ?? "";
+
+    details.appendChild(name);
+    details.appendChild(size);
+
+    const id = document.createElement("span");
+    id.className = "product-id";
+    id.textContent = "#" + product.id;
+
+    info.appendChild(details);
+    info.appendChild(id);
+
+    const row = document.createElement("div");
+    row.className = "price-row";
+
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "0";
+    input.step = "0.01";
+    input.inputMode = "decimal";
+    input.className = "price-input";
+    input.value = product.Price ?? "";
+    input.setAttribute(
+      "aria-label",
+      "Prix de " + (product.Name ?? "produit")
+    );
+
+    const currency = document.createElement("span");
+    currency.className = "currency";
+    currency.textContent = "DT";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "save-button";
+    button.textContent = "Enregistrer";
+    button.disabled = true;
+
+    const message = document.createElement("div");
+    message.className = "product-message";
+
+    function checkChange() {
+
+      const value = input.value.trim();
+      const valid = value !== "" &&
+                    Number.isFinite(Number(value)) &&
+                    Number(value) >= 0;
+
+      button.disabled =
+        !valid ||
+        Number(value) === Number(product.Price);
+
+      message.textContent = "";
+      message.className = "product-message";
+    }
+
+    input.addEventListener("input", checkChange);
+
+    button.addEventListener("click", async () => {
+
+      await savePrice(product, input, button, message);
+
+    });
+
+    row.appendChild(input);
+    row.appendChild(currency);
+    row.appendChild(button);
+
+    card.appendChild(info);
+    card.appendChild(row);
+    card.appendChild(message);
+
+    list.appendChild(card);
+
+  });
+
+}
+
+// ======================================
+// SAVE PRICE IN SUPABASE
+// ======================================
+
+async function savePrice(product, input, button, message) {
+
+  const newPrice = Number(input.value);
+
+  if (
+    input.value.trim() === "" ||
+    !Number.isFinite(newPrice) ||
+    newPrice < 0
+  ) {
+
+    message.textContent = "Veuillez saisir un prix valide.";
+    message.className = "product-message error";
+
+    return;
+  }
+
+  if (newPrice === Number(product.Price)) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Enregistrement...";
+
+  message.textContent = "";
+
+  try {
+
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${encodeURIComponent(product.id)}`,
+      {
+        method: "PATCH",
+
+        headers: {
+          ...getHeaders(),
+          "Prefer": "return=representation"
+        },
+
+        body: JSON.stringify({
+          Price: newPrice
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(await getError(response));
+    }
+
+    const updatedRows = await response.json();
+
+    if (!Array.isArray(updatedRows) || updatedRows.length === 0) {
+      throw new Error(
+        "Aucune ligne modifiée. Vérifiez les autorisations Supabase."
+      );
+    }
+
+    product.Price = updatedRows[0].Price;
+
+    input.value = product.Price;
+
+    message.textContent = "✓ Prix enregistré avec succès !";
+    message.className = "product-message success";
+
+  } catch (error) {
+
+    message.textContent =
+      "Erreur : " + error.message;
+
+    message.className = "product-message error";
+
+  } finally {
+
+    button.textContent = "Enregistrer";
+
+    button.disabled =
+      Number(input.value) === Number(product.Price) ||
+      input.value.trim() === "" ||
+      !Number.isFinite(Number(input.value)) ||
+      Number(input.value) < 0;
+
+  }
+
+}
+
+// ======================================
+// SEARCH
+// ======================================
+
+document.getElementById("search").addEventListener(
+  "input",
+  function() {
+
+    const term = this.value.toLowerCase().trim();
+
+    const filtered = allProducts.filter(product => {
+
+      return (
+        String(product.Name ?? "").toLowerCase().includes(term) ||
+        String(product.Size ?? "").toLowerCase().includes(term) ||
+        String(product.id).includes(term)
+      );
+
+    });
+
+    displayProducts(filtered);
+
+  }
+);
+
+// ======================================
+// START
+// ======================================
+
+loadProducts();
+
+</script>
 
 </body>
 </html>
