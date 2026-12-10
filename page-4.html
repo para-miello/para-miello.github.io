@@ -152,144 +152,108 @@ body.dark-mode .cart-qty-button{background:#102746;border-color:#d6a84f;color:#f
 body.dark-mode .cart-line-total,body.dark-mode .cart-summary-row.grand-total{color:#efc36b}
 body.dark-mode .checkout-form input,body.dark-mode .checkout-form textarea{background:#071a33;border-color:#54708e;color:#fff}
 
-/* BEE CARRYING A POSTAL ENVELOPE */
+/* BEE IMAGE - CLICK ONLY */
 .bee-surprise{
+  position:relative;
   display:flex;
   justify-content:center;
   align-items:center;
-  min-height:145px;
-  padding:25px 15px 35px;
+  min-height:155px;
+  padding:20px 15px 30px;
   background:transparent;
   overflow:hidden;
 }
 
 .bee-flight{
   position:relative;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:180px;
-  height:90px;
-  border:0;
-  background:transparent;
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-}
-
-.bee-character{
-  position:absolute;
-  left:15px;
-  top:22px;
-  font-size:43px;
-  z-index:2;
-  transform:scaleX(-1);
-  transition:transform .5s ease;
-}
-
-.postal-envelope{
-  position:absolute;
-  left:72px;
-  top:30px;
-  width:65px;
-  height:43px;
-  background:#fff8e9;
-  border:1.5px solid #c9a879;
-  border-radius:4px;
-  box-shadow:0 3px 7px rgba(60,40,20,.17);
-  transform:rotate(-8deg);
-  z-index:1;
-}
-
-.postal-envelope::before{
-  content:"";
-  position:absolute;
-  top:-1px;
-  left:0;
-  width:0;
-  height:0;
-  border-left:31px solid transparent;
-  border-right:31px solid transparent;
-  border-top:22px solid #ead9bd;
-  z-index:2;
-}
-
-.postal-stamp{
-  position:absolute;
-  z-index:3;
-  width:17px;
-  height:19px;
-  left:23px;
-  top:10px;
   display:flex;
   align-items:center;
   justify-content:center;
-  background:#c93636;
-  color:#fff;
-  border:2px dashed #fff0df;
-  font-size:10px;
-  font-weight:bold;
-  transform:rotate(8deg);
+  width:190px;
+  height:110px;
+  padding:0;
+  border:0;
+  outline:none;
+  background:transparent;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
 }
 
-.bee-flight:hover .bee-character,
-.bee-flight:focus-visible .bee-character,
-.bee-flight.active .bee-character{
-  animation:beeFly 1.2s ease-in-out;
+.bee-image{
+  display:block;
+  width:170px;
+  height:auto;
+  max-height:105px;
+  object-fit:contain;
+  position:relative;
+  z-index:2;
+  transform:translateY(0);
+  user-select:none;
+  -webkit-user-drag:none;
 }
 
-.bee-flight:hover .postal-envelope,
-.bee-flight:focus-visible .postal-envelope,
-.bee-flight.active .postal-envelope{
-  animation:envelopeFly 1.2s ease-in-out;
+.bee-flight.active .bee-image{
+  animation:beeImageLift 1.6s ease-in-out both;
 }
 
-@keyframes beeFly{
-  0%,100%{transform:scaleX(-1) translate(0,0)}
-  45%{transform:scaleX(-1) translate(8px,-22px)}
-  70%{transform:scaleX(-1) translate(4px,-12px)}
-}
-
-@keyframes envelopeFly{
-  0%,100%{transform:rotate(-8deg) translate(0,0)}
-  45%{transform:rotate(-13deg) translate(8px,-22px)}
-  70%{transform:rotate(-10deg) translate(4px,-12px)}
+@keyframes beeImageLift{
+  0%{transform:translateY(0)}
+  25%{transform:translateY(-24px)}
+  55%{transform:translateY(-24px)}
+  100%{transform:translateY(0)}
 }
 
 .bee-flower{
   position:absolute;
   left:50%;
-  top:45%;
-  font-size:19px;
+  top:50%;
+  z-index:3;
+  font-size:23px;
+  line-height:1;
   opacity:0;
   pointer-events:none;
-  z-index:4;
+  transform:translate(-50%,-50%) scale(.3);
 }
 
-.bee-flight:hover .bee-flower,
-.bee-flight:focus-visible .bee-flower,
 .bee-flight.active .bee-flower{
   animation:flowerBurst 1.5s ease-out forwards;
 }
 
-.bee-flower:nth-child(3){--x:-65px;--y:-45px;animation-delay:0s}
-.bee-flower:nth-child(4){--x:65px;--y:-48px;animation-delay:.12s}
-.bee-flower:nth-child(5){--x:-75px;--y:25px;animation-delay:.2s}
-.bee-flower:nth-child(6){--x:75px;--y:25px;animation-delay:.08s}
-.bee-flower:nth-child(7){--x:0px;--y:-65px;animation-delay:.16s}
+.bee-flower:nth-child(2){--x:-75px;--y:-48px;animation-delay:0s}
+.bee-flower:nth-child(3){--x:76px;--y:-45px;animation-delay:.08s}
+.bee-flower:nth-child(4){--x:-83px;--y:22px;animation-delay:.14s}
+.bee-flower:nth-child(5){--x:82px;--y:25px;animation-delay:.04s}
+.bee-flower:nth-child(6){--x:0px;--y:-68px;animation-delay:.18s}
 
 @keyframes flowerBurst{
-  0%{opacity:0;transform:translate(0,0) scale(.3)}
-  25%{opacity:1}
-  100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2)}
+  0%{
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.3);
+  }
+  20%{opacity:1}
+  100%{
+    opacity:0;
+    transform:translate(
+      calc(-50% + var(--x)),
+      calc(-50% + var(--y))
+    ) scale(1.2);
+  }
 }
 
-body.dark-mode .postal-envelope{background:#f8edda}
+.bee-flight:focus-visible{
+  outline:2px dashed #B58B5A;
+  outline-offset:5px;
+  border-radius:10px;
+}
 
 @media(prefers-reduced-motion:reduce){
-  .bee-flight:hover .bee-character,
-  .bee-flight:hover .postal-envelope,
-  .bee-flight:hover .bee-flower{
+  .bee-flight.active .bee-image,
+  .bee-flight.active .bee-flower{
     animation:none;
+  }
+  .bee-flight.active .bee-image{
+    transform:translateY(-15px);
   }
 }
 
@@ -442,16 +406,15 @@ header img{max-width:100%}
 </div>
 </footer>
 
-<!-- BEE WITH POSTAL ENVELOPE -->
+<!-- BEE IMAGE WITH CLICK ANIMATION -->
 <div class="bee-surprise">
   <button class="bee-flight" id="beeSurprise" type="button"
           aria-label="Une abeille porte une lettre">
 
-    <span class="bee-character">🐝</span>
-
-    <span class="postal-envelope">
-      <span class="postal-stamp">✉</span>
-    </span>
+    <img class="bee-image"
+         src="bee-surprise.png"
+         alt="Une abeille portant une enveloppe"
+         draggable="false">
 
     <span class="bee-flower">🌸</span>
     <span class="bee-flower">🌼</span>
@@ -971,18 +934,22 @@ updateCartLanguage();
 
 })();
 
-/* BEE SURPRISE INTERACTION */
+/* BEE SURPRISE - CLICK ONLY */
 const beeSurprise=document.getElementById("beeSurprise");
 
 if(beeSurprise){
+  let beeAnimationTimer;
+
   beeSurprise.addEventListener("click",function(){
+    clearTimeout(beeAnimationTimer);
+
     this.classList.remove("active");
     void this.offsetWidth;
     this.classList.add("active");
 
-    setTimeout(()=>{
+    beeAnimationTimer=setTimeout(()=>{
       this.classList.remove("active");
-    },1600);
+    },1650);
   });
 }
 
