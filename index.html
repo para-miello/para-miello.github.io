@@ -1577,6 +1577,97 @@ body.dark-mode .admin-code-box p { color: #d6c6aa; }
 body.dark-mode .admin-code-box input { background: #071a33; color: #fff; border-color: #54708e; }
 body.dark-mode .admin-code-cancel { background: #29476b; color: #f4eadb; }
 
+
+
+/* =========================================
+   DESIGN ALIGNMENT WITH PAGE 2
+   Only the requested controls are adjusted.
+========================================= */
+
+/* Add-to-cart buttons: same appearance as page 2 */
+.add-cart-button {
+  min-width: 125px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 5px;
+  padding: 13px 19px;
+  background: #392719;
+  color: #f5ead5;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background .2s, transform .2s;
+}
+.add-cart-button:hover { background: #8B6745; }
+.add-cart-button:active { transform: scale(.96); }
+body.dark-mode .add-cart-button {
+  background: #d6a84f;
+  color: #071a33;
+}
+
+/* Cart bar: same rounded horizontal design as page 2 */
+.cart-bar {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  left: auto;
+  z-index: 10002;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: auto;
+  max-width: calc(100% - 36px);
+  padding: 12px 18px;
+  border: 1px solid #d8bd8e;
+  border-radius: 30px;
+  background: #392719;
+  color: #f5ead5;
+  box-shadow: 0 4px 18px rgba(0,0,0,.2);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+}
+html[lang="ar"] .cart-bar { right: auto; left: 18px; }
+.cart-bar-info { display: flex; flex-direction: row; align-items: center; gap: 10px; min-width: 0; }
+.cart-bar-title { font-size: 14px; font-weight: bold; white-space: nowrap; }
+.cart-bar-total { font-size: 14px; color: inherit; white-space: nowrap; }
+.cart-bar-count {
+  min-width: 23px;
+  height: 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e5bd78;
+  color: #392719;
+  font-size: 12px;
+  font-weight: bold;
+}
+body.dark-mode .cart-bar { background: #071a33; border-color: #d6a84f; color: #f4eadb; }
+body.dark-mode .cart-bar-total { color: #f4eadb; }
+body.dark-mode .cart-bar-count { background: #d6a84f; color: #071a33; }
+
+/* Bee assistant: mobile only; desktop remains unchanged */
+@media (max-width: 699px) {
+  .agent-avatar-button {
+    width: 54px;
+    height: 54px;
+    bottom: 78px;
+    left: 18px;
+  }
+  html[lang="ar"] .agent-avatar-button { left: auto; right: 18px; }
+}
+
+/* Match page 2's compact cart and add buttons on narrow phones */
+@media (max-width: 380px) {
+  .cart-bar { bottom: 12px; right: 12px; padding: 10px 13px; gap: 9px; font-size: 12px; }
+  html[lang="ar"] .cart-bar { right: auto; left: 12px; }
+  .cart-bar-info { gap: 7px; }
+  .cart-bar-title, .cart-bar-total { font-size: 12px; }
+  .add-cart-button { min-width: 105px; padding: 12px 12px; font-size: 13px; }
+}
+
 </style>
 </head>
 
@@ -1765,10 +1856,10 @@ body.dark-mode .admin-code-cancel { background: #29476b; color: #f4eadb; }
         Pur · Brut · Naturel
       </p>
 
-      <p data-fr="Un miel naturel issu des trésors de la nature"
-         data-en="Natural honey from the treasures of nature"
-         data-ar="عسل طبيعي من كنوز الطبيعة">
-        Un miel naturel issu des trésors de la nature
+      <p data-fr="Goûtez la différence, goûtez nos miel !"
+         data-en="Goûtez la différence, goûtez nos miel !"
+         data-ar="Goûtez la différence, goûtez nos miel !">
+        Goûtez la différence, goûtez nos miel !
       </p>
 
       <p>© 2026 Para Miello</p>
