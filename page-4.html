@@ -61,50 +61,78 @@ html[lang="ar"] .benefits li::before{margin-right:0;margin-left:9px}
 html[lang="ar"] .thank-message,html[lang="ar"] .join-section{direction:rtl}
 html[lang="ar"] .registration-form{direction:rtl;text-align:right}
 html[lang="ar"] .registration-form input{text-align:right}
-/* IMAGE PAGINATION - SAME APPEARANCE IN LIGHT AND DARK MODE */
+/* SIMPLE BOX PAGINATION - PAGE 4 */
 .pagination-image-nav{
-  position:relative;
-  display:block;
-  width:min(100%, 760px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:nowrap;
+  gap:16px;
+  width:100%;
+  max-width:620px;
   margin:12px auto 30px;
   direction:ltr;
-  line-height:0;
-  isolation:isolate;
-}
-.pagination-image-nav img{
-  display:block;
-  width:100%;
-  height:auto;
-  max-width:100%;
-  object-fit:contain;
-  pointer-events:none;
-  user-select:none;
-  -webkit-user-drag:none;
+  line-height:1;
 }
 .pagination-image-nav .page-hit{
-  position:absolute;
-  top:15%;
-  height:72%;
-  display:block;
-  z-index:2;
-  border:0;
-  border-radius:12px;
-  background:transparent;
+  width:80px;
+  height:80px;
+  flex:0 0 80px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid #dfd0b7;
+  border-radius:10px;
+  background:#fff;
+  color:#55341f;
   text-decoration:none;
+  font-family:Arial,sans-serif;
+  font-size:30px;
+  font-weight:bold;
+  line-height:1;
   -webkit-tap-highlight-color:transparent;
 }
 .pagination-image-nav .page-hit:focus-visible{
   outline:2px dashed #76502b;
-  outline-offset:2px;
+  outline-offset:3px;
 }
-.pagination-image-nav .hit-prev{left:2%;width:19%}
-.pagination-image-nav .hit-one{left:22%;width:14%}
-.pagination-image-nav .hit-two{left:36.5%;width:14%}
-.pagination-image-nav .hit-three{left:51%;width:14%}
-.pagination-image-nav .hit-next{right:2%;width:16%}
-.pagination-image-nav .page-hit[aria-disabled="true"]{cursor:default;pointer-events:none}
+.pagination-image-nav .page-current{
+  background:#392719;
+  border-color:#392719;
+  color:#f5ead5;
+  cursor:default;
+}
+.pagination-image-nav .page-envelope{
+  padding:0;
+}
+.pagination-image-nav .page-envelope svg{
+  display:block;
+  width:43px;
+  height:43px;
+}
+.pagination-image-nav .page-disabled{
+  cursor:default;
+  pointer-events:none;
+}
 .bottom-pagination{margin-top:0}
 .top-pagination{margin:10px auto 25px}
+
+@media(max-width:430px){
+  .pagination-image-nav{gap:10px}
+  .pagination-image-nav .page-hit{
+    width:calc((100vw - 80px)/6);
+    height:calc((100vw - 80px)/6);
+    flex-basis:calc((100vw - 80px)/6);
+    max-width:68px;
+    max-height:68px;
+    font-size:25px;
+    border-radius:9px;
+  }
+  .pagination-image-nav .page-envelope svg{
+    width:35px;
+    height:35px;
+  }
+}
 footer{background:#392719;color:#f5ead5;text-align:center;padding:28px 15px;line-height:2}
 footer strong{font-family:Georgia,serif;font-size:22px}
 .footer-inner{display:flex;align-items:center;justify-content:center;gap:22px;max-width:550px;margin:auto}
@@ -173,8 +201,6 @@ body.dark-mode .registration-form h3,body.dark-mode .form-group label{color:#efc
 body.dark-mode .registration-form input{background:#071a33;border-color:#9b773e;color:#fff}
 body.dark-mode .form-note{color:#d5c6b1}
 body.dark-mode .form-status{background:#173e35;color:#d5f3dc}
-body.dark-mode .pagination a,body.dark-mode .pagination span{background:#102746;color:#f4eadb;border-color:#9b773e}
-body.dark-mode .pagination .current{background:#d6a84f;color:#071a33}
 body.dark-mode footer{background:linear-gradient(135deg,#020b19,#071a33,#020b19)}
 body.dark-mode .music-button{background:#071a33;border-color:#d6a84f;color:#f0c66f}
 body.dark-mode .cart-bar{background:#071a33;border-color:#d6a84f}
@@ -812,12 +838,20 @@ html[lang="ar"] .agent-input {
 <main class="main-content">
 
 <nav class="pagination-image-nav top-pagination" aria-label="Pagination">
-  <img src="para-miello-pagination.png" alt="Navigation des pages Para Miello" width="2048" height="512">
-  <a class="page-hit hit-prev" href="page-3.html" aria-label="Page précédente"></a>
-  <a class="page-hit hit-one" href="index.html" aria-label="Page 1"></a>
-  <a class="page-hit hit-two" href="page-2.html" aria-label="Page 2"></a>
-  <a class="page-hit hit-three" href="page-3.html" aria-label="Page 3"></a>
-  <span class="page-hit hit-next" aria-disabled="true" aria-label="Dernière page"></span>
+  <a class="page-hit" href="page-3.html" aria-label="Page précédente">❮</a>
+  <a class="page-hit" href="index.html" aria-label="Page 1">1</a>
+  <a class="page-hit" href="page-2.html" aria-label="Page 2">2</a>
+  <a class="page-hit" href="page-3.html" aria-label="Page 3">3</a>
+  <span class="page-hit page-current page-envelope" aria-current="page" aria-label="Page 4">
+    <svg viewBox="0 0 64 64" role="img" aria-label="Enveloppe avec sceau rouge">
+      <rect x="8" y="15" width="48" height="34" rx="4" fill="#fff8eb" stroke="#e4d3b8" stroke-width="2.5"/>
+      <path d="M10 18 L32 36 L54 18" fill="none" stroke="#76502b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 47 L25 33 M54 47 L39 33" fill="none" stroke="#b58b5a" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="32" cy="35" r="8.5" fill="#b8322b" stroke="#8f211d" stroke-width="2"/>
+      <path d="M28 35 L31 38 L36 32" fill="none" stroke="#f8dfc4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
+  <span class="page-hit page-disabled" aria-disabled="true" aria-label="Dernière page">❯</span>
 </nav>
 
 <img class="thank-image" src="merci-para-miello.jpg" alt="Para Miello - Miel naturel">
@@ -887,12 +921,20 @@ html[lang="ar"] .agent-input {
 </main>
 
 <nav class="pagination-image-nav bottom-pagination" aria-label="Pagination">
-  <img src="para-miello-pagination.png" alt="Navigation des pages Para Miello" width="2048" height="512">
-  <a class="page-hit hit-prev" href="page-3.html" aria-label="Page précédente"></a>
-  <a class="page-hit hit-one" href="index.html" aria-label="Page 1"></a>
-  <a class="page-hit hit-two" href="page-2.html" aria-label="Page 2"></a>
-  <a class="page-hit hit-three" href="page-3.html" aria-label="Page 3"></a>
-  <span class="page-hit hit-next" aria-disabled="true" aria-label="Dernière page"></span>
+  <a class="page-hit" href="page-3.html" aria-label="Page précédente">❮</a>
+  <a class="page-hit" href="index.html" aria-label="Page 1">1</a>
+  <a class="page-hit" href="page-2.html" aria-label="Page 2">2</a>
+  <a class="page-hit" href="page-3.html" aria-label="Page 3">3</a>
+  <span class="page-hit page-current page-envelope" aria-current="page" aria-label="Page 4">
+    <svg viewBox="0 0 64 64" role="img" aria-label="Enveloppe avec sceau rouge">
+      <rect x="8" y="15" width="48" height="34" rx="4" fill="#fff8eb" stroke="#e4d3b8" stroke-width="2.5"/>
+      <path d="M10 18 L32 36 L54 18" fill="none" stroke="#76502b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 47 L25 33 M54 47 L39 33" fill="none" stroke="#b58b5a" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="32" cy="35" r="8.5" fill="#b8322b" stroke="#8f211d" stroke-width="2"/>
+      <path d="M28 35 L31 38 L36 32" fill="none" stroke="#f8dfc4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
+  <span class="page-hit page-disabled" aria-disabled="true" aria-label="Dernière page">❯</span>
 </nav>
 
 <footer>
@@ -1011,13 +1053,6 @@ html[lang="ar"] .agent-input {
 </form>
 </section>
 </div>
-
-<audio id="siteMusic" loop preload="auto" playsinline>
-<source src="atlasaudio-relaxing-meditation-621594.mp3" type="audio/mpeg">
-</audio>
-
-<button class="music-button" id="musicButton" type="button"><span id="musicIcon">▶</span></button>
-
 <script>
 /* TRANSLATIONS */
 const translations={
@@ -2092,3 +2127,10 @@ updateThemeLabel();
 
 </body>
 </html>
+
+<audio id="siteMusic" loop preload="auto" playsinline>
+<source src="atlasaudio-relaxing-meditation-621594.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-button" id="musicButton" type="button"><span id="musicIcon">▶</span></button>
+
