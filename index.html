@@ -2911,6 +2911,147 @@ updateThemeLabel();
   let cart = [];
   let currentLanguage = document.documentElement.lang || "fr";
 
+  /* =====================================
+     LIVE PRICES FROM SUPABASE
+     Public read-only access for the storefront
+  ===================================== */
+  const SUPABASE_URL = "https://lcnbdwcltwyvvtzpyaos.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_b0A6hoXZ8tTo79jL0ZAn1A_YXAI70Ea";
+
+  function normalizePriceText(value) {
+    return String(value || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[^a-z0-9\\u0600-\\u06ff]+/g, "");
+  }
+
+  function normalizeSize(value) {
+    let size = String(value || "").toLowerCase().replace(",", ".").trim();
+    size = size.replace(/kilogrammes?|kilograms?|kg/g, "kg");
+    size = size.replace(/grammes?|grams?|gr|g/g, "g");
+    size = size.replace(/\\s+/g, "");
+    return size;
+  }
+
+  function findDatabasePrice(rows, productName, size) {
+    const wantedName = normalizePriceText(productName);
+    const wantedSize = normalizeSize(size);
+
+    let candidates = rows.filter(function(row) {
+      return normalizeSize(row.Size) === wantedSize;
+    });
+
+    let exact = candidates.find(function(row) {
+      return normalizePriceText(row.Name) === wantedName;
+    });
+    if (exact) return exact;
+
+    return candidates.find(function(row) {
+      const dbName = normalizePriceText(row.Name);
+      return dbName && wantedName &&
+        (dbName.includes(wantedName) || wantedName.includes(dbName));
+    }) || null;
+  }
+
+  function updateDisplayedPriceLines(productElement, priceUpdates) {
+    const pricesElement = productElement.querySelector(".prices");
+    if (!pricesElement) return;
+
+    ["fr", "en", "ar"].forEach(function(language) {
+      const attribute = "data-" + language;
+      const original = pricesElement.getAttribute(attribute);
+      if (!original) return;
+
+      const lines = original.split("|");
+      lines.forEach(function(line, index) {
+        if (priceUpdates[index] === undefined) return;
+        lines[index] = line.replace(/(\\d+(?:[.,]\\d+)?)\\s*DT/i,
+          String(priceUpdates[index]) + " DT");
+      });
+      pricesElement.setAttribute(attribute, lines.join("|"));
+    });
+  }
+
+  async function loadPricesFromSupabase() {
+    try {
+      const response = await fetch(
+        SUPABASE_URL + "/rest/v1/products?select=Name,Price,Size",
+        {
+          method: "GET",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY
+          },
+          cache: "no-store"
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Supabase HTTP " + response.status);
+      }
+
+      const rows = await response.json();
+      if (!Array.isArray(rows)) return;
+
+      const priceLookup = {};
+
+      document.querySelectorAll(".product").forEach(function(productElement) {
+        const titleElement = productElement.querySelector("h2");
+        const pricesElement = productElement.querySelector(".prices");
+        if (!titleElement || !pricesElement) return;
+
+        const productName = titleElement.getAttribute("data-fr") ||
+                            titleElement.textContent.trim();
+        const frenchLines = (pricesElement.getAttribute("data-fr") || "").split("|");
+        const updatedPrices = [];
+
+        frenchLines.forEach(function(line, index) {
+          const sizeMatch = line.match(/(\\d+(?:[.,]\\d+)?)\\s*(kg|g)/i);
+          if (!sizeMatch) return;
+
+          const size = sizeMatch[1].replace(",", ".") + " " + sizeMatch[2].toLowerCase();
+          const databaseRow = findDatabasePrice(rows, productName, size);
+          if (!databaseRow) return;
+
+          const newPrice = Number(databaseRow.Price);
+          if (!Number.isFinite(newPrice)) return;
+
+          updatedPrices[index] = newPrice;
+          const key = [
+            productName.toLowerCase().replace(/\\s+/g, "-"),
+            size.toLowerCase().replace(/\\s+/g, "")
+          ].join("-");
+
+          priceLookup[key] = newPrice;
+        });
+
+        if (updatedPrices.some(function(price) { return price !== undefined; })) {
+          updateDisplayedPriceLines(productElement, updatedPrices);
+        }
+      });
+
+      /* Update already-saved cart prices too, so totals use current prices. */
+      cart.forEach(function(item) {
+        if (priceLookup[item.key] !== undefined) {
+          item.price = priceLookup[item.key];
+          return;
+        }
+
+        const matchingRow = findDatabasePrice(rows, item.nameFr || item.nameEn || item.nameAr, item.size);
+        if (matchingRow && Number.isFinite(Number(matchingRow.Price))) {
+          item.price = Number(matchingRow.Price);
+        }
+      });
+
+      saveCart();
+      updateCartLanguage();
+      console.log("Para Miello: prices synchronized with Supabase.");
+    } catch (error) {
+      console.error("Para Miello: could not load Supabase prices. Fallback prices remain active.", error);
+    }
+  }
+
   const words = {
     fr: {
       cart: "🛒 Mon panier",
@@ -3689,6 +3830,9 @@ updateThemeLabel();
   createProductButtons();
   updateCartLanguage();
   renderCart();
+
+  /* Fetch current prices after the storefront and cart are ready. */
+  loadPricesFromSupabase();
 
 })();
 </script>
