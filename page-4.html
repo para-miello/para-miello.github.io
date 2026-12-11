@@ -61,33 +61,30 @@ html[lang="ar"] .benefits li::before{margin-right:0;margin-left:9px}
 html[lang="ar"] .thank-message,html[lang="ar"] .join-section{direction:rtl}
 html[lang="ar"] .registration-form{direction:rtl;text-align:right}
 html[lang="ar"] .registration-form input{text-align:right}
-/* SIMPLE BOX PAGINATION - PAGE 4 */
+/* PAGE 4 PAGINATION - MATCH PAGE 3 */
 .pagination-image-nav{
   display:flex;
-  align-items:center;
   justify-content:center;
-  flex-wrap:nowrap;
-  gap:16px;
-  width:100%;
-  max-width:620px;
-  margin:12px auto 30px;
+  align-items:center;
+  gap:10px;
+  margin:10px auto 35px;
   direction:ltr;
   line-height:1;
 }
 .pagination-image-nav .page-hit{
-  width:80px;
-  height:80px;
-  flex:0 0 80px;
+  width:42px;
+  height:42px;
+  flex:0 0 42px;
   display:flex;
   align-items:center;
   justify-content:center;
-  border:2px solid #dfd0b7;
-  border-radius:10px;
+  border:1px solid #d8c5a5;
+  border-radius:5px;
   background:#fff;
   color:#55341f;
   text-decoration:none;
   font-family:Arial,sans-serif;
-  font-size:30px;
+  font-size:16px;
   font-weight:bold;
   line-height:1;
   -webkit-tap-highlight-color:transparent;
@@ -98,41 +95,21 @@ html[lang="ar"] .registration-form input{text-align:right}
 }
 .pagination-image-nav .page-current{
   background:#392719;
-  border-color:#392719;
   color:#f5ead5;
+  border-color:#392719;
   cursor:default;
 }
-.pagination-image-nav .page-envelope{
-  padding:0;
-}
-.pagination-image-nav .page-envelope svg{
-  display:block;
-  width:43px;
-  height:43px;
-}
-.pagination-image-nav .page-disabled{
-  cursor:default;
-  pointer-events:none;
-}
+.pagination-image-nav .page-envelope{padding:0}
+.pagination-image-nav .page-envelope svg{display:block;width:26px;height:26px}
+.pagination-image-nav .page-disabled{cursor:default;pointer-events:none}
 .bottom-pagination{margin-top:0}
 .top-pagination{margin:10px auto 25px}
-
-@media(max-width:430px){
-  .pagination-image-nav{gap:10px}
-  .pagination-image-nav .page-hit{
-    width:calc((100vw - 80px)/6);
-    height:calc((100vw - 80px)/6);
-    flex-basis:calc((100vw - 80px)/6);
-    max-width:68px;
-    max-height:68px;
-    font-size:25px;
-    border-radius:9px;
-  }
-  .pagination-image-nav .page-envelope svg{
-    width:35px;
-    height:35px;
-  }
+@media(max-width:360px){
+  .pagination-image-nav{gap:7px}
+  .pagination-image-nav .page-hit{width:40px;height:40px;flex-basis:40px}
+  .pagination-image-nav .page-envelope svg{width:25px;height:25px}
 }
+
 footer{background:#392719;color:#f5ead5;text-align:center;padding:28px 15px;line-height:2}
 footer strong{font-family:Georgia,serif;font-size:22px}
 .footer-inner{display:flex;align-items:center;justify-content:center;gap:22px;max-width:550px;margin:auto}
@@ -205,6 +182,8 @@ body.dark-mode footer{background:linear-gradient(135deg,#020b19,#071a33,#020b19)
 body.dark-mode .music-button{background:#071a33;border-color:#d6a84f;color:#f0c66f}
 body.dark-mode .cart-bar{background:#071a33;border-color:#d6a84f}
 body.dark-mode .cart-bar-count{background:#d6a84f;color:#071a33}
+body.dark-mode .pagination-image-nav .page-hit{background:#102746;color:#f4eadb;border-color:#9b773e}
+body.dark-mode .pagination-image-nav .page-current{background:#d6a84f;color:#071a33;border-color:#d6a84f}
 body.dark-mode .cart-panel{background:#102541;color:#f4eadb}
 body.dark-mode .cart-header,body.dark-mode .cart-summary{border-color:#345477}
 body.dark-mode .cart-header h2,body.dark-mode .cart-close,body.dark-mode .checkout-title{color:#efc36b}
@@ -1053,6 +1032,12 @@ html[lang="ar"] .agent-input {
 </form>
 </section>
 </div>
+
+<audio id="siteMusic" loop preload="auto" playsinline>
+<source src="atlasaudio-relaxing-meditation-621594.mp3" type="audio/mpeg">
+</audio>
+<button class="music-button" id="musicButton" type="button"><span id="musicIcon">▶</span></button>
+
 <script>
 /* TRANSLATIONS */
 const translations={
@@ -1290,6 +1275,7 @@ item && item.key && Number.isFinite(Number(item.price)) && Number(item.price)>=0
 Number.isFinite(Number(item.qty)) && Number(item.qty)>0
 );
 }catch(error){cart=[]}
+return cart;
 }
 
 function saveCart(){
@@ -1537,17 +1523,19 @@ const beeSurprise=document.getElementById("beeSurprise");
 
 if(beeSurprise){
   let beeAnimationTimer;
-
-  beeSurprise.addEventListener("click",function(){
+  const activateBee=function(event){
+    if(event)event.preventDefault();
     clearTimeout(beeAnimationTimer);
-
-    this.classList.remove("active");
-    void this.offsetWidth;
-    this.classList.add("active");
-
-    beeAnimationTimer=setTimeout(()=>{
-      this.classList.remove("active");
+    beeSurprise.classList.remove("active");
+    void beeSurprise.offsetWidth;
+    beeSurprise.classList.add("active");
+    beeAnimationTimer=setTimeout(function(){
+      beeSurprise.classList.remove("active");
     },1650);
+  };
+  beeSurprise.addEventListener("click",activateBee);
+  beeSurprise.addEventListener("keydown",function(event){
+    if(event.key==="Enter"||event.key===" ")activateBee(event);
   });
 }
 
@@ -2127,10 +2115,3 @@ updateThemeLabel();
 
 </body>
 </html>
-
-<audio id="siteMusic" loop preload="auto" playsinline>
-<source src="atlasaudio-relaxing-meditation-621594.mp3" type="audio/mpeg">
-</audio>
-
-<button class="music-button" id="musicButton" type="button"><span id="musicIcon">▶</span></button>
-
