@@ -286,6 +286,32 @@ footer{
     padding:0 7px;
   }
 }
+
+/* ===== GESTION DES ABONNÉS ===== */
+.section-divider{border:0;border-top:1px solid #eadcc6;margin:30px 0}
+.subscribers-title{text-align:center;margin:0 0 8px;font-size:21px}
+.subscribers-subtitle{text-align:center;color:#8b6745;font-size:13px;margin-bottom:18px}
+.subscriber-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.subscriber-button{border:0;border-radius:9px;padding:12px 15px;background:#392719;color:#e6c58e;font-weight:bold;cursor:pointer}
+.subscriber-button.secondary{background:#f1e9d9;color:#392719;border:1px solid #b58b5a}
+.subscriber-button:disabled{opacity:.5;cursor:not-allowed}
+.subscriber-list{display:grid;gap:10px}
+.subscriber-card{background:#fff;border:1px solid #eadcc6;border-radius:12px;padding:13px;box-shadow:0 3px 12px rgba(57,39,25,.04)}
+.subscriber-card-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.subscriber-card strong{overflow-wrap:anywhere}
+.subscriber-phone{font-size:13px;color:#765b43;margin-top:5px}
+.subscriber-meta{font-size:12px;color:#947b60;margin-top:6px}
+.consent-ok{color:#18834c;font-weight:bold}
+.consent-no{color:#c0392b;font-weight:bold}
+.campaign-box{margin-top:18px;background:#fff;border:1px solid #eadcc6;border-radius:13px;padding:16px}
+.campaign-box h3{margin:0 0 8px;font-size:17px}
+.campaign-box p{font-size:13px;color:#765b43;line-height:1.5;margin:0 0 12px}
+.campaign-message{width:100%;min-height:115px;resize:vertical;padding:12px;border:1px solid #d9c7ad;border-radius:9px;font:15px Arial,sans-serif;outline:none}
+.campaign-message:focus{border-color:#b58b5a;box-shadow:0 0 0 2px rgba(181,139,90,.15)}
+.campaign-status{font-size:13px;line-height:1.5;margin-top:10px}
+.subscriber-count{font-size:24px;color:#8b6745;font-weight:bold}
+@media(max-width:420px){.subscriber-card-top{align-items:flex-start;flex-direction:column}.subscriber-actions>*{flex:1}}
+
 </style>
 </head>
 
@@ -397,6 +423,64 @@ footer{
     Actualiser les produits
   </button>
 
+  <hr class="section-divider">
+
+  <section id="subscribers-section">
+    <div class="dashboard-title">
+      <h2 class="subscribers-title">Gestion des abonnés</h2>
+      <p class="subscribers-subtitle">Consulter les inscriptions et gérer les messages WhatsApp</p>
+    </div>
+
+    <div class="summary">
+      <div>
+        <span>Nombre total d'inscrits</span><br>
+        <strong id="subscriber-count" class="subscriber-count">--</strong>
+      </div>
+      <div style="text-align:right">
+        <span>Autorisés pour WhatsApp</span><br>
+        <strong id="whatsapp-count" class="subscriber-count">--</strong>
+      </div>
+    </div>
+
+    <input
+      type="search"
+      id="subscriber-search"
+      class="search-box"
+      placeholder="Rechercher par nom ou téléphone..."
+      autocomplete="off"
+    >
+
+    <div id="subscribers-list">
+      <div class="loading">Chargement des abonnés...</div>
+    </div>
+
+    <div class="subscriber-actions">
+      <button type="button" class="subscriber-button secondary" id="refresh-subscribers">
+        Actualiser les abonnés
+      </button>
+    </div>
+
+    <div class="campaign-box">
+      <h3>Envoyer un message WhatsApp</h3>
+      <p>
+        Le message sera envoyé uniquement aux abonnés ayant explicitement accepté
+        de recevoir les messages WhatsApp. L'envoi nécessite une fonction sécurisée
+        côté serveur et un modèle WhatsApp approuvé lorsque cela est exigé.
+      </p>
+      <textarea
+        id="campaign-message"
+        class="campaign-message"
+        placeholder="Écrivez votre message ici..."
+      ></textarea>
+      <div class="subscriber-actions">
+        <button type="button" class="subscriber-button" id="send-campaign">
+          Envoyer aux abonnés autorisés
+        </button>
+      </div>
+      <div id="campaign-status" class="campaign-status" aria-live="polite"></div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -507,6 +591,7 @@ async function checkAdmin(user){
   showDashboard();
 
   await loadProducts();
+  await loadSubscribers();
 
   return true;
 
@@ -606,6 +691,9 @@ document.getElementById("logout-button")
 
   allProducts = [];
   productsList.innerHTML = "";
+  allSubscribers = [];
+  const subscribersList = document.getElementById("subscribers-list");
+  if(subscribersList) subscribersList.innerHTML = "";
   showLogin();
 
 });
@@ -914,6 +1002,193 @@ document.getElementById("search")
 
 document.getElementById("refresh-button")
 .addEventListener("click",loadProducts);
+
+
+// ======================================
+// GESTION DES ABONNÉS
+// Table Supabase attendue : subscribers
+// Colonnes : id, name, phone, whatsapp_consent, created_at
+// ======================================
+
+const SUBSCRIBERS_TABLE = "subscribers";
+let allSubscribers = [];
+
+const subscribersList = document.getElementById("subscribers-list");
+const subscriberCount = document.getElementById("subscriber-count");
+const whatsappCount = document.getElementById("whatsapp-count");
+const subscriberSearch = document.getElementById("subscriber-search");
+const campaignStatus = document.getElementById("campaign-status");
+
+function isWhatsAppOptedIn(subscriber){
+  return subscriber.whatsapp_consent === true;
+}
+
+function formatSubscriberDate(value){
+  if(!value) return "Date non disponible";
+  const date = new Date(value);
+  if(Number.isNaN(date.getTime())) return "Date non disponible";
+  return date.toLocaleDateString("fr-FR");
+}
+
+async function loadSubscribers(){
+  if(!subscribersList) return;
+
+  subscribersList.innerHTML =
+    '<div class="loading">Chargement des abonnés...</div>';
+
+  const refreshButton = document.getElementById("refresh-subscribers");
+  if(refreshButton) refreshButton.disabled = true;
+
+  try{
+    const {data,error} = await db
+      .from(SUBSCRIBERS_TABLE)
+      .select("id,name,phone,whatsapp_consent,created_at")
+      .order("created_at",{ascending:false});
+
+    if(error) throw error;
+
+    allSubscribers = data || [];
+    subscriberCount.textContent = allSubscribers.length;
+    whatsappCount.textContent =
+      allSubscribers.filter(isWhatsAppOptedIn).length;
+
+    displaySubscribers(allSubscribers);
+  }catch(error){
+    subscribersList.innerHTML = `
+      <div class="empty-message error">
+        Impossible de charger les abonnés.<br><br>
+        ${escapeHTML(error.message)}
+        <br><br>
+        Vérifiez que la table <strong>subscribers</strong> et ses autorisations
+        existent dans Supabase.
+      </div>`;
+    subscriberCount.textContent = "--";
+    whatsappCount.textContent = "--";
+  }finally{
+    if(refreshButton) refreshButton.disabled = false;
+  }
+}
+
+function displaySubscribers(subscribers){
+  subscribersList.innerHTML = "";
+
+  if(!subscribers.length){
+    subscribersList.innerHTML =
+      '<div class="empty-message">Aucun abonné trouvé.</div>';
+    return;
+  }
+
+  subscribers.forEach(subscriber=>{
+    const card = document.createElement("article");
+    card.className = "subscriber-card";
+
+    const top = document.createElement("div");
+    top.className = "subscriber-card-top";
+
+    const name = document.createElement("strong");
+    name.textContent = subscriber.name || "Sans nom";
+
+    const consent = document.createElement("span");
+    consent.className = isWhatsAppOptedIn(subscriber)
+      ? "consent-ok"
+      : "consent-no";
+    consent.textContent = isWhatsAppOptedIn(subscriber)
+      ? "WhatsApp autorisé"
+      : "Pas d'autorisation WhatsApp";
+
+    top.appendChild(name);
+    top.appendChild(consent);
+
+    const phone = document.createElement("div");
+    phone.className = "subscriber-phone";
+    phone.textContent = subscriber.phone || "Téléphone non renseigné";
+
+    const meta = document.createElement("div");
+    meta.className = "subscriber-meta";
+    meta.textContent = "Inscription : " + formatSubscriberDate(subscriber.created_at);
+
+    card.appendChild(top);
+    card.appendChild(phone);
+    card.appendChild(meta);
+    subscribersList.appendChild(card);
+  });
+}
+
+subscriberSearch.addEventListener("input",function(){
+  const term = this.value.toLowerCase().trim();
+  const filtered = allSubscribers.filter(subscriber=>
+    String(subscriber.name || "").toLowerCase().includes(term) ||
+    String(subscriber.phone || "").toLowerCase().includes(term)
+  );
+  displaySubscribers(filtered);
+});
+
+document.getElementById("refresh-subscribers")
+.addEventListener("click",loadSubscribers);
+
+document.getElementById("send-campaign")
+.addEventListener("click",async function(){
+  const button = this;
+  const message = document.getElementById("campaign-message").value.trim();
+  const eligibleCount = allSubscribers.filter(isWhatsAppOptedIn).length;
+
+  campaignStatus.className = "campaign-status";
+
+  if(!message){
+    campaignStatus.textContent = "Veuillez écrire le message.";
+    campaignStatus.classList.add("error");
+    return;
+  }
+
+  if(eligibleCount === 0){
+    campaignStatus.textContent =
+      "Aucun abonné n'a actuellement autorisé les messages WhatsApp.";
+    campaignStatus.classList.add("error");
+    return;
+  }
+
+  const confirmed = window.confirm(
+    "Envoyer ce message aux " + eligibleCount +
+    " abonnés ayant accepté les messages WhatsApp ?"
+  );
+  if(!confirmed) return;
+
+  button.disabled = true;
+  button.textContent = "Envoi en cours...";
+  campaignStatus.textContent = "Connexion au service d'envoi sécurisé...";
+
+  try{
+    // Cette fonction doit être créée dans Supabase Edge Functions.
+    // Elle conserve le jeton WhatsApp côté serveur et vérifie le consentement.
+    const {data,error} = await db.functions.invoke(
+      "send-whatsapp-campaign",
+      {body:{message}}
+    );
+
+    if(error) throw error;
+
+    if(data && data.error){
+      throw new Error(data.error);
+    }
+
+    const sent = Number(data?.sent ?? 0);
+    const failed = Number(data?.failed ?? 0);
+
+    campaignStatus.textContent =
+      "Traitement terminé. Envoyés : " + sent +
+      " | Échecs : " + failed + ".";
+    campaignStatus.classList.add(failed ? "error" : "success");
+  }catch(error){
+    campaignStatus.textContent =
+      "L'envoi n'est pas encore configuré ou a échoué : " + error.message +
+      ". Il faut déployer la fonction sécurisée send-whatsapp-campaign dans Supabase.";
+    campaignStatus.classList.add("error");
+  }finally{
+    button.disabled = false;
+    button.textContent = "Envoyer aux abonnés autorisés";
+  }
+});
+
 
 // ======================================
 // START / RESTORE SESSION
