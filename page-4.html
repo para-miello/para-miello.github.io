@@ -54,8 +54,6 @@ html[lang="ar"] .benefits li::before{margin-right:0;margin-left:9px}
 .form-group label{display:block;font-size:15px;font-weight:bold;color:#79552f;margin-bottom:8px}
 .registration-form input[type="text"],.registration-form input[type="tel"]{width:100%;padding:13px;border:1px solid #d8c5a5;border-radius:5px;font-size:16px;font-family:Arial,sans-serif;background:#fff;color:#30231d}
 .registration-form input:focus{outline:2px solid #B58B5A;border-color:transparent}
-.consent{display:flex;align-items:flex-start;gap:10px;margin:20px 0;color:#66513e;font-size:13px;line-height:1.8}
-.consent input{width:18px;height:18px;flex-shrink:0;margin-top:3px;accent-color:#8B6745}
 .register-submit{width:100%;padding:14px;border:0;border-radius:5px;background:#25a75a;color:white;font-size:16px;font-weight:bold;cursor:pointer}
 .form-note{margin-top:15px;font-size:12px;color:#8a7968;text-align:center;line-height:1.8}
 .form-status{display:none;margin-top:15px;padding:12px;border-radius:5px;background:#f1e9d9;color:#79552f;text-align:center;font-size:14px;line-height:1.8}
@@ -63,7 +61,6 @@ html[lang="ar"] .benefits li::before{margin-right:0;margin-left:9px}
 html[lang="ar"] .thank-message,html[lang="ar"] .join-section{direction:rtl}
 html[lang="ar"] .registration-form{direction:rtl;text-align:right}
 html[lang="ar"] .registration-form input{text-align:right}
-html[lang="ar"] .consent{direction:rtl;text-align:right}
 /* IMAGE PAGINATION - SAME APPEARANCE IN LIGHT AND DARK MODE */
 .pagination-image-nav{
   position:relative;
@@ -174,7 +171,6 @@ body.dark-mode .open-form-button{background:#d6a84f;color:#071a33}
 body.dark-mode .registration-form{background:#102541;border-color:#456080}
 body.dark-mode .registration-form h3,body.dark-mode .form-group label{color:#efc36b}
 body.dark-mode .registration-form input{background:#071a33;border-color:#9b773e;color:#fff}
-body.dark-mode .consent{color:#eee5d8}
 body.dark-mode .form-note{color:#d5c6b1}
 body.dark-mode .form-status{background:#173e35;color:#d5f3dc}
 body.dark-mode .pagination a,body.dark-mode .pagination span{background:#102746;color:#f4eadb;border-color:#9b773e}
@@ -862,14 +858,9 @@ html[lang="ar"] .agent-input {
 <input type="tel" id="subscriberPhone" name="phone" autocomplete="tel" inputmode="tel" required placeholder="+216 XX XXX XXX">
 </div>
 
-<label class="consent">
-<input type="checkbox" id="subscriberConsent" required>
-<span data-fr="J'accepte de recevoir les nouveautés, promotions et actualités de Para Miello par WhatsApp. Je peux me désinscrire à tout moment." data-en="I agree to receive Para Miello news, promotions and updates via WhatsApp. I can unsubscribe at any time." data-ar="أوافق على تلقي أخبار وعروض ومنتجات Para Miello عبر واتساب، ويمكنني إلغاء الاشتراك في أي وقت.">J'accepte de recevoir les nouveautés, promotions et actualités de Para Miello par WhatsApp. Je peux me désinscrire à tout moment.</span>
-</label>
-
 <button class="register-submit" type="submit" data-fr="Valider mon inscription" data-en="Submit my registration" data-ar="تأكيد التسجيل">Valider mon inscription</button>
 
-<p class="form-note" data-fr="Vos informations seront utilisées uniquement pour les communications de Para Miello et ne seront pas partagées avec des tiers." data-en="Your information will only be used for Para Miello communications and will not be shared with third parties." data-ar="سنستعمل بياناتكم فقط للتواصل بشأن أخبار Para Miello، ولن نشاركها مع أطراف أخرى.">Vos informations seront utilisées uniquement pour les communications de Para Miello et ne seront pas partagées avec des tiers.</p>
+<p class="form-note" data-fr="Merci pour votre inscription ! Vous recevrez toutes nos nouveautés." data-en="Thank you for registering! You will receive all our latest updates." data-ar="شكراً لتسجيلك! سوف يصلك كل جديدنا.">Merci pour votre inscription ! Vous recevrez toutes nos nouveautés.</p>
 
 <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 </form>
