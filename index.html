@@ -1981,11 +1981,17 @@ body.dark-mode .cart-bar-count { background: #d6a84f; color: #071a33; }
       <input id="customerPhone" type="tel" required
              autocomplete="tel" placeholder="Numéro de téléphone">
 
-      <input id="customerAddress" type="text" required
-             autocomplete="street-address" placeholder="Adresse de livraison">
+      <input id="customerCity" type="text" required
+             autocomplete="address-level1" placeholder="Ville">
 
-      <textarea id="customerNote"
-                placeholder="Note supplémentaire (facultatif)"></textarea>
+      <input id="customerDelegation" type="text" required
+             placeholder="Délégation">
+
+      <input id="customerLocality" type="text" required
+             placeholder="Localité">
+
+      <input id="customerAddress" type="text" required
+             autocomplete="street-address" placeholder="Adresse complète">
 
       <button class="checkout-submit" id="checkoutSubmit" type="submit">
         Confirmer la commande sur WhatsApp
@@ -3069,8 +3075,10 @@ updateThemeLabel();
       firstName: "Prénom",
       lastName: "Nom",
       phone: "Numéro de téléphone",
-      address: "Adresse de livraison",
-      note: "Note supplémentaire (facultatif)",
+      city: "Ville",
+      delegation: "Délégation",
+      locality: "Localité",
+      address: "Adresse complète",
       confirm: "Confirmer la commande sur WhatsApp",
       remove: "Supprimer",
       item: "article(s)",
@@ -3081,8 +3089,10 @@ updateThemeLabel();
       products: "Détails de la commande",
       name: "Nom",
       phoneLabel: "Téléphone",
-      addressLabel: "Adresse",
-      noteLabel: "Note",
+      cityLabel: "Ville",
+      delegationLabel: "Délégation",
+      localityLabel: "Localité",
+      addressLabel: "Adresse complète",
       productTotal: "Sous-total des produits",
       deliveryLine: "Livraison",
       final: "TOTAL À PAYER"
@@ -3104,8 +3114,10 @@ updateThemeLabel();
       firstName: "First name",
       lastName: "Last name",
       phone: "Phone number",
-      address: "Delivery address",
-      note: "Additional note (optional)",
+      city: "City",
+      delegation: "Delegation",
+      locality: "Locality",
+      address: "Full address",
       confirm: "Confirm order on WhatsApp",
       remove: "Remove",
       item: "item(s)",
@@ -3116,8 +3128,10 @@ updateThemeLabel();
       products: "Order details",
       name: "Name",
       phoneLabel: "Phone",
-      addressLabel: "Address",
-      noteLabel: "Note",
+      cityLabel: "City",
+      delegationLabel: "Delegation",
+      localityLabel: "Locality",
+      addressLabel: "Full address",
       productTotal: "Products subtotal",
       deliveryLine: "Delivery",
       final: "TOTAL TO PAY"
@@ -3139,8 +3153,10 @@ updateThemeLabel();
       firstName: "الاسم",
       lastName: "اللقب",
       phone: "رقم الهاتف",
-      address: "عنوان التوصيل",
-      note: "ملاحظة إضافية (اختياري)",
+      city: "المدينة",
+      delegation: "المعتمدية",
+      locality: "المنطقة",
+      address: "العنوان الكامل",
       confirm: "تأكيد الطلب عبر WhatsApp",
       remove: "حذف",
       item: "منتج",
@@ -3151,8 +3167,10 @@ updateThemeLabel();
       products: "تفاصيل الطلبية",
       name: "الاسم واللقب",
       phoneLabel: "الهاتف",
-      addressLabel: "العنوان",
-      noteLabel: "ملاحظة",
+      cityLabel: "المدينة",
+      delegationLabel: "المعتمدية",
+      localityLabel: "المنطقة",
+      addressLabel: "العنوان الكامل",
       productTotal: "مجموع المنتجات",
       deliveryLine: "التوصيل",
       final: "المجموع النهائي للدفع"
@@ -3668,8 +3686,10 @@ updateThemeLabel();
     document.getElementById("customerFirstName").placeholder = t("firstName");
     document.getElementById("customerLastName").placeholder = t("lastName");
     document.getElementById("customerPhone").placeholder = t("phone");
+    document.getElementById("customerCity").placeholder = t("city");
+    document.getElementById("customerDelegation").placeholder = t("delegation");
+    document.getElementById("customerLocality").placeholder = t("locality");
     document.getElementById("customerAddress").placeholder = t("address");
-    document.getElementById("customerNote").placeholder = t("note");
 
     document.getElementById("checkoutSubmit").textContent = t("confirm");
 
@@ -3723,10 +3743,12 @@ updateThemeLabel();
     const firstName = document.getElementById("customerFirstName").value.trim();
     const lastName = document.getElementById("customerLastName").value.trim();
     const phone = document.getElementById("customerPhone").value.trim();
+    const city = document.getElementById("customerCity").value.trim();
+    const delegation = document.getElementById("customerDelegation").value.trim();
+    const locality = document.getElementById("customerLocality").value.trim();
     const address = document.getElementById("customerAddress").value.trim();
-    const note = document.getElementById("customerNote").value.trim();
 
-    if (!firstName || !lastName || !phone || !address) {
+    if (!firstName || !lastName || !phone || !city || !delegation || !locality || !address) {
       alert(t("required"));
       return;
     }
@@ -3739,11 +3761,10 @@ updateThemeLabel();
     message += "👤 " + labels.customer + "\n";
     message += labels.name + ": " + firstName + " " + lastName + "\n";
     message += labels.phoneLabel + ": " + phone + "\n";
+    message += labels.cityLabel + ": " + city + "\n";
+    message += labels.delegationLabel + ": " + delegation + "\n";
+    message += labels.localityLabel + ": " + locality + "\n";
     message += labels.addressLabel + ": " + address + "\n";
-
-    if (note) {
-      message += labels.noteLabel + ": " + note + "\n";
-    }
 
     message += "\n🛒 " + labels.products + "\n";
 
@@ -3775,8 +3796,10 @@ updateThemeLabel();
       firstName: firstName,
       lastName: lastName,
       phone: phone,
+      city: city,
+      delegation: delegation,
+      locality: locality,
       address: address,
-      note: note,
       language: language,
       items: cart.map(function(item) {
         return {
