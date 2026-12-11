@@ -129,7 +129,7 @@ html[lang="ar"] .cart-bar{right:auto;left:18px}
 .cart-summary-row.total{font-size:19px;font-weight:bold;color:#55341f;border-top:1px solid #eadfce;padding-top:12px;margin-top:12px}
 .checkout-title{margin:17px 0 10px;color:#8B6745;font-size:17px}
 .checkout-form{display:grid;gap:10px;margin-top:10px}
-.checkout-form input,.checkout-form textarea{width:100%;padding:12px;border:1px solid #d8c5a5;border-radius:5px;font:inherit;background:#fff;color:#30231d}
+.checkout-form input,.checkout-form select,.checkout-form textarea{width:100%;padding:12px;border:1px solid #d8c5a5;border-radius:5px;font:inherit;background:#fff;color:#30231d}
 .checkout-form textarea{min-height:75px;resize:vertical}
 .checkout-btn{width:100%;border:0;border-radius:5px;padding:14px;background:#25a75a;color:white;font-size:16px;font-weight:bold;cursor:pointer}
 
@@ -155,7 +155,7 @@ body.dark-mode .cart-heading h2,body.dark-mode .cart-line-name,body.dark-mode .c
 body.dark-mode .cart-close{color:#f4eadb}
 body.dark-mode .cart-empty,body.dark-mode .cart-line-price{color:#d5c6b1}
 body.dark-mode .cart-line,body.dark-mode .cart-summary,body.dark-mode .cart-summary-row.total{border-color:#456080}
-body.dark-mode .checkout-form input,body.dark-mode .checkout-form textarea{background:#071a33;border-color:#9b773e;color:#fff}
+body.dark-mode .checkout-form input,body.dark-mode .checkout-form select,body.dark-mode .checkout-form textarea{background:#071a33;border-color:#9b773e;color:#fff}
 body.dark-mode .qty-btn,body.dark-mode .remove-btn{background:#071a33;border-color:#9b773e;color:#f4eadb}
 body.dark-mode .quantity-box{background:#102541;color:#f4eadb}
 body.dark-mode .quantity-box h3{color:#efc36b}
@@ -984,10 +984,16 @@ html[lang="ar"] .agent-input {
 <input id="customerFirstName" type="text" required autocomplete="given-name" placeholder="Prénom">
 <input id="customerLastName" type="text" required autocomplete="family-name" placeholder="Nom">
 <input id="customerPhone" type="tel" required autocomplete="tel" placeholder="Numéro de téléphone">
-<input id="customerCity" type="text" required autocomplete="address-level1" placeholder="Ville">
-<input id="customerDelegation" type="text" required placeholder="Délégation">
-<input id="customerLocality" type="text" required placeholder="Localité">
-<input id="customerAddress" type="text" required autocomplete="street-address" placeholder="Adresse complète">
+<select id="customerCity" required autocomplete="address-level1" aria-label="Ville">
+<option value="" selected disabled>Choisir une ville</option>
+</select>
+<select id="customerDelegation" required aria-label="Délégation" disabled>
+<option value="" selected disabled>Choisir une délégation</option>
+</select>
+<select id="customerLocality" required aria-label="Localité" disabled>
+<option value="" selected disabled>Choisir une localité</option>
+</select>
+<input id="customerAddress" type="text" autocomplete="street-address" placeholder="Adresse complète (facultatif)">
 <button class="checkout-btn" id="checkoutButton" type="submit">Confirmer la commande sur WhatsApp</button>
 </form>
 </div>
@@ -1011,11 +1017,11 @@ const DELIVERY_FEE=9;
 const WHATSAPP_NUMBER="21655004303";
 
 const words={
-fr:{cart:"🛒 Mon panier",total:"Total",empty:"Votre panier est vide.",add:"🛒 Ajouter",choose:"Choisir la quantité",quantity:"Quantité",cancel:"Annuler",confirmAdd:"Ajouter au panier",subtotal:"Sous-total des produits",delivery:"Frais de livraison",grandTotal:"Total à payer",checkoutTitle:"Informations du client",firstName:"Prénom",lastName:"Nom",phone:"Numéro de téléphone",city:"Ville",delegation:"Délégation",locality:"Localité",address:"Adresse complète",confirm:"Confirmer la commande sur WhatsApp",remove:"Supprimer",required:"Veuillez remplir les champs obligatoires.",noItems:"Ajoutez au moins un produit à votre panier.",order:"NOUVELLE COMMANDE - PARA MIELLO",customer:"Informations du client",products:"Détails de la commande",name:"Nom",phoneLabel:"Téléphone",cityLabel:"Ville",delegationLabel:"Délégation",localityLabel:"Localité",addressLabel:"Adresse complète",productTotal:"Sous-total des produits",deliveryLine:"Livraison",final:"TOTAL À PAYER"},
+fr:{cart:"🛒 Mon panier",total:"Total",empty:"Votre panier est vide.",add:"🛒 Ajouter",choose:"Choisir la quantité",quantity:"Quantité",cancel:"Annuler",confirmAdd:"Ajouter au panier",subtotal:"Sous-total des produits",delivery:"Frais de livraison",grandTotal:"Total à payer",checkoutTitle:"Informations du client",firstName:"Prénom",lastName:"Nom",phone:"Numéro de téléphone",city:"Ville",delegation:"Délégation",locality:"Localité",address:"Adresse complète (facultatif)",confirm:"Confirmer la commande sur WhatsApp",remove:"Supprimer",required:"Veuillez remplir les champs obligatoires.",noItems:"Ajoutez au moins un produit à votre panier.",order:"NOUVELLE COMMANDE - PARA MIELLO",customer:"Informations du client",products:"Détails de la commande",name:"Nom",phoneLabel:"Téléphone",cityLabel:"Ville",delegationLabel:"Délégation",localityLabel:"Localité",addressLabel:"Adresse complète",productTotal:"Sous-total des produits",deliveryLine:"Livraison",final:"TOTAL À PAYER"},
 
-en:{cart:"🛒 My Cart",total:"Total",empty:"Your cart is empty.",add:"🛒 Add",choose:"Choose quantity",quantity:"Quantity",cancel:"Cancel",confirmAdd:"Add to cart",subtotal:"Products subtotal",delivery:"Delivery fee",grandTotal:"Total to pay",checkoutTitle:"Customer information",firstName:"First name",lastName:"Last name",phone:"Phone number",city:"City",delegation:"Delegation",locality:"Locality",address:"Full address",confirm:"Confirm order on WhatsApp",remove:"Remove",required:"Please fill in all required fields.",noItems:"Please add at least one product to your cart.",order:"NEW ORDER - PARA MIELLO",customer:"Customer information",products:"Order details",name:"Name",phoneLabel:"Phone",cityLabel:"City",delegationLabel:"Delegation",localityLabel:"Locality",addressLabel:"Full address",productTotal:"Products subtotal",deliveryLine:"Delivery",final:"TOTAL TO PAY"},
+en:{cart:"🛒 My Cart",total:"Total",empty:"Your cart is empty.",add:"🛒 Add",choose:"Choose quantity",quantity:"Quantity",cancel:"Cancel",confirmAdd:"Add to cart",subtotal:"Products subtotal",delivery:"Delivery fee",grandTotal:"Total to pay",checkoutTitle:"Customer information",firstName:"First name",lastName:"Last name",phone:"Phone number",city:"City",delegation:"Delegation",locality:"Locality",address:"Full address (optional)",confirm:"Confirm order on WhatsApp",remove:"Remove",required:"Please fill in all required fields.",noItems:"Please add at least one product to your cart.",order:"NEW ORDER - PARA MIELLO",customer:"Customer information",products:"Order details",name:"Name",phoneLabel:"Phone",cityLabel:"City",delegationLabel:"Delegation",localityLabel:"Locality",addressLabel:"Full address",productTotal:"Products subtotal",deliveryLine:"Delivery",final:"TOTAL TO PAY"},
 
-ar:{cart:"🛒 سلة المشتريات",total:"المجموع",empty:"سلة المشتريات فارغة.",add:"🛒 أضف للسلة",choose:"اختر الكمية",quantity:"الكمية",cancel:"إلغاء",confirmAdd:"إضافة إلى السلة",subtotal:"مجموع المنتجات",delivery:"معلوم التوصيل",grandTotal:"المجموع النهائي",checkoutTitle:"بيانات الحريف",firstName:"الاسم",lastName:"اللقب",phone:"رقم الهاتف",city:"المدينة",delegation:"المعتمدية",locality:"المنطقة",address:"العنوان الكامل",confirm:"تأكيد الطلب عبر WhatsApp",remove:"حذف",required:"يرجى ملء الخانات المطلوبة.",noItems:"يرجى إضافة منتج واحد على الأقل إلى السلة.",order:"طلبية جديدة - PARA MIELLO",customer:"بيانات الحريف",products:"تفاصيل الطلبية",name:"الاسم واللقب",phoneLabel:"الهاتف",cityLabel:"المدينة",delegationLabel:"المعتمدية",localityLabel:"المنطقة",addressLabel:"العنوان الكامل",productTotal:"مجموع المنتجات",deliveryLine:"التوصيل",final:"المجموع النهائي للدفع"}
+ar:{cart:"🛒 سلة المشتريات",total:"المجموع",empty:"سلة المشتريات فارغة.",add:"🛒 أضف للسلة",choose:"اختر الكمية",quantity:"الكمية",cancel:"إلغاء",confirmAdd:"إضافة إلى السلة",subtotal:"مجموع المنتجات",delivery:"معلوم التوصيل",grandTotal:"المجموع النهائي",checkoutTitle:"بيانات الحريف",firstName:"الاسم",lastName:"اللقب",phone:"رقم الهاتف",city:"المدينة",delegation:"المعتمدية",locality:"المنطقة",address:"العنوان الكامل (اختياري)",confirm:"تأكيد الطلب عبر WhatsApp",remove:"حذف",required:"يرجى ملء الخانات المطلوبة.",noItems:"يرجى إضافة منتج واحد على الأقل إلى السلة.",order:"طلبية جديدة - PARA MIELLO",customer:"بيانات الحريف",products:"تفاصيل الطلبية",name:"الاسم واللقب",phoneLabel:"الهاتف",cityLabel:"المدينة",delegationLabel:"المعتمدية",localityLabel:"المنطقة",addressLabel:"العنوان الكامل",productTotal:"مجموع المنتجات",deliveryLine:"التوصيل",final:"المجموع النهائي للدفع"}
 };
 
 const products={
@@ -1338,12 +1344,12 @@ return;
 const first=$("customerFirstName").value.trim();
 const last=$("customerLastName").value.trim();
 const phone=$("customerPhone").value.trim();
-const city=$("customerCity").value.trim();
-const delegation=$("customerDelegation").value.trim();
-const locality=$("customerLocality").value.trim();
+const city=$("customerCity").selectedOptions[0]?.textContent.trim()||"";
+const delegation=$("customerDelegation").selectedOptions[0]?.textContent.trim()||"";
+const locality=$("customerLocality").selectedOptions[0]?.textContent.trim()||"";
 const address=$("customerAddress").value.trim();
 
-if(!first||!last||!phone||!city||!delegation||!locality||!address){
+if(!first||!last||!phone||!city||!delegation||!locality){
 alert(t("required"));
 return;
 }
@@ -1442,6 +1448,7 @@ updateThemeLabel();
 if(window.updateAgentLanguage)window.updateAgentLanguage(language);
 
 if(window.updateCartLanguage)window.updateCartLanguage();
+if(window.refreshTunisiaAddressLabels)window.refreshTunisiaAddressLabels();
 if(window.updateProductPriceDisplays)window.updateProductPriceDisplays();
 }
 
@@ -2075,6 +2082,91 @@ updateThemeLabel();
 })();
 
 
+</script>
+
+
+<script>
+/* قوائم العنوان التونسية المترابطة: ولاية > معتمدية > عمادة */
+(function(){
+ const city=document.getElementById("customerCity");
+ const delegation=document.getElementById("customerDelegation");
+ const locality=document.getElementById("customerLocality");
+ if(!city||!delegation||!locality)return;
+
+ const placeholders={
+  fr:{city:"Choisir une ville",delegation:"Choisir une délégation",locality:"Choisir une localité"},
+  en:{city:"Choose a city",delegation:"Choose a delegation",locality:"Choose a locality"},
+  ar:{city:"اختر الولاية",delegation:"اختر المعتمدية",locality:"اختر المنطقة"}
+ };
+ let governorates=[];
+ let selectedGovernorate=null;
+ let selectedDelegation=null;
+
+ function lang(){return document.documentElement.lang||"fr";}
+ function label(item){
+  const l=lang();
+  return l==="ar" ? item.name.local : item.name.en;
+ }
+ function setPlaceholder(select,key,disabled){
+  const p=placeholders[lang()]||placeholders.fr;
+  select.innerHTML="";
+  const option=document.createElement("option");
+  option.value="";
+  option.disabled=true;
+  option.selected=true;
+  option.textContent=p[key];
+  select.appendChild(option);
+  select.disabled=!!disabled;
+ }
+ function fill(select,items,key){
+  setPlaceholder(select,key,!items.length);
+  items.forEach(item=>{
+   const option=document.createElement("option");
+   option.value=item.id;
+   option.textContent=label(item);
+   select.appendChild(option);
+  });
+ }
+ function refreshLabels(){
+  const cityValue=city.value, delegationValue=delegation.value, localityValue=locality.value;
+  fill(city,governorates,"city");
+  if(governorates.some(x=>x.id===cityValue))city.value=cityValue;
+  selectedGovernorate=governorates.find(x=>x.id===city.value)||null;
+  const delegations=selectedGovernorate?(selectedGovernorate.delegation||[]):[];
+  fill(delegation,delegations,"delegation");
+  if(delegations.some(x=>x.id===delegationValue))delegation.value=delegationValue;
+  selectedDelegation=delegations.find(x=>x.id===delegation.value)||null;
+  const sectors=selectedDelegation?(selectedDelegation.sector||[]):[];
+  fill(locality,sectors,"locality");
+  if(sectors.some(x=>x.id===localityValue))locality.value=localityValue;
+ }
+ city.addEventListener("change",()=>{
+  selectedGovernorate=governorates.find(x=>x.id===city.value)||null;
+  fill(delegation,selectedGovernorate?(selectedGovernorate.delegation||[]):[],"delegation");
+  fill(locality,[],"locality");
+ });
+ delegation.addEventListener("change",()=>{
+  selectedDelegation=(selectedGovernorate?.delegation||[]).find(x=>x.id===delegation.value)||null;
+  fill(locality,selectedDelegation?(selectedDelegation.sector||[]):[],"locality");
+ });
+ window.refreshTunisiaAddressLabels=refreshLabels;
+
+ setPlaceholder(city,"city",true);
+ setPlaceholder(delegation,"delegation",true);
+ setPlaceholder(locality,"locality",true);
+ fetch("https://raw.githubusercontent.com/open-admin-data/tunisia-administrative-divisions/master/data/hierarchy.json")
+  .then(response=>{if(!response.ok)throw new Error("Location data unavailable");return response.json();})
+  .then(data=>{
+   governorates=(data.data||[]).flatMap(region=>region.governorate||[]);
+   governorates.sort((a,b)=>label(a).localeCompare(label(b),lang()==="ar"?"ar":"fr"));
+   fill(city,governorates,"city");
+  })
+  .catch(error=>{
+   console.error("Impossible de charger les listes des adresses tunisiennes:",error);
+   setPlaceholder(city,"city",true);
+   city.options[0].textContent=lang()==="ar"?"تعذّر تحميل القائمة، أعد تحميل الصفحة":"Unable to load list. Please reload.";
+  });
+})();
 </script>
 
 </body>
