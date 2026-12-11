@@ -3,1230 +3,264 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Poste Administrateur | Para Miello</title>
-
 <style>
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  min-height:100vh;
-  background:#f7f5ef;
-  color:#392719;
-  font-family:Arial,sans-serif;
-}
-
-header{
-  background:
-    linear-gradient(rgba(25,20,12,.45),rgba(25,20,12,.55)),
-    url('admin-hero.jpg') center/cover no-repeat;
-  color:#e6c58e;
-  text-align:center;
-  padding:30px 15px;
-  min-height:190px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-}
-
-header h1{margin:0;font-size:25px}
-header p{margin:9px 0 0;font-size:14px}
-
-main{
-  width:100%;
-  max-width:850px;
-  margin:auto;
-  padding:22px 14px 45px;
-}
-
-.hidden{display:none!important}
-
-.login-box{
-  max-width:430px;
-  margin:25px auto;
-  background:white;
-  border:1px solid #eadcc6;
-  border-radius:15px;
-  padding:24px 18px;
-  box-shadow:0 3px 15px rgba(57,39,25,.07);
-}
-
-.login-box h2{text-align:center;margin:0 0 10px}
-
-.login-box p{
-  text-align:center;
-  color:#8b6745;
-  font-size:13px;
-  margin-bottom:22px;
-}
-
-.field-label{
-  display:block;
-  margin:14px 0 7px;
-  font-weight:bold;
-  font-size:14px;
-}
-
-.login-input{
-  width:100%;
-  height:49px;
-  padding:12px;
-  border:1px solid #d9c7ad;
-  border-radius:9px;
-  font-size:16px;
-  outline:none;
-}
-
-.login-input:focus,.price-input:focus{
-  border-color:#b58b5a;
-  box-shadow:0 0 0 2px rgba(181,139,90,.15);
-}
-
-.login-button{
-  width:100%;
-  height:49px;
-  margin-top:20px;
-  border:0;
-  border-radius:9px;
-  background:#392719;
-  color:#e6c58e;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.login-button:disabled{opacity:.55}
-
-.login-message{
-  margin-top:13px;
-  font-size:13px;
-  text-align:center;
-  line-height:1.5;
-}
-
-.dashboard-title{text-align:center;margin-bottom:20px}
-.dashboard-title h2{font-size:21px;margin:0 0 8px}
-.dashboard-title p{color:#8b6745;font-size:13px}
-
-.top-actions{
-  display:flex;
-  justify-content:flex-end;
-  margin-bottom:14px;
-}
-
-.logout-button{
-  border:1px solid #b58b5a;
-  border-radius:8px;
-  padding:9px 15px;
-  background:#f1e9d9;
-  color:#392719;
-  font-weight:bold;
-}
-
-.summary{
-  background:white;
-  border:1px solid #eadcc6;
-  border-radius:13px;
-  padding:16px;
-  margin-bottom:20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  box-shadow:0 3px 12px rgba(57,39,25,.05);
-}
-
-.summary strong{font-size:24px;color:#8b6745}
-.summary span{font-size:13px;color:#765b43}
-
-.search-box{
-  width:100%;
-  padding:13px;
-  border:1px solid #d9c7ad;
-  border-radius:10px;
-  background:white;
-  font-size:15px;
-  margin-bottom:18px;
-  outline:none;
-}
-
-.product-card{
-  background:white;
-  border:1px solid #eadcc6;
-  border-radius:13px;
-  padding:16px;
-  margin-bottom:13px;
-  box-shadow:0 3px 12px rgba(57,39,25,.05);
-}
-
-.product-info{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:14px;
-}
-
-.product-info h3{
-  font-size:16px;
-  margin:0;
-  overflow-wrap:anywhere;
-}
-
-.product-id{
-  font-size:12px;
-  color:#9a8063;
-  white-space:nowrap;
-}
-
-.product-size{
-  display:inline-block;
-  margin-top:7px;
-  font-size:12px;
-  color:#8b6745;
-  background:#f7f0e5;
-  padding:5px 9px;
-  border-radius:20px;
-}
-
-.price-row{
-  display:flex;
-  align-items:center;
-  gap:9px;
-}
-
-.price-input{
-  width:100%;
-  min-width:0;
-  height:48px;
-  padding:10px;
-  border:1px solid #d9c7ad;
-  border-radius:9px;
-  font-size:17px;
-  color:#392719;
-  background:#fcfaf6;
-  outline:none;
-}
-
-.currency{
-  font-size:14px;
-  font-weight:bold;
-  color:#8b6745;
-}
-
-.save-button{
-  min-width:105px;
-  height:48px;
-  border:0;
-  border-radius:9px;
-  background:#392719;
-  color:#e6c58e;
-  font-weight:bold;
-  font-size:13px;
-  cursor:pointer;
-  padding:0 10px;
-}
-
-.save-button:disabled{
-  background:#c8bba9;
-  color:white;
-  cursor:not-allowed;
-}
-
-.product-message{
-  min-height:18px;
-  margin-top:9px;
-  font-size:13px;
-  line-height:1.5;
-}
-
-.success{color:#18834c}
-.error{color:#c0392b}
-
-.loading,.empty-message{
-  text-align:center;
-  padding:25px 12px;
-  color:#8b6745;
-  background:white;
-  border-radius:12px;
-}
-
-.refresh-button{
-  display:block;
-  margin:20px auto;
-  padding:13px 22px;
-  border:1px solid #b58b5a;
-  border-radius:9px;
-  background:#f1e9d9;
-  color:#392719;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.refresh-button:disabled{opacity:.5}
-
-footer{
-  text-align:center;
-  padding:20px;
-  color:#94733e;
-  font-size:13px;
-}
-
-@media(max-width:420px){
-  header{min-height:170px}
-  header h1{font-size:23px}
-  main{padding:18px 11px 35px}
-  .product-card{padding:13px}
-  .price-row{gap:6px}
-  .save-button{
-    min-width:92px;
-    font-size:12px;
-    padding:0 7px;
-  }
-}
-
+body{margin:0;min-height:100vh;background:#f7f5ef;color:#392719;font-family:Arial,sans-serif}
+header{background:linear-gradient(rgba(25,20,12,.45),rgba(25,20,12,.55)),url('admin-hero.jpg') center/cover no-repeat;color:#e6c58e;text-align:center;padding:30px 15px;min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+header h1{margin:0;font-size:25px}header p{margin:9px 0 0;font-size:14px}
+main{width:100%;max-width:850px;margin:auto;padding:22px 14px 45px}.hidden{display:none!important}
+.login-box{max-width:430px;margin:25px auto;background:white;border:1px solid #eadcc6;border-radius:15px;padding:24px 18px;box-shadow:0 3px 15px rgba(57,39,25,.07)}
+.login-box h2{text-align:center;margin:0 0 10px}.login-box p{text-align:center;color:#8b6745;font-size:13px;margin-bottom:22px}
+.field-label{display:block;margin:14px 0 7px;font-weight:bold;font-size:14px}
+.login-input{width:100%;height:49px;padding:12px;border:1px solid #d9c7ad;border-radius:9px;font-size:16px;outline:none}
+.login-input:focus,.price-input:focus{border-color:#b58b5a;box-shadow:0 0 0 2px rgba(181,139,90,.15)}
+.login-button{width:100%;height:49px;margin-top:20px;border:0;border-radius:9px;background:#392719;color:#e6c58e;font-size:16px;font-weight:bold;cursor:pointer}.login-button:disabled{opacity:.55}
+.login-message{margin-top:13px;font-size:13px;text-align:center;line-height:1.5}
+.dashboard-title{text-align:center;margin-bottom:20px}.dashboard-title h2{font-size:21px;margin:0 0 8px}.dashboard-title p{color:#8b6745;font-size:13px}
+.top-actions{display:flex;justify-content:flex-end;margin-bottom:14px}.logout-button{border:1px solid #b58b5a;border-radius:8px;padding:9px 15px;background:#f1e9d9;color:#392719;font-weight:bold}
+.summary{background:white;border:1px solid #eadcc6;border-radius:13px;padding:16px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 3px 12px rgba(57,39,25,.05)}
+.summary strong{font-size:24px;color:#8b6745}.summary span{font-size:13px;color:#765b43}
+.search-box{width:100%;padding:13px;border:1px solid #d9c7ad;border-radius:10px;background:white;font-size:15px;margin-bottom:18px;outline:none}
+.product-card{background:white;border:1px solid #eadcc6;border-radius:13px;padding:16px;margin-bottom:13px;box-shadow:0 3px 12px rgba(57,39,25,.05)}
+.product-info{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.product-info h3{font-size:16px;margin:0;overflow-wrap:anywhere}.product-id{font-size:12px;color:#9a8063;white-space:nowrap}
+.product-size{display:inline-block;margin-top:7px;font-size:12px;color:#8b6745;background:#f7f0e5;padding:5px 9px;border-radius:20px}
+.price-row{display:flex;align-items:center;gap:9px}.price-input{width:100%;min-width:0;height:48px;padding:10px;border:1px solid #d9c7ad;border-radius:9px;font-size:17px;color:#392719;background:#fcfaf6;outline:none}
+.currency{font-size:14px;font-weight:bold;color:#8b6745}.save-button{min-width:105px;height:48px;border:0;border-radius:9px;background:#392719;color:#e6c58e;font-weight:bold;font-size:13px;cursor:pointer;padding:0 10px}
+.save-button:disabled{background:#c8bba9;color:white;cursor:not-allowed}.product-message{min-height:18px;margin-top:9px;font-size:13px;line-height:1.5}
+.success{color:#18834c}.error{color:#c0392b}.loading,.empty-message{text-align:center;padding:25px 12px;color:#8b6745;background:white;border-radius:12px}
+.refresh-button{display:block;margin:20px auto;padding:13px 22px;border:1px solid #b58b5a;border-radius:9px;background:#f1e9d9;color:#392719;font-weight:bold;cursor:pointer}.refresh-button:disabled{opacity:.5}
+footer{text-align:center;padding:20px;color:#94733e;font-size:13px}
+@media(max-width:420px){header{min-height:170px}header h1{font-size:23px}main{padding:18px 11px 35px}.product-card{padding:13px}.price-row{gap:6px}.save-button{min-width:92px;font-size:12px;padding:0 7px}}
 /* ===== GESTION DES ABONNÉS ===== */
-.section-divider{border:0;border-top:1px solid #eadcc6;margin:30px 0}
-.subscribers-title{text-align:center;margin:0 0 8px;font-size:21px}
-.subscribers-subtitle{text-align:center;color:#8b6745;font-size:13px;margin-bottom:18px}
-.subscriber-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
-.subscriber-button{border:0;border-radius:9px;padding:12px 15px;background:#392719;color:#e6c58e;font-weight:bold;cursor:pointer}
-.subscriber-button.secondary{background:#f1e9d9;color:#392719;border:1px solid #b58b5a}
-.subscriber-button:disabled{opacity:.5;cursor:not-allowed}
-.subscriber-list{display:grid;gap:10px}
-.subscriber-card{background:#fff;border:1px solid #eadcc6;border-radius:12px;padding:13px;box-shadow:0 3px 12px rgba(57,39,25,.04)}
-.subscriber-card-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.subscriber-card strong{overflow-wrap:anywhere}
-.subscriber-phone{font-size:13px;color:#765b43;margin-top:5px}
-.subscriber-meta{font-size:12px;color:#947b60;margin-top:6px}
-.consent-ok{color:#18834c;font-weight:bold}
-.consent-no{color:#c0392b;font-weight:bold}
-.campaign-box{margin-top:18px;background:#fff;border:1px solid #eadcc6;border-radius:13px;padding:16px}
-.campaign-box h3{margin:0 0 8px;font-size:17px}
-.campaign-box p{font-size:13px;color:#765b43;line-height:1.5;margin:0 0 12px}
-.campaign-message{width:100%;min-height:115px;resize:vertical;padding:12px;border:1px solid #d9c7ad;border-radius:9px;font:15px Arial,sans-serif;outline:none}
-.campaign-message:focus{border-color:#b58b5a;box-shadow:0 0 0 2px rgba(181,139,90,.15)}
-.campaign-status{font-size:13px;line-height:1.5;margin-top:10px}
-.subscriber-count{font-size:24px;color:#8b6745;font-weight:bold}
+.section-divider{border:0;border-top:1px solid #eadcc6;margin:30px 0}.subscribers-title{text-align:center;margin:0 0 8px;font-size:21px}.subscribers-subtitle{text-align:center;color:#8b6745;font-size:13px;margin-bottom:18px}
+.subscriber-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.subscriber-button{border:0;border-radius:9px;padding:12px 15px;background:#392719;color:#e6c58e;font-weight:bold;cursor:pointer}.subscriber-button.secondary{background:#f1e9d9;color:#392719;border:1px solid #b58b5a}.subscriber-button:disabled{opacity:.5;cursor:not-allowed}
+.subscriber-list{display:grid;gap:10px}.subscriber-card{background:#fff;border:1px solid #eadcc6;border-radius:12px;padding:13px;box-shadow:0 3px 12px rgba(57,39,25,.04)}
+.subscriber-card-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.subscriber-card strong{overflow-wrap:anywhere}.subscriber-phone{font-size:13px;color:#765b43;margin-top:5px}.subscriber-meta{font-size:12px;color:#947b60;margin-top:6px}
+.consent-ok{color:#18834c;font-weight:bold}.consent-no{color:#c0392b;font-weight:bold}.campaign-box{margin-top:18px;background:#fff;border:1px solid #eadcc6;border-radius:13px;padding:16px}.campaign-box h3{margin:0 0 8px;font-size:17px}.campaign-box p{font-size:13px;color:#765b43;line-height:1.5;margin:0 0 12px}
+.campaign-message{width:100%;min-height:115px;resize:vertical;padding:12px;border:1px solid #d9c7ad;border-radius:9px;font:15px Arial,sans-serif;outline:none}.campaign-message:focus{border-color:#b58b5a;box-shadow:0 0 0 2px rgba(181,139,90,.15)}.campaign-status{font-size:13px;line-height:1.5;margin-top:10px}.subscriber-count{font-size:24px;color:#8b6745;font-weight:bold}
 @media(max-width:420px){.subscriber-card-top{align-items:flex-start;flex-direction:column}.subscriber-actions>*{flex:1}}
-
 </style>
 </head>
-
 <body>
-
-<header>
-  <h1>Poste Administrateur</h1>
-  <p>Para Miello | Espace Administration</p>
-</header>
-
+<header><h1>Poste Administrateur</h1><p>Para Miello | Espace Administration</p></header>
 <!-- LOGIN -->
-
-<main id="login-section">
-
-  <div class="login-box">
-
-    <h2>Connexion Administrateur</h2>
-
-    <p>Para Miello | Espace sécurisé</p>
-
-    <form id="login-form">
-
-      <label class="field-label" for="email">
-        Adresse e-mail
-      </label>
-
-      <input
-        class="login-input"
-        type="email"
-        id="email"
-        placeholder="Votre adresse e-mail"
-        autocomplete="username"
-        required
-      >
-
-      <label class="field-label" for="password">
-        Mot de passe
-      </label>
-
-      <input
-        class="login-input"
-        type="password"
-        id="password"
-        placeholder="Votre mot de passe"
-        autocomplete="current-password"
-        required
-      >
-
-      <button class="login-button" id="login-button">
-        Se connecter
-      </button>
-
-      <div id="login-message" class="login-message"></div>
-
-    </form>
-
-  </div>
-
-</main>
-
+<main id="login-section"><div class="login-box">
+<h2>Connexion Administrateur</h2><p>Para Miello | Espace sécurisé</p>
+<form id="login-form">
+<label class="field-label" for="email">Adresse e-mail</label>
+<input class="login-input" type="email" id="email" placeholder="Votre adresse e-mail" autocomplete="username" required>
+<label class="field-label" for="password">Mot de passe</label>
+<input class="login-input" type="password" id="password" placeholder="Votre mot de passe" autocomplete="current-password" required>
+<button class="login-button" id="login-button">Se connecter</button><div id="login-message" class="login-message"></div>
+</form></div></main>
 <!-- DASHBOARD -->
-
 <main id="dashboard" class="hidden">
-
-  <div class="top-actions">
-    <button class="logout-button" id="logout-button">
-      Déconnexion
-    </button>
-  </div>
-
-  <div class="dashboard-title">
-    <h2>Gestion des produits</h2>
-    <p>Modifier et enregistrer les prix de vos produits</p>
-  </div>
-
-  <div class="summary">
-
-    <div>
-      <span>Nombre de produits</span>
-      <br>
-      <strong id="product-count">--</strong>
-    </div>
-
-    <div style="text-align:right">
-      <span>Base de données</span>
-      <br>
-      <strong style="font-size:15px">Supabase</strong>
-    </div>
-
-  </div>
-
-  <input
-    type="search"
-    id="search"
-    class="search-box"
-    placeholder="Rechercher un produit..."
-    autocomplete="off"
-  >
-
-  <div id="products-list">
-    <div class="loading">Chargement des produits...</div>
-  </div>
-
-  <button
-    type="button"
-    class="refresh-button"
-    id="refresh-button"
-  >
-    Actualiser les produits
-  </button>
-
-  <hr class="section-divider">
-
-  <section id="subscribers-section">
-    <div class="dashboard-title">
-      <h2 class="subscribers-title">Gestion des abonnés</h2>
-      <p class="subscribers-subtitle">Consulter les inscriptions et gérer les messages WhatsApp</p>
-    </div>
-
-    <div class="summary">
-      <div>
-        <span>Nombre total d'inscrits</span><br>
-        <strong id="subscriber-count" class="subscriber-count">--</strong>
-      </div>
-      <div style="text-align:right">
-        <span>Autorisés pour WhatsApp</span><br>
-        <strong id="whatsapp-count" class="subscriber-count">--</strong>
-      </div>
-    </div>
-
-    <input
-      type="search"
-      id="subscriber-search"
-      class="search-box"
-      placeholder="Rechercher par nom ou téléphone..."
-      autocomplete="off"
-    >
-
-    <div id="subscribers-list">
-      <div class="loading">Chargement des abonnés...</div>
-    </div>
-
-    <div class="subscriber-actions">
-      <button type="button" class="subscriber-button secondary" id="refresh-subscribers">
-        Actualiser les abonnés
-      </button>
-    </div>
-
-    <div class="campaign-box">
-      <h3>Envoyer un message WhatsApp</h3>
-      <p>
-        Le message sera envoyé uniquement aux abonnés ayant explicitement accepté
-        de recevoir les messages WhatsApp. L'envoi nécessite une fonction sécurisée
-        côté serveur et un modèle WhatsApp approuvé lorsque cela est exigé.
-      </p>
-      <textarea
-        id="campaign-message"
-        class="campaign-message"
-        placeholder="Écrivez votre message ici..."
-      ></textarea>
-      <div class="subscriber-actions">
-        <button type="button" class="subscriber-button" id="send-campaign">
-          Envoyer aux abonnés autorisés
-        </button>
-      </div>
-      <div id="campaign-status" class="campaign-status" aria-live="polite"></div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  © 2026 Para Miello
-</footer>
-
-<!-- SUPABASE LIBRARY -->
-
+<div class="top-actions"><button class="logout-button" id="logout-button">Déconnexion</button></div>
+<div class="dashboard-title"><h2>Gestion des produits</h2><p>Modifier et enregistrer les prix de vos produits</p></div>
+<div class="summary"><div><span>Nombre de produits</span><br><strong id="product-count">--</strong></div><div style="text-align:right"><span>Base de données</span><br><strong style="font-size:15px">Supabase</strong></div></div>
+<input type="search" id="search" class="search-box" placeholder="Rechercher un produit..." autocomplete="off">
+<div id="products-list"><div class="loading">Chargement des produits...</div></div>
+<button type="button" class="refresh-button" id="refresh-button">Actualiser les produits</button>
+<hr class="section-divider">
+<section id="subscribers-section">
+<div class="dashboard-title"><h2 class="subscribers-title">Gestion des abonnés</h2><p class="subscribers-subtitle">Consulter les inscriptions et gérer les messages WhatsApp</p></div>
+<div class="summary"><div><span>Nombre total d'inscrits</span><br><strong id="subscriber-count" class="subscriber-count">--</strong></div><div style="text-align:right"><span>Autorisés pour WhatsApp</span><br><strong id="whatsapp-count" class="subscriber-count">--</strong></div></div>
+<input type="search" id="subscriber-search" class="search-box" placeholder="Rechercher par nom ou téléphone..." autocomplete="off">
+<div id="subscribers-list"><div class="loading">Chargement des abonnés...</div></div>
+<div class="subscriber-actions"><button type="button" class="subscriber-button secondary" id="refresh-subscribers">Actualiser les abonnés</button></div>
+<div class="campaign-box"><h3>Envoyer un message WhatsApp</h3>
+<p>Le message sera envoyé uniquement aux abonnés ayant explicitement accepté de recevoir les messages WhatsApp. L'envoi nécessite une fonction sécurisée côté serveur et un modèle WhatsApp approuvé lorsque cela est exigé.</p>
+<textarea id="campaign-message" class="campaign-message" placeholder="Écrivez votre message ici..."></textarea>
+<div class="subscriber-actions"><button type="button" class="subscriber-button" id="send-campaign">Envoyer aux abonnés autorisés</button></div>
+<div id="campaign-status" class="campaign-status" aria-live="polite"></div></div>
+</section></main>
+<footer>© 2026 Para Miello</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-
 // ======================================
 // CONFIGURATION
 // ======================================
-
-const SUPABASE_URL =
-  "https://lcnbdwcltwyvvtzpyaos.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_b0A6hoXZ8tTo79jL0ZAn1A_YXAI70Ea";
-
-const ADMIN_UID =
-  "9e1f2988-c2f6-4988-9d15-196deffea3f3";
-
+const SUPABASE_URL = "https://lcnbdwcltwyvvtzpyaos.supabase.co";
+const SUPABASE_KEY = "sb_publishable_b0A6hoXZ8tTo79jL0ZAn1A_YXAI70Ea";
+const ADMIN_UID = "9e1f2988-c2f6-4988-9d15-196deffea3f3";
 const TABLE = "products";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY,
-  {
-    auth:{
-      persistSession:true,
-      autoRefreshToken:true,
-      detectSessionInUrl:true
-    }
-  }
-);
-
+const SUBSCRIBERS_TABLE = "subscribers";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 // ======================================
-// ELEMENTS
+// ELEMENTS AND STATE
 // ======================================
-
-const loginSection =
-  document.getElementById("login-section");
-
-const dashboard =
-  document.getElementById("dashboard");
-
-const loginForm =
-  document.getElementById("login-form");
-
-const loginButton =
-  document.getElementById("login-button");
-
-const loginMessage =
-  document.getElementById("login-message");
-
-const productsList =
-  document.getElementById("products-list");
-
-let allProducts = [];
-let currentUser = null;
-
+const loginSection=document.getElementById("login-section");
+const dashboard=document.getElementById("dashboard");
+const loginForm=document.getElementById("login-form");
+const loginButton=document.getElementById("login-button");
+const loginMessage=document.getElementById("login-message");
+const productsList=document.getElementById("products-list");
+const subscribersList=document.getElementById("subscribers-list");
+const subscriberCount=document.getElementById("subscriber-count");
+const whatsappCount=document.getElementById("whatsapp-count");
+const subscriberSearch=document.getElementById("subscriber-search");
+const campaignStatus=document.getElementById("campaign-status");
+let allProducts=[];
+let allSubscribers=[];
+let currentUser=null;
 // ======================================
 // MESSAGES
 // ======================================
-
-function showLoginError(message){
-
-  loginMessage.textContent = message;
-  loginMessage.className = "login-message error";
-
-}
-
-function showLoginSuccess(message){
-
-  loginMessage.textContent = message;
-  loginMessage.className = "login-message success";
-
-}
-
+function showLoginError(message){loginMessage.textContent=message;loginMessage.className="login-message error";}
+function showLoginSuccess(message){loginMessage.textContent=message;loginMessage.className="login-message success";}
+function showLogin(){loginSection.classList.remove("hidden");dashboard.classList.add("hidden");currentUser=null;}
+function showDashboard(){loginSection.classList.add("hidden");dashboard.classList.remove("hidden");}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);}
 // ======================================
 // CHECK ADMIN ACCOUNT
 // ======================================
-
 async function checkAdmin(user){
-
-  if(!user){
-    showLogin();
-    return false;
-  }
-
-  if(user.id !== ADMIN_UID){
-
-    await db.auth.signOut();
-
-    showLoginError(
-      "Accès refusé : compte non autorisé."
-    );
-
-    showLogin();
-    return false;
-  }
-
-  currentUser = user;
-
-  showDashboard();
-
-  await loadProducts();
-  await loadSubscribers();
-
-  return true;
-
+ if(!user){showLogin();return false;}
+ if(user.id!==ADMIN_UID){await db.auth.signOut();showLoginError("Accès refusé : compte non autorisé.");showLogin();return false;}
+ currentUser=user;showDashboard();await loadProducts();await loadSubscribers();return true;
 }
-
-// ======================================
-// SHOW / HIDE SECTIONS
-// ======================================
-
-function showLogin(){
-
-  loginSection.classList.remove("hidden");
-  dashboard.classList.add("hidden");
-
-  currentUser = null;
-
-}
-
-function showDashboard(){
-
-  loginSection.classList.add("hidden");
-  dashboard.classList.remove("hidden");
-
-}
-
 // ======================================
 // LOGIN
 // ======================================
-
 loginForm.addEventListener("submit",async function(e){
-
-  e.preventDefault();
-
-  loginButton.disabled = true;
-  loginButton.textContent = "Connexion...";
-  loginMessage.textContent = "";
-
-  const email =
-    document.getElementById("email").value.trim();
-
-  const password =
-    document.getElementById("password").value;
-
-  try{
-
-    const {data,error} = await db.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if(error) throw error;
-
-    if(!data.user || data.user.id !== ADMIN_UID){
-
-      await db.auth.signOut();
-
-      throw new Error(
-        "Ce compte n'est pas autorisé à administrer Para Miello."
-      );
-
-    }
-
-    showLoginSuccess("Connexion réussie.");
-
-    await checkAdmin(data.user);
-
-  }catch(error){
-
-    showLoginError(
-      "Erreur de connexion : " + error.message
-    );
-
-  }finally{
-
-    loginButton.disabled = false;
-    loginButton.textContent = "Se connecter";
-
-  }
-
+ e.preventDefault();loginButton.disabled=true;loginButton.textContent="Connexion...";loginMessage.textContent="";
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
+  if(!data.user||data.user.id!==ADMIN_UID){await db.auth.signOut();throw new Error("Ce compte n'est pas autorisé à administrer Para Miello.");}
+  showLoginSuccess("Connexion réussie.");await checkAdmin(data.user);
+ }catch(error){showLoginError("Erreur de connexion : "+error.message);}
+ finally{loginButton.disabled=false;loginButton.textContent="Se connecter";}
 });
-
 // ======================================
 // LOGOUT
 // ======================================
-
-document.getElementById("logout-button")
-.addEventListener("click",async function(){
-
-  const {error} = await db.auth.signOut();
-
-  if(error){
-
-    alert("Erreur : " + error.message);
-    return;
-
-  }
-
-  allProducts = [];
-  productsList.innerHTML = "";
-  allSubscribers = [];
-  const subscribersList = document.getElementById("subscribers-list");
-  if(subscribersList) subscribersList.innerHTML = "";
-  showLogin();
-
+document.getElementById("logout-button").addEventListener("click",async function(){
+ const {error}=await db.auth.signOut();if(error){alert("Erreur : "+error.message);return;}
+ allProducts=[];productsList.innerHTML="";allSubscribers=[];subscribersList.innerHTML="";showLogin();
 });
-
-// ======================================
-// SAFE TEXT
-// ======================================
-
-function escapeHTML(value){
-
-  return String(value ?? "").replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-
-}
-
 // ======================================
 // LOAD PRODUCTS
 // ======================================
-
 async function loadProducts(){
-
-  productsList.innerHTML =
-    '<div class="loading">Chargement des produits...</div>';
-
-  const refresh =
-    document.getElementById("refresh-button");
-
-  refresh.disabled = true;
-
-  try{
-
-    const {data,error} = await db
-      .from(TABLE)
-      .select("id,Name,Price,Size")
-      .order("id",{ascending:true});
-
-    if(error) throw error;
-
-    allProducts = data || [];
-
-    document.getElementById("product-count")
-      .textContent = allProducts.length;
-
-    displayProducts(allProducts);
-
-  }catch(error){
-
-    productsList.innerHTML = `
-      <div class="empty-message error">
-        Impossible de charger les produits.
-        <br><br>
-        ${escapeHTML(error.message)}
-      </div>
-    `;
-
-  }finally{
-
-    refresh.disabled = false;
-
-  }
-
+ productsList.innerHTML='<div class="loading">Chargement des produits...</div>';
+ const refresh=document.getElementById("refresh-button");refresh.disabled=true;
+ try{
+  const {data,error}=await db.from(TABLE).select("id,Name,Price,Size").order("id",{ascending:true});if(error)throw error;
+  allProducts=data||[];document.getElementById("product-count").textContent=allProducts.length;displayProducts(allProducts);
+ }catch(error){productsList.innerHTML=`<div class="empty-message error">Impossible de charger les produits.<br><br>${escapeHTML(error.message)}</div>`;}
+ finally{refresh.disabled=false;}
 }
-
 // ======================================
 // DISPLAY PRODUCTS
 // ======================================
-
 function displayProducts(products){
-
-  productsList.innerHTML = "";
-
-  if(!products.length){
-
-    productsList.innerHTML =
-      '<div class="empty-message">Aucun produit trouvé.</div>';
-
-    return;
-
-  }
-
-  products.forEach(product=>{
-
-    const card = document.createElement("article");
-    card.className = "product-card";
-
-    const info = document.createElement("div");
-    info.className = "product-info";
-
-    const details = document.createElement("div");
-
-    const name = document.createElement("h3");
-    name.textContent = product.Name ?? "Sans nom";
-
-    const size = document.createElement("span");
-    size.className = "product-size";
-    size.textContent = product.Size ?? "";
-
-    details.appendChild(name);
-    details.appendChild(size);
-
-    const id = document.createElement("span");
-    id.className = "product-id";
-    id.textContent = "#" + product.id;
-
-    info.appendChild(details);
-    info.appendChild(id);
-
-    const row = document.createElement("div");
-    row.className = "price-row";
-
-    const input = document.createElement("input");
-    input.type = "number";
-    input.min = "0";
-    input.step = "0.01";
-    input.inputMode = "decimal";
-    input.className = "price-input";
-    input.value = product.Price ?? "";
-
-    const currency = document.createElement("span");
-    currency.className = "currency";
-    currency.textContent = "DT";
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "save-button";
-    button.textContent = "Enregistrer";
-    button.disabled = true;
-
-    const message = document.createElement("div");
-    message.className = "product-message";
-
-    function checkChange(){
-
-      const value = input.value.trim();
-
-      const valid =
-        value !== "" &&
-        Number.isFinite(Number(value)) &&
-        Number(value) >= 0;
-
-      button.disabled =
-        !valid ||
-        Number(value) === Number(product.Price);
-
-      message.textContent = "";
-      message.className = "product-message";
-
-    }
-
-    input.addEventListener("input",checkChange);
-
-    button.addEventListener("click",async()=>{
-
-      await savePrice(product,input,button,message);
-
-    });
-
-    row.appendChild(input);
-    row.appendChild(currency);
-    row.appendChild(button);
-
-    card.appendChild(info);
-    card.appendChild(row);
-    card.appendChild(message);
-
-    productsList.appendChild(card);
-
-  });
-
+ productsList.innerHTML="";
+ if(!products.length){productsList.innerHTML='<div class="empty-message">Aucun produit trouvé.</div>';return;}
+ products.forEach(product=>{
+  const card=document.createElement("article");card.className="product-card";
+  const info=document.createElement("div");info.className="product-info";
+  const details=document.createElement("div");const name=document.createElement("h3");name.textContent=product.Name??"Sans nom";
+  const size=document.createElement("span");size.className="product-size";size.textContent=product.Size??"";details.appendChild(name);details.appendChild(size);
+  const id=document.createElement("span");id.className="product-id";id.textContent="#"+product.id;info.appendChild(details);info.appendChild(id);
+  const row=document.createElement("div");row.className="price-row";
+  const input=document.createElement("input");input.type="number";input.min="0";input.step="0.01";input.inputMode="decimal";input.className="price-input";input.value=product.Price??"";
+  const currency=document.createElement("span");currency.className="currency";currency.textContent="DT";
+  const button=document.createElement("button");button.type="button";button.className="save-button";button.textContent="Enregistrer";button.disabled=true;
+  const message=document.createElement("div");message.className="product-message";
+  function checkChange(){const value=input.value.trim();const valid=value!==""&&Number.isFinite(Number(value))&&Number(value)>=0;button.disabled=!valid||Number(value)===Number(product.Price);message.textContent="";message.className="product-message";}
+  input.addEventListener("input",checkChange);button.addEventListener("click",async()=>{await savePrice(product,input,button,message);});
+  row.appendChild(input);row.appendChild(currency);row.appendChild(button);card.appendChild(info);card.appendChild(row);card.appendChild(message);productsList.appendChild(card);
+ });
 }
-
 // ======================================
 // SAVE PRICE
 // ======================================
-
 async function savePrice(product,input,button,message){
-
-  const newPrice = Number(input.value);
-
-  if(
-    input.value.trim() === "" ||
-    !Number.isFinite(newPrice) ||
-    newPrice < 0
-  ){
-
-    message.textContent =
-      "Veuillez saisir un prix valide.";
-
-    message.className =
-      "product-message error";
-
-    return;
-
-  }
-
-  if(newPrice === Number(product.Price)){
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Enregistrement...";
-
-  message.textContent = "";
-
-  try{
-
-    // تأكيد أن جلسة الإدارة لا تزال صالحة
-
-    const {data:sessionData,error:sessionError} =
-      await db.auth.getUser();
-
-    if(sessionError) throw sessionError;
-
-    if(
-      !sessionData.user ||
-      sessionData.user.id !== ADMIN_UID
-    ){
-
-      throw new Error(
-        "Session administrateur invalide. Reconnectez-vous."
-      );
-
-    }
-
-    // تحديث السعر في قاعدة البيانات
-
-    const {data,error} = await db
-      .from(TABLE)
-      .update({Price:newPrice})
-      .eq("id",product.id)
-      .select("id,Price");
-
-    if(error) throw error;
-
-    if(!data || data.length === 0){
-
-      throw new Error(
-        "Aucune ligne modifiée. Vérifiez la politique UPDATE et le compte connecté."
-      );
-
-    }
-
-    product.Price = data[0].Price;
-
-    input.value = data[0].Price;
-
-    message.textContent =
-      "✓ Prix enregistré avec succès !";
-
-    message.className =
-      "product-message success";
-
-  }catch(error){
-
-    message.textContent =
-      "Erreur : " + error.message;
-
-    message.className =
-      "product-message error";
-
-  }finally{
-
-    button.textContent = "Enregistrer";
-
-    button.disabled =
-      input.value.trim() === "" ||
-      !Number.isFinite(Number(input.value)) ||
-      Number(input.value) < 0 ||
-      Number(input.value) === Number(product.Price);
-
-  }
-
+ const newPrice=Number(input.value);
+ if(input.value.trim()===""||!Number.isFinite(newPrice)||newPrice<0){message.textContent="Veuillez saisir un prix valide.";message.className="product-message error";return;}
+ if(newPrice===Number(product.Price))return;
+ button.disabled=true;button.textContent="Enregistrement...";message.textContent="";
+ try{
+  const {data:sessionData,error:sessionError}=await db.auth.getUser();if(sessionError)throw sessionError;
+  if(!sessionData.user||sessionData.user.id!==ADMIN_UID)throw new Error("Session administrateur invalide. Reconnectez-vous.");
+  const {data,error}=await db.from(TABLE).update({Price:newPrice}).eq("id",product.id).select("id,Price");if(error)throw error;
+  if(!data||data.length===0)throw new Error("Aucune ligne modifiée. Vérifiez la politique UPDATE et le compte connecté.");
+  product.Price=data[0].Price;input.value=data[0].Price;message.textContent="✓ Prix enregistré avec succès !";message.className="product-message success";
+ }catch(error){message.textContent="Erreur : "+error.message;message.className="product-message error";}
+ finally{button.textContent="Enregistrer";button.disabled=input.value.trim()===""||!Number.isFinite(Number(input.value))||Number(input.value)<0||Number(input.value)===Number(product.Price);}
 }
-
 // ======================================
-// SEARCH
+// PRODUCT SEARCH AND REFRESH
 // ======================================
-
-document.getElementById("search")
-.addEventListener("input",function(){
-
-  const term = this.value.toLowerCase().trim();
-
-  const filtered = allProducts.filter(product=>{
-
-    return (
-      String(product.Name ?? "").toLowerCase().includes(term) ||
-      String(product.Size ?? "").toLowerCase().includes(term) ||
-      String(product.id).includes(term)
-    );
-
-  });
-
-  displayProducts(filtered);
-
+document.getElementById("search").addEventListener("input",function(){
+ const term=this.value.toLowerCase().trim();const filtered=allProducts.filter(product=>String(product.Name??"").toLowerCase().includes(term)||String(product.Size??"").toLowerCase().includes(term)||String(product.id).includes(term));displayProducts(filtered);
 });
-
+document.getElementById("refresh-button").addEventListener("click",loadProducts);
 // ======================================
-// REFRESH
+// SUBSCRIBERS - matching Supabase schema
+// Columns: id, name, phone, whatsapp_opt_in, created_at
 // ======================================
-
-document.getElementById("refresh-button")
-.addEventListener("click",loadProducts);
-
-
-// ======================================
-// GESTION DES ABONNÉS
-// Table Supabase attendue : subscribers
-// Colonnes : id, name, phone, whatsapp_consent, created_at
-// ======================================
-
-const SUBSCRIBERS_TABLE = "subscribers";
-let allSubscribers = [];
-
-const subscribersList = document.getElementById("subscribers-list");
-const subscriberCount = document.getElementById("subscriber-count");
-const whatsappCount = document.getElementById("whatsapp-count");
-const subscriberSearch = document.getElementById("subscriber-search");
-const campaignStatus = document.getElementById("campaign-status");
-
-function isWhatsAppOptedIn(subscriber){
-  return subscriber.whatsapp_consent === true;
-}
-
-function formatSubscriberDate(value){
-  if(!value) return "Date non disponible";
-  const date = new Date(value);
-  if(Number.isNaN(date.getTime())) return "Date non disponible";
-  return date.toLocaleDateString("fr-FR");
-}
-
+function isWhatsAppOptedIn(subscriber){return subscriber.whatsapp_opt_in===true;}
+function formatSubscriberDate(value){if(!value)return "Date non disponible";const date=new Date(value);if(Number.isNaN(date.getTime()))return "Date non disponible";return date.toLocaleString("fr-FR");}
 async function loadSubscribers(){
-  if(!subscribersList) return;
-
-  subscribersList.innerHTML =
-    '<div class="loading">Chargement des abonnés...</div>';
-
-  const refreshButton = document.getElementById("refresh-subscribers");
-  if(refreshButton) refreshButton.disabled = true;
-
-  try{
-    const {data,error} = await db
-      .from(SUBSCRIBERS_TABLE)
-      .select("id,name,phone,whatsapp_consent,created_at")
-      .order("created_at",{ascending:false});
-
-    if(error) throw error;
-
-    allSubscribers = data || [];
-    subscriberCount.textContent = allSubscribers.length;
-    whatsappCount.textContent =
-      allSubscribers.filter(isWhatsAppOptedIn).length;
-
-    displaySubscribers(allSubscribers);
-  }catch(error){
-    subscribersList.innerHTML = `
-      <div class="empty-message error">
-        Impossible de charger les abonnés.<br><br>
-        ${escapeHTML(error.message)}
-        <br><br>
-        Vérifiez que la table <strong>subscribers</strong> et ses autorisations
-        existent dans Supabase.
-      </div>`;
-    subscriberCount.textContent = "--";
-    whatsappCount.textContent = "--";
-  }finally{
-    if(refreshButton) refreshButton.disabled = false;
-  }
+ if(!subscribersList)return;
+ subscribersList.innerHTML='<div class="loading">Chargement des abonnés...</div>';
+ const refreshButton=document.getElementById("refresh-subscribers");if(refreshButton)refreshButton.disabled=true;
+ try{
+  const {data,error}=await db.from(SUBSCRIBERS_TABLE).select("id,name,phone,whatsapp_opt_in,created_at").order("created_at",{ascending:false});if(error)throw error;
+  allSubscribers=data||[];subscriberCount.textContent=allSubscribers.length;whatsappCount.textContent=allSubscribers.filter(isWhatsAppOptedIn).length;displaySubscribers(allSubscribers);
+ }catch(error){
+  subscribersList.innerHTML=`<div class="empty-message error">Impossible de charger les abonnés.<br><br>${escapeHTML(error.message)}<br><br>Vérifiez que la table subscribers et ses autorisations existent dans Supabase.</div>`;
+  subscriberCount.textContent="--";whatsappCount.textContent="--";
+ }finally{if(refreshButton)refreshButton.disabled=false;}
 }
-
 function displaySubscribers(subscribers){
-  subscribersList.innerHTML = "";
-
-  if(!subscribers.length){
-    subscribersList.innerHTML =
-      '<div class="empty-message">Aucun abonné trouvé.</div>';
-    return;
-  }
-
-  subscribers.forEach(subscriber=>{
-    const card = document.createElement("article");
-    card.className = "subscriber-card";
-
-    const top = document.createElement("div");
-    top.className = "subscriber-card-top";
-
-    const name = document.createElement("strong");
-    name.textContent = subscriber.name || "Sans nom";
-
-    const consent = document.createElement("span");
-    consent.className = isWhatsAppOptedIn(subscriber)
-      ? "consent-ok"
-      : "consent-no";
-    consent.textContent = isWhatsAppOptedIn(subscriber)
-      ? "WhatsApp autorisé"
-      : "Pas d'autorisation WhatsApp";
-
-    top.appendChild(name);
-    top.appendChild(consent);
-
-    const phone = document.createElement("div");
-    phone.className = "subscriber-phone";
-    phone.textContent = subscriber.phone || "Téléphone non renseigné";
-
-    const meta = document.createElement("div");
-    meta.className = "subscriber-meta";
-    meta.textContent = "Inscription : " + formatSubscriberDate(subscriber.created_at);
-
-    card.appendChild(top);
-    card.appendChild(phone);
-    card.appendChild(meta);
-    subscribersList.appendChild(card);
-  });
+ subscribersList.innerHTML="";
+ if(!subscribers.length){subscribersList.innerHTML='<div class="empty-message">Aucun abonné trouvé.</div>';return;}
+ subscribers.forEach(subscriber=>{
+  const card=document.createElement("article");card.className="subscriber-card";
+  const top=document.createElement("div");top.className="subscriber-card-top";
+  const name=document.createElement("strong");name.textContent=subscriber.name||"Sans nom";
+  const consent=document.createElement("span");consent.className=isWhatsAppOptedIn(subscriber)?"consent-ok":"consent-no";consent.textContent=isWhatsAppOptedIn(subscriber)?"WhatsApp autorisé":"Pas d'autorisation WhatsApp";
+  top.appendChild(name);top.appendChild(consent);
+  const phone=document.createElement("div");phone.className="subscriber-phone";phone.textContent=subscriber.phone||"Téléphone non renseigné";
+  const meta=document.createElement("div");meta.className="subscriber-meta";meta.textContent="Inscription : "+formatSubscriberDate(subscriber.created_at);
+  card.appendChild(top);card.appendChild(phone);card.appendChild(meta);subscribersList.appendChild(card);
+ });
 }
-
 subscriberSearch.addEventListener("input",function(){
-  const term = this.value.toLowerCase().trim();
-  const filtered = allSubscribers.filter(subscriber=>
-    String(subscriber.name || "").toLowerCase().includes(term) ||
-    String(subscriber.phone || "").toLowerCase().includes(term)
-  );
-  displaySubscribers(filtered);
+ const term=this.value.toLowerCase().trim();const filtered=allSubscribers.filter(subscriber=>String(subscriber.name||"").toLowerCase().includes(term)||String(subscriber.phone||"").toLowerCase().includes(term));displaySubscribers(filtered);
 });
-
-document.getElementById("refresh-subscribers")
-.addEventListener("click",loadSubscribers);
-
-document.getElementById("send-campaign")
-.addEventListener("click",async function(){
-  const button = this;
-  const message = document.getElementById("campaign-message").value.trim();
-  const eligibleCount = allSubscribers.filter(isWhatsAppOptedIn).length;
-
-  campaignStatus.className = "campaign-status";
-
-  if(!message){
-    campaignStatus.textContent = "Veuillez écrire le message.";
-    campaignStatus.classList.add("error");
-    return;
-  }
-
-  if(eligibleCount === 0){
-    campaignStatus.textContent =
-      "Aucun abonné n'a actuellement autorisé les messages WhatsApp.";
-    campaignStatus.classList.add("error");
-    return;
-  }
-
-  const confirmed = window.confirm(
-    "Envoyer ce message aux " + eligibleCount +
-    " abonnés ayant accepté les messages WhatsApp ?"
-  );
-  if(!confirmed) return;
-
-  button.disabled = true;
-  button.textContent = "Envoi en cours...";
-  campaignStatus.textContent = "Connexion au service d'envoi sécurisé...";
-
-  try{
-    // Cette fonction doit être créée dans Supabase Edge Functions.
-    // Elle conserve le jeton WhatsApp côté serveur et vérifie le consentement.
-    const {data,error} = await db.functions.invoke(
-      "send-whatsapp-campaign",
-      {body:{message}}
-    );
-
-    if(error) throw error;
-
-    if(data && data.error){
-      throw new Error(data.error);
-    }
-
-    const sent = Number(data?.sent ?? 0);
-    const failed = Number(data?.failed ?? 0);
-
-    campaignStatus.textContent =
-      "Traitement terminé. Envoyés : " + sent +
-      " | Échecs : " + failed + ".";
-    campaignStatus.classList.add(failed ? "error" : "success");
-  }catch(error){
-    campaignStatus.textContent =
-      "L'envoi n'est pas encore configuré ou a échoué : " + error.message +
-      ". Il faut déployer la fonction sécurisée send-whatsapp-campaign dans Supabase.";
-    campaignStatus.classList.add("error");
-  }finally{
-    button.disabled = false;
-    button.textContent = "Envoyer aux abonnés autorisés";
-  }
+document.getElementById("refresh-subscribers").addEventListener("click",loadSubscribers);
+// ======================================
+// WHATSAPP CAMPAIGN
+// This requires a deployed, secure Edge Function.
+// Only records with whatsapp_opt_in=true are eligible.
+// ======================================
+document.getElementById("send-campaign").addEventListener("click",async function(){
+ const button=this;const message=document.getElementById("campaign-message").value.trim();const eligibleCount=allSubscribers.filter(isWhatsAppOptedIn).length;
+ campaignStatus.className="campaign-status";
+ if(!message){campaignStatus.textContent="Veuillez écrire le message.";campaignStatus.classList.add("error");return;}
+ if(eligibleCount===0){campaignStatus.textContent="Aucun abonné n'a actuellement autorisé les messages WhatsApp.";campaignStatus.classList.add("error");return;}
+ const confirmed=window.confirm("Envoyer ce message aux "+eligibleCount+" abonnés ayant accepté les messages WhatsApp ?");if(!confirmed)return;
+ button.disabled=true;button.textContent="Envoi en cours...";campaignStatus.textContent="Connexion au service d'envoi sécurisé...";
+ try{
+  const {data,error}=await db.functions.invoke("send-whatsapp-campaign",{body:{message}});if(error)throw error;if(data&&data.error)throw new Error(data.error);
+  const sent=Number(data?.sent??0);const failed=Number(data?.failed??0);campaignStatus.textContent="Traitement terminé. Envoyés : "+sent+" | Échecs : "+failed+".";campaignStatus.classList.add(failed?"error":"success");
+ }catch(error){campaignStatus.textContent="L'envoi n'est pas encore configuré ou a échoué : "+error.message+". Il faut déployer la fonction sécurisée send-whatsapp-campaign dans Supabase.";campaignStatus.classList.add("error");}
+ finally{button.disabled=false;button.textContent="Envoyer aux abonnés autorisés";}
 });
-
-
 // ======================================
 // START / RESTORE SESSION
 // ======================================
-
 async function start(){
-
-  try{
-
-    const {data,error} = await db.auth.getSession();
-
-    if(error) throw error;
-
-    if(data.session){
-
-      await checkAdmin(data.session.user);
-
-    }else{
-
-      showLogin();
-
-    }
-
-  }catch(error){
-
-    showLogin();
-
-    showLoginError(
-      "Erreur : " + error.message
-    );
-
-  }
-
+ try{const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session){await checkAdmin(data.session.user);}else{showLogin();}}
+ catch(error){showLogin();showLoginError("Erreur : "+error.message);}
 }
-
 start();
-
 </script>
-
 </body>
 </html>
