@@ -2922,15 +2922,15 @@ updateThemeLabel();
     return String(value || "")
       .toLowerCase()
       .normalize("NFD")
-      .replace(/[\\u0300-\\u036f]/g, "")
-      .replace(/[^a-z0-9\\u0600-\\u06ff]+/g, "");
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9\u0600-\u06ff]+/g, "");
   }
 
   function normalizeSize(value) {
     let size = String(value || "").toLowerCase().replace(",", ".").trim();
     size = size.replace(/kilogrammes?|kilograms?|kg/g, "kg");
     size = size.replace(/grammes?|grams?|gr|g/g, "g");
-    size = size.replace(/\\s+/g, "");
+    size = size.replace(/\s+/g, "");
     return size;
   }
 
@@ -2966,7 +2966,7 @@ updateThemeLabel();
       const lines = original.split("|");
       lines.forEach(function(line, index) {
         if (priceUpdates[index] === undefined) return;
-        lines[index] = line.replace(/(\\d+(?:[.,]\\d+)?)\\s*DT/i,
+        lines[index] = line.replace(/(\d+(?:[.,]\d+)?)\s*DT/i,
           String(priceUpdates[index]) + " DT");
       });
       pricesElement.setAttribute(attribute, lines.join("|"));
@@ -3007,7 +3007,7 @@ updateThemeLabel();
         const updatedPrices = [];
 
         frenchLines.forEach(function(line, index) {
-          const sizeMatch = line.match(/(\\d+(?:[.,]\\d+)?)\\s*(kg|g)/i);
+          const sizeMatch = line.match(/(\d+(?:[.,]\d+)?)\s*(kg|g)/i);
           if (!sizeMatch) return;
 
           const size = sizeMatch[1].replace(",", ".") + " " + sizeMatch[2].toLowerCase();
@@ -3019,8 +3019,8 @@ updateThemeLabel();
 
           updatedPrices[index] = newPrice;
           const key = [
-            productName.toLowerCase().replace(/\\s+/g, "-"),
-            size.toLowerCase().replace(/\\s+/g, "")
+            productName.toLowerCase().replace(/\s+/g, "-"),
+            size.toLowerCase().replace(/\s+/g, "")
           ].join("-");
 
           priceLookup[key] = newPrice;
