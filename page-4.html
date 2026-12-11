@@ -1038,7 +1038,14 @@ html[lang="ar"] .agent-input {
 </audio>
 <button class="music-button" id="musicButton" type="button"><span id="musicIcon">▶</span></button>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+/* SUPABASE CONNECTION - Para Miello */
+const SUPABASE_URL = "https://lcnbdwcltwyvvtzpyaos.supabase.co";
+const SUPABASE_KEY = "sb_publishable_b0A6hoXZ8tTo79jL0ZAn1A_YXAI70Ea";
+const paraMielloDB = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 /* TRANSLATIONS */
 const translations={
 fr:{
@@ -1047,7 +1054,9 @@ description:"Merci pour votre confiance. Rejoignez la famille Para Miello.",
 darkMode:"Mode sombre",lightMode:"Mode clair",
 activateMusic:"Activer la musique",stopMusic:"Arrêter la musique",
 contact:"Contacter Para Miello",
-registrationReady:"Le formulaire est prêt. L'enregistrement sera activé après sa connexion au système de gestion des inscriptions."
+registrationReady:"Le formulaire est prêt. L'enregistrement sera activé après sa connexion au système de gestion des inscriptions.",
+registrationSuccess:"Merci ! Votre inscription a été enregistrée avec succès.",
+registrationError:"Une erreur est survenue. Veuillez réessayer dans quelques instants."
 },
 en:{
 title:"Para Miello | Thank You",
@@ -1055,7 +1064,9 @@ description:"Thank you for your trust. Join the Para Miello family.",
 darkMode:"Dark mode",lightMode:"Light mode",
 activateMusic:"Enable music",stopMusic:"Stop music",
 contact:"Contact Para Miello",
-registrationReady:"The form is ready. Registration will be activated once it is connected to the registration system."
+registrationReady:"The form is ready. Registration will be activated once it is connected to the registration system.",
+registrationSuccess:"Thank you! Your registration has been saved successfully.",
+registrationError:"An error occurred. Please try again in a moment."
 },
 ar:{
 title:"Para Miello | شكراً لكم",
@@ -1063,7 +1074,9 @@ description:"شكراً لثقتكم. انضموا إلى عائلة Para Miello
 darkMode:"الوضع الداكن",lightMode:"الوضع الفاتح",
 activateMusic:"تشغيل الموسيقى",stopMusic:"إيقاف الموسيقى",
 contact:"التواصل مع Para Miello",
-registrationReady:"الاستمارة جاهزة. سيتم تفعيل التسجيل بعد ربطها بنظام حفظ البيانات."
+registrationReady:"الاستمارة جاهزة. سيتم تفعيل التسجيل بعد ربطها بنظام حفظ البيانات.",
+registrationSuccess:"شكراً لك! تم تسجيل بياناتك بنجاح.",
+registrationError:"حدث خطأ أثناء التسجيل. يرجى المحاولة مرة أخرى."
 }
 };
 
@@ -1111,11 +1124,40 @@ openRegistration.setAttribute("aria-expanded",String(isOpen));
 if(isOpen)registrationForm.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 
-registrationForm.addEventListener("submit",event=>{
+registrationForm.addEventListener("submit",async event=>{
 event.preventDefault();
 const language=document.documentElement.lang||"fr";
-document.getElementById("formStatus").textContent=translations[language].registrationReady;
-document.getElementById("formStatus").classList.add("show");
+const status=document.getElementById("formStatus");
+const submitButton=registrationForm.querySelector('button[type="submit"]');
+const name=document.getElementById("subscriberName").value.trim();
+const phone=document.getElementById("subscriberPhone").value.trim();
+
+if(!name || !phone){
+registrationForm.reportValidity();
+return;
+}
+
+submitButton.disabled=true;
+submitButton.style.opacity=".65";
+status.textContent=language==="ar"?"جارٍ حفظ التسجيل...":language==="en"?"Saving your registration...":"Enregistrement en cours...";
+status.classList.add("show");
+
+try{
+const {error}=await paraMielloDB
+.from("subscribers")
+.insert([{name:name,phone:phone,whatsapp_opt_in:false}]);
+
+if(error)throw error;
+
+status.textContent=translations[language].registrationSuccess;
+registrationForm.reset();
+}catch(error){
+console.error("Subscriber registration error:",error);
+status.textContent=translations[language].registrationError;
+}finally{
+submitButton.disabled=false;
+submitButton.style.opacity="1";
+}
 });
 
 /* THEME */
