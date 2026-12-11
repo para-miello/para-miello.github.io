@@ -1026,8 +1026,10 @@ html[lang="ar"] .agent-input {
 <input id="customerFirstName" type="text" required autocomplete="given-name" placeholder="Prénom">
 <input id="customerLastName" type="text" required autocomplete="family-name" placeholder="Nom">
 <input id="customerPhone" type="tel" required autocomplete="tel" placeholder="Numéro de téléphone">
-<input id="customerAddress" type="text" required autocomplete="street-address" placeholder="Adresse de livraison">
-<textarea id="customerNote" placeholder="Note supplémentaire (facultatif)"></textarea>
+<input id="customerCity" type="text" required autocomplete="address-level2" placeholder="Ville">
+<input id="customerDelegation" type="text" required placeholder="Délégation">
+<input id="customerLocality" type="text" required placeholder="Localité">
+<input id="customerAddress" type="text" required autocomplete="street-address" placeholder="Adresse complète">
 <button class="checkout-submit" id="checkoutSubmit" type="submit">Confirmer la commande sur WhatsApp</button>
 </form>
 </section>
@@ -1262,13 +1264,13 @@ cart:"🛒 Mon panier",total:"Total",empty:"Votre panier est vide.",
 subtotal:"Sous-total des produits",delivery:"Frais de livraison",
 grandTotal:"Total à payer",checkoutTitle:"Informations du client",
 firstName:"Prénom",lastName:"Nom",phone:"Numéro de téléphone",
-address:"Adresse de livraison",note:"Note supplémentaire (facultatif)",
+city:"Ville",delegation:"Délégation",locality:"Localité",address:"Adresse complète",
 confirm:"Confirmer la commande sur WhatsApp",remove:"Supprimer",
 required:"Veuillez remplir les champs obligatoires.",
 noItems:"Ajoutez au moins un produit à votre panier.",
 order:"NOUVELLE COMMANDE - PARA MIELLO",customer:"Informations du client",
 products:"Détails de la commande",name:"Nom",phoneLabel:"Téléphone",
-addressLabel:"Adresse",noteLabel:"Note",productTotal:"Sous-total des produits",
+cityLabel:"Ville",delegationLabel:"Délégation",localityLabel:"Localité",addressLabel:"Adresse complète",productTotal:"Sous-total des produits",
 deliveryLine:"Livraison",final:"TOTAL À PAYER"
 },
 en:{
@@ -1276,13 +1278,13 @@ cart:"🛒 My Cart",total:"Total",empty:"Your cart is empty.",
 subtotal:"Products subtotal",delivery:"Delivery fee",
 grandTotal:"Total to pay",checkoutTitle:"Customer information",
 firstName:"First name",lastName:"Last name",phone:"Phone number",
-address:"Delivery address",note:"Additional note (optional)",
+city:"City",delegation:"Delegation",locality:"Locality",address:"Full address",
 confirm:"Confirm order on WhatsApp",remove:"Remove",
 required:"Please fill in all required fields.",
 noItems:"Please add at least one product to your cart.",
 order:"NEW ORDER - PARA MIELLO",customer:"Customer information",
 products:"Order details",name:"Name",phoneLabel:"Phone",
-addressLabel:"Address",noteLabel:"Note",productTotal:"Products subtotal",
+cityLabel:"City",delegationLabel:"Delegation",localityLabel:"Locality",addressLabel:"Full address",productTotal:"Products subtotal",
 deliveryLine:"Delivery",final:"TOTAL TO PAY"
 },
 ar:{
@@ -1290,13 +1292,13 @@ cart:"🛒 سلة المشتريات",total:"المجموع",empty:"سلة ال�
 subtotal:"مجموع المنتجات",delivery:"معلوم التوصيل",
 grandTotal:"المجموع النهائي",checkoutTitle:"بيانات الحريف",
 firstName:"الاسم",lastName:"اللقب",phone:"رقم الهاتف",
-address:"عنوان التوصيل",note:"ملاحظة إضافية (اختياري)",
+city:"المدينة",delegation:"المعتمدية",locality:"المنطقة",address:"العنوان الكامل",
 confirm:"تأكيد الطلب عبر WhatsApp",remove:"حذف",
 required:"يرجى ملء الخانات المطلوبة.",
 noItems:"يرجى إضافة منتج واحد على الأقل إلى السلة.",
 order:"طلبية جديدة - PARA MIELLO",customer:"بيانات الحريف",
 products:"تفاصيل الطلبية",name:"الاسم واللقب",phoneLabel:"الهاتف",
-addressLabel:"العنوان",noteLabel:"ملاحظة",productTotal:"مجموع المنتجات",
+cityLabel:"المدينة",delegationLabel:"المعتمدية",localityLabel:"المنطقة",addressLabel:"العنوان الكامل",productTotal:"مجموع المنتجات",
 deliveryLine:"التوصيل",final:"المجموع النهائي للدفع"
 }
 };
@@ -1458,8 +1460,10 @@ document.getElementById("checkoutTitle").textContent=t("checkoutTitle");
 document.getElementById("customerFirstName").placeholder=t("firstName");
 document.getElementById("customerLastName").placeholder=t("lastName");
 document.getElementById("customerPhone").placeholder=t("phone");
+document.getElementById("customerCity").placeholder=t("city");
+document.getElementById("customerDelegation").placeholder=t("delegation");
+document.getElementById("customerLocality").placeholder=t("locality");
 document.getElementById("customerAddress").placeholder=t("address");
-document.getElementById("customerNote").placeholder=t("note");
 document.getElementById("checkoutSubmit").textContent=t("confirm");
 
 renderCart();
@@ -1477,10 +1481,12 @@ if(!cart.length){alert(t("noItems"));return}
 const firstName=document.getElementById("customerFirstName").value.trim();
 const lastName=document.getElementById("customerLastName").value.trim();
 const phone=document.getElementById("customerPhone").value.trim();
+const city=document.getElementById("customerCity").value.trim();
+const delegation=document.getElementById("customerDelegation").value.trim();
+const locality=document.getElementById("customerLocality").value.trim();
 const address=document.getElementById("customerAddress").value.trim();
-const note=document.getElementById("customerNote").value.trim();
 
-if(!firstName||!lastName||!phone||!address){alert(t("required"));return}
+if(!firstName||!lastName||!phone||!city||!delegation||!locality||!address){alert(t("required"));return}
 
 const language=currentLanguage;
 const labels=words[language];
@@ -1489,8 +1495,10 @@ let message="🍯 "+labels.order+"\n\n";
 message+="👤 "+labels.customer+"\n";
 message+=labels.name+": "+firstName+" "+lastName+"\n";
 message+=labels.phoneLabel+": "+phone+"\n";
+message+=labels.cityLabel+": "+city+"\n";
+message+=labels.delegationLabel+": "+delegation+"\n";
+message+=labels.localityLabel+": "+locality+"\n";
 message+=labels.addressLabel+": "+address+"\n";
-if(note)message+=labels.noteLabel+": "+note+"\n";
 message+="\n🛒 "+labels.products+"\n";
 
 cart.forEach(function(item,index){
@@ -1511,8 +1519,10 @@ const orderData={
 firstName:firstName,
 lastName:lastName,
 phone:phone,
+city:city,
+delegation:delegation,
+locality:locality,
 address:address,
-note:note,
 language:language,
 items:cart.map(function(item){
 return{
