@@ -1433,7 +1433,7 @@ html[lang="ar"] .agent-input {
 
 <div class="price-action-row">
 
-<div class="prices" data-fr="Pot de 250 g : 120 DT" data-en="250 g jar: 120 TND" data-ar="علبة 250 غرام: 120 دينار">Pot de 250 g : 120 DT</div>
+<div class="prices" id="dbPrice-p3-khaltat-al-kowa" data-fr="Pot de 250 g : 120 DT" data-en="250 g jar: 120 TND" data-ar="علبة 250 غرام: 120 دينار">Pot de 250 g : 120 DT</div>
 
 <button class="add-cart-button" onclick="addProduct('p3-khaltat-al-kowa')">
 <span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
@@ -1456,7 +1456,7 @@ html[lang="ar"] .agent-input {
 
 <div class="price-action-row">
 
-<div class="prices" data-fr="Pot de 250 g : 35 DT" data-en="250 g jar: 35 TND" data-ar="علبة 250 غرام: 35 دينار">Pot de 250 g : 35 DT</div>
+<div class="prices" id="dbPrice-p3-khaltat-al-naf3a" data-fr="Pot de 250 g : 35 DT" data-en="250 g jar: 35 TND" data-ar="علبة 250 غرام: 35 دينار">Pot de 250 g : 35 DT</div>
 
 <button class="add-cart-button" onclick="addProduct('p3-khaltat-al-naf3a')">
 <span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
@@ -1479,7 +1479,7 @@ html[lang="ar"] .agent-input {
 
 <div class="price-action-row">
 
-<div class="prices" data-fr="Pot de 250 g : 35 DT" data-en="250 g jar: 35 TND" data-ar="علبة 250 غرام: 35 دينار">Pot de 250 g : 35 DT</div>
+<div class="prices" id="dbPrice-p3-kanz-al-mana3a" data-fr="Pot de 250 g : 35 DT" data-en="250 g jar: 35 TND" data-ar="علبة 250 غرام: 35 دينار">Pot de 250 g : 35 DT</div>
 
 <button class="add-cart-button" onclick="addProduct('p3-kanz-al-mana3a')">
 <span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
@@ -1506,7 +1506,7 @@ data-alt-ar="عكبر خام">
 
 <div class="price-action-row">
 
-<div class="prices" data-fr="Pot de 20 g : 80 DT" data-en="20 g jar: 80 TND" data-ar="علبة 20 غرام: 80 دينار">Pot de 20 g : 80 DT</div>
+<div class="prices" id="dbPrice-p3-propolis" data-fr="Pot de 20 g : 80 DT" data-en="20 g jar: 80 TND" data-ar="علبة 20 غرام: 80 دينار">Pot de 20 g : 80 DT</div>
 
 <button class="add-cart-button" onclick="addProduct('p3-propolis')">
 <span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
@@ -1533,7 +1533,7 @@ data-alt-ar="حبوب اللقاح">
 
 <div class="price-action-row">
 
-<div class="prices" data-fr="Pot de 60 g : 20 DT" data-en="60 g jar: 20 TND" data-ar="علبة 60 غرام: 20 دينار">Pot de 60 g : 20 DT</div>
+<div class="prices" id="dbPrice-p3-bee-pollen" data-fr="Pot de 60 g : 20 DT" data-en="60 g jar: 20 TND" data-ar="علبة 60 غرام: 20 دينار">Pot de 60 g : 20 DT</div>
 
 <button class="add-cart-button" onclick="addProduct('p3-bee-pollen')">
 <span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
@@ -1568,7 +1568,7 @@ data-alt-ar="حبوب اللقاح">
 
 </div>
 
-<div class="prices" data-fr="Prix : 20 DT pour chaque 100 g" data-en="Price: 20 TND for every 100 g" data-ar="السعر: 20 دينار لكل 100 غرام">Prix : 20 DT pour chaque 100 g</div>
+<div class="prices" id="honeyUnitPriceText" data-fr="Prix : 20 DT pour chaque 100 g" data-en="Price: 20 TND for every 100 g" data-ar="السعر: 20 دينار لكل 100 غرام">Prix : 20 DT pour chaque 100 g</div>
 
 </div>
 </article>
@@ -1590,7 +1590,7 @@ data-alt-ar="ملعقة عسل من خشب الزيتون">
 
 <div class="price-action-row">
 
-<div class="prices" data-fr="5 DT l’unité" data-en="5 TND each" data-ar="5 دنانير للواحدة">5 DT l’unité</div>
+<div class="prices" id="dbPrice-p3-olive-wood-spoon" data-fr="5 DT l’unité" data-en="5 TND each" data-ar="5 دنانير للواحدة">5 DT l’unité</div>
 
 <button class="add-cart-button" onclick="addProduct('p3-olive-wood-spoon')">
 <span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
@@ -1846,6 +1846,116 @@ const musicIcon=document.getElementById("musicIcon");
 const CART_KEY="paraMielloCartV1";
 const DELIVERY_FEE=9;
 const WHATSAPP_NUMBER="21655004303";
+
+/* SUPABASE PUBLIC PRICE SYNC */
+const SUPABASE_URL="https://lcnbdwcltwyvvtzpyaos.supabase.co";
+const SUPABASE_KEY="sb_publishable_b0A6hoXZ8tTo79jL0ZAn1A_YXAI70Ea";
+let honeyUnitPrice=20;
+window.paraMielloHoneyUnitPrice=20;
+
+function normalizeDbText(value){
+return String(value||"").toLowerCase()
+.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")
+.replace(/[’‘`]/g,"'").replace(/\\s+/g," ").trim();
+}
+
+function displayPrice(id,price,size,kind){
+const element=$(id);
+if(!element)return;
+const amount=Number(price);
+if(!Number.isFinite(amount))return;
+const lang=document.documentElement.lang||"fr";
+if(kind==="spoon"){
+element.textContent=lang==="ar"?"5 دنانير للواحدة":lang==="en"?"5 TND each":"5 DT l’unité";
+return;
+}
+if(kind==="honeyUnit"){
+element.textContent=lang==="ar"
+?"السعر: "+amount+" دينار لكل 100 غرام"
+:lang==="en"
+?"Price: "+amount+" TND for every 100 g"
+:"Prix : "+amount+" DT pour chaque 100 g";
+return;
+}
+element.textContent=lang==="ar"
+?"علبة "+size.replace("g","غرام").replace(" ","")+" : "+amount+" دينار"
+:lang==="en"
+?size+" jar: "+amount+" TND"
+:"Pot de "+size+" : "+amount+" DT";
+}
+
+function updateDatabasePriceDisplays(){
+displayPrice("dbPrice-p3-khaltat-al-kowa",products["p3-khaltat-al-kowa"].price,"250 g");
+displayPrice("dbPrice-p3-khaltat-al-naf3a",products["p3-khaltat-al-naf3a"].price,"250 g");
+displayPrice("dbPrice-p3-kanz-al-mana3a",products["p3-kanz-al-mana3a"].price,"250 g");
+displayPrice("dbPrice-p3-propolis",products["p3-propolis"].price,"20 g");
+displayPrice("dbPrice-p3-bee-pollen",products["p3-bee-pollen"].price,"60 g");
+displayPrice("honeyUnitPriceText",honeyUnitPrice,"","honeyUnit");
+displayPrice("dbPrice-p3-olive-wood-spoon",5,"","spoon");
+if(typeof window.updateHoneyPrice==="function")window.updateHoneyPrice();
+}
+
+window.updatePage3DatabasePriceDisplays=updateDatabasePriceDisplays;
+
+async function loadSupabasePrices(){
+try{
+const response=await fetch(
+SUPABASE_URL+"/rest/v1/products?select=Name,Price,Size",
+{method:"GET",cache:"no-store",headers:{
+"apikey":SUPABASE_KEY,
+"Authorization":"Bearer "+SUPABASE_KEY
+}}
+);
+if(!response.ok)throw new Error("Supabase HTTP "+response.status);
+const rows=await response.json();
+if(!Array.isArray(rows))throw new Error("Invalid products response");
+
+const byName=new Map();
+rows.forEach(row=>{
+const name=normalizeDbText(row.Name);
+if(name)byName.set(name,row);
+});
+
+const mapping=[
+["p3-khaltat-al-kowa",["melange force"]],
+["p3-khaltat-al-naf3a",["melange bienfaisant","melange bienfaisant"]],
+["p3-kanz-al-mana3a",["tresor immunite","tresor immunite"]],
+["p3-propolis",["propolis brute"]],
+["p3-bee-pollen",["grains de pollen"]]
+];
+
+mapping.forEach(([id,names])=>{
+const row=names.map(name=>byName.get(normalizeDbText(name))).find(Boolean);
+if(row&&Number.isFinite(Number(row.Price))){
+products[id].price=Number(row.Price);
+}
+});
+
+/* The customer-requested spoon price stays 5 DT even before the database is corrected. */
+const honeyRow=byName.get("rayon de miel");
+if(honeyRow&&Number.isFinite(Number(honeyRow.Price))){
+honeyUnitPrice=Number(honeyRow.Price);
+window.paraMielloHoneyUnitPrice=honeyUnitPrice;
+}
+
+/* Refresh existing saved cart lines so old prices do not remain in the order. */
+cart.forEach(item=>{
+if(item.key==="p3-olive-wood-spoon")item.price=5;
+const product=Object.values(products).find(p=>p.key===item.key);
+if(product)item.price=Number(product.price);
+if(String(item.key).startsWith("p3-honeycomb-")){
+const weight=Number(item.size.replace(/[^0-9.]/g,""));
+if(Number.isFinite(weight)&&weight>=100)item.price=(weight/100)*honeyUnitPrice;
+}
+});
+try{localStorage.setItem(CART_KEY,JSON.stringify(cart));}catch(e){}
+updateDatabasePriceDisplays();
+renderCart();
+}catch(error){
+console.warn("Para Miello: impossible de charger les prix Supabase.",error);
+updateDatabasePriceDisplays();
+}
+}
 
 const words={
 
@@ -2355,7 +2465,7 @@ return;
 
 }
 
-const price=(weight/100)*20;
+const price=(weight/100)*honeyUnitPrice;
 
 const honeyProduct={
 
@@ -2502,6 +2612,7 @@ renderCart();
 
 readCart();
 renderCart();
+loadSupabasePrices();
 
 })();
 
@@ -2625,6 +2736,8 @@ window.updateCartLanguage();
 
 }
 
+if(window.updatePage3DatabasePriceDisplays){window.updatePage3DatabasePriceDisplays();}
+
 }
 
 /* HONEY WEIGHT CALCULATOR */
@@ -2646,7 +2759,7 @@ return;
 
 }
 
-const price=weight/100*20;
+const price=weight/100*(window.paraMielloHoneyUnitPrice||20);
 
 const formatted=
 Number.isInteger(price)?price:price.toFixed(2);
