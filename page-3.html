@@ -1458,8 +1458,7 @@ html[lang="ar"] .agent-input {
 
 <div class="prices" id="dbPrice-p3-khaltat-al-naf3a" data-fr="Pot de 250 g : 35 DT" data-en="250 g jar: 35 TND" data-ar="علبة 250 غرام: 35 دينار">Pot de 250 g : 35 DT</div>
 
-<butto
-n class="add-cart-button" onclick="addProduct('p3-khaltat-al-naf3a')">
+<button class="add-cart-button" onclick="addProduct('p3-khaltat-al-naf3a')">
 <span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
 </button>
 
@@ -1852,7 +1851,6 @@ const WHATSAPP_NUMBER="21655004303";
 const SUPABASE_URL="https://lcnbdwcltwyvvtzpyaos.supabase.co";
 const SUPABASE_KEY="sb_publishable_b0A6hoXZ8tTo79jL0ZAn1A_YXAI70Ea";
 let honeyUnitPrice=20;
-let spoonPrice=5;
 window.paraMielloHoneyUnitPrice=20;
 
 function normalizeDbText(value){
@@ -1868,7 +1866,7 @@ const amount=Number(price);
 if(!Number.isFinite(amount))return;
 const lang=document.documentElement.lang||"fr";
 if(kind==="spoon"){
-element.textContent=lang==="ar"?amount+" دنانير للواحدة":lang==="en"?amount+" TND each":amount+" DT l’unité";
+element.textContent=lang==="ar"?"5 دنانير للواحدة":lang==="en"?"5 TND each":"5 DT l’unité";
 return;
 }
 if(kind==="honeyUnit"){
@@ -1893,7 +1891,7 @@ displayPrice("dbPrice-p3-kanz-al-mana3a",products["p3-kanz-al-mana3a"].price,"25
 displayPrice("dbPrice-p3-propolis",products["p3-propolis"].price,"20 g");
 displayPrice("dbPrice-p3-bee-pollen",products["p3-bee-pollen"].price,"60 g");
 displayPrice("honeyUnitPriceText",honeyUnitPrice,"","honeyUnit");
-displayPrice("dbPrice-p3-olive-wood-spoon",spoonPrice,"","spoon");
+displayPrice("dbPrice-p3-olive-wood-spoon",5,"","spoon");
 if(typeof window.updateHoneyPrice==="function")window.updateHoneyPrice();
 }
 
@@ -1923,42 +1921,26 @@ const mapping=[
 ["p3-khaltat-al-naf3a",["melange bienfaisant","melange bienfaisant"]],
 ["p3-kanz-al-mana3a",["tresor immunite","tresor immunite"]],
 ["p3-propolis",["propolis brute"]],
-["p3-bee-pollen",["grains de pollen"]],
-["p3-olive-wood-spoon",[
-"cuillère à miel en bois d’olivier",
-"cuillère à miel en bois d'olivier",
-"olive wood honey dipper",
-"cuillère miel bois olivier",
-"cuillere miel bois olivier"
-]]
+["p3-bee-pollen",["grains de pollen"]]
 ];
 
 mapping.forEach(([id,names])=>{
 const row=names.map(name=>byName.get(normalizeDbText(name))).find(Boolean);
 if(row&&Number.isFinite(Number(row.Price))){
 products[id].price=Number(row.Price);
-if(id==="p3-olive-wood-spoon")spoonPrice=Number(row.Price);
 }
 });
 
-/* The spoon keeps a 5 DT fallback, but uses the database price when a matching row exists. */
+/* The customer-requested spoon price stays 5 DT even before the database is corrected. */
 const honeyRow=byName.get("rayon de miel");
 if(honeyRow&&Number.isFinite(Number(honeyRow.Price))){
 honeyUnitPrice=Number(honeyRow.Price);
 window.paraMielloHoneyUnitPrice=honeyUnitPrice;
 }
 
-const spoonRow=byName.get(normalizeDbText("Cuillère à miel en bois d’olivier"))
-||byName.get(normalizeDbText("Olive Wood Honey Dipper"))
-||byName.get(normalizeDbText("Cuillère à miel en bois d'olivier"));
-if(spoonRow&&Number.isFinite(Number(spoonRow.Price))){
-spoonPrice=Number(spoonRow.Price);
-products["p3-olive-wood-spoon"].price=spoonPrice;
-}
-
 /* Refresh existing saved cart lines so old prices do not remain in the order. */
 cart.forEach(item=>{
-if(item.key==="p3-olive-wood-spoon")item.price=spoonPrice;
+if(item.key==="p3-olive-wood-spoon")item.price=5;
 const product=Object.values(products).find(p=>p.key===item.key);
 if(product)item.price=Number(product.price);
 if(String(item.key).startsWith("p3-honeycomb-")){
@@ -2364,8 +2346,7 @@ overlay.innerHTML=`
 
 document.body.appendChild(overlay);
 
-function up
-dateQuantityText(){
+function updateQuantityText(){
 
 $("quantityTitle").textContent=t("choose");
 $("quantityCancel").textContent=t("cancel");
