@@ -1782,9 +1782,13 @@ data-alt-ar="ملعقة عسل من خشب الزيتون">
 
 <input id="customerPhone" type="tel" required autocomplete="tel" placeholder="Numéro de téléphone">
 
-<input id="customerAddress" type="text" required autocomplete="street-address" placeholder="Adresse de livraison">
+<input id="customerCity" type="text" required autocomplete="address-level2" placeholder="Ville">
 
-<textarea id="customerNote" placeholder="Note supplémentaire (facultatif)"></textarea>
+<input id="customerDelegation" type="text" required placeholder="Délégation">
+
+<input id="customerLocality" type="text" required placeholder="Localité">
+
+<input id="customerAddress" type="text" required autocomplete="street-address" placeholder="Adresse complète">
 
 <button class="checkout-btn" id="checkoutButton" type="submit">Confirmer la commande sur WhatsApp</button>
 
@@ -1975,8 +1979,10 @@ checkoutTitle:"Informations du client",
 firstName:"Prénom",
 lastName:"Nom",
 phone:"Numéro de téléphone",
-address:"Adresse de livraison",
-note:"Note supplémentaire (facultatif)",
+city:"Ville",
+delegation:"Délégation",
+locality:"Localité",
+address:"Adresse complète",
 confirm:"Confirmer la commande sur WhatsApp",
 remove:"Supprimer",
 required:"Veuillez remplir les champs obligatoires.",
@@ -1986,8 +1992,10 @@ customer:"Informations du client",
 products:"Détails de la commande",
 name:"Nom",
 phoneLabel:"Téléphone",
-addressLabel:"Adresse",
-noteLabel:"Note",
+cityLabel:"Ville",
+delegationLabel:"Délégation",
+localityLabel:"Localité",
+addressLabel:"Adresse complète",
 productTotal:"Sous-total des produits",
 deliveryLine:"Livraison",
 final:"TOTAL À PAYER"
@@ -2009,8 +2017,10 @@ checkoutTitle:"Customer information",
 firstName:"First name",
 lastName:"Last name",
 phone:"Phone number",
-address:"Delivery address",
-note:"Additional note (optional)",
+city:"City",
+delegation:"Delegation",
+locality:"Locality",
+address:"Full address",
 confirm:"Confirm order on WhatsApp",
 remove:"Remove",
 required:"Please fill in all required fields.",
@@ -2020,8 +2030,10 @@ customer:"Customer information",
 products:"Order details",
 name:"Name",
 phoneLabel:"Phone",
-addressLabel:"Address",
-noteLabel:"Note",
+cityLabel:"City",
+delegationLabel:"Delegation",
+localityLabel:"Locality",
+addressLabel:"Full address",
 productTotal:"Products subtotal",
 deliveryLine:"Delivery",
 final:"TOTAL TO PAY"
@@ -2043,8 +2055,10 @@ checkoutTitle:"بيانات الحريف",
 firstName:"الاسم",
 lastName:"اللقب",
 phone:"رقم الهاتف",
-address:"عنوان التوصيل",
-note:"ملاحظة إضافية (اختياري)",
+city:"المدينة",
+delegation:"المعتمدية",
+locality:"المنطقة",
+address:"العنوان الكامل",
 confirm:"تأكيد الطلب عبر WhatsApp",
 remove:"حذف",
 required:"يرجى ملء الخانات المطلوبة.",
@@ -2054,8 +2068,10 @@ customer:"بيانات الحريف",
 products:"تفاصيل الطلبية",
 name:"الاسم واللقب",
 phoneLabel:"الهاتف",
-addressLabel:"العنوان",
-noteLabel:"ملاحظة",
+cityLabel:"المدينة",
+delegationLabel:"المعتمدية",
+localityLabel:"المنطقة",
+addressLabel:"العنوان الكامل",
 productTotal:"مجموع المنتجات",
 deliveryLine:"التوصيل",
 final:"المجموع النهائي للدفع"
@@ -2218,8 +2234,10 @@ $("checkoutButton").textContent=t("confirm");
 $("customerFirstName").placeholder=t("firstName");
 $("customerLastName").placeholder=t("lastName");
 $("customerPhone").placeholder=t("phone");
+$("customerCity").placeholder=t("city");
+$("customerDelegation").placeholder=t("delegation");
+$("customerLocality").placeholder=t("locality");
 $("customerAddress").placeholder=t("address");
-$("customerNote").placeholder=t("note");
 
 $("cartBarCount").textContent=count();
 
@@ -2546,10 +2564,12 @@ return;
 const first=$("customerFirstName").value.trim();
 const last=$("customerLastName").value.trim();
 const phone=$("customerPhone").value.trim();
+const city=$("customerCity").value.trim();
+const delegation=$("customerDelegation").value.trim();
+const locality=$("customerLocality").value.trim();
 const address=$("customerAddress").value.trim();
-const note=$("customerNote").value.trim();
 
-if(!first||!last||!phone||!address){
+if(!first||!last||!phone||!city||!delegation||!locality||!address){
 
 alert(t("required"));
 return;
@@ -2563,14 +2583,11 @@ let message="🍯 "+w.order+"\n\n";
 message+="👤 "+w.customer+"\n";
 
 message+=w.name+": "+first+" "+last+"\n";
-message+=w.phoneLabel+": "+phone+"\n";
-message+=w.addressLabel+": "+address+"\n";
-
-if(note){
-
-message+=w.noteLabel+": "+note+"\n";
-
-}
+message+=w.phoneLabel+": "+phone+"\\n";
+message+=w.cityLabel+": "+city+"\\n";
+message+=w.delegationLabel+": "+delegation+"\\n";
+message+=w.localityLabel+": "+locality+"\\n";
+message+=w.addressLabel+": "+address+"\\n";
 
 message+="\n🛒 "+w.products+"\n";
 
