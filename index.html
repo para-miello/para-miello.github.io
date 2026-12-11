@@ -1,923 +1,669 @@
-
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Para Miello | Nos Produits</title>
-<meta name="description" content="Découvrez les produits naturels de Para Miello.">
+<title>Para Miello | Miel Pur, Brut et Naturel</title>
+<meta name="description" content="Para Miello - Découvrez les meilleures variétés de miel naturel tunisien.">
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-background:#f7f5ef;
-color:#30231d;
-font-family:Arial,sans-serif;
-transition:background-color .3s ease,color .3s ease
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-header{
-background:#fff;
-text-align:center;
-padding:0;
-border-bottom:1px solid #eee4d5;
-width:100%
+body {
+  background: #f7f5ef;
+  color: #30231d;
+  font-family: Arial, sans-serif;
+  transition: background-color .3s ease, color .3s ease;
+  padding-bottom: 75px;
 }
 
-header img{
-display:block;
-width:100%;
-height:auto;
-max-width:100%;
-object-fit:contain;
-margin:0 auto
+/* HEADER */
+
+header {
+  position: relative;
+  background: #fff;
+  text-align: center;
+  padding: 0 0 10px;
+  border-bottom: 1px solid #eee4d5;
+  transition: background-color .3s ease, border-color .3s ease;
 }
 
-header p{
-color:#94733e;
-font-size:13px;
-margin-top:12px;
-padding:0 10px 12px;
-letter-spacing:3px
+header > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  margin: 0 auto;
 }
 
-.header-controls{
-display:flex;
-flex-direction:row;
-justify-content:center;
-align-items:center;
-gap:12px;
-width:100%;
-padding:16px 10px 0;
-background:#f1e9d9;
-z-index:5
+header p {
+  color: #94733e;
+  font-size: 13px;
+  margin-top: 8px;
+  letter-spacing: 2px;
 }
 
-.language-switcher{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:9px
+/* LANGUAGE AND THEME CONTROLS */
+
+.control-bar {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 10px;
+  background: #f1e9d9;
+  transition: background-color .3s ease;
 }
 
-.language-button{
-min-width:65px;
-border:1px solid #e5d8c5;
-border-radius:9px;
-background:#fff;
-color:#55341f;
-padding:9px 10px;
-font-size:13px;
-font-weight:bold;
-cursor:pointer;
-transition:.25s
+.language-switcher {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
 }
 
-.language-button.active{
-background:#f1e9d9;
-border-color:#B58B5A
+.language-button {
+  border: 1px solid #e5d8c5;
+  border-radius: 6px;
+  background: #fff;
+  color: #55341f;
+  padding: 7px 12px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
 }
 
-.theme-switcher{
-display:flex;
-align-items:center;
-justify-content:center;
-cursor:pointer
+.language-button.active {
+  background: #f1e9d9;
+  border-color: #B58B5A;
+  color: #55341f;
 }
 
-.theme-switcher input{
-position:absolute;
-opacity:0;
-width:1px;
-height:1px
+.language-button:active {
+  transform: scale(.96);
 }
 
-.theme-toggle{
-width:42px;
-height:42px;
-display:flex;
-align-items:center;
-justify-content:center;
-border-radius:50%;
-border:1px solid #d8c8ad;
-background:#f8f4eb;
-color:#94733e;
-font-size:23px;
-transition:.25s
+/* THEME BUTTON */
+
+.theme-switcher {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 50%;
+  background: #f1e9d9;
+  border: 1px solid #d8c8ad;
+  transition: .25s ease;
 }
 
-.theme-toggle::before{content:"☀"}
-
-.theme-switcher input:checked+.theme-toggle{
-background:#102746;
-border-color:#b58b5a;
-color:#f0c66f
+.theme-switcher input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
 }
 
-.theme-switcher input:checked+.theme-toggle::before{content:"☾"}
-
-.theme-switcher input:focus-visible+.theme-toggle{
-outline:2px solid #b58b5a;
-outline-offset:3px
+.theme-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 23px;
+  line-height: 1;
+  color: #8b6745;
 }
 
-.theme-label{
-position:absolute;
-width:1px;
-height:1px;
-overflow:hidden;
-clip:rect(0,0,0,0);
-white-space:nowrap
+.theme-switcher:active {
+  transform: scale(.94);
 }
 
-.hero{
-text-align:center;
-padding:28px 15px;
-background:#f1e9d9
+.theme-switcher input:focus-visible + .theme-icon {
+  outline: 3px solid #d6a84f;
+  outline-offset: 3px;
+  border-radius: 50%;
 }
 
-.hero h1{
-font-family:Georgia,serif;
-font-size:27px;
-color:#55341f;
-margin-bottom:10px
+/* HERO */
+
+.hero {
+  text-align: center;
+  padding: 22px 15px;
+  background: #f1e9d9;
+  transition: background-color .3s ease;
 }
 
-.hero p{
-font-size:15px;
-color:#78634e;
-line-height:1.8
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  color: #55341f;
+  margin-bottom: 10px;
+  transition: color .3s ease;
 }
 
-.products{
-max-width:850px;
-margin:auto;
-padding:15px 12px 35px
+.hero p {
+  font-size: 15px;
+  color: #78634e;
+  line-height: 1.8;
+  transition: color .3s ease;
 }
 
-.product{
-background:white;
-margin:70px 0;
-overflow:hidden;
-border-radius:5px;
-box-shadow:0 3px 14px rgba(80,55,25,.08)
+/* PRODUCTS */
+
+.products {
+  max-width: 850px;
+  margin: auto;
+  padding: 15px 12px 35px;
 }
 
-.product img{
-display:block;
-width:100%;
-height:auto
+.product {
+  background: white;
+  margin: 18px 0;
+  overflow: hidden;
+  border-radius: 5px;
+  box-shadow: 0 3px 14px rgba(80,55,25,.08);
+  transition: background-color .3s ease, box-shadow .3s ease;
 }
 
-.product-info{
-padding:23px 22px 25px;
-text-align:left
+.product img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.product-info h2{
-font-size:24px;
-color:#B58B5A;
-margin-bottom:18px
+.product-info {
+  padding: 23px 22px 25px;
+  text-align: left;
+  direction: ltr;
 }
 
-.price-title{
-font-size:18px;
-font-weight:bold;
-color:#8B6745;
-margin-bottom:10px
+.product-info h2 {
+  font-size: 24px;
+  color: #B58B5A;
+  margin-bottom: 18px;
+  text-align: left;
+  direction: ltr;
 }
 
-.prices{
-line-height:1.8;
-font-size:18px;
-font-weight:bold;
-color:#30231d
+.price-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #8B6745;
+  margin-bottom: 10px;
+  text-align: left;
+  direction: ltr;
 }
 
-.price-action-row{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px;
-flex-wrap:wrap
+.prices {
+  direction: ltr;
+  text-align: left;
+  line-height: 1.8;
+  font-size: 18px;
+  font-weight: bold;
+  color: #30231d;
 }
 
-.add-cart-button{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-gap:6px;
-width:auto;
-margin:0;
-padding:9px 13px;
-border:0;
-border-radius:6px;
-background:#392719;
-color:#f5ead5;
-font-size:14px;
-font-weight:bold;
-white-space:nowrap;
-cursor:pointer;
-transition:.2s;
-flex-shrink:0
+/* PRICE LINES WITH ADD BUTTONS */
+
+.product-cart-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
 }
 
-.add-cart-button:active{transform:scale(.98)}
-.add-cart-button .cart-icon{font-size:15px;line-height:1}
+.product-cart-row {
+  display: flex;
+  align-items: center;
+  direction: ltr;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 48px;
+  padding: 3px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #30231d;
+  font-size: 18px;
+}
 
-html[lang="ar"] .product-info{
-direction:rtl;
-text-align:right
+.product-cart-row span {
+  flex: 1;
+  font-size: 19px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.add-cart-button {
+  flex-shrink: 0;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 14px;
+  background: #765438;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.add-cart-button:active {
+  transform: scale(.96);
+}
+
+/* ARABIC */
+
+html[lang="ar"] .product-info {
+  direction: rtl;
+  text-align: right;
 }
 
 html[lang="ar"] .product-info h2,
-html[lang="ar"] .price-title,
-html[lang="ar"] .prices{
-text-align:right
+html[lang="ar"] .price-title {
+  direction: rtl;
+  text-align: right;
 }
 
-html[lang="ar"] .prices{line-height:2}
-html[lang="ar"] .hero p{line-height:2}
-html[lang="ar"] header p{letter-spacing:0}
-
-.weight-label{
-display:block;
-margin:18px 0 9px;
-font-size:15px;
-font-weight:bold;
-color:#8B6745
+html[lang="ar"] .prices {
+  direction: rtl;
+  text-align: right;
+  line-height: 2;
 }
 
-.weight-input{
-width:100%;
-max-width:250px;
-padding:12px;
-border:1px solid #d8c5a5;
-border-radius:5px;
-font-size:17px;
-color:#30231d;
-background:#fff
+html[lang="ar"] .hero p {
+  line-height: 2;
 }
 
-.weight-result{
-margin-top:14px;
-font-size:19px;
-font-weight:bold;
-color:#B58B5A
+html[lang="ar"] header p {
+  letter-spacing: 0;
 }
 
-body.dark-mode .weight-label{color:#d8b77c}
-
-body.dark-mode .weight-input{
-background:#102746;
-color:#f4eadb;
-border-color:#9b773e
+html[lang="ar"] .footer-brand,
+html[lang="ar"] .footer-qr {
+  direction: rtl;
 }
 
-body.dark-mode .weight-result{color:#e5b85e}
-
-.product-divider{
-display:block;
-width:100%;
-height:44px;
-margin:5px auto
+html[lang="ar"] .music-button {
+  left: auto;
+  right: 18px;
 }
 
-body.dark-mode .add-cart-button{
-background:#d6a84f;
-color:#071a33
+html[lang="ar"] .product-cart-row {
+  direction: ltr;
+  justify-content: space-between;
 }
 
-.pagination{
-display:flex;
-justify-content:center;
-align-items:center;
-gap:10px;
-margin:10px auto 35px;
-direction:ltr
+html[lang="ar"] .product-cart-row span {
+  direction: rtl;
+  text-align: right;
 }
 
-.pagination a,.pagination span{
-width:42px;
-height:42px;
-display:flex;
-align-items:center;
-justify-content:center;
-border:1px solid #d8c5a5;
-border-radius:5px;
-background:white;
-color:#55341f;
-text-decoration:none;
-font-size:16px;
-font-weight:bold
+.product-divider {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 5px auto;
 }
 
-.pagination .current{
-background:#392719;
-color:#f5ead5;
-border-color:#392719
+/* PAGINATION */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 25px 0 35px;
 }
 
-.top-pagination{margin:10px auto 25px}
-
-footer{
-background:#392719;
-color:#f5ead5;
-text-align:center;
-padding:28px 15px;
-line-height:2
+.pagination-top {
+  padding: 0 0 15px;
+  margin: 0;
 }
 
-footer strong{
-font-family:Georgia,serif;
-font-size:22px
+.pagination a,
+.pagination .current {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #B58B5A;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  color: #55341f;
+  background: #fff;
+  transition: .2s ease;
 }
 
-.footer-inner{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:22px;
-max-width:550px;
-margin:auto
+.pagination a:active {
+  transform: scale(.95);
 }
 
-.footer-brand{text-align:center}
-
-.footer-qr{
-display:flex;
-flex-direction:column;
-align-items:center;
-text-decoration:none;
-color:#f5ead5;
-line-height:1.4
+.pagination .current {
+  background: #B58B5A;
+  color: #fff;
 }
 
-.footer-qr img{
-width:88px;
-height:88px;
-padding:5px;
-background:white;
-border-radius:7px;
-display:block
+/* FOOTER */
+
+footer {
+  background: #392719;
+  color: #f5ead5;
+  text-align: center;
+  padding: 28px 15px;
+  line-height: 2;
+  transition: background-color .3s ease, color .3s ease;
 }
 
-.footer-qr span{
-font-size:10px;
-margin-top:6px;
-white-space:nowrap
+footer strong {
+  font-family: Georgia, serif;
+  font-size: 22px;
 }
 
-.social-icons{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:7px;
-margin-top:9px
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  max-width: 550px;
+  margin: auto;
 }
 
-.social-icons svg{
-width:19px;
-height:19px;
-display:block;
-flex-shrink:0
+.footer-brand {
+  text-align: center;
 }
 
-.music-button{
-position:fixed;
-bottom:18px;
-left:18px;
-z-index:9999;
-width:48px;
-height:48px;
-border:1px solid #d8bd8e;
-border-radius:50%;
-background:#392719;
-color:#e6c58e;
-font-size:21px;
-cursor:pointer
+.footer-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #f5ead5;
+  line-height: 1.4;
 }
 
-html[lang="ar"] .music-button{
-left:auto;
-right:18px
+.footer-qr img {
+  width: 88px;
+  height: 88px;
+  padding: 5px;
+  background: white;
+  border-radius: 7px;
+  display: block;
 }
 
-.cart-bar{
-position:fixed;
-bottom:18px;
-right:18px;
-z-index:9998;
-display:flex;
-align-items:center;
-gap:12px;
-border:1px solid #d8bd8e;
-border-radius:30px;
-padding:12px 18px;
-background:#392719;
-color:#f5ead5;
-box-shadow:0 4px 18px rgba(0,0,0,.2);
-cursor:pointer;
-font-weight:bold;
-font-size:14px
+.footer-qr span {
+  font-size: 10px;
+  margin-top: 6px;
+  white-space: nowrap;
 }
 
-.cart-count{
-min-width:23px;
-height:23px;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-border-radius:50%;
-background:#e5bd78;
-color:#392719;
-font-size:12px
+/* SOCIAL MEDIA */
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 9px;
 }
 
-html[lang="ar"] .cart-bar{
-right:auto;
-left:18px
+.social-icons svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+  flex-shrink: 0;
 }
 
-.cart-modal{
-display:none;
-position:fixed;
-inset:0;
-z-index:10001;
-background:rgba(0,0,0,.62);
-padding:15px;
-overflow-y:auto
+/* MUSIC BUTTON */
+
+.music-button {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 9999;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d8bd8e;
+  border-radius: 50%;
+  background: #392719;
+  color: #e6c58e;
+  font-size: 21px;
+  font-weight: bold;
+  box-shadow: 0 3px 14px rgba(0,0,0,.2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.cart-modal.open{
-display:flex;
-align-items:center;
-justify-content:center
+.music-button:active {
+  transform: scale(.94);
 }
 
-.cart-panel{
-width:100%;
-max-width:520px;
-max-height:92vh;
-overflow-y:auto;
-background:#fff;
-color:#30231d;
-border-radius:10px;
-padding:20px;
-box-shadow:0 8px 30px rgba(0,0,0,.3)
-}
-
-.cart-heading{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-border-bottom:1px solid #eadfce;
-padding-bottom:13px;
-margin-bottom:15px
-}
-
-.cart-heading h2{
-color:#8B6745;
-font-size:22px
-}
-
-.cart-close{
-border:0;
-background:transparent;
-color:#55341f;
-font-size:28px;
-cursor:pointer
-}
-
-.cart-empty{
-text-align:center;
-padding:25px 5px;
-color:#806b58
-}
-
-.cart-line{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
-padding:12px 0;
-border-bottom:1px solid #eee5d9
-}
-
-.cart-line-info{flex:1;min-width:0}
-
-.cart-line-name{
-font-weight:bold;
-color:#55341f;
-margin-bottom:5px
-}
-
-.cart-line-price{
-font-size:13px;
-color:#806b58
-}
-
-.cart-line-actions{
-display:flex;
-align-items:center;
-gap:7px
-}
-
-.qty-btn,.remove-btn{
-width:28px;
-height:28px;
-border:1px solid #d8c5a5;
-background:#f7f2e9;
-color:#55341f;
-border-radius:5px;
-font-weight:bold;
-cursor:pointer
-}
-
-.remove-btn{color:#a33}
-
-.cart-summary{
-margin-top:17px;
-border-top:1px solid #eadfce;
-padding-top:12px
-}
-
-.cart-summary-row{
-display:flex;
-justify-content:space-between;
-gap:10px;
-margin:8px 0;
-font-size:15px
-}
-
-.cart-summary-row.total{
-font-size:19px;
-font-weight:bold;
-color:#55341f;
-border-top:1px solid #eadfce;
-padding-top:12px;
-margin-top:12px
-}
-
-.checkout-title{
-margin:17px 0 10px;
-color:#8B6745;
-font-size:17px
-}
-
-.checkout-form{
-display:grid;
-gap:10px;
-margin-top:10px
-}
-
-.checkout-form input,.checkout-form textarea{
-width:100%;
-padding:12px;
-border:1px solid #d8c5a5;
-border-radius:5px;
-font:inherit;
-background:#fff;
-color:#30231d
-}
-
-.checkout-form textarea{
-min-height:75px;
-resize:vertical
-}
-
-.checkout-btn{
-width:100%;
-border:0;
-border-radius:5px;
-padding:14px;
-background:#25a75a;
-color:white;
-font-size:16px;
-font-weight:bold;
-cursor:pointer
-}
-
-.quantity-overlay{
-position:fixed;
-inset:0;
-z-index:10020;
-display:none;
-align-items:center;
-justify-content:center;
-padding:15px;
-background:rgba(0,0,0,.55)
-}
-
-.quantity-overlay.open{display:flex}
-
-.quantity-box{
-width:100%;
-max-width:320px;
-padding:20px;
-border-radius:14px;
-background:#fffaf2;
-color:#30231d;
-box-shadow:0 10px 35px rgba(0,0,0,.3);
-text-align:center
-}
-
-.quantity-box h3{
-margin-bottom:12px;
-color:#765438;
-font-size:18px
-}
-
-.quantity-box p{
-margin-bottom:15px;
-font-weight:bold
-}
-
-.quantity-controls{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:18px;
-margin:15px 0 20px
-}
-
-.quantity-controls button{
-width:40px;
-height:40px;
-border:1px solid #d8bd8e;
-border-radius:8px;
-background:#f6eddf;
-color:#55341f;
-font-size:23px;
-cursor:pointer
-}
-
-.quantity-number{
-min-width:35px;
-font-size:20px;
-font-weight:bold
-}
-
-.quantity-actions{display:flex;gap:8px}
-
-.quantity-actions button{
-flex:1;
-min-height:42px;
-border:0;
-border-radius:8px;
-font-weight:bold;
-cursor:pointer
-}
-
-.quantity-cancel{
-background:#e8dfd2;
-color:#55341f
-}
-
-.quantity-confirm{
-background:#765438;
-color:white
+.music-button .music-icon {
+  font-size: 21px;
+  color: #e6c58e;
 }
 
 /* DARK MODE */
 
-body.dark-mode{
-background:
-radial-gradient(ellipse at 15% 15%,rgba(24,83,145,.65),transparent 38%),
-radial-gradient(ellipse at 85% 30%,rgba(18,65,125,.65),transparent 42%),
-linear-gradient(135deg,#020d20,#071c3b,#0a2c55,#031329);
-background-attachment:fixed;
-color:#f4eadb
+body.dark-mode {
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(24,83,145,.65) 0%, transparent 38%),
+    radial-gradient(ellipse at 85% 30%, rgba(18,65,125,.65) 0%, transparent 42%),
+    radial-gradient(ellipse at 50% 75%, rgba(15,75,135,.48) 0%, transparent 45%),
+    radial-gradient(ellipse at 5% 90%, rgba(25,55,105,.55) 0%, transparent 38%),
+    linear-gradient(135deg, #020d20 0%, #071c3b 35%, #0a2c55 65%, #031329 100%);
+  background-attachment: fixed;
+  color: #f4eadb;
 }
 
-body.dark-mode header{
-background:linear-gradient(120deg,#06152d,#102d50,#06152d);
-border-bottom-color:#29476b
+body.dark-mode header {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(27,82,140,.45), transparent 70%),
+    linear-gradient(120deg, #06152d, #102d50, #06152d);
+  border-bottom-color: #29476b;
 }
 
-body.dark-mode header p{
-color:#e2b65e;
-background:#fff
+body.dark-mode header p {
+  color: #e2b65e;
 }
 
-body.dark-mode .header-controls{
-background:linear-gradient(135deg,#06152d,#12345d,#071a33)
+body.dark-mode .control-bar {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(38,104,170,.55), transparent 55%),
+    radial-gradient(ellipse at 85% 80%, rgba(20,76,137,.65), transparent 55%),
+    linear-gradient(135deg, #06152d, #12345d, #071a33);
 }
 
-body.dark-mode .language-button{
-background:#102746;
-border-color:#9b773e;
-color:#f4eadb
+body.dark-mode .language-button {
+  background: #102746;
+  border-color: #9b773e;
+  color: #f4eadb;
 }
 
-body.dark-mode .language-button.active{
-background:#d6a84f;
-color:#071a33
+body.dark-mode .language-button.active {
+  background: #d6a84f;
+  border-color: #f0c66f;
+  color: #071a33;
 }
 
-body.dark-mode .theme-toggle{
-background:#102746;
-border-color:#9b773e;
-color:#f0c66f
+body.dark-mode .theme-switcher {
+  background: #102746;
+  border-color: #d6a84f;
 }
 
-body.dark-mode .hero{
-background:linear-gradient(135deg,#06152d,#12345d,#071a33)
+body.dark-mode .theme-icon {
+  color: #f0c66f;
 }
 
-body.dark-mode .hero h1{color:#efc36b}
-body.dark-mode .hero p{color:#eee5d8}
-
-body.dark-mode .product{
-background:linear-gradient(135deg,#102541,#0b1d36,#142e4d);
-box-shadow:0 5px 22px rgba(0,0,0,.28)
+body.dark-mode .hero {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(38,104,170,.55), transparent 55%),
+    radial-gradient(ellipse at 85% 80%, rgba(20,76,137,.65), transparent 55%),
+    linear-gradient(135deg, #06152d, #12345d, #071a33);
 }
 
-body.dark-mode .product-info h2{color:#e5b85e}
-body.dark-mode .price-title{color:#d8b77c}
-body.dark-mode .prices{color:#f4eadb}
-
-body.dark-mode .pagination a,
-body.dark-mode .pagination span{
-background:#102746;
-color:#f4eadb;
-border-color:#9b773e
+body.dark-mode .hero h1 {
+  color: #efc36b;
 }
 
-body.dark-mode .pagination .current{
-background:#d6a84f;
-color:#071a33
+body.dark-mode .hero p {
+  color: #eee5d8;
 }
 
-body.dark-mode footer{
-background:linear-gradient(135deg,#020b19,#071a33,#020b19)
+body.dark-mode .product {
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(29,76,125,.35), transparent 65%),
+    linear-gradient(135deg, #102541, #0b1d36, #142e4d);
+  box-shadow:
+    0 5px 22px rgba(0,0,0,.28),
+    0 0 18px rgba(31,91,150,.12);
 }
 
-body.dark-mode .footer-qr{color:#f4eadb}
-
-body.dark-mode .music-button{
-background:#071a33;
-border-color:#d6a84f;
-color:#f0c66f
+body.dark-mode .product-info h2 {
+  color: #e5b85e;
 }
 
-body.dark-mode .cart-bar{
-background:#071a33;
-border-color:#d6a84f;
-color:#f4eadb
+body.dark-mode .price-title {
+  color: #d8b77c;
 }
 
-body.dark-mode .cart-count{
-background:#d6a84f;
-color:#071a33
+body.dark-mode .prices,
+body.dark-mode .product-cart-row {
+  color: #f4eadb;
 }
 
-body.dark-mode .cart-panel{
-background:#102541;
-color:#f4eadb
+body.dark-mode .add-cart-button {
+  background: #d6a84f;
+  color: #071a33;
 }
 
-body.dark-mode .cart-heading{border-color:#456080}
-
-body.dark-mode .cart-heading h2,
-body.dark-mode .cart-line-name,
-body.dark-mode .cart-summary-row.total,
-body.dark-mode .checkout-title{
-color:#efc36b
+body.dark-mode .pagination a {
+  background: #102746;
+  color: #f4eadb;
+  border-color: #d6a84f;
 }
 
-body.dark-mode .cart-close{color:#f4eadb}
-
-body.dark-mode .cart-empty,
-body.dark-mode .cart-line-price{color:#d5c6b1}
-
-body.dark-mode .cart-line,
-body.dark-mode .cart-summary,
-body.dark-mode .cart-summary-row.total{
-border-color:#456080
+body.dark-mode .pagination .current {
+  background: #d6a84f;
+  color: #071a33;
 }
 
-body.dark-mode .checkout-form input,
-body.dark-mode .checkout-form textarea{
-background:#071a33;
-border-color:#9b773e;
-color:#fff
+body.dark-mode footer {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(23,72,125,.55), transparent 65%),
+    linear-gradient(135deg, #020b19, #071a33, #020b19);
+  color: #f4eadb;
 }
 
-body.dark-mode .qty-btn,
-body.dark-mode .remove-btn{
-background:#071a33;
-border-color:#9b773e;
-color:#f4eadb
+body.dark-mode .footer-qr {
+  color: #f4eadb;
 }
 
-body.dark-mode .quantity-box{
-background:#102541;
-color:#f4eadb
+body.dark-mode .music-button {
+  background: #071a33;
+  border-color: #d6a84f;
+  color: #f0c66f;
 }
 
-body.dark-mode .quantity-box h3{color:#efc36b}
-
-body.dark-mode .quantity-controls button{
-background:#102746;
-border-color:#d6a84f;
-color:#f4eadb
+body.dark-mode .music-button .music-icon {
+  color: #f0c66f;
 }
 
-body.dark-mode .quantity-cancel{
-background:#345477;
-color:#fff
+/* RESPONSIVE */
+
+@media (max-width: 380px) {
+  .footer-inner {
+    gap: 12px;
+  }
+
+  .footer-qr img {
+    width: 74px;
+    height: 74px;
+  }
+
+  .footer-qr span {
+    font-size: 9px;
+  }
+
+  footer strong {
+    font-size: 20px;
+  }
+
+  .language-button {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  .control-bar {
+    gap: 8px;
+    padding: 10px 6px;
+  }
+
+  .social-icons {
+    gap: 5px;
+  }
+
+  .social-icons svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .product-cart-row {
+    gap: 10px;
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  .product-cart-row span {
+    font-size: 17px;
+  }
+
+  .add-cart-button {
+    min-height: 42px;
+    padding: 8px 11px;
+    font-size: 13px;
+  }
 }
 
-html[lang="ar"] .cart-panel{direction:rtl}
+@media (min-width: 700px) {
+  .products {
+    padding-top: 25px;
+  }
 
-html[lang="ar"] .cart-heading,
-html[lang="ar"] .cart-summary-row{direction:rtl}
+  .product {
+    margin: 28px 0;
+  }
 
-html[lang="ar"] .checkout-form input,
-html[lang="ar"] .checkout-form textarea{text-align:right}
-
-@media(max-width:380px){
-
-.header-controls{
-gap:7px;
-padding-left:5px;
-padding-right:5px
+  .product-info {
+    padding: 28px 35px;
+  }
 }
 
-.language-switcher{gap:5px}
-
-.language-button{
-min-width:53px;
-padding:7px 5px;
-font-size:11px
-}
-
-.theme-toggle{
-width:38px;
-height:38px;
-font-size:21px
-}
-
-.footer-inner{gap:12px}
-
-.footer-qr img{
-width:74px;
-height:74px
-}
-
-.footer-qr span{font-size:9px}
-
-.social-icons{gap:5px}
-.social-icons svg{width:17px;height:17px}
-footer strong{font-size:20px}
-
-.cart-bar{
-bottom:12px;
-right:12px;
-padding:10px 13px;
-font-size:12px
-}
-
-html[lang="ar"] .cart-bar{
-right:auto;
-left:12px
-}
-
-.music-button{
-bottom:12px;
-left:12px;
-width:43px;
-height:43px
-}
-
-html[lang="ar"] .music-button{
-left:auto;
-right:12px
-}
-
-.cart-panel{padding:15px}
-
-.add-cart-button{
-padding:8px 10px;
-font-size:13px
-}
-
-.price-action-row{gap:8px}
-}
-
-@media(min-width:700px){
-
-header img{max-width:100%}
-.header-controls{padding-top:16px}
-.products{padding-top:25px}
-.product{margin:70px 0}
-.product-info{padding:28px 35px}
-
-}
 /* =========================================
    PARA MIELLO AI - NEW CHAT DESIGN
 ========================================= */
@@ -1369,12 +1115,557 @@ html[lang="ar"] .agent-input {
   }
 }
 
-/* PHONE ONLY: match the floating AI bee size used on Page 4 */
-@media(max-width:699px){
-  .agent-avatar-button{
-    width:54px;
-    height:54px;
+/* =========================================
+   SHOPPING CART - PARA MIELLO
+========================================= */
+
+.cart-bar {
+  position: fixed;
+  right: 10px;
+  left: auto;
+  bottom: 10px;
+  z-index: 10002;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: calc(100% - 86px);
+  max-width: 330px;
+  padding: 6px 10px;
+  border: 1px solid #d8bd8e;
+  border-radius: 10px;
+  background: #392719;
+  color: #fffaf2;
+  box-shadow: 0 3px 12px rgba(0,0,0,.2);
+  cursor: pointer;
+}
+
+html[lang="ar"] .cart-bar {
+  left: 10px;
+  right: auto;
+}
+
+.cart-bar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cart-bar-title {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.cart-bar-total {
+  font-size: 11px;
+  color: #e6c58e;
+}
+
+.cart-bar-count {
+  min-width: 27px;
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e6c58e;
+  color: #392719;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.cart-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10010;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(0,0,0,.58);
+}
+
+.cart-modal.open {
+  display: flex;
+}
+
+.cart-panel {
+  width: 100%;
+  max-width: 520px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: #fffaf2;
+  color: #30231d;
+  padding: 18px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.3);
+}
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e7d8c1;
+}
+
+.cart-header h2 {
+  font-size: 21px;
+  color: #765438;
+}
+
+.cart-close {
+  border: 0;
+  background: transparent;
+  color: #765438;
+  font-size: 28px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.cart-empty {
+  padding: 24px 8px;
+  text-align: center;
+  color: #806b55;
+  font-size: 14px;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0;
+}
+
+.cart-item {
+  padding: 11px;
+  border: 1px solid #eadcc8;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.cart-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cart-item-name {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.cart-item-price {
+  color: #80613e;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.cart-remove {
+  border: 0;
+  background: transparent;
+  color: #a33c32;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cart-qty-button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #d8bd8e;
+  border-radius: 7px;
+  background: #f6eddf;
+  color: #55341f;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.cart-qty {
+  min-width: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.cart-line-total {
+  margin-left: auto;
+  font-weight: bold;
+  color: #55341f;
+}
+
+.cart-summary {
+  border-top: 1px solid #e7d8c1;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cart-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.cart-summary-row.delivery {
+  color: #80613e;
+}
+
+.cart-summary-row.grand-total {
+  padding-top: 9px;
+  border-top: 1px dashed #d8bd8e;
+  font-size: 17px;
+  font-weight: bold;
+  color: #55341f;
+}
+
+.checkout-title {
+  margin: 17px 0 10px;
+  color: #765438;
+  font-size: 17px;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #d9c8ae;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #30231d;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.checkout-form textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.checkout-form input:focus,
+.checkout-form textarea:focus {
+  border-color: #a77b45;
+  box-shadow: 0 0 0 3px rgba(167,123,69,.1);
+}
+
+.checkout-submit {
+  width: 100%;
+  min-height: 47px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 9px;
+  background: #1f9d55;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.checkout-submit:active {
+  transform: scale(.98);
+}
+
+body.dark-mode .cart-bar {
+  background: #071a33;
+  border-color: #d6a84f;
+}
+
+body.dark-mode .cart-bar-total {
+  color: #f0c66f;
+}
+
+body.dark-mode .cart-bar-count {
+  background: #d6a84f;
+  color: #071a33;
+}
+
+body.dark-mode .cart-panel {
+  background: #102541;
+  color: #f4eadb;
+}
+
+body.dark-mode .cart-header {
+  border-color: #345477;
+}
+
+body.dark-mode .cart-header h2,
+body.dark-mode .cart-close,
+body.dark-mode .checkout-title {
+  color: #efc36b;
+}
+
+body.dark-mode .cart-empty {
+  color: #d6c6aa;
+}
+
+body.dark-mode .cart-item {
+  background: #183654;
+  border-color: #345477;
+}
+
+body.dark-mode .cart-item-price,
+body.dark-mode .cart-summary-row.delivery {
+  color: #d6c6aa;
+}
+
+body.dark-mode .cart-qty-button {
+  background: #102746;
+  border-color: #d6a84f;
+  color: #f4eadb;
+}
+
+body.dark-mode .cart-line-total,
+body.dark-mode .cart-summary-row.grand-total {
+  color: #efc36b;
+}
+
+body.dark-mode .cart-summary {
+  border-color: #345477;
+}
+
+body.dark-mode .cart-summary-row.grand-total {
+  border-color: #54708e;
+}
+
+body.dark-mode .checkout-form input,
+body.dark-mode .checkout-form textarea {
+  background: #071a33;
+  border-color: #54708e;
+  color: #fff;
+}
+
+body.dark-mode .checkout-form input::placeholder,
+body.dark-mode .checkout-form textarea::placeholder {
+  color: #aebdd0;
+}
+
+html[lang="ar"] .cart-panel {
+  direction: rtl;
+}
+
+html[lang="ar"] .cart-header,
+html[lang="ar"] .cart-item-top,
+html[lang="ar"] .cart-summary-row {
+  direction: rtl;
+}
+
+html[lang="ar"] .cart-item-controls {
+  direction: rtl;
+}
+
+html[lang="ar"] .cart-line-total {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+html[lang="ar"] .checkout-form input,
+html[lang="ar"] .checkout-form textarea {
+  text-align: right;
+}
+
+@media (max-width: 380px) {
+  .cart-bar {
+    bottom: 10px;
+    width: calc(100% - 82px);
+    padding: 5px 8px;
   }
+
+  .cart-bar-title {
+    font-size: 11px;
+  }
+
+  .cart-bar-total {
+    font-size: 10px;
+  }
+
+  .cart-bar-count {
+    min-width: 25px;
+    height: 25px;
+  }
+
+  .cart-panel {
+    padding: 14px;
+  }
+
+  .cart-header h2 {
+    font-size: 19px;
+  }
+}
+
+
+/* ADMINISTRATOR ACCESS BUTTON AND CODE WINDOW */
+.admin-access-button {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10020;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d8bd8e;
+  border-radius: 50%;
+  background: #392719;
+  color: #e6c58e;
+  box-shadow: 0 3px 12px rgba(0,0,0,.22);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.admin-access-button:active { transform: scale(.94); }
+.admin-access-button svg { width: 25px; height: 25px; display: block; }
+.admin-code-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10030;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0,0,0,.58);
+}
+.admin-code-overlay.open { display: flex; }
+.admin-code-box {
+  width: 100%;
+  max-width: 340px;
+  padding: 24px 20px;
+  border: 1px solid #d8bd8e;
+  border-radius: 15px;
+  background: #fffaf2;
+  color: #392719;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(0,0,0,.28);
+}
+.admin-code-box h2 { margin: 0 0 8px; font-size: 20px; color: #765438; }
+.admin-code-box p { margin: 0 0 16px; font-size: 13px; color: #806b55; }
+.admin-code-box input {
+  width: 100%; height: 44px; padding: 0 12px;
+  border: 1px solid #d9c8ae; border-radius: 8px;
+  background: #fff; color: #30231d; font-size: 15px;
+  text-align: center; outline: none;
+}
+.admin-code-actions { display: flex; gap: 9px; margin-top: 13px; }
+.admin-code-actions button {
+  flex: 1; min-height: 42px; border: 0; border-radius: 8px;
+  font-weight: bold; cursor: pointer;
+}
+.admin-code-submit { background: #392719; color: #e6c58e; }
+.admin-code-cancel { background: #eee4d5; color: #55341f; }
+.admin-code-error { min-height: 18px; margin-top: 10px; color: #a33c32; font-size: 12px; }
+body.dark-mode .admin-code-box { background: #102541; color: #f4eadb; border-color: #d6a84f; }
+body.dark-mode .admin-code-box h2 { color: #efc36b; }
+body.dark-mode .admin-code-box p { color: #d6c6aa; }
+body.dark-mode .admin-code-box input { background: #071a33; color: #fff; border-color: #54708e; }
+body.dark-mode .admin-code-cancel { background: #29476b; color: #f4eadb; }
+
+
+
+/* =========================================
+   DESIGN ALIGNMENT WITH PAGE 2
+   Only the requested controls are adjusted.
+========================================= */
+
+/* Add-to-cart buttons: same appearance as page 2 */
+.add-cart-button {
+  min-width: 125px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 5px;
+  padding: 13px 19px;
+  background: #392719;
+  color: #f5ead5;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background .2s, transform .2s;
+}
+.add-cart-button:hover { background: #8B6745; }
+.add-cart-button:active { transform: scale(.96); }
+body.dark-mode .add-cart-button {
+  background: #d6a84f;
+  color: #071a33;
+}
+
+/* Cart bar: same rounded horizontal design as page 2 */
+.cart-bar {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  left: auto;
+  z-index: 10002;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: auto;
+  max-width: calc(100% - 36px);
+  padding: 12px 18px;
+  border: 1px solid #d8bd8e;
+  border-radius: 30px;
+  background: #392719;
+  color: #f5ead5;
+  box-shadow: 0 4px 18px rgba(0,0,0,.2);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+}
+html[lang="ar"] .cart-bar { right: auto; left: 18px; }
+.cart-bar-info { display: flex; flex-direction: row; align-items: center; gap: 10px; min-width: 0; }
+.cart-bar-title { font-size: 14px; font-weight: bold; white-space: nowrap; }
+.cart-bar-total { font-size: 14px; color: inherit; white-space: nowrap; }
+.cart-bar-count {
+  min-width: 23px;
+  height: 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e5bd78;
+  color: #392719;
+  font-size: 12px;
+  font-weight: bold;
+}
+body.dark-mode .cart-bar { background: #071a33; border-color: #d6a84f; color: #f4eadb; }
+body.dark-mode .cart-bar-total { color: #f4eadb; }
+body.dark-mode .cart-bar-count { background: #d6a84f; color: #071a33; }
+
+/* Bee assistant: mobile only; desktop remains unchanged */
+@media (max-width: 699px) {
+  .agent-avatar-button {
+    width: 54px;
+    height: 54px;
+    bottom: 78px;
+    left: 18px;
+  }
+  html[lang="ar"] .agent-avatar-button { left: auto; right: 18px; }
+}
+
+/* Match page 2's compact cart and add buttons on narrow phones */
+@media (max-width: 380px) {
+  .cart-bar { bottom: 12px; right: 12px; padding: 10px 13px; gap: 9px; font-size: 12px; }
+  html[lang="ar"] .cart-bar { right: auto; left: 12px; }
+  .cart-bar-info { gap: 7px; }
+  .cart-bar-title, .cart-bar-total { font-size: 12px; }
+  .add-cart-button { min-width: 105px; padding: 12px 12px; font-size: 13px; }
 }
 
 </style>
@@ -1383,301 +1674,334 @@ html[lang="ar"] .agent-input {
 <body>
 
 <header>
-<img src="logo-wide.jpg" alt="Logo Para Miello">
-<p data-fr="Pur · Brut · Naturel" data-en="Pure · Raw · Natural" data-ar="نقي · خام · طبيعي">Pur · Brut · Naturel</p>
+  <img src="logo-wide.jpg" alt="Logo Para Miello">
+
+  <p data-fr="Pur · Brut · Naturel"
+     data-en="Pure · Raw · Natural"
+     data-ar="نقي · خام · طبيعي">
+    Pur · Brut · Naturel
+  </p>
 </header>
 
-<div class="header-controls">
+<!-- LANGUAGE AND THEME CONTROLS -->
 
-<div class="language-switcher">
-<button class="language-button active" id="frButton" onclick="changeLanguage('fr')">🇫🇷 FR</button>
-<button class="language-button" id="enButton" onclick="changeLanguage('en')">🇬🇧 EN</button>
-<button class="language-button" id="arButton" onclick="changeLanguage('ar')">🇹🇳 AR</button>
-</div>
+<div class="control-bar">
+  <div class="language-switcher">
+    <button class="language-button active" id="frButton" type="button" onclick="changeLanguage('fr')">🇫🇷 FR</button>
+    <button class="language-button" id="enButton" type="button" onclick="changeLanguage('en')">🇬🇧 EN</button>
+    <button class="language-button" id="arButton" type="button" onclick="changeLanguage('ar')">🇹🇳 AR</button>
+  </div>
 
-<label class="theme-switcher" for="darkModeToggle" id="themeSwitcher" aria-label="Mode sombre">
-<input type="checkbox" id="darkModeToggle">
-<span class="theme-toggle"></span>
-<span id="themeModeLabel" class="theme-label">Mode sombre</span>
-</label>
-
+  <label class="theme-switcher" for="darkModeToggle"
+         aria-label="تغيير الوضع">
+    <input type="checkbox" id="darkModeToggle" role="switch"
+           aria-checked="false">
+    <span class="theme-icon" id="themeIcon" aria-hidden="true">☀</span>
+  </label>
 </div>
 
 <section class="hero">
-<h1>Para Miello</h1>
-<p data-fr="Découvrez les saveurs authentiques de la nature|Un miel naturel, pur et authentique" data-en="Discover the natural treasures of our bees|Authentic, pure and natural products" data-ar="اكتشفوا كنوز النحل الطبيعية|منتجات أصيلة ونقية وطبيعية">Découvrez les saveurs authentiques de la nature<br>Un miel naturel, pur et authentique</p>
+  <h1>Para Miello</h1>
+  <p data-fr="Découvrez les saveurs authentiques de la nature|Un miel naturel, pur et authentique"
+     data-en="Discover the authentic flavors of nature|Natural, pure and authentic honey"
+     data-ar="اكتشفوا النكهات الأصيلة للطبيعة|عسل طبيعي، نقي وأصيل">
+    Découvrez les saveurs authentiques de la nature<br>
+    Un miel naturel, pur et authentique
+  </p>
 </section>
 
-<main class="products" id="products">
-
-<!-- PAGINATION TOP -->
-<nav class="pagination top-pagination" aria-label="Pagination supérieure">
-<a href="page-2.html" aria-label="Page précédente">❮</a>
-<a href="index.html">1</a>
-<a href="page-2.html">2</a>
-<span class="current" aria-current="page">3</span>
-<a href="page-4.html">4</a>
-<a href="page-4.html" aria-label="Page suivante">❯</a>
-</nav>
-
-<!-- PRODUCT 1 -->
-<article class="product">
-
-<img src="khaltat-al-kowa.jpg" alt="Mélange Force" data-alt-fr="Mélange Force" data-alt-en="Power Blend" data-alt-ar="خلطة القوة">
-
-<div class="product-info">
-
-<h2 data-fr="Mélange Force" data-en="Power Blend" data-ar="خلطة القوة">Mélange Force</h2>
-
-<p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
-
-<div class="price-action-row">
-
-<div class="prices" id="dbPrice-p3-khaltat-al-kowa" data-fr="Pot de 250 g : 120 DT" data-en="250 g jar: 120 TND" data-ar="علبة 250 غرام: 120 دينار">Pot de 250 g : 120 DT</div>
-
-<button class="add-cart-button" onclick="addProduct('p3-khaltat-al-kowa')">
-<span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
-</button>
-
-</div>
-</div>
-</article>
-
-<!-- PRODUCT 2 -->
-<article class="product">
-
-<img src="khaltat-al-naf3a.jpg" alt="Mélange Bienfaisant" data-alt-fr="Mélange Bienfaisant" data-alt-en="Beneficial Blend" data-alt-ar="خلطة النافعة">
-
-<div class="product-info">
-
-<h2 data-fr="Mélange Bienfaisant" data-en="Beneficial Blend" data-ar="خلطة النافعة">Mélange Bienfaisant</h2>
-
-<p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
-
-<div class="price-action-row">
-
-<div class="prices" id="dbPrice-p3-khaltat-al-naf3a" data-fr="Pot de 250 g : 35 DT" data-en="250 g jar: 35 TND" data-ar="علبة 250 غرام: 35 دينار">Pot de 250 g : 35 DT</div>
-
-<butto
-n class="add-cart-button" onclick="addProduct('p3-khaltat-al-naf3a')">
-<span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
-</button>
-
-</div>
-</div>
-</article>
-
-<!-- PRODUCT 3 -->
-<article class="product">
-
-<img src="kanz-al-mana3a.jpg" alt="Trésor Immunité" data-alt-fr="Trésor Immunité" data-alt-en="Immunity Treasure" data-alt-ar="خلطة كنز المناعة">
-
-<div class="product-info">
-
-<h2 data-fr="Trésor Immunité" data-en="Immunity Treasure" data-ar="خلطة كنز المناعة">Trésor Immunité</h2>
-
-<p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
-
-<div class="price-action-row">
-
-<div class="prices" id="dbPrice-p3-kanz-al-mana3a" data-fr="Pot de 250 g : 35 DT" data-en="250 g jar: 35 TND" data-ar="علبة 250 غرام: 35 دينار">Pot de 250 g : 35 DT</div>
-
-<button class="add-cart-button" onclick="addProduct('p3-kanz-al-mana3a')">
-<span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
-</button>
-
-</div>
-</div>
-</article>
-
-<!-- PRODUCT 4: RAW PROPOLIS -->
-<article class="product">
-
-<img src="propolis.jpg"
-alt="Propolis brute"
-data-alt-fr="Propolis brute"
-data-alt-en="Raw Propolis"
-data-alt-ar="عكبر خام">
-
-<div class="product-info">
-
-<h2 data-fr="Propolis brute" data-en="Raw Propolis" data-ar="عكبر خام">Propolis brute</h2>
-
-<p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
-
-<div class="price-action-row">
-
-<div class="prices" id="dbPrice-p3-propolis" data-fr="Pot de 20 g : 80 DT" data-en="20 g jar: 80 TND" data-ar="علبة 20 غرام: 80 دينار">Pot de 20 g : 80 DT</div>
-
-<button class="add-cart-button" onclick="addProduct('p3-propolis')">
-<span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
-</button>
-
-</div>
-</div>
-</article>
-
-<!-- PRODUCT 5: BEE POLLEN -->
-<article class="product">
-
-<img src="bee-pollen.jpg"
-alt="Grains de pollen"
-data-alt-fr="Grains de pollen"
-data-alt-en="Bee Pollen"
-data-alt-ar="حبوب اللقاح">
-
-<div class="product-info">
-
-<h2 data-fr="Grains de pollen" data-en="Bee Pollen" data-ar="حبوب اللقاح">Grains de pollen</h2>
-
-<p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
-
-<div class="price-action-row">
-
-<div class="prices" id="dbPrice-p3-bee-pollen" data-fr="Pot de 60 g : 20 DT" data-en="60 g jar: 20 TND" data-ar="علبة 60 غرام: 20 دينار">Pot de 60 g : 20 DT</div>
-
-<button class="add-cart-button" onclick="addProduct('p3-bee-pollen')">
-<span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
-</button>
-
-</div>
-</div>
-</article>
-
-<!-- PRODUCT 6: HONEYCOMB -->
-<article class="product">
-
-<img src="honeycomb.jpg" alt="Rayon de miel" data-alt-fr="Rayon de miel" data-alt-en="Honeycomb" data-alt-ar="علبة شهد العسل">
-
-<div class="product-info">
-
-<h2 data-fr="Rayon de miel" data-en="Honeycomb" data-ar="علبة شهد العسل">Rayon de miel</h2>
-
-<p class="price-title" data-fr="Prix selon le poids" data-en="Price according to weight" data-ar="السعر حسب الوزن">Prix selon le poids</p>
-
-<label class="weight-label" for="honeyWeight" data-fr="Choisissez le poids en grammes" data-en="Choose the weight in grams" data-ar="اختر الوزن بالغرام">Choisissez le poids en grammes</label>
-
-<input class="weight-input" type="number" id="honeyWeight" min="100" step="100" value="100" inputmode="numeric">
-
-<div class="price-action-row" style="margin-top:14px">
-
-<div class="weight-result" id="honeyPrice">100 g : 20 DT</div>
-
-<button class="add-cart-button" onclick="addHoneyToCart()">
-<span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
-</button>
-
-</div>
-
-<div class="prices" id="honeyUnitPriceText" data-fr="Prix : 20 DT pour chaque 100 g" data-en="Price: 20 TND for every 100 g" data-ar="السعر: 20 دينار لكل 100 غرام">Prix : 20 DT pour chaque 100 g</div>
-
-</div>
-</article>
-
-<!-- PRODUCT 7: OLIVE WOOD HONEY DIPPER -->
-<article class="product">
-
-<img src="cuillere-miel-bois-olivier.jpg"
-alt="Cuillère à miel en bois d’olivier"
-data-alt-fr="Cuillère à miel en bois d’olivier"
-data-alt-en="Olive Wood Honey Dipper"
-data-alt-ar="ملعقة عسل من خشب الزيتون">
-
-<div class="product-info">
-
-<h2 data-fr="Cuillère à miel en bois d’olivier" data-en="Olive Wood Honey Dipper" data-ar="ملعقة عسل من خشب الزيتون">Cuillère à miel en bois d’olivier</h2>
-
-<p class="price-title" data-fr="Prix" data-en="Price" data-ar="السعر">Prix</p>
-
-<div class="price-action-row">
-
-<div class="prices" id="dbPrice-p3-olive-wood-spoon" data-fr="5 DT l’unité" data-en="5 TND each" data-ar="5 دنانير للواحدة">5 DT l’unité</div>
-
-<button class="add-cart-button" onclick="addProduct('p3-olive-wood-spoon')">
-<span class="cart-icon">🛒</span><span class="add-cart-text">Ajouter</span>
-</button>
-
-</div>
-</div>
-</article>
+<main class="products">
+
+  <nav class="pagination pagination-top" aria-label="Pagination supérieure">
+    <span class="current" aria-current="page">1</span>
+    <a href="page-2.html">2</a>
+    <a href="page-3.html">3</a>
+    <a href="page-4.html">4</a>
+    <a href="page-2.html" aria-label="Page suivante">❯</a>
+  </nav>
+
+  <!-- Tamaris -->
+  <article class="product">
+    <img src="tamarisk-honey.jpg" alt="Miel de Tamaris"
+         data-alt-fr="Miel de Tamaris" data-alt-en="Tamarisk Honey" data-alt-ar="عسل الأثل">
+    <div class="product-info">
+      <h2 data-fr="Miel de Tamaris" data-en="Tamarisk Honey" data-ar="عسل الأثل">Miel de Tamaris</h2>
+      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
+      <div class="prices"
+           data-fr="Pot de 250 g à 35 DT|Pot de 500 g à 70 DT|Pot de 1 kg à 140 DT"
+           data-en="250 g jar – 35 DT|500 g jar – 70 DT|1 kg jar – 140 DT"
+           data-ar="علبة 250 غرام بـ 35 دينار|علبة 500 غرام بـ 70 دينار|علبة 1 كغ بـ 140 دينار">
+        Pot de 250 g à 35 DT<br>Pot de 500 g à 70 DT<br>Pot de 1 kg à 140 DT
+      </div>
+    </div>
+  </article>
+
+  <div class="product-divider" aria-hidden="true"></div>
+
+  <!-- Thym -->
+  <article class="product">
+    <img src="thym-new.jpg" alt="Miel de Thym"
+         data-alt-fr="Miel de Thym" data-alt-en="Thyme Honey" data-alt-ar="عسل الزعتر">
+    <div class="product-info">
+      <h2 data-fr="Miel de Thym" data-en="Thyme Honey" data-ar="عسل الزعتر">Miel de Thym</h2>
+      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
+      <div class="prices"
+           data-fr="Pot de 250 g à 25 DT|Pot de 500 g à 50 DT|Pot de 1 kg à 100 DT"
+           data-en="250 g jar – 25 DT|500 g jar – 50 DT|1 kg jar – 100 DT"
+           data-ar="علبة 250 غرام بـ 25 دينار|علبة 500 غرام بـ 50 دينار|علبة 1 كغ بـ 100 دينار">
+        Pot de 250 g à 25 DT<br>Pot de 500 g à 50 DT<br>Pot de 1 kg à 100 DT
+      </div>
+    </div>
+  </article>
+
+  <div class="product-divider" aria-hidden="true"></div>
+
+  <!-- Eucalyptus -->
+  <article class="product">
+    <img src="eucalyptus-honey.jpg" alt="Miel d'Eucalyptus"
+         data-alt-fr="Miel d'Eucalyptus" data-alt-en="Eucalyptus Honey" data-alt-ar="عسل الكاليتوس">
+    <div class="product-info">
+      <h2 data-fr="Miel d’Eucalyptus" data-en="Eucalyptus Honey" data-ar="عسل الكاليتوس">Miel d’Eucalyptus</h2>
+      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
+      <div class="prices"
+           data-fr="Pot de 250 g à 25 DT|Pot de 500 g à 50 DT|Pot de 1 kg à 100 DT"
+           data-en="250 g jar – 25 DT|500 g jar – 50 DT|1 kg jar – 100 DT"
+           data-ar="علبة 250 غرام بـ 25 دينار|علبة 500 غرام بـ 50 دينار|علبة 1 كغ بـ 100 دينار">
+        Pot de 250 g à 25 DT<br>Pot de 500 g à 50 DT<br>Pot de 1 kg à 100 DT
+      </div>
+    </div>
+  </article>
+
+  <div class="product-divider" aria-hidden="true"></div>
+
+  <!-- Romarin -->
+  <article class="product">
+    <img src="romarin-new.jpg" alt="Miel de Romarin"
+         data-alt-fr="Miel de Romarin" data-alt-en="Rosemary Honey" data-alt-ar="عسل إكليل الجبل">
+    <div class="product-info">
+      <h2 data-fr="Miel de Romarin" data-en="Rosemary Honey" data-ar="عسل إكليل الجبل">Miel de Romarin</h2>
+      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
+      <div class="prices"
+           data-fr="Pot de 250 g à 25 DT|Pot de 500 g à 50 DT|Pot de 1 kg à 100 DT"
+           data-en="250 g jar – 25 DT|500 g jar – 50 DT|1 kg jar – 100 DT"
+           data-ar="علبة 250 غرام بـ 25 دينار|علبة 500 غرام بـ 50 دينار|علبة 1 كغ بـ 100 دينار">
+        Pot de 250 g à 25 DT<br>Pot de 500 g à 50 DT<br>Pot de 1 kg à 100 DT
+      </div>
+    </div>
+  </article>
+
+  <div class="product-divider" aria-hidden="true"></div>
+
+  <!-- Coriandre et Nigelle -->
+  <article class="product">
+    <img src="coriander-black-seed-honey.jpg" alt="Miel de Coriandre et Nigelle"
+         data-alt-fr="Miel de Coriandre et Nigelle"
+         data-alt-en="Coriander & Black Seed Honey"
+         data-alt-ar="عسل التابل والحبة السوداء">
+    <div class="product-info">
+      <h2 data-fr="Miel de Coriandre & Nigelle"
+          data-en="Coriander & Black Seed Honey"
+          data-ar="عسل التابل والحبة السوداء">Miel de Coriandre & Nigelle</h2>
+      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
+      <div class="prices"
+           data-fr="Pot de 250 g à 30 DT|Pot de 500 g à 60 DT|Pot de 1 kg à 120 DT"
+           data-en="250 g jar – 30 DT|500 g jar – 60 DT|1 kg jar – 120 DT"
+           data-ar="علبة 250 غرام بـ 30 دينار|علبة 500 غرام بـ 60 دينار|علبة 1 كغ بـ 120 دينار">
+        Pot de 250 g à 30 DT<br>Pot de 500 g à 60 DT<br>Pot de 1 kg à 120 DT
+      </div>
+    </div>
+  </article>
+
+  <div class="product-divider" aria-hidden="true"></div>
+
+  <!-- Jujubier Royal -->
+  <article class="product">
+    <img src="jujubier-new.jpg" alt="Miel de Jujubier Royal"
+         data-alt-fr="Miel de Jujubier Royal"
+         data-alt-en="Royal Sidr Honey"
+         data-alt-ar="عسل السدر الملكي">
+    <div class="product-info">
+      <h2 data-fr="Miel de Jujubier Royal"
+          data-en="Royal Sidr Honey"
+          data-ar="عسل السدر الملكي">Miel de Jujubier Royal</h2>
+      <p class="price-title" data-fr="Prix" data-en="Prices" data-ar="الأسعار">Prix</p>
+      <div class="prices"
+           data-fr="Pot de 250 g à 50 DT|Pot de 500 g à 100 DT|Pot de 1 kg à 200 DT"
+           data-en="250 g jar – 50 DT|500 g jar – 100 DT|1 kg jar – 200 DT"
+           data-ar="علبة 250 غرام بـ 50 دينار|علبة 500 غرام بـ 100 دينار|علبة 1 كغ بـ 200 دينار">
+        Pot de 250 g à 50 DT<br>Pot de 500 g à 100 DT<br>Pot de 1 kg à 200 DT
+      </div>
+    </div>
+  </article>
+
+  <nav class="pagination" aria-label="Pagination">
+    <span class="current" aria-current="page">1</span>
+    <a href="page-2.html">2</a>
+    <a href="page-3.html">3</a>
+    <a href="page-4.html">4</a>
+    <a href="page-2.html" aria-label="Page suivante">❯</a>
+  </nav>
 
 </main>
 
-<!-- PAGINATION BOTTOM -->
-<nav class="pagination" aria-label="Pagination inférieure">
-<a href="page-2.html" aria-label="Page précédente">❮</a>
-<a href="index.html">1</a>
-<a href="page-2.html">2</a>
-<span class="current" aria-current="page">3</span>
-<a href="page-4.html">4</a>
-<a href="page-4.html" aria-label="Page suivante">❯</a>
-</nav>
-
 <footer>
+  <div class="footer-inner">
 
-<div class="footer-inner">
+    <div class="footer-brand">
+      <strong>Para Miello</strong>
 
-<div class="footer-brand">
+      <p data-fr="Pur · Brut · Naturel"
+         data-en="Pure · Raw · Natural"
+         data-ar="نقي · خام · طبيعي">
+        Pur · Brut · Naturel
+      </p>
 
-<strong>Para Miello</strong>
+      <p data-fr="Goûtez la différence, goûtez nos miel !"
+         data-en="Goûtez la différence, goûtez nos miel !"
+         data-ar="Goûtez la différence, goûtez nos miel !">
+        Goûtez la différence, goûtez nos miel !
+      </p>
 
-<p data-fr="Pur · Brut · Naturel" data-en="Pure · Raw · Natural" data-ar="نقي · خام · طبيعي">Pur · Brut · Naturel</p>
+      <p>© 2026 Para Miello</p>
+    </div>
 
-<p data-fr="Goûtez la différence, goûtez nos miel !" data-en="Natural honey from the treasures of nature" data-ar="عسل طبيعي من كنوز الطبيعة">Goûtez la différence, goûtez nos miel !</p>
+    <a class="footer-qr"
+       href="contact.html"
+       aria-label="Contacter Para Miello">
 
-<p>© 2026 Para Miello</p>
+      <img src="contact-qr.png" alt="QR Code Para Miello">
 
-</div>
+      <span data-fr="Cliquez ou scannez pour nous contacter"
+            data-en="Click or scan to contact us"
+            data-ar="اضغط أو امسح الرمز للتواصل معنا">
+        Cliquez ou scannez pour nous contacter
+      </span>
 
-<a class="footer-qr" href="contact.html" aria-label="Contacter Para Miello">
+      <div class="social-icons" aria-hidden="true">
 
-<img src="contact-qr.png" alt="QR Code Para Miello">
+        <!-- Facebook -->
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+          <path fill="#fff" d="M13.6 20v-7.3h2.45l.37-2.85H13.6V8.03c0-.83.23-1.4 1.42-1.4h1.51V4.08c-.26-.04-1.15-.11-2.2-.11-2.18 0-3.67 1.33-3.67 3.77v2.1H8.2v2.85h2.46V20z"/>
+        </svg>
 
-<span data-fr="Cliquez ou scannez pour nous contacter" data-en="Click or scan to contact us" data-ar="اضغط أو امسح الرمز للتواصل معنا">Cliquez ou scannez pour nous contacter</span>
+        <!-- Instagram -->
+        <svg viewBox="0 0 24 24">
+          <defs>
+            <linearGradient id="instaGradient" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#FEDA75"/>
+              <stop offset=".35" stop-color="#FA7E1E"/>
+              <stop offset=".65" stop-color="#D62976"/>
+              <stop offset="1" stop-color="#4F5BD5"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instaGradient)"/>
+          <rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/>
+          <circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+          <circle cx="17.1" cy="6.9" r="1.1" fill="#fff"/>
+        </svg>
 
-<div class="social-icons" aria-hidden="true">
+        <!-- TikTok -->
+        <svg viewBox="0 0 24 24">
+          <rect x="1" y="1" width="22" height="22" rx="6" fill="#111"/>
+          <path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#25F4EE" transform="translate(-.5 .3)"/>
+          <path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#FE2C55" transform="translate(.35 -.15)"/>
+          <path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#fff"/>
+        </svg>
 
-<svg viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="12" fill="#1877F2"/>
-<path fill="#fff" d="M13.6 20v-7.3h2.45l.37-2.85H13.6V8.03c0-.83.23-1.4 1.42-1.4h1.51V4.08c-.26-.04-1.15-.11-2.2-.11-2.18 0-3.67 1.33-3.67 3.77v2.1H8.2v2.85h2.46V20z"/>
-</svg>
+        <!-- WhatsApp -->
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="12" fill="#25D366"/>
+          <path fill="#fff" d="M17.35 14.15c-.29-.15-1.7-.84-1.97-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.14-.17.19-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.64-1.55-.88-2.13-.23-.56-.47-.49-.64-.5h-.55c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.08 3.17 5.04 4.44.7.3 1.25.48 1.68.61.71.22 1.35.19 1.86.12.57-.09 1.7-.7 1.94-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/>
+          <path d="M12 3.2a8.65 8.65 0 0 0-7.43 13.07L3.4 20.6l4.46-1.17A8.65 8.65 0 1 0 12 3.2z" fill="none" stroke="#fff" stroke-width="1.3"/>
+        </svg>
 
-<svg viewBox="0 0 24 24">
-<defs>
-<linearGradient id="instaGradient" x1="0" y1="1" x2="1" y2="0">
-<stop offset="0" stop-color="#FEDA75"/>
-<stop offset=".35" stop-color="#FA7E1E"/>
-<stop offset=".65" stop-color="#D62976"/>
-<stop offset="1" stop-color="#4F5BD5"/>
-</linearGradient>
-</defs>
-<rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instaGradient)"/>
-<rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/>
-<circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/>
-<circle cx="17.1" cy="6.9" r="1.1" fill="#fff"/>
-</svg>
+      </div>
+    </a>
 
-<svg viewBox="0 0 24 24">
-<rect x="1" y="1" width="22" height="22" rx="6" fill="#111"/>
-<path d="M13.2 4.2v10.1a3.1 3.1 0 1 1-2.5-3.05V8.7a6 6 0 1 0 5.4 5.95V9.4c1.1.8 2.4 1.25 3.8 1.3V7.6c-2.2-.1-3.9-1.35-4.5-3.4z" fill="#fff"/>
-</svg>
-
-<svg viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="12" fill="#25D366"/>
-<path fill="#fff" d="M17.35 14.15c-.29-.15-1.7-.84-1.97-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.14-.17.19-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.64-1.55-.88-2.13-.23-.56-.47-.49-.64-.5h-.55c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.08 3.17 5.04 4.44.7.3 1.25.48 1.68.61.71.22 1.35.19 1.86.12.57-.09 1.7-.7 1.94-1.38.24-.68.17-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/>
-</svg>
-
-</div>
-</a>
-</div>
+  </div>
 </footer>
 
-<audio id="siteMusic" loop preload="auto" playsinline>
-<source src="atlasaudio-relaxing-meditation-621594.mp3" type="audio/mpeg">
-</audio>
+<!-- SHOPPING CART BAR -->
 
-<button class="music-button" id="musicButton" type="button">
-<span id="musicIcon">▶</span>
+<button class="cart-bar" id="cartBar" type="button">
+  <span class="cart-bar-info">
+    <span class="cart-bar-title" id="cartBarTitle">🛒 Mon panier</span>
+    <span class="cart-bar-total" id="cartBarTotal">Total : 0 DT</span>
+  </span>
+  <span class="cart-bar-count" id="cartBarCount">0</span>
+</button>
+
+<!-- SHOPPING CART WINDOW -->
+
+<div class="cart-modal" id="cartModal" aria-hidden="true">
+  <section class="cart-panel" role="dialog" aria-modal="true"
+           aria-labelledby="cartTitle">
+
+    <div class="cart-header">
+      <h2 id="cartTitle">Mon panier</h2>
+      <button class="cart-close" id="cartClose" type="button"
+              aria-label="Close">×</button>
+    </div>
+
+    <div class="cart-empty" id="cartEmpty">
+      Votre panier est vide.
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-summary">
+      <div class="cart-summary-row">
+        <span id="cartSubtotalLabel">Sous-total des produits</span>
+        <strong id="cartSubtotal">0 DT</strong>
+      </div>
+
+      <div class="cart-summary-row delivery">
+        <span id="cartDeliveryLabel">Frais de livraison</span>
+        <strong id="cartDelivery">9 DT</strong>
+      </div>
+
+      <div class="cart-summary-row grand-total">
+        <span id="cartGrandTotalLabel">Total à payer</span>
+        <strong id="cartGrandTotal">9 DT</strong>
+      </div>
+    </div>
+
+    <h3 class="checkout-title" id="checkoutTitle">
+      Informations du client
+    </h3>
+
+    <form class="checkout-form" id="checkoutForm">
+      <input id="customerFirstName" type="text" required
+             autocomplete="given-name" placeholder="Prénom">
+
+      <input id="customerLastName" type="text" required
+             autocomplete="family-name" placeholder="Nom">
+
+      <input id="customerPhone" type="tel" required
+             autocomplete="tel" placeholder="Numéro de téléphone">
+
+      <input id="customerAddress" type="text" required
+             autocomplete="street-address" placeholder="Adresse de livraison">
+
+      <textarea id="customerNote"
+                placeholder="Note supplémentaire (facultatif)"></textarea>
+
+      <button class="checkout-submit" id="checkoutSubmit" type="submit">
+        Confirmer la commande sur WhatsApp
+      </button>
+    </form>
+
+  </section>
+</div>
+
+<!-- MUSIC PLAYER -->
+
+<audio id="siteMusic" loop preload="auto" playsinline>
+  <source src="atlasaudio-relaxing-meditation-621594.mp3" type="audio/mpeg">
+</audio>
+<button class="music-button" id="musicButton" type="button" aria-label="Activer la musique">
+  <span class="music-icon" id="musicIcon">▶</span>
 </button>
 
 <!-- PARA MIELLO AI ASSISTANT -->
@@ -1732,1210 +2056,276 @@ data-alt-ar="ملعقة عسل من خشب الزيتون">
   </section>
 </div>
 
-
-<!-- CART BAR -->
-<button class="cart-bar" id="cartBar" type="button">
-<span id="cartBarTitle">Mon panier</span>
-<span class="cart-count" id="cartBarCount">0</span>
-<span id="cartBarTotal">0 DT</span>
-</button>
-
-<!-- CART MODAL -->
-<div class="cart-modal" id="cartModal">
-
-<div class="cart-panel">
-
-<div class="cart-heading">
-<h2 id="cartTitle">Mon panier</h2>
-<button class="cart-close" id="cartClose" type="button">&times;</button>
-</div>
-
-<div id="cartItems"></div>
-
-<div class="cart-empty" id="cartEmpty">Votre panier est vide.</div>
-
-<div class="cart-summary">
-
-<div class="cart-summary-row">
-<span id="cartSubtotalLabel">Sous-total</span>
-<strong id="cartSubtotal">0 DT</strong>
-</div>
-
-<div class="cart-summary-row">
-<span id="cartDeliveryLabel">Livraison</span>
-<strong id="cartDelivery">9 DT</strong>
-</div>
-
-<div class="cart-summary-row total">
-<span id="cartGrandLabel">Total</span>
-<strong id="cartGrandTotal">0 DT</strong>
-</div>
-
-</div>
-
-<h3 class="checkout-title" id="checkoutTitle">Informations du client</h3>
-
-<form class="checkout-form" id="checkoutForm">
-
-<input id="customerFirstName" type="text" required autocomplete="given-name" placeholder="Prénom">
-
-<input id="customerLastName" type="text" required autocomplete="family-name" placeholder="Nom">
-
-<input id="customerPhone" type="tel" required autocomplete="tel" placeholder="Numéro de téléphone">
-
-<input id="customerAddress" type="text" required autocomplete="street-address" placeholder="Adresse de livraison">
-
-<textarea id="customerNote" placeholder="Note supplémentaire (facultatif)"></textarea>
-
-<button class="checkout-btn" id="checkoutButton" type="submit">Confirmer la commande sur WhatsApp</button>
-
-</form>
-
-</div>
-</div>
-
 <script>
+/* =====================================
+   TRANSLATIONS
+===================================== */
 
-const translations={
-
-fr:{
-title:"Para Miello | Nos Produits",
-description:"Découvrez les produits naturels de Para Miello.",
-activateMusic:"Activer la musique",
-stopMusic:"Arrêter la musique",
-contact:"Contacter Para Miello",
-darkMode:"Mode sombre",
-lightMode:"Mode clair",
-add:"Ajouter",
-minimum:"Le poids minimum est de 100 g"
-},
-
-en:{
-title:"Para Miello | Our Products",
-description:"Discover Para Miello natural products.",
-activateMusic:"Enable music",
-stopMusic:"Stop music",
-contact:"Contact Para Miello",
-darkMode:"Dark mode",
-lightMode:"Light mode",
-add:"Add",
-minimum:"Minimum weight is 100 g"
-},
-
-ar:{
-title:"Para Miello | منتجاتنا",
-description:"اكتشفوا منتجات Para Miello الطبيعية.",
-activateMusic:"تشغيل الموسيقى",
-stopMusic:"إيقاف الموسيقى",
-contact:"التواصل مع Para Miello",
-darkMode:"الوضع الداكن",
-lightMode:"الوضع الفاتح",
-add:"إضافة",
-minimum:"أقل وزن هو 100 غرام"
-}
-
+const translations = {
+  fr: {
+    title: "Para Miello | Miel Pur, Brut et Naturel",
+    description: "Para Miello - Découvrez les meilleures variétés de miel naturel tunisien.",
+    activateMusic: "Activer la musique",
+    stopMusic: "Arrêter la musique",
+    contact: "Contacter Para Miello",
+    darkMode: "Mode sombre",
+    lightMode: "Mode clair"
+  },
+  en: {
+    title: "Para Miello | Pure, Raw and Natural Honey",
+    description: "Para Miello - Discover the finest varieties of natural Tunisian honey.",
+    activateMusic: "Enable music",
+    stopMusic: "Stop music",
+    contact: "Contact Para Miello",
+    darkMode: "Dark mode",
+    lightMode: "Light mode"
+  },
+  ar: {
+    title: "Para Miello | عسل نقي وخام وطبيعي",
+    description: "Para Miello - اكتشفوا أفضل أنواع العسل التونسي الطبيعي.",
+    activateMusic: "تشغيل الموسيقى",
+    stopMusic: "إيقاف الموسيقى",
+    contact: "التواصل مع Para Miello",
+    darkMode: "الوضع الداكن",
+    lightMode: "الوضع الفاتح"
+  }
 };
 
-const music=document.getElementById("siteMusic");
-const musicButton=document.getElementById("musicButton");
-const musicIcon=document.getElementById("musicIcon");
+/* =====================================
+   THEME SYSTEM
+===================================== */
 
-/* SHARED CART */
+function updateThemeLabel() {
+  const isDark = document.body.classList.contains("dark-mode");
+  const icon = document.getElementById("themeIcon");
+  const toggle = document.getElementById("darkModeToggle");
+  const language = document.documentElement.lang || "fr";
 
-(function(){
+  icon.textContent = isDark ? "☾" : "☀";
+  toggle.setAttribute("aria-checked", String(isDark));
 
-const CART_KEY="paraMielloCartV1";
-const DELIVERY_FEE=9;
-const WHATSAPP_NUMBER="21655004303";
-
-/* SUPABASE PUBLIC PRICE SYNC */
-const SUPABASE_URL="https://lcnbdwcltwyvvtzpyaos.supabase.co";
-const SUPABASE_KEY="sb_publishable_b0A6hoXZ8tTo79jL0ZAn1A_YXAI70Ea";
-let honeyUnitPrice=20;
-let spoonPrice=5;
-window.paraMielloHoneyUnitPrice=20;
-
-function normalizeDbText(value){
-return String(value||"").toLowerCase()
-.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")
-.replace(/[’‘`]/g,"'").replace(/\\s+/g," ").trim();
+  document.querySelector(".theme-switcher").setAttribute(
+    "aria-label",
+    isDark
+      ? translations[language].lightMode
+      : translations[language].darkMode
+  );
 }
 
-function displayPrice(id,price,size,kind){
-const element=$(id);
-if(!element)return;
-const amount=Number(price);
-if(!Number.isFinite(amount))return;
-const lang=document.documentElement.lang||"fr";
-if(kind==="spoon"){
-element.textContent=lang==="ar"?amount+" دنانير للواحدة":lang==="en"?amount+" TND each":amount+" DT l’unité";
-return;
-}
-if(kind==="honeyUnit"){
-element.textContent=lang==="ar"
-?"السعر: "+amount+" دينار لكل 100 غرام"
-:lang==="en"
-?"Price: "+amount+" TND for every 100 g"
-:"Prix : "+amount+" DT pour chaque 100 g";
-return;
-}
-element.textContent=lang==="ar"
-?"علبة "+size.replace("g","غرام").replace(" ","")+" : "+amount+" دينار"
-:lang==="en"
-?size+" jar: "+amount+" TND"
-:"Pot de "+size+" : "+amount+" DT";
+function setDarkMode(isDark) {
+  document.body.classList.toggle("dark-mode", isDark);
+  document.getElementById("darkModeToggle").checked = isDark;
+
+  try {
+    localStorage.setItem("paraMielloDarkMode", isDark ? "true" : "false");
+  } catch (error) {}
+
+  updateThemeLabel();
 }
 
-function updateDatabasePriceDisplays(){
-displayPrice("dbPrice-p3-khaltat-al-kowa",products["p3-khaltat-al-kowa"].price,"250 g");
-displayPrice("dbPrice-p3-khaltat-al-naf3a",products["p3-khaltat-al-naf3a"].price,"250 g");
-displayPrice("dbPrice-p3-kanz-al-mana3a",products["p3-kanz-al-mana3a"].price,"250 g");
-displayPrice("dbPrice-p3-propolis",products["p3-propolis"].price,"20 g");
-displayPrice("dbPrice-p3-bee-pollen",products["p3-bee-pollen"].price,"60 g");
-displayPrice("honeyUnitPriceText",honeyUnitPrice,"","honeyUnit");
-displayPrice("dbPrice-p3-olive-wood-spoon",spoonPrice,"","spoon");
-if(typeof window.updateHoneyPrice==="function")window.updateHoneyPrice();
-}
+/* RESTORE DARK MODE */
 
-window.updatePage3DatabasePriceDisplays=updateDatabasePriceDisplays;
+try {
+  const savedTheme = localStorage.getItem("paraMielloDarkMode");
 
-async function loadSupabasePrices(){
-try{
-const response=await fetch(
-SUPABASE_URL+"/rest/v1/products?select=Name,Price,Size",
-{method:"GET",cache:"no-store",headers:{
-"apikey":SUPABASE_KEY,
-"Authorization":"Bearer "+SUPABASE_KEY
-}}
-);
-if(!response.ok)throw new Error("Supabase HTTP "+response.status);
-const rows=await response.json();
-if(!Array.isArray(rows))throw new Error("Invalid products response");
+  if (savedTheme === "true") {
+    document.body.classList.add("dark-mode");
+    document.getElementById("darkModeToggle").checked = true;
+  }
+} catch (error) {}
 
-const byName=new Map();
-rows.forEach(row=>{
-const name=normalizeDbText(row.Name);
-if(name)byName.set(name,row);
+document.getElementById("darkModeToggle").addEventListener("change", function() {
+  setDarkMode(this.checked);
 });
 
-const mapping=[
-["p3-khaltat-al-kowa",["melange force"]],
-["p3-khaltat-al-naf3a",["melange bienfaisant","melange bienfaisant"]],
-["p3-kanz-al-mana3a",["tresor immunite","tresor immunite"]],
-["p3-propolis",["propolis brute"]],
-["p3-bee-pollen",["grains de pollen"]],
-["p3-olive-wood-spoon",[
-"cuillère à miel en bois d’olivier",
-"cuillère à miel en bois d'olivier",
-"olive wood honey dipper",
-"cuillère miel bois olivier",
-"cuillere miel bois olivier"
-]]
-];
+/* =====================================
+   MUSIC PLAYER
+===================================== */
 
-mapping.forEach(([id,names])=>{
-const row=names.map(name=>byName.get(normalizeDbText(name))).find(Boolean);
-if(row&&Number.isFinite(Number(row.Price))){
-products[id].price=Number(row.Price);
-if(id==="p3-olive-wood-spoon")spoonPrice=Number(row.Price);
+const music = document.getElementById("siteMusic");
+const musicButton = document.getElementById("musicButton");
+const musicIcon = document.getElementById("musicIcon");
+
+let musicEnabled = true;
+let savedMusicTime = 0;
+let musicTimeRestored = false;
+
+try {
+  musicEnabled = localStorage.getItem("paraMielloMusic") !== "false";
+
+  savedMusicTime = parseFloat(
+    sessionStorage.getItem("paraMielloMusicTime") || "0"
+  ) || 0;
+} catch (error) {}
+
+function updateMusicButton() {
+  const language = document.documentElement.lang || "fr";
+
+  if (music.paused) {
+    musicIcon.textContent = "▶";
+    musicButton.setAttribute("aria-label", translations[language].activateMusic);
+  } else {
+    musicIcon.textContent = "⏸";
+    musicButton.setAttribute("aria-label", translations[language].stopMusic);
+  }
 }
+
+function restoreMusicPosition() {
+  if (musicTimeRestored) return;
+
+  if (savedMusicTime > 0 && savedMusicTime < music.duration) {
+    music.currentTime = savedMusicTime;
+  }
+
+  musicTimeRestored = true;
+}
+
+music.addEventListener("loadedmetadata", restoreMusicPosition);
+
+function startMusic() {
+  if (!musicEnabled || !music.paused) return;
+
+  if (music.readyState >= 1) {
+    restoreMusicPosition();
+  }
+
+  music.play().then(function() {
+    updateMusicButton();
+  }).catch(function() {
+    updateMusicButton();
+  });
+}
+
+function saveMusicPosition() {
+  try {
+    if (music.currentTime > 0) {
+      sessionStorage.setItem(
+        "paraMielloMusicTime",
+        String(music.currentTime)
+      );
+    }
+  } catch (error) {}
+}
+
+music.addEventListener("timeupdate", saveMusicPosition);
+window.addEventListener("pagehide", saveMusicPosition);
+
+window.addEventListener("load", function() {
+  if (musicEnabled) startMusic();
 });
 
-/* The spoon keeps a 5 DT fallback, but uses the database price when a matching row exists. */
-const honeyRow=byName.get("rayon de miel");
-if(honeyRow&&Number.isFinite(Number(honeyRow.Price))){
-honeyUnitPrice=Number(honeyRow.Price);
-window.paraMielloHoneyUnitPrice=honeyUnitPrice;
-}
-
-const spoonRow=byName.get(normalizeDbText("Cuillère à miel en bois d’olivier"))
-||byName.get(normalizeDbText("Olive Wood Honey Dipper"))
-||byName.get(normalizeDbText("Cuillère à miel en bois d'olivier"));
-if(spoonRow&&Number.isFinite(Number(spoonRow.Price))){
-spoonPrice=Number(spoonRow.Price);
-products["p3-olive-wood-spoon"].price=spoonPrice;
-}
-
-/* Refresh existing saved cart lines so old prices do not remain in the order. */
-cart.forEach(item=>{
-if(item.key==="p3-olive-wood-spoon")item.price=spoonPrice;
-const product=Object.values(products).find(p=>p.key===item.key);
-if(product)item.price=Number(product.price);
-if(String(item.key).startsWith("p3-honeycomb-")){
-const weight=Number(item.size.replace(/[^0-9.]/g,""));
-if(Number.isFinite(weight)&&weight>=100)item.price=(weight/100)*honeyUnitPrice;
-}
-});
-try{localStorage.setItem(CART_KEY,JSON.stringify(cart));}catch(e){}
-updateDatabasePriceDisplays();
-renderCart();
-}catch(error){
-console.warn("Para Miello: impossible de charger les prix Supabase.",error);
-updateDatabasePriceDisplays();
-}
-}
-
-const words={
-
-fr:{
-cart:"🛒 Mon panier",
-total:"Total",
-empty:"Votre panier est vide.",
-choose:"Choisir la quantité",
-quantity:"Quantité",
-cancel:"Annuler",
-confirmAdd:"Ajouter au panier",
-add:"Ajouter",
-subtotal:"Sous-total des produits",
-delivery:"Frais de livraison",
-grandTotal:"Total à payer",
-checkoutTitle:"Informations du client",
-firstName:"Prénom",
-lastName:"Nom",
-phone:"Numéro de téléphone",
-address:"Adresse de livraison",
-note:"Note supplémentaire (facultatif)",
-confirm:"Confirmer la commande sur WhatsApp",
-remove:"Supprimer",
-required:"Veuillez remplir les champs obligatoires.",
-noItems:"Ajoutez au moins un produit à votre panier.",
-order:"NOUVELLE COMMANDE - PARA MIELLO",
-customer:"Informations du client",
-products:"Détails de la commande",
-name:"Nom",
-phoneLabel:"Téléphone",
-addressLabel:"Adresse",
-noteLabel:"Note",
-productTotal:"Sous-total des produits",
-deliveryLine:"Livraison",
-final:"TOTAL À PAYER"
-},
-
-en:{
-cart:"🛒 My Cart",
-total:"Total",
-empty:"Your cart is empty.",
-choose:"Choose quantity",
-quantity:"Quantity",
-cancel:"Cancel",
-confirmAdd:"Add to cart",
-add:"Add",
-subtotal:"Products subtotal",
-delivery:"Delivery fee",
-grandTotal:"Total to pay",
-checkoutTitle:"Customer information",
-firstName:"First name",
-lastName:"Last name",
-phone:"Phone number",
-address:"Delivery address",
-note:"Additional note (optional)",
-confirm:"Confirm order on WhatsApp",
-remove:"Remove",
-required:"Please fill in all required fields.",
-noItems:"Please add at least one product to your cart.",
-order:"NEW ORDER - PARA MIELLO",
-customer:"Customer information",
-products:"Order details",
-name:"Name",
-phoneLabel:"Phone",
-addressLabel:"Address",
-noteLabel:"Note",
-productTotal:"Products subtotal",
-deliveryLine:"Delivery",
-final:"TOTAL TO PAY"
-},
-
-ar:{
-cart:"🛒 سلة المشتريات",
-total:"المجموع",
-empty:"سلة المشتريات فارغة.",
-choose:"اختر الكمية",
-quantity:"الكمية",
-cancel:"إلغاء",
-confirmAdd:"إضافة إلى السلة",
-add:"إضافة",
-subtotal:"مجموع المنتجات",
-delivery:"معلوم التوصيل",
-grandTotal:"المجموع النهائي",
-checkoutTitle:"بيانات الحريف",
-firstName:"الاسم",
-lastName:"اللقب",
-phone:"رقم الهاتف",
-address:"عنوان التوصيل",
-note:"ملاحظة إضافية (اختياري)",
-confirm:"تأكيد الطلب عبر WhatsApp",
-remove:"حذف",
-required:"يرجى ملء الخانات المطلوبة.",
-noItems:"يرجى إضافة منتج واحد على الأقل إلى السلة.",
-order:"طلبية جديدة - PARA MIELLO",
-customer:"بيانات الحريف",
-products:"تفاصيل الطلبية",
-name:"الاسم واللقب",
-phoneLabel:"الهاتف",
-addressLabel:"العنوان",
-noteLabel:"ملاحظة",
-productTotal:"مجموع المنتجات",
-deliveryLine:"التوصيل",
-final:"المجموع النهائي للدفع"
-}
-
-};
-
-const products={
-
-"p3-khaltat-al-kowa":{
-key:"p3-khaltat-al-kowa-250g",
-nameFr:"Mélange Force",
-nameEn:"Power Blend",
-nameAr:"خلطة القوة",
-size:"250 g",
-price:120
-},
-
-"p3-khaltat-al-naf3a":{
-key:"p3-khaltat-al-naf3a-250g",
-nameFr:"Mélange Bienfaisant",
-nameEn:"Beneficial Blend",
-nameAr:"خلطة النافعة",
-size:"250 g",
-price:35
-},
-
-"p3-kanz-al-mana3a":{
-key:"p3-kanz-al-mana3a-250g",
-nameFr:"Trésor Immunité",
-nameEn:"Immunity Treasure",
-nameAr:"خلطة كنز المناعة",
-size:"250 g",
-price:35
-},
-
-"p3-propolis":{
-key:"p3-propolis-20g",
-nameFr:"Propolis brute",
-nameEn:"Raw Propolis",
-nameAr:"عكبر خام",
-size:"20 g",
-price:80
-},
-
-"p3-bee-pollen":{
-key:"p3-bee-pollen-60g",
-nameFr:"Grains de pollen",
-nameEn:"Bee Pollen",
-nameAr:"حبوب اللقاح",
-size:"60 g",
-price:20
-},
-
-"p3-olive-wood-spoon":{
-key:"p3-olive-wood-spoon",
-nameFr:"Cuillère à miel en bois d’olivier",
-nameEn:"Olive Wood Honey Dipper",
-nameAr:"ملعقة عسل من خشب الزيتون",
-size:"1 pièce",
-price:5
-}
-
-};
-
-let cart=[];
-let language=document.documentElement.lang||"fr";
-
-const $=id=>document.getElementById(id);
-
-const t=k=>(words[language]||words.fr)[k]||words.fr[k]||k;
-
-const money=n=>Number(n).toFixed(0)+" DT";
-
-function readCart(){
-
-try{
-const value=JSON.parse(localStorage.getItem(CART_KEY)||"[]");
-cart=Array.isArray(value)?value:[];
-}catch(e){cart=[]}
-
-cart=cart.filter(item=>
-item&&item.key&&Number(item.price)>=0&&Number(item.qty)>0
-);
-
-}
-
-function saveCart(){
-
-try{
-localStorage.setItem(CART_KEY,JSON.stringify(cart));
-}catch(e){}
-
-renderCart();
-
-}
-
-/* FIX OLD SAVED PRODUCT NAMES */
-
-function productName(product){
-
-if(product.key==="p3-propolis-20g"){
-return{
-fr:"Propolis brute",
-en:"Raw Propolis",
-ar:"عكبر خام"
-}[language]||"Propolis brute";
-}
-
-if(product.key==="p3-bee-pollen-60g"){
-return{
-fr:"Grains de pollen",
-en:"Bee Pollen",
-ar:"حبوب اللقاح"
-}[language]||"Grains de pollen";
-}
-
-return product["name"+language.toUpperCase()]||
-product.nameFr||product.nameEn||product.nameAr||"";
-
-}
-
-function count(){
-
-return cart.reduce((sum,item)=>
-sum+Number(item.qty||0),0);
-
-}
-
-function subtotal(){
-
-return cart.reduce((sum,item)=>
-sum+Number(item.price||0)*Number(item.qty||0),0);
-
-}
-
-function delivery(){
-
-return cart.length?DELIVERY_FEE:0;
-
-}
-
-function grand(){
-
-return subtotal()+delivery();
-
-}
-
-function renderCart(){
-
-$("cartBarTitle").textContent=t("cart");
-$("cartTitle").textContent=t("cart");
-$("cartEmpty").textContent=t("empty");
-$("cartSubtotalLabel").textContent=t("subtotal");
-$("cartDeliveryLabel").textContent=t("delivery");
-$("cartGrandLabel").textContent=t("grandTotal");
-$("checkoutTitle").textContent=t("checkoutTitle");
-$("checkoutButton").textContent=t("confirm");
-
-$("customerFirstName").placeholder=t("firstName");
-$("customerLastName").placeholder=t("lastName");
-$("customerPhone").placeholder=t("phone");
-$("customerAddress").placeholder=t("address");
-$("customerNote").placeholder=t("note");
-
-$("cartBarCount").textContent=count();
-
-$("cartBarTotal").textContent=
-t("total")+" : "+money(grand());
-
-$("cartSubtotal").textContent=money(subtotal());
-$("cartDelivery").textContent=money(delivery());
-$("cartGrandTotal").textContent=money(grand());
-
-$("cartEmpty").style.display=
-cart.length?"none":"block";
-
-const box=$("cartItems");
-box.innerHTML="";
-
-cart.forEach((item,index)=>{
-
-const row=document.createElement("div");
-row.className="cart-line";
-
-const info=document.createElement("div");
-info.className="cart-line-info";
-
-const name=document.createElement("div");
-name.className="cart-line-name";
-name.textContent=productName(item)+" · "+item.size;
-
-const price=document.createElement("div");
-price.className="cart-line-price";
-price.textContent=money(item.price)+" × "+item.qty;
-
-info.append(name,price);
-
-const actions=document.createElement("div");
-actions.className="cart-line-actions";
-
-const minus=document.createElement("button");
-minus.type="button";
-minus.className="qty-btn";
-minus.textContent="−";
-minus.onclick=()=>changeQty(index,-1);
-
-const qty=document.createElement("strong");
-qty.textContent=item.qty;
-
-const plus=document.createElement("button");
-plus.type="button";
-plus.className="qty-btn";
-plus.textContent="+";
-plus.onclick=()=>changeQty(index,1);
-
-const remove=document.createElement("button");
-remove.type="button";
-remove.className="remove-btn";
-remove.textContent="×";
-remove.title=t("remove");
-
-remove.onclick=()=>{
-cart.splice(index,1);
-saveCart();
-};
-
-actions.append(minus,qty,plus,remove);
-
-row.append(info,actions);
-box.appendChild(row);
-
+document.addEventListener("visibilitychange", function() {
+  if (!document.hidden && musicEnabled && music.paused) {
+    startMusic();
+  }
 });
 
+function firstInteraction() {
+  if (musicEnabled) startMusic();
 }
 
-function changeQty(index,amount){
+document.addEventListener("pointerdown", firstInteraction, { once: true });
+document.addEventListener("keydown", firstInteraction, { once: true });
 
-if(!cart[index])return;
+musicButton.addEventListener("click", function(event) {
+  event.stopPropagation();
 
-cart[index].qty=Number(cart[index].qty)+amount;
+  if (music.paused) {
+    musicEnabled = true;
 
-if(cart[index].qty<=0){
-cart.splice(index,1);
-}
+    try {
+      localStorage.setItem("paraMielloMusic", "true");
+    } catch (error) {}
 
-saveCart();
+    startMusic();
+  } else {
+    musicEnabled = false;
 
-}
+    try {
+      localStorage.setItem("paraMielloMusic", "false");
+    } catch (error) {}
 
-/* QUANTITY WINDOW */
-
-let selected=null;
-let selectedQty=1;
-
-const overlay=document.createElement("div");
-overlay.className="quantity-overlay";
-
-overlay.innerHTML=`
-
-<div class="quantity-box" role="dialog" aria-modal="true">
-
-<h3 id="quantityTitle"></h3>
-
-<p id="quantityProduct"></p>
-
-<div class="quantity-controls">
-
-<button type="button" id="quantityMinus">−</button>
-
-<span class="quantity-number" id="quantityNumber">1</span>
-
-<button type="button" id="quantityPlus">+</button>
-
-</div>
-
-<div class="quantity-actions">
-
-<button type="button" class="quantity-cancel" id="quantityCancel"></button>
-
-<button type="button" class="quantity-confirm" id="quantityConfirm"></button>
-
-</div>
-
-</div>
-
-`;
-
-document.body.appendChild(overlay);
-
-function up
-dateQuantityText(){
-
-$("quantityTitle").textContent=t("choose");
-$("quantityCancel").textContent=t("cancel");
-$("quantityConfirm").textContent=t("confirmAdd");
-
-}
-
-function closeQuantity(){
-
-overlay.classList.remove("open");
-selected=null;
-
-}
-
-function showQuantity(product){
-
-selected=product;
-selectedQty=1;
-
-$("quantityProduct").textContent=
-productName(product)+" · "+product.size+" · "+money(product.price);
-
-$("quantityNumber").textContent="1";
-
-updateQuantityText();
-
-overlay.classList.add("open");
-
-}
-
-$("quantityMinus").onclick=()=>{
-
-selectedQty=Math.max(1,selectedQty-1);
-
-$("quantityNumber").textContent=selectedQty;
-
-};
-
-$("quantityPlus").onclick=()=>{
-
-selectedQty=Math.min(99,selectedQty+1);
-
-$("quantityNumber").textContent=selectedQty;
-
-};
-
-$("quantityCancel").onclick=closeQuantity;
-
-overlay.addEventListener("click",event=>{
-
-if(event.target===overlay)closeQuantity();
-
+    saveMusicPosition();
+    music.pause();
+    updateMusicButton();
+  }
 });
 
-$("quantityConfirm").onclick=()=>{
+music.addEventListener("play", updateMusicButton);
+music.addEventListener("pause", updateMusicButton);
 
-if(!selected)return;
+/* =====================================
+   LANGUAGE SYSTEM
+===================================== */
 
-const old=cart.find(item=>item.key===selected.key);
+function changeLanguage(language) {
+  if (!translations[language]) return;
 
-if(old){
+  const html = document.documentElement;
 
-old.qty=Math.min(99,Number(old.qty)+selectedQty);
+  html.lang = language;
+  html.dir = language === "ar" ? "rtl" : "ltr";
 
-}else{
+  document.querySelectorAll("[data-fr][data-en][data-ar]").forEach(function(element) {
+    const content = element.getAttribute("data-" + language);
 
-cart.push({
+    if (content === null) return;
 
-key:selected.key,
+    if (element.classList.contains("prices")) {
+      element.innerHTML = content.split("|").join("<br>");
+    } else if (element.closest(".hero") && element.tagName === "P") {
+      element.innerHTML = content.split("|").join("<br>");
+    } else {
+      element.textContent = content;
+    }
+  });
 
-nameFr:selected.nameFr,
-nameEn:selected.nameEn,
-nameAr:selected.nameAr,
+  document.querySelectorAll(".product img[data-alt-fr]").forEach(function(img) {
+    img.alt = img.getAttribute("data-alt-" + language);
+  });
 
-size:selected.size,
-price:Number(selected.price),
-qty:selectedQty
+  document.title = translations[language].title;
 
-});
+  document.querySelector('meta[name="description"]')
+    .setAttribute("content", translations[language].description);
 
+  document.querySelector(".footer-qr")
+    .setAttribute("aria-label", translations[language].contact);
+
+  document.getElementById("frButton").classList.toggle("active", language === "fr");
+  document.getElementById("enButton").classList.toggle("active", language === "en");
+  document.getElementById("arButton").classList.toggle("active", language === "ar");
+
+  try {
+    localStorage.setItem("paraMielloLanguage", language);
+  } catch (error) {}
+
+  updateMusicButton();
+  updateThemeLabel();
+
+  if (window.updateAgentLanguage) {
+    window.updateAgentLanguage(language);
+  }
+
+  if (window.updateCartLanguage) {
+    window.updateCartLanguage();
+  }
 }
 
-saveCart();
-closeQuantity();
+/* RESTORE LANGUAGE */
 
-};
+let savedLanguage = "fr";
 
-/* ADD PRODUCTS */
+try {
+  savedLanguage = localStorage.getItem("paraMielloLanguage") || "fr";
+} catch (error) {}
 
-window.addProduct=function(id){
+if (!translations[savedLanguage]) savedLanguage = "fr";
 
-if(products[id])showQuantity(products[id]);
-
-};
-
-/* HONEYCOMB: 20 DT PER 100 G */
-
-window.addHoneyToCart=function(){
-
-const weight=Number($("honeyWeight").value);
-
-if(!Number.isFinite(weight)||weight<100){
-
-updateHoneyPrice();
-return;
-
-}
-
-if(!Number.isInteger(weight)||weight%100!==0){
-
-$("honeyWeight").value=
-Math.max(100,Math.floor(weight/100)*100);
-
-updateHoneyPrice();
-return;
-
-}
-
-const price=(weight/100)*honeyUnitPrice;
-
-const honeyProduct={
-
-key:"p3-honeycomb-"+weight+"g",
-
-nameFr:"Rayon de miel",
-nameEn:"Honeycomb",
-nameAr:"شهد العسل",
-
-size:weight+" g",
-price:price
-
-};
-
-showQuantity(honeyProduct);
-
-};
-
-/* UPDATE LANGUAGE */
-
-window.updateCartLanguage=function(){
-
-language=document.documentElement.lang||"fr";
-
-renderCart();
-updateQuantityText();
-
-document.querySelectorAll(".add-cart-text").forEach(button=>{
-
-button.textContent=t("add");
-
-});
-
-};
-
-/* OPEN AND CLOSE CART */
-
-$("cartBar").onclick=()=>{
-
-readCart();
-renderCart();
-
-$("cartModal").classList.add("open");
-
-};
-
-$("cartClose").onclick=()=>{
-
-$("cartModal").classList.remove("open");
-
-};
-
-$("cartModal").addEventListener("click",event=>{
-
-if(event.target===$("cartModal")){
-
-$("cartModal").classList.remove("open");
-
-}
-
-});
-
-/* SEND ORDER */
-
-$("checkoutForm").addEventListener("submit",event=>{
-
-event.preventDefault();
-
-readCart();
-
-if(!cart.length){
-
-alert(t("noItems"));
-return;
-
-}
-
-const first=$("customerFirstName").value.trim();
-const last=$("customerLastName").value.trim();
-const phone=$("customerPhone").value.trim();
-const address=$("customerAddress").value.trim();
-const note=$("customerNote").value.trim();
-
-if(!first||!last||!phone||!address){
-
-alert(t("required"));
-return;
-
-}
-
-const w=words[language]||words.fr;
-
-let message="🍯 "+w.order+"\n\n";
-
-message+="👤 "+w.customer+"\n";
-
-message+=w.name+": "+first+" "+last+"\n";
-message+=w.phoneLabel+": "+phone+"\n";
-message+=w.addressLabel+": "+address+"\n";
-
-if(note){
-
-message+=w.noteLabel+": "+note+"\n";
-
-}
-
-message+="\n🛒 "+w.products+"\n";
-
-cart.forEach((product,index)=>{
-
-message+=(index+1)+". "+productName(product)+" - "+product.size+"\n";
-
-message+="   "+product.qty+" × "+money(product.price)+" = "+money(product.price*product.qty)+"\n";
-
-});
-
-message+="\n"+w.productTotal+": "+money(subtotal())+"\n";
-
-message+=w.deliveryLine+": "+money(delivery())+"\n";
-
-message+="-------------------------\n";
-
-message+="💰 "+w.final+": "+money(grand());
-
-window.open(
-"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),
-"_blank"
-);
-
-});
-
-/* SYNC CART */
-
-window.addEventListener("storage",event=>{
-
-if(event.key===CART_KEY){
-
-readCart();
-renderCart();
-
-}
-
-});
-
-readCart();
-renderCart();
-loadSupabasePrices();
-
-})();
-
-/* THEME */
-
-function updateThemeLabel(){
-
-const language=document.documentElement.lang||"fr";
-
-const dark=document.body.classList.contains("dark-mode");
-
-const label=dark?
-translations[language].lightMode:
-translations[language].darkMode;
-
-document.getElementById("themeModeLabel").textContent=label;
-
-document.getElementById("themeSwitcher")
-.setAttribute("aria-label",label);
-
-document.getElementById("darkModeToggle")
-.setAttribute("aria-checked",String(dark));
-
-}
-
-function setDarkMode(isDark){
-
-document.body.classList.toggle("dark-mode",isDark);
-
-document.getElementById("darkModeToggle").checked=isDark;
-
-updateThemeLabel();
-
-try{
-
-localStorage.setItem("paraMielloDarkMode",String(isDark));
-
-}catch(e){}
-
-}
-
-document.getElementById("darkModeToggle")
-.addEventListener("change",function(){
-
-setDarkMode(this.checked);
-
-});
-
-/* LANGUAGE */
-
-function changeLanguage(language){
-
-if(!translations[language])return;
-
-document.documentElement.lang=language;
-
-document.documentElement.dir=
-language==="ar"?"rtl":"ltr";
-
-document.querySelectorAll("[data-fr][data-en][data-ar]").forEach(element=>{
-
-const content=element.getAttribute("data-"+language);
-
-if(content===null)return;
-
-if(
-element.classList.contains("prices")||
-(element.closest(".hero")&&element.tagName==="P")
-){
-
-element.innerHTML=content.split("|").join("<br>");
-
-}else{
-
-element.textContent=content;
-
-}
-
-});
-
-document.querySelectorAll(".product img[data-alt-fr]").forEach(img=>{
-
-img.alt=img.getAttribute("data-alt-"+language);
-
-});
-
-document.title=translations[language].title;
-
-document.querySelector('meta[name="description"]')
-.setAttribute("content",translations[language].description);
-
-document.querySelector(".footer-qr")
-.setAttribute("aria-label",translations[language].contact);
-
-["fr","en","ar"].forEach(lang=>{
-
-document.getElementById(lang+"Button")
-.classList.toggle("active",lang===language);
-
-});
-
-try{
-
-localStorage.setItem("paraMielloLanguage",language);
-
-}catch(e){}
-
-updateHoneyPrice();
-updateMusicButton();
-updateThemeLabel();
-
-if(window.updateAgentLanguage){
-
-window.updateAgentLanguage(language);
-
-}
-
-if(window.updateCartLanguage){
-
-window.updateCartLanguage();
-
-}
-
-if(window.updatePage3DatabasePriceDisplays){window.updatePage3DatabasePriceDisplays();}
-
-}
-
-/* HONEY WEIGHT CALCULATOR */
-
-function updateHoneyPrice(){
-
-const language=document.documentElement.lang||"fr";
-
-const weightInput=document.getElementById("honeyWeight");
-
-const result=document.getElementById("honeyPrice");
-
-let weight=Number(weightInput.value);
-
-if(!Number.isFinite(weight)||weight<100){
-
-result.textContent=translations[language].minimum;
-return;
-
-}
-
-const price=weight/100*(window.paraMielloHoneyUnitPrice||20);
-
-const formatted=
-Number.isInteger(price)?price:price.toFixed(2);
-
-result.textContent=
-
-language==="ar"
-?weight+" غرام : "+formatted+" دينار"
-
-:language==="en"
-?weight+" g : "+formatted+" TND"
-
-:weight+" g : "+formatted+" DT";
-
-}
-
-document.getElementById("honeyWeight")
-.addEventListener("input",updateHoneyPrice);
-
-/* MUSIC */
-
-function updateMusicButton(){
-
-const language=document.documentElement.lang||"fr";
-
-musicIcon.textContent=music.paused?"▶":"⏸";
-
-musicButton.setAttribute(
-"aria-label",
-music.paused
-?translations[language].activateMusic
-:translations[language].stopMusic
-);
-
-}
-
-function saveMusicPosition(){
-
-if(!music.paused&&Number.isFinite(music.currentTime)){
-
-try{
-
-sessionStorage.setItem("paraMielloMusicTime",String(music.currentTime));
-
-}catch(e){}
-
-}
-
-}
-
-function saveMusicPreference(enabled){
-
-try{
-
-localStorage.setItem("paraMielloMusic",String(enabled));
-
-}catch(e){}
-
-}
-
-function startMusic(){
-
-music.play().then(()=>{
-
-saveMusicPreference(true);
-updateMusicButton();
-
-}).catch(updateMusicButton);
-
-}
-
-musicButton.addEventListener("click",()=>{
-
-if(music.paused){
-
-startMusic();
-
-}else{
-
-music.pause();
-saveMusicPreference(false);
-updateMusicButton();
-
-}
-
-});
-
-music.addEventListener("play",updateMusicButton);
-
-music.addEventListener("pause",()=>{
-
-updateMusicButton();
-saveMusicPosition();
-
-});
-
-music.addEventListener("timeupdate",saveMusicPosition);
-
-music.addEventListener("loadedmetadata",()=>{
-
-let saved=0;
-
-try{
-
-saved=Number(sessionStorage.getItem("paraMielloMusicTime")||0);
-
-}catch(e){}
-
-if(Number.isFinite(saved)&&saved>0&&saved<music.duration){
-
-music.currentTime=saved;
-
-}
-
-updateMusicButton();
-
-let enabled=true;
-
-try{
-
-enabled=localStorage.getItem("paraMielloMusic")!=="false";
-
-}catch(e){}
-
-if(enabled)startMusic();
-
-});
-
-window.addEventListener("pagehide",saveMusicPosition);
-
-/* LOAD SAVED SETTINGS */
-
-document.addEventListener("DOMContentLoaded",()=>{
-
-let language="fr";
-let theme=false;
-
-try{
-
-language=localStorage.getItem("paraMielloLanguage")||"fr";
-
-theme=localStorage.getItem("paraMielloDarkMode")==="true";
-
-}catch(e){}
-
-changeLanguage(translations[language]?language:"fr");
-
-setDarkMode(theme);
-
-updateHoneyPrice();
-updateMusicButton();
-
-});
+changeLanguage(savedLanguage);
 
 updateMusicButton();
 updateThemeLabel();
-updateHoneyPrice();
 
 /* =====================================
    PARA MIELLO - AGENT AI
@@ -3490,9 +2880,884 @@ updateHoneyPrice();
 
 })();
 
+/* =====================================
+   PARA MIELLO - SHOPPING CART
+   Shared storage for all 3 pages
+===================================== */
+
+(function () {
+
+  const CART_KEY = "paraMielloCartV1";
+  const DELIVERY_FEE = 9;
+  const WHATSAPP_NUMBER = "21655004303";
+  const N8N_WEBHOOK_URL = "https://omardavid.app.n8n.cloud/webhook-test/fdd55fbe-edcb-4539-b863-1bba21ea8058";
+
+  const cartBar = document.getElementById("cartBar");
+  const cartBarTitle = document.getElementById("cartBarTitle");
+  const cartBarTotal = document.getElementById("cartBarTotal");
+  const cartBarCount = document.getElementById("cartBarCount");
+
+  const cartModal = document.getElementById("cartModal");
+  const cartClose = document.getElementById("cartClose");
+  const cartItemsBox = document.getElementById("cartItems");
+  const cartEmpty = document.getElementById("cartEmpty");
+
+  const cartSubtotal = document.getElementById("cartSubtotal");
+  const cartDelivery = document.getElementById("cartDelivery");
+  const cartGrandTotal = document.getElementById("cartGrandTotal");
+
+  const checkoutForm = document.getElementById("checkoutForm");
+
+  let cart = [];
+  let currentLanguage = document.documentElement.lang || "fr";
+
+  const words = {
+    fr: {
+      cart: "🛒 Mon panier",
+      total: "Total",
+      empty: "Votre panier est vide.",
+      add: "🛒 Ajouter",
+      choose: "Choisir la quantité",
+      quantity: "Quantité",
+      cancel: "Annuler",
+      confirmAdd: "Ajouter au panier",
+      subtotal: "Sous-total des produits",
+      delivery: "Frais de livraison",
+      grandTotal: "Total à payer",
+      checkoutTitle: "Informations du client",
+      firstName: "Prénom",
+      lastName: "Nom",
+      phone: "Numéro de téléphone",
+      address: "Adresse de livraison",
+      note: "Note supplémentaire (facultatif)",
+      confirm: "Confirmer la commande sur WhatsApp",
+      remove: "Supprimer",
+      item: "article(s)",
+      required: "Veuillez remplir les champs obligatoires.",
+      noItems: "Ajoutez au moins un produit à votre panier.",
+      order: "NOUVELLE COMMANDE - PARA MIELLO",
+      customer: "Informations du client",
+      products: "Détails de la commande",
+      name: "Nom",
+      phoneLabel: "Téléphone",
+      addressLabel: "Adresse",
+      noteLabel: "Note",
+      productTotal: "Sous-total des produits",
+      deliveryLine: "Livraison",
+      final: "TOTAL À PAYER"
+    },
+
+    en: {
+      cart: "🛒 My Cart",
+      total: "Total",
+      empty: "Your cart is empty.",
+      add: "🛒 Add",
+      choose: "Choose quantity",
+      quantity: "Quantity",
+      cancel: "Cancel",
+      confirmAdd: "Add to cart",
+      subtotal: "Products subtotal",
+      delivery: "Delivery fee",
+      grandTotal: "Total to pay",
+      checkoutTitle: "Customer information",
+      firstName: "First name",
+      lastName: "Last name",
+      phone: "Phone number",
+      address: "Delivery address",
+      note: "Additional note (optional)",
+      confirm: "Confirm order on WhatsApp",
+      remove: "Remove",
+      item: "item(s)",
+      required: "Please fill in all required fields.",
+      noItems: "Please add at least one product to your cart.",
+      order: "NEW ORDER - PARA MIELLO",
+      customer: "Customer information",
+      products: "Order details",
+      name: "Name",
+      phoneLabel: "Phone",
+      addressLabel: "Address",
+      noteLabel: "Note",
+      productTotal: "Products subtotal",
+      deliveryLine: "Delivery",
+      final: "TOTAL TO PAY"
+    },
+
+    ar: {
+      cart: "🛒 سلة المشتريات",
+      total: "المجموع",
+      empty: "سلة المشتريات فارغة.",
+      add: "🛒 أضف للسلة",
+      choose: "اختر الكمية",
+      quantity: "الكمية",
+      cancel: "إلغاء",
+      confirmAdd: "إضافة إلى السلة",
+      subtotal: "مجموع المنتجات",
+      delivery: "معلوم التوصيل",
+      grandTotal: "المجموع النهائي",
+      checkoutTitle: "بيانات الحريف",
+      firstName: "الاسم",
+      lastName: "اللقب",
+      phone: "رقم الهاتف",
+      address: "عنوان التوصيل",
+      note: "ملاحظة إضافية (اختياري)",
+      confirm: "تأكيد الطلب عبر WhatsApp",
+      remove: "حذف",
+      item: "منتج",
+      required: "يرجى ملء الخانات المطلوبة.",
+      noItems: "يرجى إضافة منتج واحد على الأقل إلى السلة.",
+      order: "طلبية جديدة - PARA MIELLO",
+      customer: "بيانات الحريف",
+      products: "تفاصيل الطلبية",
+      name: "الاسم واللقب",
+      phoneLabel: "الهاتف",
+      addressLabel: "العنوان",
+      noteLabel: "ملاحظة",
+      productTotal: "مجموع المنتجات",
+      deliveryLine: "التوصيل",
+      final: "المجموع النهائي للدفع"
+    }
+  };
+
+  function t(key) {
+    return (words[currentLanguage] || words.fr)[key] || words.fr[key] || key;
+  }
+
+  function money(value) {
+    return Number(value).toFixed(0) + " DT";
+  }
+
+  function readCart() {
+    try {
+      const saved = localStorage.getItem(CART_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      cart = Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+      cart = [];
+    }
+  }
+
+  function saveCart() {
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    } catch (error) {}
+
+    renderCart();
+  }
+
+  function productName(product) {
+    return product["name" + currentLanguage.toUpperCase()] ||
+           product.nameFr ||
+           product.nameEn ||
+           product.nameAr ||
+           "";
+  }
+
+  function cartCount() {
+    return cart.reduce(function(total, item) {
+      return total + Number(item.qty || 0);
+    }, 0);
+  }
+
+  function subtotalValue() {
+    return cart.reduce(function(total, item) {
+      return total + Number(item.price) * Number(item.qty);
+    }, 0);
+  }
+
+  function deliveryValue() {
+    return cart.length ? DELIVERY_FEE : 0;
+  }
+
+  function grandTotalValue() {
+    return subtotalValue() + deliveryValue();
+  }
+
+  function renderCart() {
+    const count = cartCount();
+    const subtotal = subtotalValue();
+    const delivery = deliveryValue();
+    const grandTotal = grandTotalValue();
+
+    cartBarTitle.textContent = t("cart");
+    cartBarTotal.textContent = t("total") + " : " + money(grandTotal);
+    cartBarCount.textContent = count;
+
+    cartSubtotal.textContent = money(subtotal);
+    cartDelivery.textContent = money(delivery);
+    cartGrandTotal.textContent = money(grandTotal);
+
+    cartEmpty.style.display = cart.length ? "none" : "block";
+    cartItemsBox.innerHTML = "";
+
+    cart.forEach(function(item, index) {
+      const row = document.createElement("div");
+      row.className = "cart-item";
+
+      const top = document.createElement("div");
+      top.className = "cart-item-top";
+
+      const details = document.createElement("div");
+
+      const name = document.createElement("div");
+      name.className = "cart-item-name";
+      name.textContent = productName(item);
+
+      const price = document.createElement("div");
+      price.className = "cart-item-price";
+      price.textContent = item.size + " · " + money(item.price);
+
+      details.appendChild(name);
+      details.appendChild(price);
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "cart-remove";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", t("remove"));
+      remove.addEventListener("click", function() {
+        cart.splice(index, 1);
+        saveCart();
+      });
+
+      top.appendChild(details);
+      top.appendChild(remove);
+
+      const controls = document.createElement("div");
+      controls.className = "cart-item-controls";
+
+      const minus = document.createElement("button");
+      minus.type = "button";
+      minus.className = "cart-qty-button";
+      minus.textContent = "−";
+      minus.addEventListener("click", function() {
+        item.qty = Number(item.qty) - 1;
+
+        if (item.qty <= 0) {
+          cart.splice(index, 1);
+        }
+
+        saveCart();
+      });
+
+      const quantity = document.createElement("span");
+      quantity.className = "cart-qty";
+      quantity.textContent = item.qty;
+
+      const plus = document.createElement("button");
+      plus.type = "button";
+      plus.className = "cart-qty-button";
+      plus.textContent = "+";
+      plus.addEventListener("click", function() {
+        item.qty = Number(item.qty) + 1;
+        saveCart();
+      });
+
+      const lineTotal = document.createElement("span");
+      lineTotal.className = "cart-line-total";
+      lineTotal.textContent = money(Number(item.price) * Number(item.qty));
+
+      controls.appendChild(minus);
+      controls.appendChild(quantity);
+      controls.appendChild(plus);
+      controls.appendChild(lineTotal);
+
+      row.appendChild(top);
+      row.appendChild(controls);
+
+      cartItemsBox.appendChild(row);
+    });
+  }
+
+  function openCart() {
+    cartModal.classList.add("open");
+    cartModal.setAttribute("aria-hidden", "false");
+    renderCart();
+  }
+
+  function closeCart() {
+    cartModal.classList.remove("open");
+    cartModal.setAttribute("aria-hidden", "true");
+  }
+
+  cartBar.addEventListener("click", openCart);
+  cartClose.addEventListener("click", closeCart);
+
+  cartModal.addEventListener("click", function(event) {
+    if (event.target === cartModal) closeCart();
+  });
+
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && cartModal.classList.contains("open")) {
+      closeCart();
+    }
+  });
+
+  /* =====================================
+     QUANTITY WINDOW
+  ===================================== */
+
+  const quantityStyle = document.createElement("style");
+
+  quantityStyle.textContent = `
+    .quantity-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10020;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      background: rgba(0,0,0,.55);
+    }
+
+    .quantity-overlay.open {
+      display: flex;
+    }
+
+    .quantity-box {
+      width: 100%;
+      max-width: 320px;
+      padding: 20px;
+      border-radius: 14px;
+      background: #fffaf2;
+      color: #30231d;
+      box-shadow: 0 10px 35px rgba(0,0,0,.3);
+      text-align: center;
+    }
+
+    .quantity-box h3 {
+      margin-bottom: 12px;
+      color: #765438;
+      font-size: 18px;
+    }
+
+    .quantity-box p {
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 15px 0 20px;
+    }
+
+    .quantity-controls button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #d8bd8e;
+      border-radius: 8px;
+      background: #f6eddf;
+      color: #55341f;
+      font-size: 23px;
+      cursor: pointer;
+    }
+
+    .quantity-number {
+      min-width: 35px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .quantity-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .quantity-actions button {
+      flex: 1;
+      min-height: 42px;
+      border: 0;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .quantity-cancel {
+      background: #e8dfd2;
+      color: #55341f;
+    }
+
+    .quantity-confirm {
+      background: #765438;
+      color: white;
+    }
+
+    body.dark-mode .quantity-box {
+      background: #102541;
+      color: #f4eadb;
+    }
+
+    body.dark-mode .quantity-box h3 {
+      color: #efc36b;
+    }
+
+    body.dark-mode .quantity-controls button {
+      background: #102746;
+      border-color: #d6a84f;
+      color: #f4eadb;
+    }
+
+    body.dark-mode .quantity-cancel {
+      background: #345477;
+      color: #fff;
+    }
+  `;
+
+  document.head.appendChild(quantityStyle);
+
+  const quantityOverlay = document.createElement("div");
+  quantityOverlay.className = "quantity-overlay";
+
+  quantityOverlay.innerHTML = `
+    <div class="quantity-box" role="dialog" aria-modal="true">
+      <h3 id="quantityTitle"></h3>
+      <p id="quantityProduct"></p>
+
+      <div class="quantity-controls">
+        <button type="button" id="quantityMinus">−</button>
+        <span class="quantity-number" id="quantityNumber">1</span>
+        <button type="button" id="quantityPlus">+</button>
+      </div>
+
+      <div class="quantity-actions">
+        <button type="button" class="quantity-cancel" id="quantityCancel"></button>
+        <button type="button" class="quantity-confirm" id="quantityConfirm"></button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(quantityOverlay);
+
+  let selectedProduct = null;
+  let selectedQuantity = 1;
+
+  const quantityTitle = quantityOverlay.querySelector("#quantityTitle");
+  const quantityProduct = quantityOverlay.querySelector("#quantityProduct");
+  const quantityNumber = quantityOverlay.querySelector("#quantityNumber");
+
+  function closeQuantityWindow() {
+    quantityOverlay.classList.remove("open");
+    selectedProduct = null;
+  }
+
+  function updateQuantityWindowLanguage() {
+    quantityTitle.textContent = t("choose");
+    quantityOverlay.querySelector("#quantityCancel").textContent = t("cancel");
+    quantityOverlay.querySelector("#quantityConfirm").textContent = t("confirmAdd");
+  }
+
+  function showQuantityWindow(product) {
+    selectedProduct = product;
+    selectedQuantity = 1;
+
+    quantityProduct.textContent =
+      productName(product) + " · " + product.size + " · " + money(product.price);
+
+    quantityNumber.textContent = selectedQuantity;
+    updateQuantityWindowLanguage();
+
+    quantityOverlay.classList.add("open");
+  }
+
+  quantityOverlay.querySelector("#quantityMinus").addEventListener("click", function() {
+    selectedQuantity = Math.max(1, selectedQuantity - 1);
+    quantityNumber.textContent = selectedQuantity;
+  });
+
+  quantityOverlay.querySelector("#quantityPlus").addEventListener("click", function() {
+    selectedQuantity = Math.min(99, selectedQuantity + 1);
+    quantityNumber.textContent = selectedQuantity;
+  });
+
+  quantityOverlay.querySelector("#quantityCancel").addEventListener("click", closeQuantityWindow);
+
+  quantityOverlay.addEventListener("click", function(event) {
+    if (event.target === quantityOverlay) closeQuantityWindow();
+  });
+
+  quantityOverlay.querySelector("#quantityConfirm").addEventListener("click", function() {
+    if (!selectedProduct) return;
+
+    const existing = cart.find(function(item) {
+      return item.key === selectedProduct.key;
+    });
+
+    if (existing) {
+      existing.qty = Number(existing.qty) + selectedQuantity;
+    } else {
+      cart.push({
+        key: selectedProduct.key,
+        nameFr: selectedProduct.nameFr,
+        nameEn: selectedProduct.nameEn,
+        nameAr: selectedProduct.nameAr,
+        size: selectedProduct.size,
+        price: Number(selectedProduct.price),
+        qty: selectedQuantity
+      });
+    }
+
+    saveCart();
+    closeQuantityWindow();
+  });
+
+  /* =====================================
+     CREATE ADD BUTTONS BESIDE PRICE LINES
+  ===================================== */
+
+  function getProductPriceOptions(productElement) {
+    const nameElement = productElement.querySelector("h2");
+    const pricesElement = productElement.querySelector(".prices");
+
+    if (!nameElement || !pricesElement) return [];
+
+    const names = {
+      fr: nameElement.getAttribute("data-fr") || nameElement.textContent,
+      en: nameElement.getAttribute("data-en") || nameElement.textContent,
+      ar: nameElement.getAttribute("data-ar") || nameElement.textContent
+    };
+
+    const priceLines = {
+      fr: (pricesElement.getAttribute("data-fr") || "").split("|"),
+      en: (pricesElement.getAttribute("data-en") || "").split("|"),
+      ar: (pricesElement.getAttribute("data-ar") || "").split("|")
+    };
+
+    return priceLines.fr.map(function(line, index) {
+      const sizeMatch = line.match(/(\d+(?:[.,]\d+)?)\s*(kg|g)/i);
+      const priceMatch = line.match(/(\d+(?:[.,]\d+)?)\s*DT/i);
+
+      if (!sizeMatch || !priceMatch) return null;
+
+      const sizeNumber = sizeMatch[1].replace(",", ".");
+      const sizeUnit = sizeMatch[2].toLowerCase();
+
+      const size = sizeNumber + " " + sizeUnit;
+      const price = Number(priceMatch[1].replace(",", "."));
+
+      const key = [
+        names.fr.toLowerCase().replace(/\s+/g, "-"),
+        size.toLowerCase().replace(/\s+/g, "")
+      ].join("-");
+
+      return {
+        key: key,
+        nameFr: names.fr,
+        nameEn: names.en,
+        nameAr: names.ar,
+        size: size,
+        price: price,
+        labels: {
+          fr: priceLines.fr[index] || line,
+          en: priceLines.en[index] || line,
+          ar: priceLines.ar[index] || line
+        }
+      };
+    }).filter(Boolean);
+  }
+
+  function createProductButtons() {
+    document.querySelectorAll(".product").forEach(function(productElement) {
+      if (productElement.querySelector(".product-cart-options")) return;
+
+      const options = getProductPriceOptions(productElement);
+      if (!options.length) return;
+
+      const pricesElement = productElement.querySelector(".prices");
+
+      const container = document.createElement("div");
+      container.className = "product-cart-options";
+
+      options.forEach(function(product) {
+        const row = document.createElement("div");
+        row.className = "product-cart-row";
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "add-cart-button";
+
+        const label = document.createElement("span");
+
+        function updateRowLanguage() {
+          label.textContent =
+            product.labels[currentLanguage] || product.labels.fr;
+
+          button.textContent = t("add");
+        }
+
+        updateRowLanguage();
+
+        button.addEventListener("click", function() {
+          showQuantityWindow(product);
+        });
+
+        /* السعر على اليسار وزر الإضافة على اليمين */
+
+        row.appendChild(label);
+        row.appendChild(button);
+        container.appendChild(row);
+      });
+
+      /* إخفاء قائمة الأسعار القديمة بعد نقل أسطرها إلى العرض الجديد */
+
+      pricesElement.style.display = "none";
+
+      productElement.querySelector(".product-info").appendChild(container);
+    });
+  }
+
+  /* =====================================
+     UPDATE ALL CART TEXT AFTER LANGUAGE CHANGE
+  ===================================== */
+
+  function updateCartLanguage() {
+    currentLanguage = document.documentElement.lang || "fr";
+
+    document.getElementById("cartTitle").textContent = t("cart");
+    cartEmpty.textContent = t("empty");
+
+    document.getElementById("cartSubtotalLabel").textContent = t("subtotal");
+    document.getElementById("cartDeliveryLabel").textContent = t("delivery");
+    document.getElementById("cartGrandTotalLabel").textContent = t("grandTotal");
+
+    document.getElementById("checkoutTitle").textContent = t("checkoutTitle");
+
+    document.getElementById("customerFirstName").placeholder = t("firstName");
+    document.getElementById("customerLastName").placeholder = t("lastName");
+    document.getElementById("customerPhone").placeholder = t("phone");
+    document.getElementById("customerAddress").placeholder = t("address");
+    document.getElementById("customerNote").placeholder = t("note");
+
+    document.getElementById("checkoutSubmit").textContent = t("confirm");
+
+    createProductButtons();
+
+    /* تحديث لغة أزرار الإضافة الموجودة */
+
+    document.querySelectorAll(".product-cart-options").forEach(function(container) {
+      const productElement = container.closest(".product");
+      if (!productElement) return;
+
+      const options = getProductPriceOptions(productElement);
+      const rows = container.querySelectorAll(".product-cart-row");
+
+      rows.forEach(function(row, index) {
+        const product = options[index];
+        if (!product) return;
+
+        const label = row.querySelector("span");
+        const button = row.querySelector("button");
+
+        if (label) {
+          label.textContent =
+            product.labels[currentLanguage] || product.labels.fr;
+        }
+
+        if (button) {
+          button.textContent = t("add");
+        }
+      });
+    });
+
+    updateQuantityWindowLanguage();
+    renderCart();
+  }
+
+  window.updateCartLanguage = updateCartLanguage;
+
+  /* =====================================
+     CHECKOUT TO WHATSAPP
+  ===================================== */
+
+  checkoutForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!cart.length) {
+      alert(t("noItems"));
+      return;
+    }
+
+    const firstName = document.getElementById("customerFirstName").value.trim();
+    const lastName = document.getElementById("customerLastName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const address = document.getElementById("customerAddress").value.trim();
+    const note = document.getElementById("customerNote").value.trim();
+
+    if (!firstName || !lastName || !phone || !address) {
+      alert(t("required"));
+      return;
+    }
+
+    const language = currentLanguage;
+    const labels = words[language];
+
+    let message = "🍯 " + labels.order + "\n\n";
+
+    message += "👤 " + labels.customer + "\n";
+    message += labels.name + ": " + firstName + " " + lastName + "\n";
+    message += labels.phoneLabel + ": " + phone + "\n";
+    message += labels.addressLabel + ": " + address + "\n";
+
+    if (note) {
+      message += labels.noteLabel + ": " + note + "\n";
+    }
+
+    message += "\n🛒 " + labels.products + "\n";
+
+    cart.forEach(function(item, index) {
+      const itemName = productName(item);
+      const lineTotal = Number(item.price) * Number(item.qty);
+
+      message +=
+        (index + 1) + ". " +
+        itemName + " - " +
+        item.size + "\n" +
+        "   " + item.qty + " × " +
+        money(item.price) + " = " +
+        money(lineTotal) + "\n";
+    });
+
+    message += "\n";
+    message += labels.productTotal + ": " + money(subtotalValue()) + "\n";
+    message += labels.deliveryLine + ": " + money(DELIVERY_FEE) + "\n";
+    message += "-------------------------\n";
+    message += "💰 " + labels.final + ": " + money(grandTotalValue());
+
+    const whatsappURL =
+      "https://wa.me/" + WHATSAPP_NUMBER +
+      "?text=" + encodeURIComponent(message);
+
+    /* بيانات الطلب التي سترسل إلى n8n */
+    const orderData = {
+      firstName: firstName,
+      lastName: lastName,
+      phone: phone,
+      address: address,
+      note: note,
+      language: language,
+      items: cart.map(function(item) {
+        return {
+          name: productName(item),
+          size: item.size,
+          qty: Number(item.qty),
+          price: Number(item.price)
+        };
+      }),
+      subtotal: subtotalValue(),
+      delivery: deliveryValue(),
+      total: grandTotalValue()
+    };
+
+    /* فتح WhatsApp مباشرة بعد ضغط الحريف */
+    window.open(whatsappURL, "_blank");
+
+    /* إرسال نسخة من الطلب إلى n8n */
+    fetch(N8N_WEBHOOK_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(orderData)
+    }).then(function(response) {
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status);
+      }
+      return response.text();
+    }).then(function(result) {
+      console.log("Para Miello: commande envoyée à n8n.", result);
+    }).catch(function(error) {
+      console.error("Erreur lors de l'envoi de la commande à n8n:", error);
+    });
+  });
+
+  /* =====================================
+     CROSS-PAGE / CROSS-TAB CART UPDATES
+  ===================================== */
+
+  window.addEventListener("storage", function(event) {
+    if (event.key === CART_KEY) {
+      readCart();
+      renderCart();
+    }
+  });
+
+  /* INITIALIZATION */
+
+  readCart();
+  createProductButtons();
+  updateCartLanguage();
+  renderCart();
+
+})();
+</script>
 
 
 
+<!-- ADMINISTRATOR ACCESS -->
+<button class="admin-access-button" id="adminAccessButton" type="button" aria-label="Poste Administrateur" title="Poste Administrateur">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path d="M16 2.8 27 7v8.1c0 7-4.5 11.8-11 14.1C9.5 26.9 5 22.1 5 15.1V7l11-4.2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="13" cy="14" r="3" stroke="currentColor" stroke-width="2"/>
+    <path d="m15.2 16.2 5.5 5.5m-1.9-1.9 2-2m-4.1-.1 2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<div class="admin-code-overlay" id="adminCodeOverlay" aria-hidden="true">
+  <form class="admin-code-box" id="adminCodeForm">
+    <h2>Poste Administrateur</h2>
+    <p>Veuillez saisir votre code d’accès</p>
+    <input id="adminCodeInput" type="password" placeholder="Code d’accès" autocomplete="off" required>
+    <div class="admin-code-actions">
+      <button class="admin-code-submit" type="submit">Valider</button>
+      <button class="admin-code-cancel" id="adminCodeCancel" type="button">Annuler</button>
+    </div>
+    <div class="admin-code-error" id="adminCodeError" role="alert"></div>
+  </form>
+</div>
+
+<script>
+(function () {
+  /* Change the administrator code here when needed. */
+  const ADMIN_CODE = "parachaima318miello";
+  const ADMIN_PAGE = "poste-administrateur.html";
+  const openButton = document.getElementById("adminAccessButton");
+  const overlay = document.getElementById("adminCodeOverlay");
+  const form = document.getElementById("adminCodeForm");
+  const input = document.getElementById("adminCodeInput");
+  const error = document.getElementById("adminCodeError");
+  const cancel = document.getElementById("adminCodeCancel");
+
+  function closeDialog() {
+    overlay.classList.remove("open");
+    overlay.setAttribute("aria-hidden", "true");
+    input.value = "";
+    error.textContent = "";
+  }
+
+  openButton.addEventListener("click", function () {
+    overlay.classList.add("open");
+    overlay.setAttribute("aria-hidden", "false");
+    input.focus();
+  });
+
+  cancel.addEventListener("click", closeDialog);
+  overlay.addEventListener("click", function (event) {
+    if (event.target === overlay) closeDialog();
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (input.value === ADMIN_CODE) {
+      window.location.href = ADMIN_PAGE;
+    } else {
+      error.textContent = "Code incorrect. Veuillez réessayer.";
+      input.value = "";
+      input.focus();
+    }
+  });
+})();
 </script>
 
 </body>
