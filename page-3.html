@@ -574,7 +574,7 @@ gap:10px;
 margin-top:10px
 }
 
-.checkout-form input,.checkout-form textarea{
+.checkout-form input,.checkout-form textarea,.checkout-form select{
 width:100%;
 padding:12px;
 border:1px solid #d8c5a5;
@@ -801,7 +801,8 @@ border-color:#456080
 }
 
 body.dark-mode .checkout-form input,
-body.dark-mode .checkout-form textarea{
+body.dark-mode .checkout-form textarea,
+body.dark-mode .checkout-form select{
 background:#071a33;
 border-color:#9b773e;
 color:#fff
@@ -838,7 +839,8 @@ html[lang="ar"] .cart-heading,
 html[lang="ar"] .cart-summary-row{direction:rtl}
 
 html[lang="ar"] .checkout-form input,
-html[lang="ar"] .checkout-form textarea{text-align:right}
+html[lang="ar"] .checkout-form textarea,
+html[lang="ar"] .checkout-form select{text-align:right}
 
 @media(max-width:380px){
 
@@ -1782,13 +1784,19 @@ data-alt-ar="ملعقة عسل من خشب الزيتون">
 
 <input id="customerPhone" type="tel" required autocomplete="tel" placeholder="Numéro de téléphone">
 
-<input id="customerCity" type="text" required autocomplete="address-level2" placeholder="Ville">
+<select id="customerCity" required autocomplete="address-level1" aria-label="Ville">
+<option value="" selected disabled>Choisir une ville</option>
+</select>
 
-<input id="customerDelegation" type="text" required placeholder="Délégation">
+<select id="customerDelegation" required aria-label="Délégation" disabled>
+<option value="" selected disabled>Choisir une délégation</option>
+</select>
 
-<input id="customerLocality" type="text" required placeholder="Localité">
+<select id="customerLocality" required aria-label="Localité" disabled>
+<option value="" selected disabled>Choisir une localité</option>
+</select>
 
-<input id="customerAddress" type="text" required autocomplete="street-address" placeholder="Adresse complète">
+<input id="customerAddress" type="text" autocomplete="street-address" placeholder="Adresse complète (facultatif)">
 
 <button class="checkout-btn" id="checkoutButton" type="submit">Confirmer la commande sur WhatsApp</button>
 
@@ -2569,7 +2577,7 @@ const delegation=$("customerDelegation").value.trim();
 const locality=$("customerLocality").value.trim();
 const address=$("customerAddress").value.trim();
 
-if(!first||!last||!phone||!city||!delegation||!locality||!address){
+if(!first||!last||!phone||!city||!delegation||!locality){
 
 alert(t("required"));
 return;
@@ -2583,11 +2591,11 @@ let message="🍯 "+w.order+"\n\n";
 message+="👤 "+w.customer+"\n";
 
 message+=w.name+": "+first+" "+last+"\n";
-message+=w.phoneLabel+": "+phone+"\\n";
-message+=w.cityLabel+": "+city+"\\n";
-message+=w.delegationLabel+": "+delegation+"\\n";
-message+=w.localityLabel+": "+locality+"\\n";
-message+=w.addressLabel+": "+address+"\\n";
+message+=w.phoneLabel+": "+phone+"\n";
+message+=w.cityLabel+": "+city+"\n";
+message+=w.delegationLabel+": "+delegation+"\n";
+message+=w.localityLabel+": "+locality+"\n";
+if(address)message+=w.addressLabel+": "+address+"\n";
 
 message+="\n🛒 "+w.products+"\n";
 
@@ -3491,6 +3499,90 @@ updateHoneyPrice();
 
 
 
+</script>
+
+<script>
+/* قوائم العنوان التونسية المترابطة: ولاية > معتمدية > عمادة */
+(function(){
+ const city=document.getElementById("customerCity");
+ const delegation=document.getElementById("customerDelegation");
+ const locality=document.getElementById("customerLocality");
+ if(!city||!delegation||!locality)return;
+
+ const placeholders={
+  fr:{city:"Choisir une ville",delegation:"Choisir une délégation",locality:"Choisir une localité"},
+  en:{city:"Choose a city",delegation:"Choose a delegation",locality:"Choose a locality"},
+  ar:{city:"اختر الولاية",delegation:"اختر المعتمدية",locality:"اختر المنطقة"}
+ };
+ let governorates=[];
+ let selectedGovernorate=null;
+ let selectedDelegation=null;
+
+ function lang(){return document.documentElement.lang||"fr";}
+ function label(item){
+  const l=lang();
+  return l==="ar" ? item.name.local : item.name.en;
+ }
+ function setPlaceholder(select,key,disabled){
+  const p=placeholders[lang()]||placeholders.fr;
+  select.innerHTML="";
+  const option=document.createElement("option");
+  option.value="";
+  option.disabled=true;
+  option.selected=true;
+  option.textContent=p[key];
+  select.appendChild(option);
+  select.disabled=!!disabled;
+ }
+ function fill(select,items,key){
+  setPlaceholder(select,key,!items.length);
+  items.forEach(item=>{
+   const option=document.createElement("option");
+   option.value=item.id;
+   option.textContent=label(item);
+   select.appendChild(option);
+  });
+ }
+ function refreshLabels(){
+  const cityValue=city.value, delegationValue=delegation.value, localityValue=locality.value;
+  fill(city,governorates,"city");
+  if(governorates.some(x=>x.id===cityValue))city.value=cityValue;
+  selectedGovernorate=governorates.find(x=>x.id===city.value)||null;
+  const delegations=selectedGovernorate?(selectedGovernorate.delegation||[]):[];
+  fill(delegation,delegations,"delegation");
+  if(delegations.some(x=>x.id===delegationValue))delegation.value=delegationValue;
+  selectedDelegation=delegations.find(x=>x.id===delegation.value)||null;
+  const sectors=selectedDelegation?(selectedDelegation.sector||[]):[];
+  fill(locality,sectors,"locality");
+  if(sectors.some(x=>x.id===localityValue))locality.value=localityValue;
+ }
+ city.addEventListener("change",()=>{
+  selectedGovernorate=governorates.find(x=>x.id===city.value)||null;
+  fill(delegation,selectedGovernorate?(selectedGovernorate.delegation||[]):[],"delegation");
+  fill(locality,[],"locality");
+ });
+ delegation.addEventListener("change",()=>{
+  selectedDelegation=(selectedGovernorate?.delegation||[]).find(x=>x.id===delegation.value)||null;
+  fill(locality,selectedDelegation?(selectedDelegation.sector||[]):[],"locality");
+ });
+ window.refreshTunisiaAddressLabels=refreshLabels;
+
+ setPlaceholder(city,"city",true);
+ setPlaceholder(delegation,"delegation",true);
+ setPlaceholder(locality,"locality",true);
+ fetch("https://raw.githubusercontent.com/open-admin-data/tunisia-administrative-divisions/master/data/hierarchy.json")
+  .then(response=>{if(!response.ok)throw new Error("Location data unavailable");return response.json();})
+  .then(data=>{
+   governorates=(data.data||[]).flatMap(region=>region.governorate||[]);
+   governorates.sort((a,b)=>label(a).localeCompare(label(b),lang()==="ar"?"ar":"fr"));
+   fill(city,governorates,"city");
+  })
+  .catch(error=>{
+   console.error("Impossible de charger les listes des adresses tunisiennes:",error);
+   setPlaceholder(city,"city",true);
+   city.options[0].textContent=lang()==="ar"?"تعذّر تحميل القائمة، أعد تحميل الصفحة":"Unable to load list. Please reload.";
+  });
+})();
 </script>
 
 </body>
