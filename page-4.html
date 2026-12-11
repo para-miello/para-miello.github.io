@@ -763,6 +763,69 @@ html[lang="ar"] .agent-input {
 
 
 
+
+/* =========================================
+   CUSTOM PARA MIELLO PAGINATION IMAGE
+   Used for both upper and lower pagination
+========================================= */
+.pagination.pagination-art{
+  position:relative;
+  display:block;
+  width:100%;
+  max-width:850px;
+  margin:10px auto 35px;
+  padding:0 8px;
+  direction:ltr;
+  line-height:0;
+}
+.pagination.pagination-art.top-pagination{margin:10px auto 25px}
+.pagination.pagination-art > img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  pointer-events:none;
+}
+.pagination-art .pagination-hotspot{
+  position:absolute;
+  top:19%;
+  height:62%;
+  display:block;
+  padding:0;
+  margin:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:transparent;
+  text-decoration:none;
+  cursor:pointer;
+  z-index:2;
+}
+.pagination-art .hotspot-prev{left:1%;width:20.5%}
+.pagination-art .hotspot-one{left:22%;width:13.8%}
+.pagination-art .hotspot-two{left:36%;width:14%}
+.pagination-art .hotspot-three{left:50.2%;width:14%}
+.pagination-art .hotspot-current{left:64.7%;width:18%;cursor:default}
+.pagination-art .pagination-hotspot:focus-visible{
+  outline:2px dashed #765438;
+  outline-offset:-5px;
+  border-radius:18px;
+}
+
+
+@media(max-width:699px){
+  .agent-avatar-button{
+    width:54px;
+    height:54px;
+    bottom:76px;
+    left:14px;
+  }
+  html[lang="ar"] .agent-avatar-button{
+    left:auto;
+    right:14px;
+  }
+}
+
 </style>
 </head>
 
@@ -793,21 +856,13 @@ html[lang="ar"] .agent-input {
 
 <main class="main-content">
 
-<nav class="pagination top-pagination" aria-label="Pagination supérieure">
-<a href="page-3.html" aria-label="Page précédente">❮</a>
-<a href="index.html">1</a>
-<a href="page-2.html">2</a>
-<a href="page-3.html">3</a>
-<span class="current current-envelope" aria-current="page" aria-label="Page 4">
-<svg class="envelope-icon" viewBox="0 0 40 30" role="img" aria-label="Enveloppe blanche avec sceau rouge">
-  <path d="M3 5 Q3 2 6 2 H34 Q37 2 37 5 V25 Q37 28 34 28 H6 Q3 28 3 25 Z" fill="#fff" stroke="#d8c5a5" stroke-width="1.5"/>
-  <path d="M4 5 L20 17 L36 5" fill="none" stroke="#d8c5a5" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M4 25 L15 15 M36 25 L25 15" fill="none" stroke="#e5d8c5" stroke-width="1.2"/>
-  <circle cx="20" cy="17" r="4.2" fill="#b83232" stroke="#8e2020" stroke-width="1"/>
-  <path d="M18 17 Q20 14 22 17 Q20 20 18 17" fill="#f7c7c2"/>
-</svg>
-<span class="envelope-flower" aria-hidden="true">🌹</span>
-</span>
+<nav class="pagination pagination-art top-pagination" aria-label="Pagination supérieure">
+  <img src="para-miello-pagination.png" alt="Navigation des pages : précédente, pages 1 à 3 et page actuelle">
+  <a class="pagination-hotspot hotspot-prev" href="page-3.html" aria-label="Page précédente" title="Page précédente"></a>
+  <a class="pagination-hotspot hotspot-one" href="index.html" aria-label="Page 1" title="Page 1"></a>
+  <a class="pagination-hotspot hotspot-two" href="page-2.html" aria-label="Page 2" title="Page 2"></a>
+  <a class="pagination-hotspot hotspot-three" href="page-3.html" aria-label="Page 3" title="Page 3"></a>
+  <span class="pagination-hotspot hotspot-current" aria-current="page" aria-label="Page actuelle : page 4"></span>
 </nav>
 
 <img class="thank-image" src="merci-para-miello.jpg" alt="Para Miello - Miel naturel">
@@ -881,21 +936,13 @@ html[lang="ar"] .agent-input {
 </div>
 </main>
 
-<nav class="pagination" aria-label="Pagination inférieure">
-<a href="page-3.html" aria-label="Page précédente">❮</a>
-<a href="index.html">1</a>
-<a href="page-2.html">2</a>
-<a href="page-3.html">3</a>
-<span class="current current-envelope" aria-current="page" aria-label="Page 4">
-<svg class="envelope-icon" viewBox="0 0 40 30" role="img" aria-label="Enveloppe blanche avec sceau rouge">
-  <path d="M3 5 Q3 2 6 2 H34 Q37 2 37 5 V25 Q37 28 34 28 H6 Q3 28 3 25 Z" fill="#fff" stroke="#d8c5a5" stroke-width="1.5"/>
-  <path d="M4 5 L20 17 L36 5" fill="none" stroke="#d8c5a5" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M4 25 L15 15 M36 25 L25 15" fill="none" stroke="#e5d8c5" stroke-width="1.2"/>
-  <circle cx="20" cy="17" r="4.2" fill="#b83232" stroke="#8e2020" stroke-width="1"/>
-  <path d="M18 17 Q20 14 22 17 Q20 20 18 17" fill="#f7c7c2"/>
-</svg>
-<span class="envelope-flower" aria-hidden="true">🌹</span>
-</span>
+<nav class="pagination pagination-art" aria-label="Pagination inférieure">
+  <img src="para-miello-pagination.png" alt="Navigation des pages : précédente, pages 1 à 3 et page actuelle">
+  <a class="pagination-hotspot hotspot-prev" href="page-3.html" aria-label="Page précédente" title="Page précédente"></a>
+  <a class="pagination-hotspot hotspot-one" href="index.html" aria-label="Page 1" title="Page 1"></a>
+  <a class="pagination-hotspot hotspot-two" href="page-2.html" aria-label="Page 2" title="Page 2"></a>
+  <a class="pagination-hotspot hotspot-three" href="page-3.html" aria-label="Page 3" title="Page 3"></a>
+  <span class="pagination-hotspot hotspot-current" aria-current="page" aria-label="Page actuelle : page 4"></span>
 </nav>
 
 <footer>
@@ -903,7 +950,7 @@ html[lang="ar"] .agent-input {
 <div class="footer-brand">
 <strong>Para Miello</strong>
 <p data-fr="Pur · Brut · Naturel" data-en="Pure · Raw · Natural" data-ar="نقي · خام · طبيعي">Pur · Brut · Naturel</p>
-<p data-fr="Un miel naturel issu des trésors de la nature" data-en="Natural honey from the treasures of nature" data-ar="عسل طبيعي من كنوز الطبيعة">Un miel naturel issu des trésors de la nature</p>
+<p data-fr="Goûtez la différence, goûtez nos miels !" data-en="Taste the difference, taste our honey!" data-ar="تذوّقوا الفرق، تذوّقوا عسلنا!">Goûtez la différence, goûtez nos miels !</p>
 <p>© 2026 Para Miello</p>
 </div>
 
