@@ -772,7 +772,8 @@ html[lang="ar"] .agent-input {
 </article>
 
 <!-- Noissela -->
-<article class="product">
+<
+article class="product">
 <img src="nawazla-new.jpg" alt="Noissela" data-alt-fr="Noissela" data-alt-en="Noissela" data-alt-ar="نوازلا">
 <div class="product-info">
 <h2 data-fr="Noissela" data-en="Noissela" data-ar="نوازلا">Noissela</h2>
@@ -984,8 +985,10 @@ html[lang="ar"] .agent-input {
 <input id="customerFirstName" type="text" required autocomplete="given-name" placeholder="Prénom">
 <input id="customerLastName" type="text" required autocomplete="family-name" placeholder="Nom">
 <input id="customerPhone" type="tel" required autocomplete="tel" placeholder="Numéro de téléphone">
-<input id="customerAddress" type="text" required autocomplete="street-address" placeholder="Adresse de livraison">
-<textarea id="customerNote" placeholder="Note supplémentaire (facultatif)"></textarea>
+<input id="customerCity" type="text" required autocomplete="address-level1" placeholder="Ville">
+<input id="customerDelegation" type="text" required placeholder="Délégation">
+<input id="customerLocality" type="text" required placeholder="Localité">
+<input id="customerAddress" type="text" required autocomplete="street-address" placeholder="Adresse complète">
 <button class="checkout-btn" id="checkoutButton" type="submit">Confirmer la commande sur WhatsApp</button>
 </form>
 </div>
@@ -1009,11 +1012,11 @@ const DELIVERY_FEE=9;
 const WHATSAPP_NUMBER="21655004303";
 
 const words={
-fr:{cart:"🛒 Mon panier",total:"Total",empty:"Votre panier est vide.",add:"🛒 Ajouter",choose:"Choisir la quantité",quantity:"Quantité",cancel:"Annuler",confirmAdd:"Ajouter au panier",subtotal:"Sous-total des produits",delivery:"Frais de livraison",grandTotal:"Total à payer",checkoutTitle:"Informations du client",firstName:"Prénom",lastName:"Nom",phone:"Numéro de téléphone",address:"Adresse de livraison",note:"Note supplémentaire (facultatif)",confirm:"Confirmer la commande sur WhatsApp",remove:"Supprimer",required:"Veuillez remplir les champs obligatoires.",noItems:"Ajoutez au moins un produit à votre panier.",order:"NOUVELLE COMMANDE - PARA MIELLO",customer:"Informations du client",products:"Détails de la commande",name:"Nom",phoneLabel:"Téléphone",addressLabel:"Adresse",noteLabel:"Note",productTotal:"Sous-total des produits",deliveryLine:"Livraison",final:"TOTAL À PAYER"},
+fr:{cart:"🛒 Mon panier",total:"Total",empty:"Votre panier est vide.",add:"🛒 Ajouter",choose:"Choisir la quantité",quantity:"Quantité",cancel:"Annuler",confirmAdd:"Ajouter au panier",subtotal:"Sous-total des produits",delivery:"Frais de livraison",grandTotal:"Total à payer",checkoutTitle:"Informations du client",firstName:"Prénom",lastName:"Nom",phone:"Numéro de téléphone",city:"Ville",delegation:"Délégation",locality:"Localité",address:"Adresse complète",confirm:"Confirmer la commande sur WhatsApp",remove:"Supprimer",required:"Veuillez remplir les champs obligatoires.",noItems:"Ajoutez au moins un produit à votre panier.",order:"NOUVELLE COMMANDE - PARA MIELLO",customer:"Informations du client",products:"Détails de la commande",name:"Nom",phoneLabel:"Téléphone",cityLabel:"Ville",delegationLabel:"Délégation",localityLabel:"Localité",addressLabel:"Adresse complète",productTotal:"Sous-total des produits",deliveryLine:"Livraison",final:"TOTAL À PAYER"},
 
-en:{cart:"🛒 My Cart",total:"Total",empty:"Your cart is empty.",add:"🛒 Add",choose:"Choose quantity",quantity:"Quantity",cancel:"Cancel",confirmAdd:"Add to cart",subtotal:"Products subtotal",delivery:"Delivery fee",grandTotal:"Total to pay",checkoutTitle:"Customer information",firstName:"First name",lastName:"Last name",phone:"Phone number",address:"Delivery address",note:"Additional note (optional)",confirm:"Confirm order on WhatsApp",remove:"Remove",required:"Please fill in all required fields.",noItems:"Please add at least one product to your cart.",order:"NEW ORDER - PARA MIELLO",customer:"Customer information",products:"Order details",name:"Name",phoneLabel:"Phone",addressLabel:"Address",noteLabel:"Note",productTotal:"Products subtotal",deliveryLine:"Delivery",final:"TOTAL TO PAY"},
+en:{cart:"🛒 My Cart",total:"Total",empty:"Your cart is empty.",add:"🛒 Add",choose:"Choose quantity",quantity:"Quantity",cancel:"Cancel",confirmAdd:"Add to cart",subtotal:"Products subtotal",delivery:"Delivery fee",grandTotal:"Total to pay",checkoutTitle:"Customer information",firstName:"First name",lastName:"Last name",phone:"Phone number",city:"City",delegation:"Delegation",locality:"Locality",address:"Full address",confirm:"Confirm order on WhatsApp",remove:"Remove",required:"Please fill in all required fields.",noItems:"Please add at least one product to your cart.",order:"NEW ORDER - PARA MIELLO",customer:"Customer information",products:"Order details",name:"Name",phoneLabel:"Phone",cityLabel:"City",delegationLabel:"Delegation",localityLabel:"Locality",addressLabel:"Full address",productTotal:"Products subtotal",deliveryLine:"Delivery",final:"TOTAL TO PAY"},
 
-ar:{cart:"🛒 سلة المشتريات",total:"المجموع",empty:"سلة المشتريات فارغة.",add:"🛒 أضف للسلة",choose:"اختر الكمية",quantity:"الكمية",cancel:"إلغاء",confirmAdd:"إضافة إلى السلة",subtotal:"مجموع المنتجات",delivery:"معلوم التوصيل",grandTotal:"المجموع النهائي",checkoutTitle:"بيانات الحريف",firstName:"الاسم",lastName:"اللقب",phone:"رقم الهاتف",address:"عنوان التوصيل",note:"ملاحظة إضافية (اختياري)",confirm:"تأكيد الطلب عبر WhatsApp",remove:"حذف",required:"يرجى ملء الخانات المطلوبة.",noItems:"يرجى إضافة منتج واحد على الأقل إلى السلة.",order:"طلبية جديدة - PARA MIELLO",customer:"بيانات الحريف",products:"تفاصيل الطلبية",name:"الاسم واللقب",phoneLabel:"الهاتف",addressLabel:"العنوان",noteLabel:"ملاحظة",productTotal:"مجموع المنتجات",deliveryLine:"التوصيل",final:"المجموع النهائي للدفع"}
+ar:{cart:"🛒 سلة المشتريات",total:"المجموع",empty:"سلة المشتريات فارغة.",add:"🛒 أضف للسلة",choose:"اختر الكمية",quantity:"الكمية",cancel:"إلغاء",confirmAdd:"إضافة إلى السلة",subtotal:"مجموع المنتجات",delivery:"معلوم التوصيل",grandTotal:"المجموع النهائي",checkoutTitle:"بيانات الحريف",firstName:"الاسم",lastName:"اللقب",phone:"رقم الهاتف",city:"المدينة",delegation:"المعتمدية",locality:"المنطقة",address:"العنوان الكامل",confirm:"تأكيد الطلب عبر WhatsApp",remove:"حذف",required:"يرجى ملء الخانات المطلوبة.",noItems:"يرجى إضافة منتج واحد على الأقل إلى السلة.",order:"طلبية جديدة - PARA MIELLO",customer:"بيانات الحريف",products:"تفاصيل الطلبية",name:"الاسم واللقب",phoneLabel:"الهاتف",cityLabel:"المدينة",delegationLabel:"المعتمدية",localityLabel:"المنطقة",addressLabel:"العنوان الكامل",productTotal:"مجموع المنتجات",deliveryLine:"التوصيل",final:"المجموع النهائي للدفع"}
 };
 
 const products={
@@ -1170,8 +1173,10 @@ $("checkoutButton").textContent=t("confirm");
 $("customerFirstName").placeholder=t("firstName");
 $("customerLastName").placeholder=t("lastName");
 $("customerPhone").placeholder=t("phone");
+$("customerCity").placeholder=t("city");
+$("customerDelegation").placeholder=t("delegation");
+$("customerLocality").placeholder=t("locality");
 $("customerAddress").placeholder=t("address");
-$("customerNote").placeholder=t("note");
 
 $("cartBarCount").textContent=count();
 $("cartBarTotal").textContent=t("total")+" : "+money(grand());
@@ -1243,7 +1248,8 @@ let selected=null,selectedQty=1;
 const overlay=document.createElement("div");
 overlay.className="quantity-overlay";
 
-overlay.innerHTML='<div class="quantity-box" role="dialog" aria-modal="true"><h3 id="quantityTitle"></h3><p id="quantityProduct"></p><div class="quantity-controls"><button type="button" id="quantityMinus">−</button><span class="quantity-number" id="quantityNumber">1</span><button type="button" id="quantityPlus">+</button></div><div class="quantity-actions"><button type="button" class="quantity-cancel" id="quantityCancel"></button><button type="button" class="quantity-confirm" id="quantityConfirm"></button></div></div>';
+overlay.innerHTML='<div class="quantity-box" role="dialog
+" aria-modal="true"><h3 id="quantityTitle"></h3><p id="quantityProduct"></p><div class="quantity-controls"><button type="button" id="quantityMinus">−</button><span class="quantity-number" id="quantityNumber">1</span><button type="button" id="quantityPlus">+</button></div><div class="quantity-actions"><button type="button" class="quantity-cancel" id="quantityCancel"></button><button type="button" class="quantity-confirm" id="quantityConfirm"></button></div></div>';
 
 document.body.appendChild(overlay);
 
@@ -1334,10 +1340,12 @@ return;
 const first=$("customerFirstName").value.trim();
 const last=$("customerLastName").value.trim();
 const phone=$("customerPhone").value.trim();
+const city=$("customerCity").value.trim();
+const delegation=$("customerDelegation").value.trim();
+const locality=$("customerLocality").value.trim();
 const address=$("customerAddress").value.trim();
-const note=$("customerNote").value.trim();
 
-if(!first||!last||!phone||!address){
+if(!first||!last||!phone||!city||!delegation||!locality||!address){
 alert(t("required"));
 return;
 }
@@ -1346,9 +1354,10 @@ const w=words[language]||words.fr;
 let msg="🍯 "+w.order+"\n\n👤 "+w.customer+"\n";
 msg+=w.name+": "+first+" "+last+"\n";
 msg+=w.phoneLabel+": "+phone+"\n";
+msg+=w.cityLabel+": "+city+"\n";
+msg+=w.delegationLabel+": "+delegation+"\n";
+msg+=w.localityLabel+": "+locality+"\n";
 msg+=w.addressLabel+": "+address+"\n";
-
-if(note)msg+=w.noteLabel+": "+note+"\n";
 
 msg+="\n🛒 "+w.products+"\n";
 
