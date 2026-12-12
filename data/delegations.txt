@@ -1,0 +1,2513 @@
+[
+  {
+    "id": "delegation-1151",
+    "governorate": "TN-11",
+    "name_fr": "Carthage",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.32690",
+    "label_lat": "36.85957"
+  },
+  {
+    "id": "delegation-1152",
+    "governorate": "TN-11",
+    "name_fr": "Médina",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.16924",
+    "label_lat": "36.79899"
+  },
+  {
+    "id": "delegation-1153",
+    "governorate": "TN-11",
+    "name_fr": "Bab Bhar",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.20017",
+    "label_lat": "36.79585"
+  },
+  {
+    "id": "delegation-1154",
+    "governorate": "TN-11",
+    "name_fr": "Bab Souika",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.15703",
+    "label_lat": "36.80426"
+  },
+  {
+    "id": "delegation-1155",
+    "governorate": "TN-11",
+    "name_fr": "El Omrane",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.15572",
+    "label_lat": "36.82066"
+  },
+  {
+    "id": "delegation-1156",
+    "governorate": "TN-11",
+    "name_fr": "El Omrane Supérieur",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.12616",
+    "label_lat": "36.84028"
+  },
+  {
+    "id": "delegation-1157",
+    "governorate": "TN-11",
+    "name_fr": "Ettahrir",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.12878",
+    "label_lat": "36.82366"
+  },
+  {
+    "id": "delegation-1158",
+    "governorate": "TN-11",
+    "name_fr": "El Menzah",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.14729",
+    "label_lat": "36.84168"
+  },
+  {
+    "id": "delegation-1159",
+    "governorate": "TN-11",
+    "name_fr": "Cité El Khadra",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.22738",
+    "label_lat": "36.82771"
+  },
+  {
+    "id": "delegation-1160",
+    "governorate": "TN-11",
+    "name_fr": "Le Bardo",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.13179",
+    "label_lat": "36.80965"
+  },
+  {
+    "id": "delegation-1161",
+    "governorate": "TN-11",
+    "name_fr": "Essijoumi",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.15872",
+    "label_lat": "36.77642"
+  },
+  {
+    "id": "delegation-1162",
+    "governorate": "TN-11",
+    "name_fr": "Ezzouhour",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.13806",
+    "label_lat": "36.79263"
+  },
+  {
+    "id": "delegation-1163",
+    "governorate": "TN-11",
+    "name_fr": "El Hrairia",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.03813",
+    "label_lat": "36.77997"
+  },
+  {
+    "id": "delegation-1164",
+    "governorate": "TN-11",
+    "name_fr": "Sidi Hassine",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.10212",
+    "label_lat": "36.74660"
+  },
+  {
+    "id": "delegation-1165",
+    "governorate": "TN-11",
+    "name_fr": "El Ouardia",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.18308",
+    "label_lat": "36.76865"
+  },
+  {
+    "id": "delegation-1166",
+    "governorate": "TN-11",
+    "name_fr": "El Kabaria",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.17957",
+    "label_lat": "36.74442"
+  },
+  {
+    "id": "delegation-1167",
+    "governorate": "TN-11",
+    "name_fr": "Sidi El Béchir",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.17478",
+    "label_lat": "36.78168"
+  },
+  {
+    "id": "delegation-1168",
+    "governorate": "TN-11",
+    "name_fr": "Djebel Jelloud",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.20203",
+    "label_lat": "36.77105"
+  },
+  {
+    "id": "delegation-1169",
+    "governorate": "TN-11",
+    "name_fr": "La Goulette",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.28287",
+    "label_lat": "36.82793"
+  },
+  {
+    "id": "delegation-1170",
+    "governorate": "TN-11",
+    "name_fr": "Le Kram",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.29444",
+    "label_lat": "36.85363"
+  },
+  {
+    "id": "delegation-1171",
+    "governorate": "TN-11",
+    "name_fr": "La Marsa",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.30339",
+    "label_lat": "36.88208"
+  },
+  {
+    "id": "delegation-1251",
+    "governorate": "TN-12",
+    "name_fr": "Ariana Ville",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.16552",
+    "label_lat": "36.86549"
+  },
+  {
+    "id": "delegation-1252",
+    "governorate": "TN-12",
+    "name_fr": "Soukra",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.24344",
+    "label_lat": "36.89633"
+  },
+  {
+    "id": "delegation-1253",
+    "governorate": "TN-12",
+    "name_fr": "Raoued",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.16049",
+    "label_lat": "36.92258"
+  },
+  {
+    "id": "delegation-1254",
+    "governorate": "TN-12",
+    "name_fr": "Kalaat El Andalous",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.13035",
+    "label_lat": "37.01266"
+  },
+  {
+    "id": "delegation-1255",
+    "governorate": "TN-12",
+    "name_fr": "Sidi Thabet",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.06502",
+    "label_lat": "36.90645"
+  },
+  {
+    "id": "delegation-1256",
+    "governorate": "TN-12",
+    "name_fr": "Cité Ettadhamen",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.10332",
+    "label_lat": "36.83681"
+  },
+  {
+    "id": "delegation-1257",
+    "governorate": "TN-12",
+    "name_fr": "Mnihla",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.11417",
+    "label_lat": "36.86407"
+  },
+  {
+    "id": "delegation-1351",
+    "governorate": "TN-13",
+    "name_fr": "Ben Arous",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.22875",
+    "label_lat": "36.75302"
+  },
+  {
+    "id": "delegation-1352",
+    "governorate": "TN-13",
+    "name_fr": "La Nouvelle Médina",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.24312",
+    "label_lat": "36.73731"
+  },
+  {
+    "id": "delegation-1353",
+    "governorate": "TN-13",
+    "name_fr": "El Mourouj",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.21866",
+    "label_lat": "36.71651"
+  },
+  {
+    "id": "delegation-1354",
+    "governorate": "TN-13",
+    "name_fr": "Hammam Lif",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.33516",
+    "label_lat": "36.71955"
+  },
+  {
+    "id": "delegation-1355",
+    "governorate": "TN-13",
+    "name_fr": "Hammam Chott",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.38013",
+    "label_lat": "36.70230"
+  },
+  {
+    "id": "delegation-1356",
+    "governorate": "TN-13",
+    "name_fr": "Bou Mhel El Bassatine",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.29859",
+    "label_lat": "36.72088"
+  },
+  {
+    "id": "delegation-1357",
+    "governorate": "TN-13",
+    "name_fr": "Ezzahra",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.29986",
+    "label_lat": "36.74681"
+  },
+  {
+    "id": "delegation-1358",
+    "governorate": "TN-13",
+    "name_fr": "Radès",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.27823",
+    "label_lat": "36.76533"
+  },
+  {
+    "id": "delegation-1359",
+    "governorate": "TN-13",
+    "name_fr": "Megrine",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.23600",
+    "label_lat": "36.78167"
+  },
+  {
+    "id": "delegation-1360",
+    "governorate": "TN-13",
+    "name_fr": "Mohamedia",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.09055",
+    "label_lat": "36.63039"
+  },
+  {
+    "id": "delegation-1361",
+    "governorate": "TN-13",
+    "name_fr": "Fouchana",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.17731",
+    "label_lat": "36.70127"
+  },
+  {
+    "id": "delegation-1362",
+    "governorate": "TN-13",
+    "name_fr": "Mornag",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.24263",
+    "label_lat": "36.58356"
+  },
+  {
+    "id": "delegation-1451",
+    "governorate": "TN-14",
+    "name_fr": "Manouba",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.08348",
+    "label_lat": "36.80902"
+  },
+  {
+    "id": "delegation-1452",
+    "governorate": "TN-14",
+    "name_fr": "Douar Hicher",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.08086",
+    "label_lat": "36.83204"
+  },
+  {
+    "id": "delegation-1453",
+    "governorate": "TN-14",
+    "name_fr": "Oued Ellil",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.01392",
+    "label_lat": "36.82379"
+  },
+  {
+    "id": "delegation-1454",
+    "governorate": "TN-14",
+    "name_fr": "Mornaguia",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "9.98334",
+    "label_lat": "36.70614"
+  },
+  {
+    "id": "delegation-1455",
+    "governorate": "TN-14",
+    "name_fr": "Borj El Amri",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "9.86117",
+    "label_lat": "36.65659"
+  },
+  {
+    "id": "delegation-1456",
+    "governorate": "TN-14",
+    "name_fr": "Djedaïda",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "9.92660",
+    "label_lat": "36.87496"
+  },
+  {
+    "id": "delegation-1457",
+    "governorate": "TN-14",
+    "name_fr": "Tebourba",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "9.80983",
+    "label_lat": "36.86979"
+  },
+  {
+    "id": "delegation-1458",
+    "governorate": "TN-14",
+    "name_fr": "El Battane",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "9.76036",
+    "label_lat": "36.77640"
+  },
+  {
+    "id": "delegation-1551",
+    "governorate": "TN-21",
+    "name_fr": "Nabeul",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.68614",
+    "label_lat": "36.47251"
+  },
+  {
+    "id": "delegation-1552",
+    "governorate": "TN-21",
+    "name_fr": "Dar Chaabane El Fehri",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.71655",
+    "label_lat": "36.51095"
+  },
+  {
+    "id": "delegation-1553",
+    "governorate": "TN-21",
+    "name_fr": "Beni Khiar",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.76607",
+    "label_lat": "36.54257"
+  },
+  {
+    "id": "delegation-1554",
+    "governorate": "TN-21",
+    "name_fr": "Korba",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.80166",
+    "label_lat": "36.63739"
+  },
+  {
+    "id": "delegation-1555",
+    "governorate": "TN-21",
+    "name_fr": "Menzel Temime",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.93375",
+    "label_lat": "36.79437"
+  },
+  {
+    "id": "delegation-1556",
+    "governorate": "TN-21",
+    "name_fr": "El Mida",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.83687",
+    "label_lat": "36.72724"
+  },
+  {
+    "id": "delegation-1557",
+    "governorate": "TN-21",
+    "name_fr": "Kélibia",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.99702",
+    "label_lat": "36.91073"
+  },
+  {
+    "id": "delegation-1558",
+    "governorate": "TN-21",
+    "name_fr": "Hammam El Ghezaz",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "11.06663",
+    "label_lat": "36.94888"
+  },
+  {
+    "id": "delegation-1559",
+    "governorate": "TN-21",
+    "name_fr": "El Haouaria",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.85825",
+    "label_lat": "36.90956"
+  },
+  {
+    "id": "delegation-1560",
+    "governorate": "TN-21",
+    "name_fr": "Takelsa",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.67400",
+    "label_lat": "36.81253"
+  },
+  {
+    "id": "delegation-1561",
+    "governorate": "TN-21",
+    "name_fr": "Soliman",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.50398",
+    "label_lat": "36.70740"
+  },
+  {
+    "id": "delegation-1562",
+    "governorate": "TN-21",
+    "name_fr": "Menzel Bouzelfa",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.73039",
+    "label_lat": "36.71037"
+  },
+  {
+    "id": "delegation-1563",
+    "governorate": "TN-21",
+    "name_fr": "Beni Khalled",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.60783",
+    "label_lat": "36.63125"
+  },
+  {
+    "id": "delegation-1564",
+    "governorate": "TN-21",
+    "name_fr": "Grombalia",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.45146",
+    "label_lat": "36.59827"
+  },
+  {
+    "id": "delegation-1565",
+    "governorate": "TN-21",
+    "name_fr": "Bou Argoub",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.57623",
+    "label_lat": "36.53103"
+  },
+  {
+    "id": "delegation-1566",
+    "governorate": "TN-21",
+    "name_fr": "Hammamet",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.45251",
+    "label_lat": "36.43234"
+  },
+  {
+    "id": "delegation-1651",
+    "governorate": "TN-22",
+    "name_fr": "Zaghouan",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.18777",
+    "label_lat": "36.44249"
+  },
+  {
+    "id": "delegation-1652",
+    "governorate": "TN-22",
+    "name_fr": "Zriba",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.28448",
+    "label_lat": "36.30316"
+  },
+  {
+    "id": "delegation-1653",
+    "governorate": "TN-22",
+    "name_fr": "Bir Mcherga",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.01495",
+    "label_lat": "36.54018"
+  },
+  {
+    "id": "delegation-1654",
+    "governorate": "TN-22",
+    "name_fr": "El Fahs",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "9.87103",
+    "label_lat": "36.30448"
+  },
+  {
+    "id": "delegation-1655",
+    "governorate": "TN-22",
+    "name_fr": "Ennadhour",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "9.94882",
+    "label_lat": "36.11165"
+  },
+  {
+    "id": "delegation-1656",
+    "governorate": "TN-22",
+    "name_fr": "Saouaf",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.17702",
+    "label_lat": "36.21477"
+  },
+  {
+    "id": "delegation-1751",
+    "governorate": "TN-23",
+    "name_fr": "Bizerte Nord",
+    "region": "nord-est",
+    "district": "district-1",
+    "label_lon": "9.83944",
+    "label_lat": "37.31011"
+  },
+  {
+    "id": "delegation-1752",
+    "governorate": "TN-23",
+    "name_fr": "Jarzouna",
+    "region": "nord-est",
+    "district": "district-1",
+    "label_lon": "9.88763",
+    "label_lat": "37.25536"
+  },
+  {
+    "id": "delegation-1753",
+    "governorate": "TN-23",
+    "name_fr": "Bizerte Sud",
+    "region": "nord-est",
+    "district": "district-1",
+    "label_lon": "9.67388",
+    "label_lat": "37.24385"
+  },
+  {
+    "id": "delegation-1754",
+    "governorate": "TN-23",
+    "name_fr": "Sejnane",
+    "region": "nord-est",
+    "district": "district-1",
+    "label_lon": "9.25958",
+    "label_lat": "37.12350"
+  },
+  {
+    "id": "delegation-1755",
+    "governorate": "TN-23",
+    "name_fr": "Joumine",
+    "region": "nord-est",
+    "district": "district-1",
+    "label_lon": "9.46669",
+    "label_lat": "36.86097"
+  },
+  {
+    "id": "delegation-1756",
+    "governorate": "TN-23",
+    "name_fr": "Mateur",
+    "region": "nord-est",
+    "district": "district-1",
+    "label_lon": "9.67541",
+    "label_lat": "36.98761"
+  },
+  {
+    "id": "delegation-1757",
+    "governorate": "TN-23",
+    "name_fr": "Ghezala",
+    "region": "nord-est",
+    "district": "district-1",
+    "label_lon": "9.50048",
+    "label_lat": "37.09584"
+  },
+  {
+    "id": "delegation-1758",
+    "governorate": "TN-23",
+    "name_fr": "Menzel Bourguiba",
+    "region": "nord-est",
+    "district": "district-1",
+    "label_lon": "9.83152",
+    "label_lat": "37.09600"
+  },
+  {
+    "id": "delegation-1759",
+    "governorate": "TN-23",
+    "name_fr": "Tinja",
+    "region": "nord-est",
+    "district": "district-1",
+    "label_lon": "9.69380",
+    "label_lat": "37.13585"
+  },
+  {
+    "id": "delegation-1760",
+    "governorate": "TN-23",
+    "name_fr": "Utique",
+    "region": "nord-est",
+    "district": "district-1",
+    "label_lon": "9.94669",
+    "label_lat": "37.02114"
+  },
+  {
+    "id": "delegation-1761",
+    "governorate": "TN-23",
+    "name_fr": "Ghar El Melh",
+    "region": "nord-est",
+    "district": "district-1",
+    "label_lon": "10.09257",
+    "label_lat": "37.16565"
+  },
+  {
+    "id": "delegation-1762",
+    "governorate": "TN-23",
+    "name_fr": "Menzel Jemil",
+    "region": "nord-est",
+    "district": "district-1",
+    "label_lon": "9.96909",
+    "label_lat": "37.22187"
+  },
+  {
+    "id": "delegation-1763",
+    "governorate": "TN-23",
+    "name_fr": "El Alia",
+    "region": "nord-est",
+    "district": "district-1",
+    "label_lon": "9.99811",
+    "label_lat": "37.15774"
+  },
+  {
+    "id": "delegation-1764",
+    "governorate": "TN-23",
+    "name_fr": "Ras Jebel",
+    "region": "nord-est",
+    "district": "district-1",
+    "label_lon": "10.05309",
+    "label_lat": "37.23813"
+  },
+  {
+    "id": "delegation-2151",
+    "governorate": "TN-31",
+    "name_fr": "Béja Nord",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "9.24976",
+    "label_lat": "36.81206"
+  },
+  {
+    "id": "delegation-2152",
+    "governorate": "TN-31",
+    "name_fr": "Béja Sud",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "9.17129",
+    "label_lat": "36.63934"
+  },
+  {
+    "id": "delegation-2153",
+    "governorate": "TN-31",
+    "name_fr": "Amdoun",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "9.01861",
+    "label_lat": "36.80913"
+  },
+  {
+    "id": "delegation-2154",
+    "governorate": "TN-31",
+    "name_fr": "Nefza",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "9.04236",
+    "label_lat": "36.98019"
+  },
+  {
+    "id": "delegation-2155",
+    "governorate": "TN-31",
+    "name_fr": "Teboursouk",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "9.24357",
+    "label_lat": "36.45254"
+  },
+  {
+    "id": "delegation-2156",
+    "governorate": "TN-31",
+    "name_fr": "Tibar",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "9.09978",
+    "label_lat": "36.49417"
+  },
+  {
+    "id": "delegation-2157",
+    "governorate": "TN-31",
+    "name_fr": "Testour",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "9.43623",
+    "label_lat": "36.58440"
+  },
+  {
+    "id": "delegation-2158",
+    "governorate": "TN-31",
+    "name_fr": "Goubellat",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "9.70327",
+    "label_lat": "36.53938"
+  },
+  {
+    "id": "delegation-2159",
+    "governorate": "TN-31",
+    "name_fr": "Medjez El Bab",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "9.60962",
+    "label_lat": "36.69155"
+  },
+  {
+    "id": "delegation-2251",
+    "governorate": "TN-32",
+    "name_fr": "Jendouba Sud",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.83815",
+    "label_lat": "36.47399"
+  },
+  {
+    "id": "delegation-2252",
+    "governorate": "TN-32",
+    "name_fr": "Jendouba Nord",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.70568",
+    "label_lat": "36.51843"
+  },
+  {
+    "id": "delegation-2253",
+    "governorate": "TN-32",
+    "name_fr": "Bousalem",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.98168",
+    "label_lat": "36.54675"
+  },
+  {
+    "id": "delegation-2254",
+    "governorate": "TN-32",
+    "name_fr": "Tabarka",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.85778",
+    "label_lat": "36.92226"
+  },
+  {
+    "id": "delegation-2255",
+    "governorate": "TN-32",
+    "name_fr": "Aïn Draham",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.80582",
+    "label_lat": "36.77991"
+  },
+  {
+    "id": "delegation-2256",
+    "governorate": "TN-32",
+    "name_fr": "Fernana",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.71018",
+    "label_lat": "36.65209"
+  },
+  {
+    "id": "delegation-2257",
+    "governorate": "TN-32",
+    "name_fr": "Ghardimaou",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.38897",
+    "label_lat": "36.51228"
+  },
+  {
+    "id": "delegation-2258",
+    "governorate": "TN-32",
+    "name_fr": "Oued Meliz",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.55734",
+    "label_lat": "36.44412"
+  },
+  {
+    "id": "delegation-2259",
+    "governorate": "TN-32",
+    "name_fr": "Balta Bouawene",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.94793",
+    "label_lat": "36.70068"
+  },
+  {
+    "id": "delegation-2351",
+    "governorate": "TN-33",
+    "name_fr": "Kef Ouest",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.63520",
+    "label_lat": "36.15181"
+  },
+  {
+    "id": "delegation-2352",
+    "governorate": "TN-33",
+    "name_fr": "Kef Est",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.94522",
+    "label_lat": "36.19380"
+  },
+  {
+    "id": "delegation-2353",
+    "governorate": "TN-33",
+    "name_fr": "Nebeur",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.85268",
+    "label_lat": "36.33116"
+  },
+  {
+    "id": "delegation-2354",
+    "governorate": "TN-33",
+    "name_fr": "Sakiet Sidi Youssef",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.46487",
+    "label_lat": "36.24038"
+  },
+  {
+    "id": "delegation-2355",
+    "governorate": "TN-33",
+    "name_fr": "Tajerouine",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.56826",
+    "label_lat": "35.97171"
+  },
+  {
+    "id": "delegation-2356",
+    "governorate": "TN-33",
+    "name_fr": "Kalaat Senan",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.35269",
+    "label_lat": "35.79508"
+  },
+  {
+    "id": "delegation-2357",
+    "governorate": "TN-33",
+    "name_fr": "Kalaat Khasba",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.56372",
+    "label_lat": "35.71252"
+  },
+  {
+    "id": "delegation-2358",
+    "governorate": "TN-33",
+    "name_fr": "Djérissa",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.66654",
+    "label_lat": "35.83568"
+  },
+  {
+    "id": "delegation-2359",
+    "governorate": "TN-33",
+    "name_fr": "El Ksour",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.93892",
+    "label_lat": "35.79836"
+  },
+  {
+    "id": "delegation-2360",
+    "governorate": "TN-33",
+    "name_fr": "Dahmani",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.79340",
+    "label_lat": "35.97680"
+  },
+  {
+    "id": "delegation-2361",
+    "governorate": "TN-33",
+    "name_fr": "Sers",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "9.05350",
+    "label_lat": "36.04408"
+  },
+  {
+    "id": "delegation-2362",
+    "governorate": "TN-33",
+    "name_fr": "Touiref",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.60778",
+    "label_lat": "36.33930"
+  },
+  {
+    "id": "delegation-2451",
+    "governorate": "TN-34",
+    "name_fr": "Siliana Nord",
+    "region": "nord-ouest",
+    "district": "district-3",
+    "label_lon": "9.22847",
+    "label_lat": "36.06103"
+  },
+  {
+    "id": "delegation-2452",
+    "governorate": "TN-34",
+    "name_fr": "Siliana Sud",
+    "region": "nord-ouest",
+    "district": "district-3",
+    "label_lon": "9.37770",
+    "label_lat": "35.98570"
+  },
+  {
+    "id": "delegation-2453",
+    "governorate": "TN-34",
+    "name_fr": "Bou Arada",
+    "region": "nord-ouest",
+    "district": "district-3",
+    "label_lon": "9.65779",
+    "label_lat": "36.35770"
+  },
+  {
+    "id": "delegation-2454",
+    "governorate": "TN-34",
+    "name_fr": "Gaafour",
+    "region": "nord-ouest",
+    "district": "district-3",
+    "label_lon": "9.32978",
+    "label_lat": "36.24148"
+  },
+  {
+    "id": "delegation-2455",
+    "governorate": "TN-34",
+    "name_fr": "El Krib",
+    "region": "nord-ouest",
+    "district": "district-3",
+    "label_lon": "9.05616",
+    "label_lat": "36.32907"
+  },
+  {
+    "id": "delegation-2456",
+    "governorate": "TN-34",
+    "name_fr": "Sidi Bourouis",
+    "region": "nord-ouest",
+    "district": "district-3",
+    "label_lon": "9.13474",
+    "label_lat": "36.18335"
+  },
+  {
+    "id": "delegation-2457",
+    "governorate": "TN-34",
+    "name_fr": "Makthar",
+    "region": "nord-ouest",
+    "district": "district-3",
+    "label_lon": "9.19349",
+    "label_lat": "35.86415"
+  },
+  {
+    "id": "delegation-2458",
+    "governorate": "TN-34",
+    "name_fr": "Errouhia",
+    "region": "nord-ouest",
+    "district": "district-3",
+    "label_lon": "9.13290",
+    "label_lat": "35.69947"
+  },
+  {
+    "id": "delegation-2459",
+    "governorate": "TN-34",
+    "name_fr": "Kesra",
+    "region": "nord-ouest",
+    "district": "district-3",
+    "label_lon": "9.38638",
+    "label_lat": "35.77963"
+  },
+  {
+    "id": "delegation-2460",
+    "governorate": "TN-34",
+    "name_fr": "Bargou",
+    "region": "nord-ouest",
+    "district": "district-3",
+    "label_lon": "9.61108",
+    "label_lat": "36.09958"
+  },
+  {
+    "id": "delegation-2461",
+    "governorate": "TN-34",
+    "name_fr": "Aroussa",
+    "region": "nord-ouest",
+    "district": "district-3",
+    "label_lon": "9.44576",
+    "label_lat": "36.38054"
+  },
+  {
+    "id": "delegation-3151",
+    "governorate": "TN-51",
+    "name_fr": "Sousse Medina",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.61253",
+    "label_lat": "35.85503"
+  },
+  {
+    "id": "delegation-3152",
+    "governorate": "TN-51",
+    "name_fr": "Sousse Erriadh",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.59527",
+    "label_lat": "35.80558"
+  },
+  {
+    "id": "delegation-3153",
+    "governorate": "TN-51",
+    "name_fr": "Sousse Jaouhara",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.60963",
+    "label_lat": "35.82949"
+  },
+  {
+    "id": "delegation-3154",
+    "governorate": "TN-51",
+    "name_fr": "Sousse Sidi Abdelhamid",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.66741",
+    "label_lat": "35.78689"
+  },
+  {
+    "id": "delegation-3155",
+    "governorate": "TN-51",
+    "name_fr": "Hammam Sousse",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.58186",
+    "label_lat": "35.85207"
+  },
+  {
+    "id": "delegation-3156",
+    "governorate": "TN-51",
+    "name_fr": "Akouda",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.53209",
+    "label_lat": "35.93994"
+  },
+  {
+    "id": "delegation-3157",
+    "governorate": "TN-51",
+    "name_fr": "Kalaa Kebira",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.38567",
+    "label_lat": "35.86956"
+  },
+  {
+    "id": "delegation-3158",
+    "governorate": "TN-51",
+    "name_fr": "Sidi Bou Ali",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.44035",
+    "label_lat": "35.95619"
+  },
+  {
+    "id": "delegation-3159",
+    "governorate": "TN-51",
+    "name_fr": "Hergla",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.45595",
+    "label_lat": "36.03744"
+  },
+  {
+    "id": "delegation-3160",
+    "governorate": "TN-51",
+    "name_fr": "Enfidha",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.30134",
+    "label_lat": "36.09919"
+  },
+  {
+    "id": "delegation-3161",
+    "governorate": "TN-51",
+    "name_fr": "Bouficha",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.44458",
+    "label_lat": "36.30001"
+  },
+  {
+    "id": "delegation-3162",
+    "governorate": "TN-51",
+    "name_fr": "Kondar",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.28875",
+    "label_lat": "35.93425"
+  },
+  {
+    "id": "delegation-3163",
+    "governorate": "TN-51",
+    "name_fr": "Sidi El Heni",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.30011",
+    "label_lat": "35.73952"
+  },
+  {
+    "id": "delegation-3164",
+    "governorate": "TN-51",
+    "name_fr": "Msaken",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.52617",
+    "label_lat": "35.71274"
+  },
+  {
+    "id": "delegation-3165",
+    "governorate": "TN-51",
+    "name_fr": "Kalaa Sghira",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.54292",
+    "label_lat": "35.81639"
+  },
+  {
+    "id": "delegation-3166",
+    "governorate": "TN-51",
+    "name_fr": "Zaouia Ksibet Thrayet",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.64225",
+    "label_lat": "35.76020"
+  },
+  {
+    "id": "delegation-3251",
+    "governorate": "TN-52",
+    "name_fr": "Monastir",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.80066",
+    "label_lat": "35.75656"
+  },
+  {
+    "id": "delegation-3252",
+    "governorate": "TN-52",
+    "name_fr": "El Ouerdanine",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.67226",
+    "label_lat": "35.69221"
+  },
+  {
+    "id": "delegation-3253",
+    "governorate": "TN-52",
+    "name_fr": "Sahline",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.71749",
+    "label_lat": "35.73112"
+  },
+  {
+    "id": "delegation-3254",
+    "governorate": "TN-52",
+    "name_fr": "Zeramdine",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.57154",
+    "label_lat": "35.54174"
+  },
+  {
+    "id": "delegation-3255",
+    "governorate": "TN-52",
+    "name_fr": "Beni Hassen",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.76679",
+    "label_lat": "35.52562"
+  },
+  {
+    "id": "delegation-3256",
+    "governorate": "TN-52",
+    "name_fr": "Jammel",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.76638",
+    "label_lat": "35.61919"
+  },
+  {
+    "id": "delegation-3257",
+    "governorate": "TN-52",
+    "name_fr": "Bembla",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.74925",
+    "label_lat": "35.68519"
+  },
+  {
+    "id": "delegation-3258",
+    "governorate": "TN-52",
+    "name_fr": "Moknine",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.90007",
+    "label_lat": "35.57526"
+  },
+  {
+    "id": "delegation-3259",
+    "governorate": "TN-52",
+    "name_fr": "Bekalta",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.99678",
+    "label_lat": "35.58734"
+  },
+  {
+    "id": "delegation-3260",
+    "governorate": "TN-52",
+    "name_fr": "Teboulba",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.95729",
+    "label_lat": "35.63600"
+  },
+  {
+    "id": "delegation-3261",
+    "governorate": "TN-52",
+    "name_fr": "Ksar Hellal",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.88022",
+    "label_lat": "35.64738"
+  },
+  {
+    "id": "delegation-3262",
+    "governorate": "TN-52",
+    "name_fr": "Ksibet El Mediouni",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.82858",
+    "label_lat": "35.67591"
+  },
+  {
+    "id": "delegation-3263",
+    "governorate": "TN-52",
+    "name_fr": "Sayada-Lamta-Bou Hjar",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.87173",
+    "label_lat": "35.67050"
+  },
+  {
+    "id": "delegation-3351",
+    "governorate": "TN-53",
+    "name_fr": "Mahdia",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.98289",
+    "label_lat": "35.50060"
+  },
+  {
+    "id": "delegation-3352",
+    "governorate": "TN-53",
+    "name_fr": "Bou Merdès",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.68150",
+    "label_lat": "35.42539"
+  },
+  {
+    "id": "delegation-3353",
+    "governorate": "TN-53",
+    "name_fr": "Ouled Chamekh",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.30043",
+    "label_lat": "35.44573"
+  },
+  {
+    "id": "delegation-3354",
+    "governorate": "TN-53",
+    "name_fr": "Chorbane",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.44914",
+    "label_lat": "35.19360"
+  },
+  {
+    "id": "delegation-3355",
+    "governorate": "TN-53",
+    "name_fr": "Hebira",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.27817",
+    "label_lat": "35.18619"
+  },
+  {
+    "id": "delegation-3356",
+    "governorate": "TN-53",
+    "name_fr": "Essouassi",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.54945",
+    "label_lat": "35.34102"
+  },
+  {
+    "id": "delegation-3357",
+    "governorate": "TN-53",
+    "name_fr": "El Jem",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.69452",
+    "label_lat": "35.28957"
+  },
+  {
+    "id": "delegation-3358",
+    "governorate": "TN-53",
+    "name_fr": "Chebba",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "11.05465",
+    "label_lat": "35.23682"
+  },
+  {
+    "id": "delegation-3359",
+    "governorate": "TN-53",
+    "name_fr": "Melloulech",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.99316",
+    "label_lat": "35.15782"
+  },
+  {
+    "id": "delegation-3360",
+    "governorate": "TN-53",
+    "name_fr": "Sidi Alouane",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.86248",
+    "label_lat": "35.21378"
+  },
+  {
+    "id": "delegation-3361",
+    "governorate": "TN-53",
+    "name_fr": "Ksour Essef",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.99555",
+    "label_lat": "35.41479"
+  },
+  {
+    "id": "delegation-3362",
+    "governorate": "TN-53",
+    "name_fr": "Rejiche",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "11.03281",
+    "label_lat": "35.46193"
+  },
+  {
+    "id": "delegation-3363",
+    "governorate": "TN-53",
+    "name_fr": "El Bradâa",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.99279",
+    "label_lat": "35.35301"
+  },
+  {
+    "id": "delegation-3451",
+    "governorate": "TN-61",
+    "name_fr": "Sfax Ville",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "10.75895",
+    "label_lat": "34.75544"
+  },
+  {
+    "id": "delegation-3452",
+    "governorate": "TN-61",
+    "name_fr": "Sfax Ouest",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "10.72047",
+    "label_lat": "34.73688"
+  },
+  {
+    "id": "delegation-3453",
+    "governorate": "TN-61",
+    "name_fr": "Sakiet Ezzit",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "10.73686",
+    "label_lat": "34.89472"
+  },
+  {
+    "id": "delegation-3454",
+    "governorate": "TN-61",
+    "name_fr": "Sakiet Eddaier",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "10.82612",
+    "label_lat": "34.84040"
+  },
+  {
+    "id": "delegation-3455",
+    "governorate": "TN-61",
+    "name_fr": "Sfax Sud",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "10.65537",
+    "label_lat": "34.84019"
+  },
+  {
+    "id": "delegation-3456",
+    "governorate": "TN-61",
+    "name_fr": "Thyna",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "10.68133",
+    "label_lat": "34.68137"
+  },
+  {
+    "id": "delegation-3457",
+    "governorate": "TN-61",
+    "name_fr": "Agareb",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "10.42633",
+    "label_lat": "34.75905"
+  },
+  {
+    "id": "delegation-3458",
+    "governorate": "TN-61",
+    "name_fr": "Jebeniana",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "10.87341",
+    "label_lat": "35.08889"
+  },
+  {
+    "id": "delegation-3459",
+    "governorate": "TN-61",
+    "name_fr": "El Amra",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "10.85948",
+    "label_lat": "34.95123"
+  },
+  {
+    "id": "delegation-3460",
+    "governorate": "TN-61",
+    "name_fr": "El Hencha",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "10.71411",
+    "label_lat": "35.13787"
+  },
+  {
+    "id": "delegation-3461",
+    "governorate": "TN-61",
+    "name_fr": "Menzel Chaker",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "10.49040",
+    "label_lat": "34.97611"
+  },
+  {
+    "id": "delegation-3462",
+    "governorate": "TN-61",
+    "name_fr": "El Ghraiba",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "10.19610",
+    "label_lat": "34.50731"
+  },
+  {
+    "id": "delegation-3463",
+    "governorate": "TN-61",
+    "name_fr": "Bir Ali Ben Khalifa",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "10.09209",
+    "label_lat": "34.71832"
+  },
+  {
+    "id": "delegation-3464",
+    "governorate": "TN-61",
+    "name_fr": "Skhira",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "9.96899",
+    "label_lat": "34.31565"
+  },
+  {
+    "id": "delegation-3465",
+    "governorate": "TN-61",
+    "name_fr": "El Mahrès",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "10.45588",
+    "label_lat": "34.58133"
+  },
+  {
+    "id": "delegation-3466",
+    "governorate": "TN-61",
+    "name_fr": "Kerkennah",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "11.25789",
+    "label_lat": "34.74741"
+  },
+  {
+    "id": "delegation-4151",
+    "governorate": "TN-41",
+    "name_fr": "Kairouan Nord",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "10.05698",
+    "label_lat": "35.74052"
+  },
+  {
+    "id": "delegation-4152",
+    "governorate": "TN-41",
+    "name_fr": "Kairouan Sud",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "10.19836",
+    "label_lat": "35.62081"
+  },
+  {
+    "id": "delegation-4153",
+    "governorate": "TN-41",
+    "name_fr": "Chebika",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "9.90926",
+    "label_lat": "35.59306"
+  },
+  {
+    "id": "delegation-4154",
+    "governorate": "TN-41",
+    "name_fr": "Sbikha",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "9.94661",
+    "label_lat": "35.92184"
+  },
+  {
+    "id": "delegation-4155",
+    "governorate": "TN-41",
+    "name_fr": "El Ouslatia",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "9.61905",
+    "label_lat": "35.87496"
+  },
+  {
+    "id": "delegation-4156",
+    "governorate": "TN-41",
+    "name_fr": "Haffouz",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "9.72827",
+    "label_lat": "35.64711"
+  },
+  {
+    "id": "delegation-4157",
+    "governorate": "TN-41",
+    "name_fr": "El Alâa",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "9.47426",
+    "label_lat": "35.65828"
+  },
+  {
+    "id": "delegation-4158",
+    "governorate": "TN-41",
+    "name_fr": "Hajeb El Ayoun",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "9.59579",
+    "label_lat": "35.39599"
+  },
+  {
+    "id": "delegation-4159",
+    "governorate": "TN-41",
+    "name_fr": "Nasrallah",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "9.83383",
+    "label_lat": "35.25614"
+  },
+  {
+    "id": "delegation-4160",
+    "governorate": "TN-41",
+    "name_fr": "Echrarda",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "10.06441",
+    "label_lat": "35.14142"
+  },
+  {
+    "id": "delegation-4161",
+    "governorate": "TN-41",
+    "name_fr": "Bouhajla",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "10.04296",
+    "label_lat": "35.37099"
+  },
+  {
+    "id": "delegation-4162",
+    "governorate": "TN-41",
+    "name_fr": "Aïn Djeloula",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "9.77663",
+    "label_lat": "35.80089"
+  },
+  {
+    "id": "delegation-4163",
+    "governorate": "TN-41",
+    "name_fr": "Menzel Mehiri",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "9.83111",
+    "label_lat": "35.43631"
+  },
+  {
+    "id": "delegation-4251",
+    "governorate": "TN-42",
+    "name_fr": "Kasserine Nord",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "8.80017",
+    "label_lat": "35.19546"
+  },
+  {
+    "id": "delegation-4252",
+    "governorate": "TN-42",
+    "name_fr": "Kasserine Sud",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "8.72950",
+    "label_lat": "35.09829"
+  },
+  {
+    "id": "delegation-4253",
+    "governorate": "TN-42",
+    "name_fr": "Ezzouhour",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "8.83176",
+    "label_lat": "35.15913"
+  },
+  {
+    "id": "delegation-4254",
+    "governorate": "TN-42",
+    "name_fr": "Hassi Ferid",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "8.88991",
+    "label_lat": "34.92919"
+  },
+  {
+    "id": "delegation-4255",
+    "governorate": "TN-42",
+    "name_fr": "Sbeitla",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "9.01578",
+    "label_lat": "35.32982"
+  },
+  {
+    "id": "delegation-4256",
+    "governorate": "TN-42",
+    "name_fr": "Sbiba",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "9.19165",
+    "label_lat": "35.47565"
+  },
+  {
+    "id": "delegation-4257",
+    "governorate": "TN-42",
+    "name_fr": "Djedeliane",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "8.89715",
+    "label_lat": "35.66843"
+  },
+  {
+    "id": "delegation-4258",
+    "governorate": "TN-42",
+    "name_fr": "El Ayoun",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "8.89955",
+    "label_lat": "35.50353"
+  },
+  {
+    "id": "delegation-4259",
+    "governorate": "TN-42",
+    "name_fr": "Thala",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "8.66984",
+    "label_lat": "35.55223"
+  },
+  {
+    "id": "delegation-4260",
+    "governorate": "TN-42",
+    "name_fr": "Hidra",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "8.46272",
+    "label_lat": "35.56473"
+  },
+  {
+    "id": "delegation-4261",
+    "governorate": "TN-42",
+    "name_fr": "Foussana",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "8.63358",
+    "label_lat": "35.32043"
+  },
+  {
+    "id": "delegation-4262",
+    "governorate": "TN-42",
+    "name_fr": "Feriana",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "8.44994",
+    "label_lat": "35.00237"
+  },
+  {
+    "id": "delegation-4263",
+    "governorate": "TN-42",
+    "name_fr": "Majel Bel Abbès",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "8.55800",
+    "label_lat": "34.74714"
+  },
+  {
+    "id": "delegation-4351",
+    "governorate": "TN-43",
+    "name_fr": "Sidi Bouzid Ouest",
+    "region": "centre-ouest",
+    "district": "district-4",
+    "label_lon": "9.38515",
+    "label_lat": "35.06103"
+  },
+  {
+    "id": "delegation-4352",
+    "governorate": "TN-43",
+    "name_fr": "Sidi Bouzid Est",
+    "region": "centre-ouest",
+    "district": "district-4",
+    "label_lon": "9.60484",
+    "label_lat": "35.07559"
+  },
+  {
+    "id": "delegation-4353",
+    "governorate": "TN-43",
+    "name_fr": "Jelma",
+    "region": "centre-ouest",
+    "district": "district-4",
+    "label_lon": "9.35174",
+    "label_lat": "35.37570"
+  },
+  {
+    "id": "delegation-4354",
+    "governorate": "TN-43",
+    "name_fr": "Cebalet Ouled Asker",
+    "region": "centre-ouest",
+    "district": "district-4",
+    "label_lon": "9.31141",
+    "label_lat": "35.17703"
+  },
+  {
+    "id": "delegation-4355",
+    "governorate": "TN-43",
+    "name_fr": "Bir El Hafey",
+    "region": "centre-ouest",
+    "district": "district-4",
+    "label_lon": "9.27487",
+    "label_lat": "34.95245"
+  },
+  {
+    "id": "delegation-4356",
+    "governorate": "TN-43",
+    "name_fr": "Sidi Ali Ben Aoûn",
+    "region": "centre-ouest",
+    "district": "district-4",
+    "label_lon": "9.12090",
+    "label_lat": "34.79923"
+  },
+  {
+    "id": "delegation-4357",
+    "governorate": "TN-43",
+    "name_fr": "Menzel Bouzaïane",
+    "region": "centre-ouest",
+    "district": "district-4",
+    "label_lon": "9.38682",
+    "label_lat": "34.64716"
+  },
+  {
+    "id": "delegation-4358",
+    "governorate": "TN-43",
+    "name_fr": "Meknassy",
+    "region": "centre-ouest",
+    "district": "district-4",
+    "label_lon": "9.60880",
+    "label_lat": "34.60814"
+  },
+  {
+    "id": "delegation-4359",
+    "governorate": "TN-43",
+    "name_fr": "Souk Jedid",
+    "region": "centre-ouest",
+    "district": "district-4",
+    "label_lon": "9.55002",
+    "label_lat": "34.84216"
+  },
+  {
+    "id": "delegation-4360",
+    "governorate": "TN-43",
+    "name_fr": "Mezzouna",
+    "region": "centre-ouest",
+    "district": "district-4",
+    "label_lon": "9.78530",
+    "label_lat": "34.47957"
+  },
+  {
+    "id": "delegation-4361",
+    "governorate": "TN-43",
+    "name_fr": "Regueb",
+    "region": "centre-ouest",
+    "district": "district-4",
+    "label_lon": "9.81275",
+    "label_lat": "34.82636"
+  },
+  {
+    "id": "delegation-4362",
+    "governorate": "TN-43",
+    "name_fr": "Ouled Haffouz",
+    "region": "centre-ouest",
+    "district": "district-4",
+    "label_lon": "9.83496",
+    "label_lat": "35.09770"
+  },
+  {
+    "id": "delegation-4363",
+    "governorate": "TN-43",
+    "name_fr": "Essaida",
+    "region": "centre-ouest",
+    "district": "district-4",
+    "label_lon": "9.94907",
+    "label_lat": "34.97796"
+  },
+  {
+    "id": "delegation-4364",
+    "governorate": "TN-43",
+    "name_fr": "El Hichria",
+    "region": "centre-ouest",
+    "district": "district-4",
+    "label_lon": "9.41965",
+    "label_lat": "34.88888"
+  },
+  {
+    "id": "delegation-5151",
+    "governorate": "TN-81",
+    "name_fr": "Gabès Ville",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.09983",
+    "label_lat": "33.88908"
+  },
+  {
+    "id": "delegation-5152",
+    "governorate": "TN-81",
+    "name_fr": "Gabès Ouest",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "9.96554",
+    "label_lat": "33.87508"
+  },
+  {
+    "id": "delegation-5153",
+    "governorate": "TN-81",
+    "name_fr": "Gabès Sud",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.02671",
+    "label_lat": "33.78676"
+  },
+  {
+    "id": "delegation-5154",
+    "governorate": "TN-81",
+    "name_fr": "Ghanouch",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.05411",
+    "label_lat": "33.93988"
+  },
+  {
+    "id": "delegation-5155",
+    "governorate": "TN-81",
+    "name_fr": "El Metouia",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "9.98133",
+    "label_lat": "34.07853"
+  },
+  {
+    "id": "delegation-5156",
+    "governorate": "TN-81",
+    "name_fr": "Menzel El Habib",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "9.76813",
+    "label_lat": "34.12845"
+  },
+  {
+    "id": "delegation-5157",
+    "governorate": "TN-81",
+    "name_fr": "El Hamma",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "9.83128",
+    "label_lat": "33.78250"
+  },
+  {
+    "id": "delegation-5158",
+    "governorate": "TN-81",
+    "name_fr": "Matmata",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "9.79269",
+    "label_lat": "33.41039"
+  },
+  {
+    "id": "delegation-5159",
+    "governorate": "TN-81",
+    "name_fr": "Nouvelle Matmata",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.06502",
+    "label_lat": "33.60712"
+  },
+  {
+    "id": "delegation-5160",
+    "governorate": "TN-81",
+    "name_fr": "Mareth",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.27193",
+    "label_lat": "33.62508"
+  },
+  {
+    "id": "delegation-5161",
+    "governorate": "TN-81",
+    "name_fr": "Dkhilet Toujane",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.13937",
+    "label_lat": "33.45557"
+  },
+  {
+    "id": "delegation-5162",
+    "governorate": "TN-81",
+    "name_fr": "Oudhref",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "9.96685",
+    "label_lat": "34.15390"
+  },
+  {
+    "id": "delegation-5163",
+    "governorate": "TN-81",
+    "name_fr": "Habib Thameur Bouatouch",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "9.47101",
+    "label_lat": "33.92008"
+  },
+  {
+    "id": "delegation-5251",
+    "governorate": "TN-82",
+    "name_fr": "Medenine Nord",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.33825",
+    "label_lat": "33.39763"
+  },
+  {
+    "id": "delegation-5252",
+    "governorate": "TN-82",
+    "name_fr": "Medenine Sud",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.63000",
+    "label_lat": "33.34957"
+  },
+  {
+    "id": "delegation-5253",
+    "governorate": "TN-82",
+    "name_fr": "Beni Khedech",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.12219",
+    "label_lat": "33.20966"
+  },
+  {
+    "id": "delegation-5254",
+    "governorate": "TN-82",
+    "name_fr": "Ben Gardane",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "11.29114",
+    "label_lat": "33.00117"
+  },
+  {
+    "id": "delegation-5255",
+    "governorate": "TN-82",
+    "name_fr": "Zarzis",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.96635",
+    "label_lat": "33.42821"
+  },
+  {
+    "id": "delegation-5256",
+    "governorate": "TN-82",
+    "name_fr": "Djerba Houmet Souk",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.82068",
+    "label_lat": "33.85875"
+  },
+  {
+    "id": "delegation-5257",
+    "governorate": "TN-82",
+    "name_fr": "Djerba Midoun",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.92967",
+    "label_lat": "33.76368"
+  },
+  {
+    "id": "delegation-5258",
+    "governorate": "TN-82",
+    "name_fr": "Djerba Ajim",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.79479",
+    "label_lat": "33.77639"
+  },
+  {
+    "id": "delegation-5259",
+    "governorate": "TN-82",
+    "name_fr": "Sidi Makhlouf",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.47422",
+    "label_lat": "33.51711"
+  },
+  {
+    "id": "delegation-5351",
+    "governorate": "TN-83",
+    "name_fr": "Tataouine Nord",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.64647",
+    "label_lat": "32.63743"
+  },
+  {
+    "id": "delegation-5352",
+    "governorate": "TN-83",
+    "name_fr": "Tataouine Sud",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.16865",
+    "label_lat": "32.79003"
+  },
+  {
+    "id": "delegation-5353",
+    "governorate": "TN-83",
+    "name_fr": "Smâr",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.91193",
+    "label_lat": "33.02448"
+  },
+  {
+    "id": "delegation-5354",
+    "governorate": "TN-83",
+    "name_fr": "Bir Lahmar",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.45882",
+    "label_lat": "33.15250"
+  },
+  {
+    "id": "delegation-5355",
+    "governorate": "TN-83",
+    "name_fr": "Ghomrassen",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.25277",
+    "label_lat": "33.04578"
+  },
+  {
+    "id": "delegation-5356",
+    "governorate": "TN-83",
+    "name_fr": "Dhehiba",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.42781",
+    "label_lat": "31.86914"
+  },
+  {
+    "id": "delegation-5357",
+    "governorate": "TN-83",
+    "name_fr": "Remada",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "9.63848",
+    "label_lat": "32.18303"
+  },
+  {
+    "id": "delegation-5358",
+    "governorate": "TN-83",
+    "name_fr": "Beni Mehira",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.98411",
+    "label_lat": "32.76547"
+  },
+  {
+    "id": "delegation-6151",
+    "governorate": "TN-71",
+    "name_fr": "Gafsa Nord",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "8.83770",
+    "label_lat": "34.54434"
+  },
+  {
+    "id": "delegation-6152",
+    "governorate": "TN-71",
+    "name_fr": "Sidi Aïch",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "8.85518",
+    "label_lat": "34.69536"
+  },
+  {
+    "id": "delegation-6153",
+    "governorate": "TN-71",
+    "name_fr": "El Ksar",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "8.94474",
+    "label_lat": "34.43945"
+  },
+  {
+    "id": "delegation-6154",
+    "governorate": "TN-71",
+    "name_fr": "Gafsa Sud",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "8.63510",
+    "label_lat": "34.40151"
+  },
+  {
+    "id": "delegation-6155",
+    "governorate": "TN-71",
+    "name_fr": "Oum El Araies",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "8.34631",
+    "label_lat": "34.53280"
+  },
+  {
+    "id": "delegation-6156",
+    "governorate": "TN-71",
+    "name_fr": "Redeyef",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "8.13558",
+    "label_lat": "34.33559"
+  },
+  {
+    "id": "delegation-6157",
+    "governorate": "TN-71",
+    "name_fr": "Metlaoui",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "8.35738",
+    "label_lat": "34.25109"
+  },
+  {
+    "id": "delegation-6158",
+    "governorate": "TN-71",
+    "name_fr": "Mdhila",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "8.69732",
+    "label_lat": "34.22335"
+  },
+  {
+    "id": "delegation-6159",
+    "governorate": "TN-71",
+    "name_fr": "El Guetar",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "8.99946",
+    "label_lat": "34.26159"
+  },
+  {
+    "id": "delegation-6160",
+    "governorate": "TN-71",
+    "name_fr": "Belkhir",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "9.42106",
+    "label_lat": "34.31818"
+  },
+  {
+    "id": "delegation-6161",
+    "governorate": "TN-71",
+    "name_fr": "Sened",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "9.19818",
+    "label_lat": "34.63203"
+  },
+  {
+    "id": "delegation-6162",
+    "governorate": "TN-71",
+    "name_fr": "Sidi Boubaker",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "8.32089",
+    "label_lat": "34.69053"
+  },
+  {
+    "id": "delegation-6163",
+    "governorate": "TN-71",
+    "name_fr": "Zannouch",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "9.05564",
+    "label_lat": "34.49083"
+  },
+  {
+    "id": "delegation-6251",
+    "governorate": "TN-72",
+    "name_fr": "Tozeur",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "8.17247",
+    "label_lat": "33.79237"
+  },
+  {
+    "id": "delegation-6252",
+    "governorate": "TN-72",
+    "name_fr": "Degache",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "8.34839",
+    "label_lat": "33.93602"
+  },
+  {
+    "id": "delegation-6253",
+    "governorate": "TN-72",
+    "name_fr": "Tameghza",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "7.89966",
+    "label_lat": "34.20846"
+  },
+  {
+    "id": "delegation-6254",
+    "governorate": "TN-72",
+    "name_fr": "Nefta",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "7.88845",
+    "label_lat": "33.76455"
+  },
+  {
+    "id": "delegation-6255",
+    "governorate": "TN-72",
+    "name_fr": "Hazoua",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "7.63796",
+    "label_lat": "33.89914"
+  },
+  {
+    "id": "delegation-6256",
+    "governorate": "TN-72",
+    "name_fr": "El Hamma du Jérid",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "8.17249",
+    "label_lat": "34.11225"
+  },
+  {
+    "id": "delegation-6351",
+    "governorate": "TN-73",
+    "name_fr": "Kébili Sud",
+    "region": "sud-ouest",
+    "district": "district-5",
+    "label_lon": "9.07178",
+    "label_lat": "33.62028"
+  },
+  {
+    "id": "delegation-6352",
+    "governorate": "TN-73",
+    "name_fr": "Kébili Nord",
+    "region": "sud-ouest",
+    "district": "district-5",
+    "label_lon": "9.16875",
+    "label_lat": "33.81249"
+  },
+  {
+    "id": "delegation-6353",
+    "governorate": "TN-73",
+    "name_fr": "Souk El Ahad",
+    "region": "sud-ouest",
+    "district": "district-5",
+    "label_lon": "8.80693",
+    "label_lat": "33.91276"
+  },
+  {
+    "id": "delegation-6354",
+    "governorate": "TN-73",
+    "name_fr": "Douz Nord",
+    "region": "sud-ouest",
+    "district": "district-5",
+    "label_lon": "9.45346",
+    "label_lat": "33.29911"
+  },
+  {
+    "id": "delegation-6355",
+    "governorate": "TN-73",
+    "name_fr": "Douz Sud",
+    "region": "sud-ouest",
+    "district": "district-5",
+    "label_lon": "9.25321",
+    "label_lat": "32.88836"
+  },
+  {
+    "id": "delegation-6356",
+    "governorate": "TN-73",
+    "name_fr": "El Faouar",
+    "region": "sud-ouest",
+    "district": "district-5",
+    "label_lon": "8.53541",
+    "label_lat": "33.10632"
+  },
+  {
+    "id": "delegation-6357",
+    "governorate": "TN-73",
+    "name_fr": "Rjim Maatoug",
+    "region": "sud-ouest",
+    "district": "district-5",
+    "label_lon": "7.99433",
+    "label_lat": "33.33676"
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "TN-11",
+    "name_fr": "Tunis",
+    "capital_fr": "Tunis",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.10128",
+    "label_lat": "36.75777"
+  },
+  {
+    "id": "TN-12",
+    "name_fr": "Ariana",
+    "capital_fr": "Ariana",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.12122",
+    "label_lat": "36.94176"
+  },
+  {
+    "id": "TN-13",
+    "name_fr": "Ben Arous",
+    "capital_fr": "Ben Arous",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "10.24824",
+    "label_lat": "36.64303"
+  },
+  {
+    "id": "TN-14",
+    "name_fr": "La Manouba",
+    "capital_fr": "La Manouba",
+    "region": "grand-tunis",
+    "district": "district-2",
+    "label_lon": "9.84485",
+    "label_lat": "36.81269"
+  },
+  {
+    "id": "TN-21",
+    "name_fr": "Nabeul",
+    "capital_fr": "Nabeul",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.64695",
+    "label_lat": "36.60498"
+  },
+  {
+    "id": "TN-22",
+    "name_fr": "Zaghouan",
+    "capital_fr": "Zaghouan",
+    "region": "nord-est",
+    "district": "district-2",
+    "label_lon": "10.02365",
+    "label_lat": "36.33743"
+  },
+  {
+    "id": "TN-23",
+    "name_fr": "Bizerte",
+    "capital_fr": "Bizerte",
+    "region": "nord-est",
+    "district": "district-1",
+    "label_lon": "9.48966",
+    "label_lat": "37.05323"
+  },
+  {
+    "id": "TN-31",
+    "name_fr": "Béja",
+    "capital_fr": "Béja",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "9.27996",
+    "label_lat": "36.59072"
+  },
+  {
+    "id": "TN-32",
+    "name_fr": "Jendouba",
+    "capital_fr": "Jendouba",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.74942",
+    "label_lat": "36.61524"
+  },
+  {
+    "id": "TN-33",
+    "name_fr": "Le Kef",
+    "capital_fr": "Le Kef",
+    "region": "nord-ouest",
+    "district": "district-1",
+    "label_lon": "8.69600",
+    "label_lat": "36.07632"
+  },
+  {
+    "id": "TN-34",
+    "name_fr": "Siliana",
+    "capital_fr": "Siliana",
+    "region": "nord-ouest",
+    "district": "district-3",
+    "label_lon": "9.41071",
+    "label_lat": "36.11104"
+  },
+  {
+    "id": "TN-41",
+    "name_fr": "Kairouan",
+    "capital_fr": "Kairouan",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "9.83771",
+    "label_lat": "35.56584"
+  },
+  {
+    "id": "TN-42",
+    "name_fr": "Kasserine",
+    "capital_fr": "Kasserine",
+    "region": "centre-ouest",
+    "district": "district-3",
+    "label_lon": "8.79933",
+    "label_lat": "35.38070"
+  },
+  {
+    "id": "TN-43",
+    "name_fr": "Sidi Bouzid",
+    "capital_fr": "Sidi Bouzid",
+    "region": "centre-ouest",
+    "district": "district-4",
+    "label_lon": "9.56886",
+    "label_lat": "34.84577"
+  },
+  {
+    "id": "TN-51",
+    "name_fr": "Sousse",
+    "capital_fr": "Sousse",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.41746",
+    "label_lat": "35.79159"
+  },
+  {
+    "id": "TN-52",
+    "name_fr": "Monastir",
+    "capital_fr": "Monastir",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.76228",
+    "label_lat": "35.59931"
+  },
+  {
+    "id": "TN-53",
+    "name_fr": "Mahdia",
+    "capital_fr": "Mahdia",
+    "region": "centre-est",
+    "district": "district-3",
+    "label_lon": "10.38495",
+    "label_lat": "35.28510"
+  },
+  {
+    "id": "TN-61",
+    "name_fr": "Sfax",
+    "capital_fr": "Sfax",
+    "region": "centre-est",
+    "district": "district-4",
+    "label_lon": "10.34749",
+    "label_lat": "34.79782"
+  },
+  {
+    "id": "TN-71",
+    "name_fr": "Gafsa",
+    "capital_fr": "Gafsa",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "8.86349",
+    "label_lat": "34.42613"
+  },
+  {
+    "id": "TN-72",
+    "name_fr": "Tozeur",
+    "capital_fr": "Tozeur",
+    "region": "sud-ouest",
+    "district": "district-4",
+    "label_lon": "7.91290",
+    "label_lat": "33.90235"
+  },
+  {
+    "id": "TN-73",
+    "name_fr": "Kébili",
+    "capital_fr": "Kébili",
+    "region": "sud-ouest",
+    "district": "district-5",
+    "label_lon": "8.80343",
+    "label_lat": "33.30689"
+  },
+  {
+    "id": "TN-81",
+    "name_fr": "Gabès",
+    "capital_fr": "Gabès",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "9.68145",
+    "label_lat": "33.91873"
+  },
+  {
+    "id": "TN-82",
+    "name_fr": "Médenine",
+    "capital_fr": "Médenine",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "10.87510",
+    "label_lat": "33.29121"
+  },
+  {
+    "id": "TN-83",
+    "name_fr": "Tataouine",
+    "capital_fr": "Tataouine",
+    "region": "sud-est",
+    "district": "district-5",
+    "label_lon": "9.78200",
+    "label_lat": "32.07748"
+  }
+]
