@@ -2086,27 +2086,33 @@ updateThemeLabel();
 
 
 <script>
-/* قوائم العنوان التونسية المترابطة: ولاية > معتمدية > عمادة */
+/* قوائم العنوان التونسية: ولاية > معتمدية > Localité
+   Localité تجمع localities + sectors + municipalities مع الاحتفاظ بتكرار الأسماء. */
 (function(){
  const city=document.getElementById("customerCity");
  const delegation=document.getElementById("customerDelegation");
  const locality=document.getElementById("customerLocality");
  if(!city||!delegation||!locality)return;
 
+ const BASE="https://raw.githubusercontent.com/para-miello/para-miello.github.io/main/data/";
+ const FILES={
+  governorates:BASE+"governorates.json",
+  delegations:BASE+"delegations.json",
+  localities:BASE+"localities.json",
+  sectors:BASE+"sectors.json",
+  municipalities:BASE+"municipalities.json"
+ };
  const placeholders={
   fr:{city:"Choisir une ville",delegation:"Choisir une délégation",locality:"Choisir une localité"},
   en:{city:"Choose a city",delegation:"Choose a delegation",locality:"Choose a locality"},
   ar:{city:"اختر الولاية",delegation:"اختر المعتمدية",locality:"اختر المنطقة"}
  };
- let governorates=[];
- let selectedGovernorate=null;
- let selectedDelegation=null;
+ let data={governorates:[],delegations:[],localities:[],sectors:[],municipalities:[]};
+ let loaded=false;
 
  function lang(){return document.documentElement.lang||"fr";}
- function label(item){
-  const l=lang();
-  return l==="ar" ? item.name.local : item.name.en;
- }
+ function frenchName(item){return String(item&&item.name_fr||"").trim();}
+ function byFrenchName(a,b){return frenchName(a).localeCompare(frenchName(b),"fr");}
  function setPlaceholder(select,key,disabled){
   const p=placeholders[lang()]||placeholders.fr;
   select.innerHTML="";
@@ -2118,54 +2124,112 @@ updateThemeLabel();
   select.appendChild(option);
   select.disabled=!!disabled;
  }
- function fill(select,items,key){
+ function fillSimple(select,items,key){
   setPlaceholder(select,key,!items.length);
   items.forEach(item=>{
    const option=document.createElement("option");
    option.value=item.id;
-   option.textContent=label(item);
+   option.textContent=frenchName(item);
    select.appendChild(option);
   });
  }
+ function addGroup(select,label,items,type){
+  if(!items.length)return;
+  const group=document.createElement("optgroup");
+  group.label=label;
+  items.slice().sort(byFrenchName).forEach(item=>{
+   const option=document.createElement("option");
+   option.value=type+":"+item.id;
+   option.textContent=frenchName(item);
+   group.appendChild(option);
+  });
+  select.appendChild(group);
+ }
+ function getSelectedLocalityItems(delegationId,governorateId){
+  const places=data.localities.filter(item=>
+   item.delegation===delegationId && item.governorate===governorateId && frenchName(item)
+  );
+  const sectors=data.sectors.filter(item=>
+   item.delegation===delegationId && item.governorate===governorateId && frenchName(item)
+  );
+
+  /* municipalities.json لا يحتوي على delegation؛ نربطه بالمعتمدية
+     عبر municipality IDs الموجودة في localities.json. */
+  const municipalityIds=new Set(
+   places.map(item=>item.municipality).filter(Boolean)
+  );
+  const municipalities=data.municipalities.filter(item=>
+   item.governorate===governorateId && municipalityIds.has(item.id) && frenchName(item)
+  );
+  return {places,sectors,municipalities};
+ }
+ function fillLocalities(){
+  const governorateId=city.value;
+  const delegationId=delegation.value;
+  const p=placeholders[lang()]||placeholders.fr;
+  locality.innerHTML="";
+  const placeholder=document.createElement("option");
+  placeholder.value="";
+  placeholder.disabled=true;
+  placeholder.selected=true;
+  placeholder.textContent=p.locality;
+  locality.appendChild(placeholder);
+
+  if(!loaded||!governorateId||!delegationId){
+   locality.disabled=true;
+   return;
+  }
+  const items=getSelectedLocalityItems(delegationId,governorateId);
+  addGroup(locality,"Localités",items.places,"locality");
+  addGroup(locality,"Secteurs",items.sectors,"sector");
+  addGroup(locality,"Municipalités",items.municipalities,"municipality");
+  locality.disabled=locality.options.length===1;
+ }
  function refreshLabels(){
-  const cityValue=city.value, delegationValue=delegation.value, localityValue=locality.value;
-  fill(city,governorates,"city");
-  if(governorates.some(x=>x.id===cityValue))city.value=cityValue;
-  selectedGovernorate=governorates.find(x=>x.id===city.value)||null;
-  const delegations=selectedGovernorate?(selectedGovernorate.delegation||[]):[];
-  fill(delegation,delegations,"delegation");
-  if(delegations.some(x=>x.id===delegationValue))delegation.value=delegationValue;
-  selectedDelegation=delegations.find(x=>x.id===delegation.value)||null;
-  const sectors=selectedDelegation?(selectedDelegation.sector||[]):[];
-  fill(locality,sectors,"locality");
-  if(sectors.some(x=>x.id===localityValue))locality.value=localityValue;
+  const cityValue=city.value;
+  const delegationValue=delegation.value;
+  const localityValue=locality.value;
+  fillSimple(city,data.governorates,"city");
+  if(data.governorates.some(item=>item.id===cityValue))city.value=cityValue;
+  const governorateId=city.value;
+  const availableDelegations=data.delegations.filter(item=>item.governorate===governorateId);
+  fillSimple(delegation,availableDelegations,"delegation");
+  if(availableDelegations.some(item=>item.id===delegationValue))delegation.value=delegationValue;
+  fillLocalities();
+  if(Array.from(locality.options).some(option=>option.value===localityValue))locality.value=localityValue;
  }
  city.addEventListener("change",()=>{
-  selectedGovernorate=governorates.find(x=>x.id===city.value)||null;
-  fill(delegation,selectedGovernorate?(selectedGovernorate.delegation||[]):[],"delegation");
-  fill(locality,[],"locality");
+  const available=data.delegations.filter(item=>item.governorate===city.value);
+  fillSimple(delegation,available,"delegation");
+  setPlaceholder(locality,"locality",true);
  });
- delegation.addEventListener("change",()=>{
-  selectedDelegation=(selectedGovernorate?.delegation||[]).find(x=>x.id===delegation.value)||null;
-  fill(locality,selectedDelegation?(selectedDelegation.sector||[]):[],"locality");
- });
+ delegation.addEventListener("change",fillLocalities);
  window.refreshTunisiaAddressLabels=refreshLabels;
 
  setPlaceholder(city,"city",true);
  setPlaceholder(delegation,"delegation",true);
  setPlaceholder(locality,"locality",true);
- fetch("https://raw.githubusercontent.com/open-admin-data/tunisia-administrative-divisions/master/data/hierarchy.json")
-  .then(response=>{if(!response.ok)throw new Error("Location data unavailable");return response.json();})
-  .then(data=>{
-   governorates=(data.data||[]).flatMap(region=>region.governorate||[]);
-   governorates.sort((a,b)=>label(a).localeCompare(label(b),lang()==="ar"?"ar":"fr"));
-   fill(city,governorates,"city");
-  })
-  .catch(error=>{
-   console.error("Impossible de charger les listes des adresses tunisiennes:",error);
-   setPlaceholder(city,"city",true);
-   city.options[0].textContent=lang()==="ar"?"تعذّر تحميل القائمة، أعد تحميل الصفحة":"Unable to load list. Please reload.";
-  });
+
+ Promise.all(Object.entries(FILES).map(async([key,url])=>{
+  const response=await fetch(url,{cache:"force-cache"});
+  if(!response.ok)throw new Error(key+" HTTP "+response.status);
+  const json=await response.json();
+  if(!Array.isArray(json))throw new Error(key+" JSON invalide");
+  return [key,json];
+ })).then(entries=>{
+  entries.forEach(([key,value])=>{data[key]=value;});
+  data.governorates.sort(byFrenchName);
+  data.delegations.sort(byFrenchName);
+  loaded=true;
+  refreshLabels();
+ }).catch(error=>{
+  console.error("Impossible de charger les données des adresses tunisiennes:",error);
+  const p=placeholders[lang()]||placeholders.fr;
+  setPlaceholder(city,"city",true);
+  city.options[0].textContent=lang()==="ar"?"تعذّر تحميل العناوين، أعد تحميل الصفحة":lang()==="en"?"Unable to load addresses. Reload the page.":"Impossible de charger les adresses. Rechargez la page.";
+  setPlaceholder(delegation,"delegation",true);
+  setPlaceholder(locality,"locality",true);
+ });
 })();
 </script>
 
