@@ -152,11 +152,11 @@ html[lang="ar"] .cart-bar{right:auto;left:10px}
 .cart-summary-row.grand-total{padding-top:9px;border-top:1px dashed #d8bd8e;font-size:17px;font-weight:bold;color:#55341f}
 .checkout-title{margin:17px 0 10px;color:#765438;font-size:17px}
 .checkout-form{display:flex;flex-direction:column;gap:9px}
-.checkout-form input,.checkout-form textarea{width:100%;min-height:43px;padding:10px 12px;border:1px solid #d9c8ae;border-radius:8px;background:#fff;color:#30231d;font-family:Arial,sans-serif;font-size:14px}
+.checkout-form input,.checkout-form select,.checkout-form textarea{width:100%;min-height:43px;padding:10px 12px;border:1px solid #d9c8ae;border-radius:8px;background:#fff;color:#30231d;font-family:Arial,sans-serif;font-size:14px}
 .checkout-form textarea{min-height:72px;resize:vertical}
 .checkout-submit{width:100%;min-height:47px;margin-top:4px;border:0;border-radius:9px;background:#1f9d55;color:white;font-size:15px;font-weight:bold;cursor:pointer}
 html[lang="ar"] .cart-panel,html[lang="ar"] .cart-header,html[lang="ar"] .cart-item-top,html[lang="ar"] .cart-summary-row,html[lang="ar"] .checkout-form{direction:rtl}
-html[lang="ar"] .checkout-form input,html[lang="ar"] .checkout-form textarea{text-align:right}
+html[lang="ar"] .checkout-form input,html[lang="ar"] .checkout-form select,html[lang="ar"] .checkout-form textarea{text-align:right}
 html[lang="ar"] .cart-line-total{margin-left:0;margin-right:auto}
 
 /* DARK MODE */
@@ -191,7 +191,7 @@ body.dark-mode .cart-empty,body.dark-mode .cart-item-price,body.dark-mode .cart-
 body.dark-mode .cart-item{background:#183654;border-color:#345477}
 body.dark-mode .cart-qty-button{background:#102746;border-color:#d6a84f;color:#f4eadb}
 body.dark-mode .cart-line-total,body.dark-mode .cart-summary-row.grand-total{color:#efc36b}
-body.dark-mode .checkout-form input,body.dark-mode .checkout-form textarea{background:#071a33;border-color:#54708e;color:#fff}
+body.dark-mode .checkout-form input,body.dark-mode .checkout-form select,body.dark-mode .checkout-form textarea{background:#071a33;border-color:#54708e;color:#fff}
 
 /* BEE IMAGE - CLICK ONLY */
 .bee-surprise{
@@ -1026,12 +1026,15 @@ html[lang="ar"] .agent-input {
 <input id="customerFirstName" type="text" required autocomplete="given-name" placeholder="Prénom">
 <input id="customerLastName" type="text" required autocomplete="family-name" placeholder="Nom">
 <input id="customerPhone" type="tel" required autocomplete="tel" placeholder="Numéro de téléphone">
-<input id="customerCity" type="text" required autocomplete="off" list="citySuggestions" placeholder="Ville">
-<datalist id="citySuggestions"></datalist>
-<input id="customerDelegation" type="text" required autocomplete="off" list="delegationSuggestions" placeholder="Délégation">
-<datalist id="delegationSuggestions"></datalist>
-<input id="customerLocality" type="text" required autocomplete="off" list="localitySuggestions" placeholder="Localité">
-<datalist id="localitySuggestions"></datalist>
+<select id="customerCity" required aria-label="Ville">
+<option value="" disabled selected>Choisir une ville</option>
+</select>
+<select id="customerDelegation" required aria-label="Délégation" disabled>
+<option value="" disabled selected>Choisir d'abord une ville</option>
+</select>
+<select id="customerLocality" required aria-label="Localité" disabled>
+<option value="" disabled selected>Choisir d'abord une délégation</option>
+</select>
 <input id="customerAddress" type="text" required autocomplete="street-address" placeholder="Adresse complète">
 <button class="checkout-submit" id="checkoutSubmit" type="submit">Confirmer la commande sur WhatsApp</button>
 </form>
@@ -1292,13 +1295,10 @@ const cartDelivery=document.getElementById("cartDelivery");
 const cartGrandTotal=document.getElementById("cartGrandTotal");
 const checkoutForm=document.getElementById("checkoutForm");
 
-/* TUNISIA ADDRESS AUTOCOMPLETE - DATA FROM /data/*.json */
+/* TUNISIA ADDRESS CASCADING SELECTS - DATA FROM /data/*.json */
 const cityInput=document.getElementById("customerCity");
 const delegationInput=document.getElementById("customerDelegation");
 const localityInput=document.getElementById("customerLocality");
-const cityList=document.getElementById("citySuggestions");
-const delegationList=document.getElementById("delegationSuggestions");
-const localityList=document.getElementById("localitySuggestions");
 
 let addressDataReady=false;
 let governoratesData=[];
@@ -1312,73 +1312,84 @@ let localityOptions=[];
 let selectedDelegation=null;
 let selectedLocality=null;
 
-function addDatalistOptions(list,items,query,limit=90){
-  const q=String(query||"").trim().toLocaleLowerCase();
-  const matches=q
-    ? items.filter(item=>item.label.toLocaleLowerCase().includes(q)).slice(0,limit)
-    : items.slice(0,limit);
-  list.innerHTML="";
-  matches.forEach(item=>{
+function resetSelect(select,placeholder,disabled=true){
+  select.innerHTML="";
+  const first=document.createElement("option");
+  first.value="";
+  first.textContent=placeholder;
+  first.disabled=true;
+  first.selected=true;
+  select.appendChild(first);
+  select.disabled=disabled;
+}
+
+function fillSelect(select,items,placeholder,valueOf,labelOf){
+  resetSelect(select,placeholder,true);
+  items.forEach(item=>{
     const option=document.createElement("option");
-    option.value=item.label;
-    list.appendChild(option);
+    option.value=String(valueOf(item));
+    option.textContent=labelOf(item);
+    select.appendChild(option);
   });
+  select.disabled=items.length===0;
 }
 
 function buildAddressOptions(){
-  const governorateById=new Map(governoratesData.map(item=>[item.id,item]));
-  const delegationById=new Map(delegationsData.map(item=>[item.id,item]));
-
-  const delegationNameCounts={};
-  delegationsData.forEach(item=>{
-    delegationNameCounts[item.name_fr]=(delegationNameCounts[item.name_fr]||0)+1;
-  });
-  delegationOptions=delegationsData.map(item=>{
-    const gov=governorateById.get(item.governorate);
-    const label=delegationNameCounts[item.name_fr]>1
-      ? item.name_fr+" — "+(gov?.name_fr||"")
-      : item.name_fr;
-    return {id:item.id,name:item.name_fr,governorate:item.governorate,label};
-  }).sort((a,b)=>a.label.localeCompare(b.label,"fr"));
+  const governorateById=new Map(governoratesData.map(item=>[String(item.id),item]));
+  const delegationById=new Map(delegationsData.map(item=>[String(item.id),item]));
 
   cityOptions=governoratesData.map(item=>({
-    id:item.id,name:item.name_fr,label:item.name_fr
-  })).sort((a,b)=>a.label.localeCompare(b.label,"fr"));
+    id:String(item.id),name:item.name_fr
+  })).sort((a,b)=>a.name.localeCompare(b.name,"fr"));
 
   const municipalityDelegations=new Map();
   localitiesData.forEach(item=>{
-    if(!item.municipality||!item.delegation)return;
-    if(!municipalityDelegations.has(item.municipality))municipalityDelegations.set(item.municipality,{});
-    const counts=municipalityDelegations.get(item.municipality);
-    counts[item.delegation]=(counts[item.delegation]||0)+1;
+    if(item.municipality==null||item.delegation==null)return;
+    const municipalityId=String(item.municipality);
+    const delegationId=String(item.delegation);
+    if(!municipalityDelegations.has(municipalityId))municipalityDelegations.set(municipalityId,{});
+    const counts=municipalityDelegations.get(municipalityId);
+    counts[delegationId]=(counts[delegationId]||0)+1;
   });
 
+  delegationOptions=delegationsData.map(item=>({
+    id:String(item.id),name:item.name_fr,governorate:String(item.governorate)
+  }));
+
   localityOptions=[];
-  localitiesData.forEach(item=>localityOptions.push({
-    id:item.id,kind:"locality",name:item.name_fr,
-    governorate:item.governorate,delegation:item.delegation,
-    label:item.name_fr+" — Localité"
-  }));
-  sectorsData.forEach(item=>localityOptions.push({
-    id:item.id,kind:"sector",name:item.name_fr,
-    governorate:item.governorate,delegation:item.delegation,
-    label:item.name_fr+" — Secteur"
-  }));
+  localitiesData.forEach(item=>{
+    if(item.delegation==null)return;
+    localityOptions.push({
+      id:String(item.id),kind:"locality",name:item.name_fr,
+      governorate:String(item.governorate),delegation:String(item.delegation),
+      label:item.name_fr+" — Localité"
+    });
+  });
+  sectorsData.forEach(item=>{
+    if(item.delegation==null)return;
+    localityOptions.push({
+      id:String(item.id),kind:"sector",name:item.name_fr,
+      governorate:String(item.governorate),delegation:String(item.delegation),
+      label:item.name_fr+" — Secteur"
+    });
+  });
   municipalitiesData.forEach(item=>{
-    const counts=municipalityDelegations.get(item.id)||{};
+    const counts=municipalityDelegations.get(String(item.id))||{};
     const relatedDelegations=Object.keys(counts);
     const inferredDelegation=relatedDelegations.sort((a,b)=>(counts[b]||0)-(counts[a]||0))[0]||null;
+    if(!inferredDelegation)return;
+    const relatedDelegation=delegationById.get(inferredDelegation);
     localityOptions.push({
-      id:item.id,kind:"municipality",name:item.name_fr,
-      governorate:item.governorate,delegation:inferredDelegation,
+      id:String(item.id),kind:"municipality",name:item.name_fr,
+      governorate:String(item.governorate ?? relatedDelegation?.governorate ?? ""),
+      delegation:inferredDelegation,
       label:item.name_fr+" — Municipalité"
     });
   });
-  localityOptions.sort((a,b)=>a.label.localeCompare(b.label,"fr"));
 
-  addDatalistOptions(cityList,cityOptions,"");
-  addDatalistOptions(delegationList,delegationOptions,"");
-  addDatalistOptions(localityList,localityOptions,"");
+  fillSelect(cityInput,cityOptions,"Choisir une ville",item=>item.id,item=>item.name);
+  resetSelect(delegationInput,"Choisir d'abord une ville",true);
+  resetSelect(localityInput,"Choisir d'abord une délégation",true);
   addressDataReady=true;
 }
 
@@ -1392,55 +1403,36 @@ async function loadAddressData(){
     buildAddressOptions();
   }catch(error){
     console.error("Para Miello address data:",error);
-    [cityInput,delegationInput,localityInput].forEach(input=>{
-      input.setAttribute("autocomplete","on");
-    });
+    resetSelect(cityInput,"Impossible de charger les villes",true);
+    resetSelect(delegationInput,"Choisir d'abord une ville",true);
+    resetSelect(localityInput,"Choisir d'abord une délégation",true);
   }
 }
 
-cityInput.addEventListener("focus",()=>addDatalistOptions(cityList,cityOptions,cityInput.value));
-cityInput.addEventListener("input",()=>{
-  addDatalistOptions(cityList,cityOptions,cityInput.value);
-  if(selectedDelegation){selectedDelegation=null;delegationInput.value="";}
-  if(selectedLocality){selectedLocality=null;localityInput.value="";}
-});
-
-delegationInput.addEventListener("focus",()=>addDatalistOptions(delegationList,delegationOptions,delegationInput.value));
-delegationInput.addEventListener("input",()=>{
+cityInput.addEventListener("change",()=>{
+  const cityId=cityInput.value;
   selectedDelegation=null;
-  addDatalistOptions(delegationList,delegationOptions,delegationInput.value);
-});
-delegationInput.addEventListener("change",()=>{
-  const value=delegationInput.value.trim().toLocaleLowerCase();
-  const chosen=delegationOptions.find(item=>item.label.toLocaleLowerCase()===value||item.name.toLocaleLowerCase()===value);
-  if(!chosen)return;
-  selectedDelegation=chosen;
-  const governorate=governoratesData.find(item=>item.id===chosen.governorate);
-  if(governorate)cityInput.value=governorate.name_fr;
   selectedLocality=null;
-  localityInput.value="";
+  resetSelect(localityInput,"Choisir d'abord une délégation",true);
+  const matchingDelegations=delegationOptions
+    .filter(item=>item.governorate===cityId)
+    .sort((a,b)=>a.name.localeCompare(b.name,"fr"));
+  fillSelect(delegationInput,matchingDelegations,"Choisir une délégation",item=>item.id,item=>item.name);
 });
 
-localityInput.addEventListener("focus",()=>addDatalistOptions(localityList,localityOptions,localityInput.value));
-localityInput.addEventListener("input",()=>{
+delegationInput.addEventListener("change",()=>{
+  const delegationId=delegationInput.value;
+  selectedDelegation=delegationOptions.find(item=>item.id===delegationId)||null;
   selectedLocality=null;
-  addDatalistOptions(localityList,localityOptions,localityInput.value);
+  const matchingLocalities=localityOptions
+    .filter(item=>item.delegation===delegationId)
+    .sort((a,b)=>a.name.localeCompare(b.name,"fr")||a.kind.localeCompare(b.kind));
+  fillSelect(localityInput,matchingLocalities,"Choisir une localité",item=>item.kind+":"+item.id,item=>item.label);
 });
+
 localityInput.addEventListener("change",()=>{
-  const value=localityInput.value.trim().toLocaleLowerCase();
-  const chosen=localityOptions.find(item=>item.label.toLocaleLowerCase()===value);
-  if(!chosen)return;
-  selectedLocality=chosen;
-  const governorate=governoratesData.find(item=>item.id===chosen.governorate);
-  const delegation=delegationOptions.find(item=>item.id===chosen.delegation);
-  if(governorate)cityInput.value=governorate.name_fr;
-  if(delegation){
-    selectedDelegation=delegation;
-    delegationInput.value=delegation.label;
-  }else{
-    selectedDelegation=null;
-    delegationInput.value="";
-  }
+  const [kind,id]=localityInput.value.split(":");
+  selectedLocality=localityOptions.find(item=>item.kind===kind&&item.id===id)||null;
 });
 
 loadAddressData();
@@ -1650,9 +1642,9 @@ document.getElementById("checkoutTitle").textContent=t("checkoutTitle");
 document.getElementById("customerFirstName").placeholder=t("firstName");
 document.getElementById("customerLastName").placeholder=t("lastName");
 document.getElementById("customerPhone").placeholder=t("phone");
-document.getElementById("customerCity").placeholder=t("city");
-document.getElementById("customerDelegation").placeholder=t("delegation");
-document.getElementById("customerLocality").placeholder=t("locality");
+if(cityInput.options.length)cityInput.options[0].textContent=t("city");
+if(delegationInput.options.length)delegationInput.options[0].textContent=t("delegation");
+if(localityInput.options.length)localityInput.options[0].textContent=t("locality");
 document.getElementById("customerAddress").placeholder=t("address");
 document.getElementById("checkoutSubmit").textContent=t("confirm");
 
@@ -1671,11 +1663,10 @@ if(!cart.length){alert(t("noItems"));return}
 const firstName=document.getElementById("customerFirstName").value.trim();
 const lastName=document.getElementById("customerLastName").value.trim();
 const phone=document.getElementById("customerPhone").value.trim();
-const city=cityInput.value.trim();
-const delegation=(selectedDelegation && delegationInput.value===selectedDelegation.label)
-  ? selectedDelegation.name : delegationInput.value.trim();
-const locality=(selectedLocality && localityInput.value===selectedLocality.label)
-  ? selectedLocality.name : localityInput.value.trim();
+const selectedCity=cityOptions.find(item=>item.id===cityInput.value);
+const city=selectedCity?selectedCity.name:"";
+const delegation=selectedDelegation?selectedDelegation.name:"";
+const locality=selectedLocality?selectedLocality.name:"";
 const address=document.getElementById("customerAddress").value.trim();
 
 if(!firstName||!lastName||!phone||!city||!delegation||!locality||!address){alert(t("required"));return}
