@@ -1026,9 +1026,12 @@ html[lang="ar"] .agent-input {
 <input id="customerFirstName" type="text" required autocomplete="given-name" placeholder="Prénom">
 <input id="customerLastName" type="text" required autocomplete="family-name" placeholder="Nom">
 <input id="customerPhone" type="tel" required autocomplete="tel" placeholder="Numéro de téléphone">
-<input id="customerCity" type="text" required autocomplete="address-level2" placeholder="Ville">
-<input id="customerDelegation" type="text" required placeholder="Délégation">
-<input id="customerLocality" type="text" required placeholder="Localité">
+<input id="customerCity" type="text" required autocomplete="off" list="citySuggestions" placeholder="Ville">
+<datalist id="citySuggestions"></datalist>
+<input id="customerDelegation" type="text" required autocomplete="off" list="delegationSuggestions" placeholder="Délégation">
+<datalist id="delegationSuggestions"></datalist>
+<input id="customerLocality" type="text" required autocomplete="off" list="localitySuggestions" placeholder="Localité">
+<datalist id="localitySuggestions"></datalist>
 <input id="customerAddress" type="text" required autocomplete="street-address" placeholder="Adresse complète">
 <button class="checkout-submit" id="checkoutSubmit" type="submit">Confirmer la commande sur WhatsApp</button>
 </form>
@@ -1289,6 +1292,159 @@ const cartDelivery=document.getElementById("cartDelivery");
 const cartGrandTotal=document.getElementById("cartGrandTotal");
 const checkoutForm=document.getElementById("checkoutForm");
 
+/* TUNISIA ADDRESS AUTOCOMPLETE - DATA FROM /data/*.json */
+const cityInput=document.getElementById("customerCity");
+const delegationInput=document.getElementById("customerDelegation");
+const localityInput=document.getElementById("customerLocality");
+const cityList=document.getElementById("citySuggestions");
+const delegationList=document.getElementById("delegationSuggestions");
+const localityList=document.getElementById("localitySuggestions");
+
+let addressDataReady=false;
+let governoratesData=[];
+let delegationsData=[];
+let localitiesData=[];
+let sectorsData=[];
+let municipalitiesData=[];
+let cityOptions=[];
+let delegationOptions=[];
+let localityOptions=[];
+let selectedDelegation=null;
+let selectedLocality=null;
+
+function addDatalistOptions(list,items,query,limit=90){
+  const q=String(query||"").trim().toLocaleLowerCase();
+  const matches=q
+    ? items.filter(item=>item.label.toLocaleLowerCase().includes(q)).slice(0,limit)
+    : items.slice(0,limit);
+  list.innerHTML="";
+  matches.forEach(item=>{
+    const option=document.createElement("option");
+    option.value=item.label;
+    list.appendChild(option);
+  });
+}
+
+function buildAddressOptions(){
+  const governorateById=new Map(governoratesData.map(item=>[item.id,item]));
+  const delegationById=new Map(delegationsData.map(item=>[item.id,item]));
+
+  const delegationNameCounts={};
+  delegationsData.forEach(item=>{
+    delegationNameCounts[item.name_fr]=(delegationNameCounts[item.name_fr]||0)+1;
+  });
+  delegationOptions=delegationsData.map(item=>{
+    const gov=governorateById.get(item.governorate);
+    const label=delegationNameCounts[item.name_fr]>1
+      ? item.name_fr+" — "+(gov?.name_fr||"")
+      : item.name_fr;
+    return {id:item.id,name:item.name_fr,governorate:item.governorate,label};
+  }).sort((a,b)=>a.label.localeCompare(b.label,"fr"));
+
+  cityOptions=governoratesData.map(item=>({
+    id:item.id,name:item.name_fr,label:item.name_fr
+  })).sort((a,b)=>a.label.localeCompare(b.label,"fr"));
+
+  const municipalityDelegations=new Map();
+  localitiesData.forEach(item=>{
+    if(!item.municipality||!item.delegation)return;
+    if(!municipalityDelegations.has(item.municipality))municipalityDelegations.set(item.municipality,{});
+    const counts=municipalityDelegations.get(item.municipality);
+    counts[item.delegation]=(counts[item.delegation]||0)+1;
+  });
+
+  localityOptions=[];
+  localitiesData.forEach(item=>localityOptions.push({
+    id:item.id,kind:"locality",name:item.name_fr,
+    governorate:item.governorate,delegation:item.delegation,
+    label:item.name_fr+" — Localité"
+  }));
+  sectorsData.forEach(item=>localityOptions.push({
+    id:item.id,kind:"sector",name:item.name_fr,
+    governorate:item.governorate,delegation:item.delegation,
+    label:item.name_fr+" — Secteur"
+  }));
+  municipalitiesData.forEach(item=>{
+    const counts=municipalityDelegations.get(item.id)||{};
+    const relatedDelegations=Object.keys(counts);
+    const inferredDelegation=relatedDelegations.sort((a,b)=>(counts[b]||0)-(counts[a]||0))[0]||null;
+    localityOptions.push({
+      id:item.id,kind:"municipality",name:item.name_fr,
+      governorate:item.governorate,delegation:inferredDelegation,
+      label:item.name_fr+" — Municipalité"
+    });
+  });
+  localityOptions.sort((a,b)=>a.label.localeCompare(b.label,"fr"));
+
+  addDatalistOptions(cityList,cityOptions,"");
+  addDatalistOptions(delegationList,delegationOptions,"");
+  addDatalistOptions(localityList,localityOptions,"");
+  addressDataReady=true;
+}
+
+async function loadAddressData(){
+  try{
+    const files=["governorates.json","delegations.json","localities.json","sectors.json","municipalities.json"];
+    const responses=await Promise.all(files.map(file=>fetch("data/"+file,{cache:"force-cache"})));
+    if(responses.some(response=>!response.ok))throw new Error("Address data could not be loaded");
+    const data=await Promise.all(responses.map(response=>response.json()));
+    [governoratesData,delegationsData,localitiesData,sectorsData,municipalitiesData]=data;
+    buildAddressOptions();
+  }catch(error){
+    console.error("Para Miello address data:",error);
+    [cityInput,delegationInput,localityInput].forEach(input=>{
+      input.setAttribute("autocomplete","on");
+    });
+  }
+}
+
+cityInput.addEventListener("focus",()=>addDatalistOptions(cityList,cityOptions,cityInput.value));
+cityInput.addEventListener("input",()=>{
+  addDatalistOptions(cityList,cityOptions,cityInput.value);
+  if(selectedDelegation){selectedDelegation=null;delegationInput.value="";}
+  if(selectedLocality){selectedLocality=null;localityInput.value="";}
+});
+
+delegationInput.addEventListener("focus",()=>addDatalistOptions(delegationList,delegationOptions,delegationInput.value));
+delegationInput.addEventListener("input",()=>{
+  selectedDelegation=null;
+  addDatalistOptions(delegationList,delegationOptions,delegationInput.value);
+});
+delegationInput.addEventListener("change",()=>{
+  const value=delegationInput.value.trim().toLocaleLowerCase();
+  const chosen=delegationOptions.find(item=>item.label.toLocaleLowerCase()===value||item.name.toLocaleLowerCase()===value);
+  if(!chosen)return;
+  selectedDelegation=chosen;
+  const governorate=governoratesData.find(item=>item.id===chosen.governorate);
+  if(governorate)cityInput.value=governorate.name_fr;
+  selectedLocality=null;
+  localityInput.value="";
+});
+
+localityInput.addEventListener("focus",()=>addDatalistOptions(localityList,localityOptions,localityInput.value));
+localityInput.addEventListener("input",()=>{
+  selectedLocality=null;
+  addDatalistOptions(localityList,localityOptions,localityInput.value);
+});
+localityInput.addEventListener("change",()=>{
+  const value=localityInput.value.trim().toLocaleLowerCase();
+  const chosen=localityOptions.find(item=>item.label.toLocaleLowerCase()===value);
+  if(!chosen)return;
+  selectedLocality=chosen;
+  const governorate=governoratesData.find(item=>item.id===chosen.governorate);
+  const delegation=delegationOptions.find(item=>item.id===chosen.delegation);
+  if(governorate)cityInput.value=governorate.name_fr;
+  if(delegation){
+    selectedDelegation=delegation;
+    delegationInput.value=delegation.label;
+  }else{
+    selectedDelegation=null;
+    delegationInput.value="";
+  }
+});
+
+loadAddressData();
+
 let cart=[];
 let currentLanguage=document.documentElement.lang||"fr";
 
@@ -1515,9 +1671,11 @@ if(!cart.length){alert(t("noItems"));return}
 const firstName=document.getElementById("customerFirstName").value.trim();
 const lastName=document.getElementById("customerLastName").value.trim();
 const phone=document.getElementById("customerPhone").value.trim();
-const city=document.getElementById("customerCity").value.trim();
-const delegation=document.getElementById("customerDelegation").value.trim();
-const locality=document.getElementById("customerLocality").value.trim();
+const city=cityInput.value.trim();
+const delegation=(selectedDelegation && delegationInput.value===selectedDelegation.label)
+  ? selectedDelegation.name : delegationInput.value.trim();
+const locality=(selectedLocality && localityInput.value===selectedLocality.label)
+  ? selectedLocality.name : localityInput.value.trim();
 const address=document.getElementById("customerAddress").value.trim();
 
 if(!firstName||!lastName||!phone||!city||!delegation||!locality||!address){alert(t("required"));return}
