@@ -1672,6 +1672,41 @@ body.dark-mode .cart-bar-count { background: #d6a84f; color: #071a33; }
 </head>
 
 <body>
+<script>
+/* VISITOR TRACKING - Para Miello */
+(function trackParaMielloVisitor(){
+  try {
+    let visitorId = localStorage.getItem("pm_visitor_id");
+
+    if (!visitorId) {
+      visitorId = (window.crypto && typeof window.crypto.randomUUID === "function")
+        ? window.crypto.randomUUID()
+        : "pm-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("pm_visitor_id", visitorId);
+    }
+
+    fetch("https://lcnbdwcltwyvvtzpyaos.supabase.co/functions/v1/track-visitor", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": "sb_publishable_b0A6hoXZ8tTo79jL0ZAn1A_YXAI70Ea"
+      },
+      body: JSON.stringify({
+        visitor_id: visitorId,
+        page_path: window.location.pathname,
+        page_title: document.title,
+        referrer: document.referrer || ""
+      }),
+      keepalive: true
+    }).catch(function(error) {
+      console.warn("Visitor tracking could not be sent:", error);
+    });
+  } catch (error) {
+    console.warn("Visitor tracking could not be initialized:", error);
+  }
+})();
+</script>
+
 
 <header>
   <img src="logo-wide.jpg" alt="Logo Para Miello">
