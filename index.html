@@ -1514,9 +1514,9 @@ html[lang="ar"] .checkout-form textarea {
 
 /* ADMINISTRATOR ACCESS BUTTON AND CODE WINDOW */
 .admin-access-button {
-  position: fixed;
-  top: 16px;
-  right: 16px;
+  position: absolute;
+  top: 74%;
+  right: 4%;
   z-index: 10020;
   width: 46px;
   height: 46px;
@@ -1716,6 +1716,15 @@ body.dark-mode .cart-bar-count { background: #d6a84f; color: #071a33; }
      data-ar="نقي · خام · طبيعي">
     Pur · Brut · Naturel
   </p>
+
+  <!-- ADMINISTRATOR ACCESS -->
+<button class="admin-access-button" id="adminAccessButton" type="button" aria-label="Poste Administrateur" title="Poste Administrateur">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path d="M16 2.8 27 7v8.1c0 7-4.5 11.8-11 14.1C9.5 26.9 5 22.1 5 15.1V7l11-4.2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="13" cy="14" r="3" stroke="currentColor" stroke-width="2"/>
+    <path d="m15.2 16.2 5.5 5.5m-1.9-1.9 2-2m-4.1-.1 2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
 </header>
 
 <!-- LANGUAGE AND THEME CONTROLS -->
@@ -3897,14 +3906,7 @@ updateThemeLabel();
 
 
 
-<!-- ADMINISTRATOR ACCESS -->
-<button class="admin-access-button" id="adminAccessButton" type="button" aria-label="Poste Administrateur" title="Poste Administrateur">
-  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-    <path d="M16 2.8 27 7v8.1c0 7-4.5 11.8-11 14.1C9.5 26.9 5 22.1 5 15.1V7l11-4.2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-    <circle cx="13" cy="14" r="3" stroke="currentColor" stroke-width="2"/>
-    <path d="m15.2 16.2 5.5 5.5m-1.9-1.9 2-2m-4.1-.1 2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
-</button>
+
 
 <div class="admin-code-overlay" id="adminCodeOverlay" aria-hidden="true">
   <form class="admin-code-box" id="adminCodeForm">
