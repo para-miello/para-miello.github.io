@@ -4,79 +4,274 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Poste Administrateur | Para Miello</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#f7f5ef;color:#392719;font-family:Arial,sans-serif}
 header{background:linear-gradient(rgba(25,20,12,.45),rgba(25,20,12,.55)),url('admin-hero.jpg') center/cover no-repeat;color:#e6c58e;text-align:center;padding:30px 15px;min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-header h1{margin:0;font-size:25px}header p{margin:9px 0 0;font-size:14px}
-main{width:100%;max-width:850px;margin:auto;padding:22px 14px 45px}.hidden{display:none!important}
+header h1{margin:0;font-size:25px}
+header p{margin:9px 0 0;font-size:14px}
+main{width:100%;max-width:850px;margin:auto;padding:22px 14px 45px}
+.hidden{display:none!important}
 .login-box{max-width:430px;margin:25px auto;background:white;border:1px solid #eadcc6;border-radius:15px;padding:24px 18px;box-shadow:0 3px 15px rgba(57,39,25,.07)}
-.login-box h2{text-align:center;margin:0 0 10px}.login-box p{text-align:center;color:#8b6745;font-size:13px;margin-bottom:22px}
+.login-box h2{text-align:center;margin:0 0 10px}
+.login-box p{text-align:center;color:#8b6745;font-size:13px;margin-bottom:22px}
 .field-label{display:block;margin:14px 0 7px;font-weight:bold;font-size:14px}
 .login-input{width:100%;height:49px;padding:12px;border:1px solid #d9c7ad;border-radius:9px;font-size:16px;outline:none}
 .login-input:focus,.price-input:focus{border-color:#b58b5a;box-shadow:0 0 0 2px rgba(181,139,90,.15)}
-.login-button{width:100%;height:49px;margin-top:20px;border:0;border-radius:9px;background:#392719;color:#e6c58e;font-size:16px;font-weight:bold;cursor:pointer}.login-button:disabled{opacity:.55}
+.login-button{width:100%;height:49px;margin-top:20px;border:0;border-radius:9px;background:#392719;color:#e6c58e;font-size:16px;font-weight:bold;cursor:pointer}
+.login-button:disabled{opacity:.55}
 .login-message{margin-top:13px;font-size:13px;text-align:center;line-height:1.5}
-.dashboard-title{text-align:center;margin-bottom:20px}.dashboard-title h2{font-size:21px;margin:0 0 8px}.dashboard-title p{color:#8b6745;font-size:13px}
-.top-actions{display:flex;justify-content:flex-end;margin-bottom:14px}.logout-button{border:1px solid #b58b5a;border-radius:8px;padding:9px 15px;background:#f1e9d9;color:#392719;font-weight:bold}
+.dashboard-title{text-align:center;margin-bottom:20px}
+.dashboard-title h2{font-size:21px;margin:0 0 8px}
+.dashboard-title p{color:#8b6745;font-size:13px}
+.top-actions{display:flex;justify-content:flex-end;margin-bottom:14px}
+.logout-button{border:1px solid #b58b5a;border-radius:8px;padding:9px 15px;background:#f1e9d9;color:#392719;font-weight:bold}
 .summary{background:white;border:1px solid #eadcc6;border-radius:13px;padding:16px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 3px 12px rgba(57,39,25,.05)}
-.summary strong{font-size:24px;color:#8b6745}.summary span{font-size:13px;color:#765b43}
+.summary strong{font-size:24px;color:#8b6745}
+.summary span{font-size:13px;color:#765b43}
 .search-box{width:100%;padding:13px;border:1px solid #d9c7ad;border-radius:10px;background:white;font-size:15px;margin-bottom:18px;outline:none}
 .product-card{background:white;border:1px solid #eadcc6;border-radius:13px;padding:16px;margin-bottom:13px;box-shadow:0 3px 12px rgba(57,39,25,.05)}
-.product-info{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.product-info h3{font-size:16px;margin:0;overflow-wrap:anywhere}.product-id{font-size:12px;color:#9a8063;white-space:nowrap}
+.product-info{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.product-info h3{font-size:16px;margin:0;overflow-wrap:anywhere}
+.product-id{font-size:12px;color:#9a8063;white-space:nowrap}
 .product-size{display:inline-block;margin-top:7px;font-size:12px;color:#8b6745;background:#f7f0e5;padding:5px 9px;border-radius:20px}
-.price-row{display:flex;align-items:center;gap:9px}.price-input{width:100%;min-width:0;height:48px;padding:10px;border:1px solid #d9c7ad;border-radius:9px;font-size:17px;color:#392719;background:#fcfaf6;outline:none}
-.currency{font-size:14px;font-weight:bold;color:#8b6745}.save-button{min-width:105px;height:48px;border:0;border-radius:9px;background:#392719;color:#e6c58e;font-weight:bold;font-size:13px;cursor:pointer;padding:0 10px}
-.save-button:disabled{background:#c8bba9;color:white;cursor:not-allowed}.product-message{min-height:18px;margin-top:9px;font-size:13px;line-height:1.5}
-.success{color:#18834c}.error{color:#c0392b}.loading,.empty-message{text-align:center;padding:25px 12px;color:#8b6745;background:white;border-radius:12px}
-.refresh-button{display:block;margin:20px auto;padding:13px 22px;border:1px solid #b58b5a;border-radius:9px;background:#f1e9d9;color:#392719;font-weight:bold;cursor:pointer}.refresh-button:disabled{opacity:.5}
+.price-row{display:flex;align-items:center;gap:9px}
+.price-input{width:100%;min-width:0;height:48px;padding:10px;border:1px solid #d9c7ad;border-radius:9px;font-size:17px;color:#392719;background:#fcfaf6;outline:none}
+.currency{font-size:14px;font-weight:bold;color:#8b6745}
+.save-button{min-width:105px;height:48px;border:0;border-radius:9px;background:#392719;color:#e6c58e;font-weight:bold;font-size:13px;cursor:pointer;padding:0 10px}
+.save-button:disabled{background:#c8bba9;color:white;cursor:not-allowed}
+.product-message{min-height:18px;margin-top:9px;font-size:13px;line-height:1.5}
+.success{color:#18834c}
+.error{color:#c0392b}
+.loading,.empty-message{text-align:center;padding:25px 12px;color:#8b6745;background:white;border-radius:12px}
+.refresh-button{display:block;margin:20px auto;padding:13px 22px;border:1px solid #b58b5a;border-radius:9px;background:#f1e9d9;color:#392719;font-weight:bold;cursor:pointer}
+.refresh-button:disabled{opacity:.5}
 footer{text-align:center;padding:20px;color:#94733e;font-size:13px}
-@media(max-width:420px){header{min-height:170px}header h1{font-size:23px}main{padding:18px 11px 35px}.product-card{padding:13px}.price-row{gap:6px}.save-button{min-width:92px;font-size:12px;padding:0 7px}}
+
 /* ===== GESTION DES ABONNÉS ===== */
-.section-divider{border:0;border-top:1px solid #eadcc6;margin:30px 0}.subscribers-title{text-align:center;margin:0 0 8px;font-size:21px}.subscribers-subtitle{text-align:center;color:#8b6745;font-size:13px;margin-bottom:18px}
-.subscriber-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.subscriber-button{border:0;border-radius:9px;padding:12px 15px;background:#392719;color:#e6c58e;font-weight:bold;cursor:pointer}.subscriber-button.secondary{background:#f1e9d9;color:#392719;border:1px solid #b58b5a}.subscriber-button:disabled{opacity:.5;cursor:not-allowed}
-.subscriber-list{display:grid;gap:10px}.subscriber-card{background:#fff;border:1px solid #eadcc6;border-radius:12px;padding:13px;box-shadow:0 3px 12px rgba(57,39,25,.04)}
-.subscriber-card-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.subscriber-card strong{overflow-wrap:anywhere}.subscriber-phone{font-size:13px;color:#765b43;margin-top:5px}.subscriber-meta{font-size:12px;color:#947b60;margin-top:6px}
-.consent-ok{color:#18834c;font-weight:bold}.consent-no{color:#c0392b;font-weight:bold}.campaign-box{margin-top:18px;background:#fff;border:1px solid #eadcc6;border-radius:13px;padding:16px}.campaign-box h3{margin:0 0 8px;font-size:17px}.campaign-box p{font-size:13px;color:#765b43;line-height:1.5;margin:0 0 12px}
-.campaign-message{width:100%;min-height:115px;resize:vertical;padding:12px;border:1px solid #d9c7ad;border-radius:9px;font:15px Arial,sans-serif;outline:none}.campaign-message:focus{border-color:#b58b5a;box-shadow:0 0 0 2px rgba(181,139,90,.15)}.campaign-status{font-size:13px;line-height:1.5;margin-top:10px}.subscriber-count{font-size:24px;color:#8b6745;font-weight:bold}
-@media(max-width:420px){.subscriber-card-top{align-items:flex-start;flex-direction:column}.subscriber-actions>*{flex:1}}
+.section-divider{border:0;border-top:1px solid #eadcc6;margin:30px 0}
+.subscribers-title{text-align:center;margin:0 0 8px;font-size:21px}
+.subscribers-subtitle{text-align:center;color:#8b6745;font-size:13px;margin-bottom:18px}
+.subscriber-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.subscriber-button{border:0;border-radius:9px;padding:12px 15px;background:#392719;color:#e6c58e;font-weight:bold;cursor:pointer}
+.subscriber-button.secondary{background:#f1e9d9;color:#392719;border:1px solid #b58b5a}
+.subscriber-button:disabled{opacity:.5;cursor:not-allowed}
+.subscriber-list{display:grid;gap:10px}
+.subscriber-card{background:#fff;border:1px solid #eadcc6;border-radius:12px;padding:13px;box-shadow:0 3px 12px rgba(57,39,25,.04)}
+.subscriber-card-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.subscriber-card strong{overflow-wrap:anywhere}
+.subscriber-phone{font-size:13px;color:#765b43;margin-top:5px}
+.subscriber-meta{font-size:12px;color:#947b60;margin-top:6px}
+.consent-ok{color:#18834c;font-weight:bold}
+.consent-no{color:#c0392b;font-weight:bold}
+.campaign-box{margin-top:18px;background:#fff;border:1px solid #eadcc6;border-radius:13px;padding:16px}
+.campaign-box h3{margin:0 0 8px;font-size:17px}
+.campaign-box p{font-size:13px;color:#765b43;line-height:1.5;margin:0 0 12px}
+.campaign-message{width:100%;min-height:115px;resize:vertical;padding:12px;border:1px solid #d9c7ad;border-radius:9px;font:15px Arial,sans-serif;outline:none}
+.campaign-message:focus{border-color:#b58b5a;box-shadow:0 0 0 2px rgba(181,139,90,.15)}
+.campaign-status{font-size:13px;line-height:1.5;margin-top:10px}
+.subscriber-count{font-size:24px;color:#8b6745;font-weight:bold}
+
+/* ===== STATISTIQUES DES VISITEURS ===== */
+.visitor-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.visitor-stat-card{background:#fff;border:1px solid #eadcc6;border-radius:12px;padding:16px;box-shadow:0 3px 12px rgba(57,39,25,.04)}
+.visitor-stat-card span{display:block;color:#765b43;font-size:13px;margin-bottom:8px}
+.visitor-stat-card strong{font-size:27px;color:#8b6745}
+.visitor-note{font-size:12px;line-height:1.6;color:#8b6745;background:#f1e9d9;border-radius:9px;padding:11px 13px;margin:0 0 16px}
+.visitor-list{display:grid;gap:12px}
+.visitor-card{background:#fff;border:1px solid #eadcc6;border-radius:12px;padding:15px;box-shadow:0 3px 12px rgba(57,39,25,.04)}
+.visitor-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid #f0e7da;padding-bottom:10px;margin-bottom:10px}
+.visitor-card-header strong{font-size:14px;overflow-wrap:anywhere}
+.visitor-card-header span{font-size:12px;color:#8b6745;text-align:right}
+.visitor-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.visitor-detail{min-width:0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.visitor-detail b{display:block;color:#8b6745;font-size:11px;margin-bottom:2px}
+.visitor-pages{margin-top:12px;padding-top:10px;border-top:1px solid #f0e7da}
+.visitor-pages strong{display:block;font-size:13px;margin-bottom:7px}
+.visitor-page-item{font-size:12px;color:#765b43;line-height:1.6;padding:3px 0;overflow-wrap:anywhere}
+.visitor-total{font-size:12px;color:#8b6745;margin-top:7px}
+.visitor-status{font-size:13px;line-height:1.5;margin:10px 0}
+
+@media(max-width:420px){
+ header{min-height:170px}
+ header h1{font-size:23px}
+ main{padding:18px 11px 35px}
+ .product-card{padding:13px}
+ .price-row{gap:6px}
+ .save-button{min-width:92px;font-size:12px;padding:0 7px}
+ .subscriber-card-top{align-items:flex-start;flex-direction:column}
+ .subscriber-actions>*{flex:1}
+ .visitor-details{grid-template-columns:1fr}
+ .visitor-card-header{flex-direction:column}
+ .visitor-card-header span{text-align:left}
+ .visitor-stat-card{padding:13px}
+ .visitor-stat-card strong{font-size:24px}
+}
 </style>
 </head>
+
 <body>
-<header><h1>Poste Administrateur</h1><p>Para Miello | Espace Administration</p></header>
+
+<header>
+<h1>Poste Administrateur</h1>
+<p>Para Miello | Espace Administration</p>
+</header>
+
 <!-- LOGIN -->
-<main id="login-section"><div class="login-box">
-<h2>Connexion Administrateur</h2><p>Para Miello | Espace sécurisé</p>
+<main id="login-section">
+<div class="login-box">
+<h2>Connexion Administrateur</h2>
+<p>Para Miello | Espace sécurisé</p>
+
 <form id="login-form">
 <label class="field-label" for="email">Adresse e-mail</label>
 <input class="login-input" type="email" id="email" placeholder="Votre adresse e-mail" autocomplete="username" required>
+
 <label class="field-label" for="password">Mot de passe</label>
 <input class="login-input" type="password" id="password" placeholder="Votre mot de passe" autocomplete="current-password" required>
-<button class="login-button" id="login-button">Se connecter</button><div id="login-message" class="login-message"></div>
-</form></div></main>
+
+<button class="login-button" id="login-button">Se connecter</button>
+<div id="login-message" class="login-message"></div>
+</form>
+</div>
+</main>
+
 <!-- DASHBOARD -->
 <main id="dashboard" class="hidden">
-<div class="top-actions"><button class="logout-button" id="logout-button">Déconnexion</button></div>
-<div class="dashboard-title"><h2>Gestion des produits</h2><p>Modifier et enregistrer les prix de vos produits</p></div>
-<div class="summary"><div><span>Nombre de produits</span><br><strong id="product-count">--</strong></div><div style="text-align:right"><span>Base de données</span><br><strong style="font-size:15px">Supabase</strong></div></div>
+
+<div class="top-actions">
+<button class="logout-button" id="logout-button">Déconnexion</button>
+</div>
+
+<!-- GESTION DES PRODUITS -->
+<div class="dashboard-title">
+<h2>Gestion des produits</h2>
+<p>Modifier et enregistrer les prix de vos produits</p>
+</div>
+
+<div class="summary">
+<div>
+<span>Nombre de produits</span><br>
+<strong id="product-count">--</strong>
+</div>
+<div style="text-align:right">
+<span>Base de données</span><br>
+<strong style="font-size:15px">Supabase</strong>
+</div>
+</div>
+
 <input type="search" id="search" class="search-box" placeholder="Rechercher un produit..." autocomplete="off">
-<div id="products-list"><div class="loading">Chargement des produits...</div></div>
+
+<div id="products-list">
+<div class="loading">Chargement des produits...</div>
+</div>
+
 <button type="button" class="refresh-button" id="refresh-button">Actualiser les produits</button>
+
 <hr class="section-divider">
+
+<!-- GESTION DES ABONNÉS -->
 <section id="subscribers-section">
-<div class="dashboard-title"><h2 class="subscribers-title">Gestion des abonnés</h2><p class="subscribers-subtitle">Consulter les inscriptions et gérer les messages WhatsApp</p></div>
-<div class="summary"><div><span>Nombre total d'inscrits</span><br><strong id="subscriber-count" class="subscriber-count">--</strong></div><div style="text-align:right"><span>Autorisés pour WhatsApp</span><br><strong id="whatsapp-count" class="subscriber-count">--</strong></div></div>
+
+<div class="dashboard-title">
+<h2 class="subscribers-title">Gestion des abonnés</h2>
+<p class="subscribers-subtitle">Consulter les inscriptions et gérer les messages WhatsApp</p>
+</div>
+
+<div class="summary">
+<div>
+<span>Nombre total d'inscrits</span><br>
+<strong id="subscriber-count" class="subscriber-count">--</strong>
+</div>
+<div style="text-align:right">
+<span>Autorisés pour WhatsApp</span><br>
+<strong id="whatsapp-count" class="subscriber-count">--</strong>
+</div>
+</div>
+
 <input type="search" id="subscriber-search" class="search-box" placeholder="Rechercher par nom ou téléphone..." autocomplete="off">
-<div id="subscribers-list"><div class="loading">Chargement des abonnés...</div></div>
-<div class="subscriber-actions"><button type="button" class="subscriber-button secondary" id="refresh-subscribers">Actualiser les abonnés</button></div>
-<div class="campaign-box"><h3>Envoyer un message WhatsApp</h3>
+
+<div id="subscribers-list">
+<div class="loading">Chargement des abonnés...</div>
+</div>
+
+<div class="subscriber-actions">
+<button type="button" class="subscriber-button secondary" id="refresh-subscribers">Actualiser les abonnés</button>
+</div>
+
+<div class="campaign-box">
+<h3>Envoyer un message WhatsApp</h3>
 <p>Le message sera envoyé uniquement aux abonnés ayant explicitement accepté de recevoir les messages WhatsApp. L'envoi nécessite une fonction sécurisée côté serveur et un modèle WhatsApp approuvé lorsque cela est exigé.</p>
+
 <textarea id="campaign-message" class="campaign-message" placeholder="Écrivez votre message ici..."></textarea>
-<div class="subscriber-actions"><button type="button" class="subscriber-button" id="send-campaign">Envoyer aux abonnés autorisés</button></div>
-<div id="campaign-status" class="campaign-status" aria-live="polite"></div></div>
-</section></main>
+
+<div class="subscriber-actions">
+<button type="button" class="subscriber-button" id="send-campaign">Envoyer aux abonnés autorisés</button>
+</div>
+
+<div id="campaign-status" class="campaign-status" aria-live="polite"></div>
+</div>
+</section>
+
+<hr class="section-divider">
+
+<!-- STATISTIQUES DES VISITEURS -->
+<section id="visitors-section">
+
+<div class="dashboard-title">
+<h2>Statistiques des visiteurs</h2>
+<p>Suivre les visites et consulter les informations des visiteurs</p>
+</div>
+
+<div class="visitor-stat-grid">
+
+<div class="visitor-stat-card">
+<span>Visiteurs aujourd'hui</span>
+<strong id="visitors-today">--</strong>
+</div>
+
+<div class="visitor-stat-card">
+<span>Visiteurs ce mois</span>
+<strong id="visitors-month">--</strong>
+</div>
+
+</div>
+
+<div class="summary">
+<div>
+<span>Nombre total de visites</span><br>
+<strong id="visits-total">--</strong>
+</div>
+<div style="text-align:right">
+<span>Visiteurs identifiés</span><br>
+<strong id="visitors-total" style="font-size:20px">--</strong>
+</div>
+</div>
+
+<p class="visitor-note">
+Les informations de localisation sont approximatives. Le modèle du téléphone dépend des données transmises par le navigateur et peut ne pas être disponible.
+</p>
+
+<input type="search" id="visitor-search" class="search-box" placeholder="Rechercher par IP, ville, pays, appareil ou page..." autocomplete="off">
+
+<div class="subscriber-actions">
+<button type="button" class="subscriber-button secondary" id="refresh-visitors">Actualiser les statistiques</button>
+</div>
+
+<div id="visitors-status" class="visitor-status" aria-live="polite"></div>
+
+<div id="visitors-list" class="visitor-list">
+<div class="loading">Chargement des statistiques...</div>
+</div>
+
+</section>
+</main>
+
 <footer>© 2026 Para Miello</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 // ======================================
 // CONFIGURATION
@@ -84,9 +279,23 @@ footer{text-align:center;padding:20px;color:#94733e;font-size:13px}
 const SUPABASE_URL = "https://lcnbdwcltwyvvtzpyaos.supabase.co";
 const SUPABASE_KEY = "sb_publishable_b0A6hoXZ8tTo79jL0ZAn1A_YXAI70Ea";
 const ADMIN_UID = "9e1f2988-c2f6-4988-9d15-196deffea3f3";
+
 const TABLE = "products";
 const SUBSCRIBERS_TABLE = "subscribers";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const VISITORS_TABLE = "visitor_logs";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY,
+ {
+  auth:{
+   persistSession:true,
+   autoRefreshToken:true,
+   detectSessionInUrl:true
+  }
+ }
+);
+
 // ======================================
 // ELEMENTS AND STATE
 // ======================================
@@ -95,172 +304,1031 @@ const dashboard=document.getElementById("dashboard");
 const loginForm=document.getElementById("login-form");
 const loginButton=document.getElementById("login-button");
 const loginMessage=document.getElementById("login-message");
+
 const productsList=document.getElementById("products-list");
 const subscribersList=document.getElementById("subscribers-list");
+
 const subscriberCount=document.getElementById("subscriber-count");
 const whatsappCount=document.getElementById("whatsapp-count");
 const subscriberSearch=document.getElementById("subscriber-search");
 const campaignStatus=document.getElementById("campaign-status");
+
+const visitorsList=document.getElementById("visitors-list");
+const visitorsStatus=document.getElementById("visitors-status");
+
 let allProducts=[];
 let allSubscribers=[];
+let allVisitorLogs=[];
 let currentUser=null;
+
 // ======================================
 // MESSAGES
 // ======================================
-function showLoginError(message){loginMessage.textContent=message;loginMessage.className="login-message error";}
-function showLoginSuccess(message){loginMessage.textContent=message;loginMessage.className="login-message success";}
-function showLogin(){loginSection.classList.remove("hidden");dashboard.classList.add("hidden");currentUser=null;}
-function showDashboard(){loginSection.classList.add("hidden");dashboard.classList.remove("hidden");}
-function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);}
+function showLoginError(message){
+ loginMessage.textContent=message;
+ loginMessage.className="login-message error";
+}
+
+function showLoginSuccess(message){
+ loginMessage.textContent=message;
+ loginMessage.className="login-message success";
+}
+
+function showLogin(){
+ loginSection.classList.remove("hidden");
+ dashboard.classList.add("hidden");
+ currentUser=null;
+}
+
+function showDashboard(){
+ loginSection.classList.add("hidden");
+ dashboard.classList.remove("hidden");
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[char]);
+}
+
 // ======================================
 // CHECK ADMIN ACCOUNT
 // ======================================
 async function checkAdmin(user){
- if(!user){showLogin();return false;}
- if(user.id!==ADMIN_UID){await db.auth.signOut();showLoginError("Accès refusé : compte non autorisé.");showLogin();return false;}
- currentUser=user;showDashboard();await loadProducts();await loadSubscribers();return true;
+
+ if(!user){
+  showLogin();
+  return false;
+ }
+
+ if(user.id!==ADMIN_UID){
+  await db.auth.signOut();
+  showLoginError("Accès refusé : compte non autorisé.");
+  showLogin();
+  return false;
+ }
+
+ currentUser=user;
+ showDashboard();
+
+ await loadProducts();
+ await loadSubscribers();
+ await loadVisitors();
+
+ return true;
 }
+
 // ======================================
 // LOGIN
 // ======================================
 loginForm.addEventListener("submit",async function(e){
- e.preventDefault();loginButton.disabled=true;loginButton.textContent="Connexion...";loginMessage.textContent="";
+
+ e.preventDefault();
+
+ loginButton.disabled=true;
+ loginButton.textContent="Connexion...";
+ loginMessage.textContent="";
+
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
+
  try{
-  const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-  if(!data.user||data.user.id!==ADMIN_UID){await db.auth.signOut();throw new Error("Ce compte n'est pas autorisé à administrer Para Miello.");}
-  showLoginSuccess("Connexion réussie.");await checkAdmin(data.user);
- }catch(error){showLoginError("Erreur de connexion : "+error.message);}
- finally{loginButton.disabled=false;loginButton.textContent="Se connecter";}
+
+  const {data,error}=await db.auth.signInWithPassword({
+   email,
+   password
+  });
+
+  if(error)throw error;
+
+  if(!data.user||data.user.id!==ADMIN_UID){
+   await db.auth.signOut();
+   throw new Error("Ce compte n'est pas autorisé à administrer Para Miello.");
+  }
+
+  showLoginSuccess("Connexion réussie.");
+  await checkAdmin(data.user);
+
+ }catch(error){
+
+  showLoginError("Erreur de connexion : "+error.message);
+
+ }finally{
+
+  loginButton.disabled=false;
+  loginButton.textContent="Se connecter";
+ }
 });
+
 // ======================================
 // LOGOUT
 // ======================================
 document.getElementById("logout-button").addEventListener("click",async function(){
- const {error}=await db.auth.signOut();if(error){alert("Erreur : "+error.message);return;}
- allProducts=[];productsList.innerHTML="";allSubscribers=[];subscribersList.innerHTML="";showLogin();
+
+ const {error}=await db.auth.signOut();
+
+ if(error){
+  alert("Erreur : "+error.message);
+  return;
+ }
+
+ allProducts=[];
+ productsList.innerHTML="";
+
+ allSubscribers=[];
+ subscribersList.innerHTML="";
+
+ allVisitorLogs=[];
+ visitorsList.innerHTML="";
+ visitorsStatus.textContent="";
+
+ showLogin();
 });
+
 // ======================================
 // LOAD PRODUCTS
 // ======================================
 async function loadProducts(){
+
  productsList.innerHTML='<div class="loading">Chargement des produits...</div>';
- const refresh=document.getElementById("refresh-button");refresh.disabled=true;
+
+ const refresh=document.getElementById("refresh-button");
+ refresh.disabled=true;
+
  try{
-  const {data,error}=await db.from(TABLE).select("id,Name,Price,Size").order("id",{ascending:true});if(error)throw error;
-  allProducts=data||[];document.getElementById("product-count").textContent=allProducts.length;displayProducts(allProducts);
- }catch(error){productsList.innerHTML=`<div class="empty-message error">Impossible de charger les produits.<br><br>${escapeHTML(error.message)}</div>`;}
- finally{refresh.disabled=false;}
+
+  const {data,error}=await db
+   .from(TABLE)
+   .select("id,Name,Price,Size")
+   .order("id",{ascending:true});
+
+  if(error)throw error;
+
+  allProducts=data||[];
+
+  document.getElementById("product-count").textContent=allProducts.length;
+
+  displayProducts(allProducts);
+
+ }catch(error){
+
+  productsList.innerHTML=`
+   <div class="empty-message error">
+    Impossible de charger les produits.<br><br>
+    ${escapeHTML(error.message)}
+   </div>`;
+
+ }finally{
+
+  refresh.disabled=false;
+ }
 }
+
 // ======================================
 // DISPLAY PRODUCTS
 // ======================================
 function displayProducts(products){
+
  productsList.innerHTML="";
- if(!products.length){productsList.innerHTML='<div class="empty-message">Aucun produit trouvé.</div>';return;}
+
+ if(!products.length){
+  productsList.innerHTML='<div class="empty-message">Aucun produit trouvé.</div>';
+  return;
+ }
+
  products.forEach(product=>{
-  const card=document.createElement("article");card.className="product-card";
-  const info=document.createElement("div");info.className="product-info";
-  const details=document.createElement("div");const name=document.createElement("h3");name.textContent=product.Name??"Sans nom";
-  const size=document.createElement("span");size.className="product-size";size.textContent=product.Size??"";details.appendChild(name);details.appendChild(size);
-  const id=document.createElement("span");id.className="product-id";id.textContent="#"+product.id;info.appendChild(details);info.appendChild(id);
-  const row=document.createElement("div");row.className="price-row";
-  const input=document.createElement("input");input.type="number";input.min="0";input.step="0.01";input.inputMode="decimal";input.className="price-input";input.value=product.Price??"";
-  const currency=document.createElement("span");currency.className="currency";currency.textContent="DT";
-  const button=document.createElement("button");button.type="button";button.className="save-button";button.textContent="Enregistrer";button.disabled=true;
-  const message=document.createElement("div");message.className="product-message";
-  function checkChange(){const value=input.value.trim();const valid=value!==""&&Number.isFinite(Number(value))&&Number(value)>=0;button.disabled=!valid||Number(value)===Number(product.Price);message.textContent="";message.className="product-message";}
-  input.addEventListener("input",checkChange);button.addEventListener("click",async()=>{await savePrice(product,input,button,message);});
-  row.appendChild(input);row.appendChild(currency);row.appendChild(button);card.appendChild(info);card.appendChild(row);card.appendChild(message);productsList.appendChild(card);
+
+  const card=document.createElement("article");
+  card.className="product-card";
+
+  const info=document.createElement("div");
+  info.className="product-info";
+
+  const details=document.createElement("div");
+
+  const name=document.createElement("h3");
+  name.textContent=product.Name??"Sans nom";
+
+  const size=document.createElement("span");
+  size.className="product-size";
+  size.textContent=product.Size??"";
+
+  details.appendChild(name);
+  details.appendChild(size);
+
+  const id=document.createElement("span");
+  id.className="product-id";
+  id.textContent="#"+product.id;
+
+  info.appendChild(details);
+  info.appendChild(id);
+
+  const row=document.createElement("div");
+  row.className="price-row";
+
+  const input=document.createElement("input");
+  input.type="number";
+  input.min="0";
+  input.step="0.01";
+  input.inputMode="decimal";
+  input.className="price-input";
+  input.value=product.Price??"";
+
+  const currency=document.createElement("span");
+  currency.className="currency";
+  currency.textContent="DT";
+
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="save-button";
+  button.textContent="Enregistrer";
+  button.disabled=true;
+
+  const message=document.createElement("div");
+  message.className="product-message";
+
+  function checkChange(){
+
+   const value=input.value.trim();
+
+   const valid=
+    value!==""&&
+    Number.isFinite(Number(value))&&
+    Number(value)>=0;
+
+   button.disabled=
+    !valid||
+    Number(value)===Number(product.Price);
+
+   message.textContent="";
+   message.className="product-message";
+  }
+
+  input.addEventListener("input",checkChange);
+
+  button.addEventListener("click",async()=>{
+   await savePrice(product,input,button,message);
+  });
+
+  row.appendChild(input);
+  row.appendChild(currency);
+  row.appendChild(button);
+
+  card.appendChild(info);
+  card.appendChild(row);
+  card.appendChild(message);
+
+  productsList.appendChild(card);
  });
 }
+
 // ======================================
 // SAVE PRICE
 // ======================================
 async function savePrice(product,input,button,message){
+
  const newPrice=Number(input.value);
- if(input.value.trim()===""||!Number.isFinite(newPrice)||newPrice<0){message.textContent="Veuillez saisir un prix valide.";message.className="product-message error";return;}
+
+ if(
+  input.value.trim()===""||
+  !Number.isFinite(newPrice)||
+  newPrice<0
+ ){
+  message.textContent="Veuillez saisir un prix valide.";
+  message.className="product-message error";
+  return;
+ }
+
  if(newPrice===Number(product.Price))return;
- button.disabled=true;button.textContent="Enregistrement...";message.textContent="";
+
+ button.disabled=true;
+ button.textContent="Enregistrement...";
+ message.textContent="";
+
  try{
-  const {data:sessionData,error:sessionError}=await db.auth.getUser();if(sessionError)throw sessionError;
-  if(!sessionData.user||sessionData.user.id!==ADMIN_UID)throw new Error("Session administrateur invalide. Reconnectez-vous.");
-  const {data,error}=await db.from(TABLE).update({Price:newPrice}).eq("id",product.id).select("id,Price");if(error)throw error;
-  if(!data||data.length===0)throw new Error("Aucune ligne modifiée. Vérifiez la politique UPDATE et le compte connecté.");
-  product.Price=data[0].Price;input.value=data[0].Price;message.textContent="✓ Prix enregistré avec succès !";message.className="product-message success";
- }catch(error){message.textContent="Erreur : "+error.message;message.className="product-message error";}
- finally{button.textContent="Enregistrer";button.disabled=input.value.trim()===""||!Number.isFinite(Number(input.value))||Number(input.value)<0||Number(input.value)===Number(product.Price);}
+
+  const {data:sessionData,error:sessionError}=await db.auth.getUser();
+
+  if(sessionError)throw sessionError;
+
+  if(!sessionData.user||sessionData.user.id!==ADMIN_UID){
+   throw new Error("Session administrateur invalide. Reconnectez-vous.");
+  }
+
+  const {data,error}=await db
+   .from(TABLE)
+   .update({Price:newPrice})
+   .eq("id",product.id)
+   .select("id,Price");
+
+  if(error)throw error;
+
+  if(!data||data.length===0){
+   throw new Error("Aucune ligne modifiée. Vérifiez la politique UPDATE et le compte connecté.");
+  }
+
+  product.Price=data[0].Price;
+  input.value=data[0].Price;
+
+  message.textContent="✓ Prix enregistré avec succès !";
+  message.className="product-message success";
+
+ }catch(error){
+
+  message.textContent="Erreur : "+error.message;
+  message.className="product-message error";
+
+ }finally{
+
+  button.textContent="Enregistrer";
+
+  button.disabled=
+   input.value.trim()===""||
+   !Number.isFinite(Number(input.value))||
+   Number(input.value)<0||
+   Number(input.value)===Number(product.Price);
+ }
 }
+
 // ======================================
 // PRODUCT SEARCH AND REFRESH
 // ======================================
 document.getElementById("search").addEventListener("input",function(){
- const term=this.value.toLowerCase().trim();const filtered=allProducts.filter(product=>String(product.Name??"").toLowerCase().includes(term)||String(product.Size??"").toLowerCase().includes(term)||String(product.id).includes(term));displayProducts(filtered);
+
+ const term=this.value.toLowerCase().trim();
+
+ const filtered=allProducts.filter(product=>
+  String(product.Name??"").toLowerCase().includes(term)||
+  String(product.Size??"").toLowerCase().includes(term)||
+  String(product.id).includes(term)
+ );
+
+ displayProducts(filtered);
 });
+
 document.getElementById("refresh-button").addEventListener("click",loadProducts);
+
 // ======================================
-// SUBSCRIBERS - matching Supabase schema
+// SUBSCRIBERS
 // Columns: id, name, phone, whatsapp_opt_in, created_at
 // ======================================
-function isWhatsAppOptedIn(subscriber){return subscriber.whatsapp_opt_in===true;}
-function formatSubscriberDate(value){if(!value)return "Date non disponible";const date=new Date(value);if(Number.isNaN(date.getTime()))return "Date non disponible";return date.toLocaleString("fr-FR");}
-async function loadSubscribers(){
- if(!subscribersList)return;
- subscribersList.innerHTML='<div class="loading">Chargement des abonnés...</div>';
- const refreshButton=document.getElementById("refresh-subscribers");if(refreshButton)refreshButton.disabled=true;
- try{
-  const {data,error}=await db.from(SUBSCRIBERS_TABLE).select("id,name,phone,whatsapp_opt_in,created_at").order("created_at",{ascending:false});if(error)throw error;
-  allSubscribers=data||[];subscriberCount.textContent=allSubscribers.length;whatsappCount.textContent=allSubscribers.filter(isWhatsAppOptedIn).length;displaySubscribers(allSubscribers);
- }catch(error){
-  subscribersList.innerHTML=`<div class="empty-message error">Impossible de charger les abonnés.<br><br>${escapeHTML(error.message)}<br><br>Vérifiez que la table subscribers et ses autorisations existent dans Supabase.</div>`;
-  subscriberCount.textContent="--";whatsappCount.textContent="--";
- }finally{if(refreshButton)refreshButton.disabled=false;}
+function isWhatsAppOptedIn(subscriber){
+ return subscriber.whatsapp_opt_in===true;
 }
+
+function formatSubscriberDate(value){
+
+ if(!value)return "Date non disponible";
+
+ const date=new Date(value);
+
+ if(Number.isNaN(date.getTime()))return "Date non disponible";
+
+ return date.toLocaleString("fr-FR");
+}
+
+async function loadSubscribers(){
+
+ if(!subscribersList)return;
+
+ subscribersList.innerHTML='<div class="loading">Chargement des abonnés...</div>';
+
+ const refreshButton=document.getElementById("refresh-subscribers");
+
+ if(refreshButton)refreshButton.disabled=true;
+
+ try{
+
+  const {data,error}=await db
+   .from(SUBSCRIBERS_TABLE)
+   .select("id,name,phone,whatsapp_opt_in,created_at")
+   .order("created_at",{ascending:false});
+
+  if(error)throw error;
+
+  allSubscribers=data||[];
+
+  subscriberCount.textContent=allSubscribers.length;
+
+  whatsappCount.textContent=
+   allSubscribers.filter(isWhatsAppOptedIn).length;
+
+  displaySubscribers(allSubscribers);
+
+ }catch(error){
+
+  subscribersList.innerHTML=`
+   <div class="empty-message error">
+    Impossible de charger les abonnés.<br><br>
+    ${escapeHTML(error.message)}<br><br>
+    Vérifiez que la table subscribers et ses autorisations existent dans Supabase.
+   </div>`;
+
+  subscriberCount.textContent="--";
+  whatsappCount.textContent="--";
+
+ }finally{
+
+  if(refreshButton)refreshButton.disabled=false;
+ }
+}
+
 function displaySubscribers(subscribers){
+
  subscribersList.innerHTML="";
- if(!subscribers.length){subscribersList.innerHTML='<div class="empty-message">Aucun abonné trouvé.</div>';return;}
+
+ if(!subscribers.length){
+  subscribersList.innerHTML='<div class="empty-message">Aucun abonné trouvé.</div>';
+  return;
+ }
+
  subscribers.forEach(subscriber=>{
-  const card=document.createElement("article");card.className="subscriber-card";
-  const top=document.createElement("div");top.className="subscriber-card-top";
-  const name=document.createElement("strong");name.textContent=subscriber.name||"Sans nom";
-  const consent=document.createElement("span");consent.className=isWhatsAppOptedIn(subscriber)?"consent-ok":"consent-no";consent.textContent=isWhatsAppOptedIn(subscriber)?"WhatsApp autorisé":"Pas d'autorisation WhatsApp";
-  top.appendChild(name);top.appendChild(consent);
-  const phone=document.createElement("div");phone.className="subscriber-phone";phone.textContent=subscriber.phone||"Téléphone non renseigné";
-  const meta=document.createElement("div");meta.className="subscriber-meta";meta.textContent="Inscription : "+formatSubscriberDate(subscriber.created_at);
-  card.appendChild(top);card.appendChild(phone);card.appendChild(meta);subscribersList.appendChild(card);
+
+  const card=document.createElement("article");
+  card.className="subscriber-card";
+
+  const top=document.createElement("div");
+  top.className="subscriber-card-top";
+
+  const name=document.createElement("strong");
+  name.textContent=subscriber.name||"Sans nom";
+
+  const consent=document.createElement("span");
+
+  consent.className=isWhatsAppOptedIn(subscriber)
+   ?"consent-ok"
+   :"consent-no";
+
+  consent.textContent=isWhatsAppOptedIn(subscriber)
+   ?"WhatsApp autorisé"
+   :"Pas d'autorisation WhatsApp";
+
+  top.appendChild(name);
+  top.appendChild(consent);
+
+  const phone=document.createElement("div");
+  phone.className="subscriber-phone";
+  phone.textContent=subscriber.phone||"Téléphone non renseigné";
+
+  const meta=document.createElement("div");
+  meta.className="subscriber-meta";
+  meta.textContent="Inscription : "+formatSubscriberDate(subscriber.created_at);
+
+  card.appendChild(top);
+  card.appendChild(phone);
+  card.appendChild(meta);
+
+  subscribersList.appendChild(card);
  });
 }
+
 subscriberSearch.addEventListener("input",function(){
- const term=this.value.toLowerCase().trim();const filtered=allSubscribers.filter(subscriber=>String(subscriber.name||"").toLowerCase().includes(term)||String(subscriber.phone||"").toLowerCase().includes(term));displaySubscribers(filtered);
+
+ const term=this.value.toLowerCase().trim();
+
+ const filtered=allSubscribers.filter(subscriber=>
+  String(subscriber.name||"").toLowerCase().includes(term)||
+  String(subscriber.phone||"").toLowerCase().includes(term)
+ );
+
+ displaySubscribers(filtered);
 });
+
 document.getElementById("refresh-subscribers").addEventListener("click",loadSubscribers);
+
 // ======================================
 // WHATSAPP CAMPAIGN
-// This requires a deployed, secure Edge Function.
-// Only records with whatsapp_opt_in=true are eligible.
 // ======================================
 document.getElementById("send-campaign").addEventListener("click",async function(){
- const button=this;const message=document.getElementById("campaign-message").value.trim();const eligibleCount=allSubscribers.filter(isWhatsAppOptedIn).length;
+
+ const button=this;
+ const message=document.getElementById("campaign-message").value.trim();
+
+ const eligibleCount=allSubscribers.filter(isWhatsAppOptedIn).length;
+
  campaignStatus.className="campaign-status";
- if(!message){campaignStatus.textContent="Veuillez écrire le message.";campaignStatus.classList.add("error");return;}
- if(eligibleCount===0){campaignStatus.textContent="Aucun abonné n'a actuellement autorisé les messages WhatsApp.";campaignStatus.classList.add("error");return;}
- const confirmed=window.confirm("Envoyer ce message aux "+eligibleCount+" abonnés ayant accepté les messages WhatsApp ?");if(!confirmed)return;
- button.disabled=true;button.textContent="Envoi en cours...";campaignStatus.textContent="Connexion au service d'envoi sécurisé...";
+
+ if(!message){
+  campaignStatus.textContent="Veuillez écrire le message.";
+  campaignStatus.classList.add("error");
+  return;
+ }
+
+ if(eligibleCount===0){
+  campaignStatus.textContent="Aucun abonné n'a actuellement autorisé les messages WhatsApp.";
+  campaignStatus.classList.add("error");
+  return;
+ }
+
+ const confirmed=window.confirm(
+  "Envoyer ce message aux "+eligibleCount+
+  " abonnés ayant accepté les messages WhatsApp ?"
+ );
+
+ if(!confirmed)return;
+
+ button.disabled=true;
+ button.textContent="Envoi en cours...";
+ campaignStatus.textContent="Connexion au service d'envoi sécurisé...";
+
  try{
-  const {data,error}=await db.functions.invoke("send-whatsapp-campaign",{body:{message}});if(error)throw error;if(data&&data.error)throw new Error(data.error);
-  const sent=Number(data?.sent??0);const failed=Number(data?.failed??0);campaignStatus.textContent="Traitement terminé. Envoyés : "+sent+" | Échecs : "+failed+".";campaignStatus.classList.add(failed?"error":"success");
- }catch(error){campaignStatus.textContent="L'envoi n'est pas encore configuré ou a échoué : "+error.message+". Il faut déployer la fonction sécurisée send-whatsapp-campaign dans Supabase.";campaignStatus.classList.add("error");}
- finally{button.disabled=false;button.textContent="Envoyer aux abonnés autorisés";}
+
+  const {data,error}=await db.functions.invoke(
+   "send-whatsapp-campaign",
+   {body:{message}}
+  );
+
+  if(error)throw error;
+  if(data&&data.error)throw new Error(data.error);
+
+  const sent=Number(data?.sent??0);
+  const failed=Number(data?.failed??0);
+
+  campaignStatus.textContent=
+   "Traitement terminé. Envoyés : "+sent+
+   " | Échecs : "+failed+".";
+
+  campaignStatus.classList.add(failed?"error":"success");
+
+ }catch(error){
+
+  campaignStatus.textContent=
+   "L'envoi n'est pas encore configuré ou a échoué : "+
+   error.message+
+   ". Il faut déployer la fonction sécurisée send-whatsapp-campaign dans Supabase.";
+
+  campaignStatus.classList.add("error");
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent="Envoyer aux abonnés autorisés";
+ }
 });
+
+// ======================================
+// VISITOR STATISTICS
+// Table: visitor_logs
+// ======================================
+
+// Date et heure au format français
+function formatVisitorDate(value){
+
+ if(!value)return "Date non disponible";
+
+ const date=new Date(value);
+
+ if(Number.isNaN(date.getTime()))return "Date non disponible";
+
+ return date.toLocaleString("fr-FR",{
+  day:"2-digit",
+  month:"2-digit",
+  year:"numeric",
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit"
+ });
+}
+
+// Regrouper les visites d'un même visiteur
+function getVisitorKey(log){
+
+ if(log.visitor_id){
+  return String(log.visitor_id);
+ }
+
+ return "visite-sans-identifiant-"+String(log.id);
+}
+
+// Début de la journée locale
+function getTodayStart(){
+
+ const date=new Date();
+ date.setHours(0,0,0,0);
+
+ return date;
+}
+
+// Début du mois local
+function getMonthStart(){
+
+ const date=new Date();
+ date.setDate(1);
+ date.setHours(0,0,0,0);
+
+ return date;
+}
+
+// Charger toutes les lignes par lots de 1000
+async function fetchAllVisitorLogs(){
+
+ const pageSize=1000;
+ let offset=0;
+ let allRows=[];
+
+ while(true){
+
+  const {data,error}=await db
+   .from(VISITORS_TABLE)
+   .select(`
+    id,
+    visited_at,
+    visitor_id,
+    page_path,
+    page_title,
+    referrer,
+    ip_address,
+    country,
+    region,
+    city,
+    device_type,
+    device_model,
+    operating_system,
+    browser,
+    traffic_source
+   `)
+   .order("visited_at",{ascending:false})
+   .range(offset,offset+pageSize-1);
+
+  if(error)throw error;
+
+  const rows=data||[];
+
+  allRows=allRows.concat(rows);
+
+  if(rows.length<pageSize)break;
+
+  offset+=pageSize;
+ }
+
+ return allRows;
+}
+
+// ======================================
+// LOAD VISITOR STATISTICS
+// ======================================
+async function loadVisitors(){
+
+ visitorsList.innerHTML=
+  '<div class="loading">Chargement des statistiques...</div>';
+
+ visitorsStatus.textContent="";
+
+ const refreshButton=document.getElementById("refresh-visitors");
+
+ refreshButton.disabled=true;
+
+ try{
+
+  // Vérification de la session administrateur
+  const {data:authData,error:authError}=await db.auth.getUser();
+
+  if(authError)throw authError;
+
+  if(!authData.user||authData.user.id!==ADMIN_UID){
+   throw new Error("Accès administrateur requis. Reconnectez-vous.");
+  }
+
+  // Récupération des visites
+  allVisitorLogs=await fetchAllVisitorLogs();
+
+  // Calcul des visiteurs uniques
+  const visitorKeys=new Set();
+
+  allVisitorLogs.forEach(log=>{
+   visitorKeys.add(getVisitorKey(log));
+  });
+
+  // Début de la journée et du mois
+  const todayStart=getTodayStart();
+  const monthStart=getMonthStart();
+
+  const todayVisitors=new Set();
+  const monthVisitors=new Set();
+
+  allVisitorLogs.forEach(log=>{
+
+   if(!log.visited_at)return;
+
+   const visitDate=new Date(log.visited_at);
+
+   if(Number.isNaN(visitDate.getTime()))return;
+
+   const key=getVisitorKey(log);
+
+   if(visitDate>=todayStart){
+    todayVisitors.add(key);
+   }
+
+   if(visitDate>=monthStart){
+    monthVisitors.add(key);
+   }
+  });
+
+  // Mise à jour des statistiques
+  document.getElementById("visitors-today").textContent=
+   todayVisitors.size;
+
+  document.getElementById("visitors-month").textContent=
+   monthVisitors.size;
+
+  document.getElementById("visits-total").textContent=
+   allVisitorLogs.length;
+
+  document.getElementById("visitors-total").textContent=
+   visitorKeys.size;
+
+  visitorsStatus.textContent=
+   "Dernière actualisation : "+
+   new Date().toLocaleTimeString("fr-FR");
+
+  displayVisitors(allVisitorLogs);
+
+ }catch(error){
+
+  visitorsList.innerHTML=`
+   <div class="empty-message error">
+    Impossible de charger les statistiques des visiteurs.<br><br>
+    ${escapeHTML(error.message)}<br><br>
+    Vérifiez la table visitor_logs et les autorisations de lecture du compte administrateur.
+   </div>`;
+
+  visitorsStatus.textContent="";
+
+  document.getElementById("visitors-today").textContent="--";
+  document.getElementById("visitors-month").textContent="--";
+  document.getElementById("visits-total").textContent="--";
+  document.getElementById("visitors-total").textContent="--";
+
+ }finally{
+
+  refreshButton.disabled=false;
+ }
+}
+
+// ======================================
+// GROUP VISITS BY VISITOR
+// ======================================
+function groupVisitors(logs){
+
+ const groups=new Map();
+
+ logs.forEach(log=>{
+
+  const key=getVisitorKey(log);
+
+  if(!groups.has(key)){
+   groups.set(key,{
+    key:key,
+    logs:[]
+   });
+  }
+
+  groups.get(key).logs.push(log);
+ });
+
+ const visitors=Array.from(groups.values());
+
+ visitors.forEach(visitor=>{
+
+  visitor.logs.sort((a,b)=>
+   new Date(b.visited_at||0)-new Date(a.visited_at||0)
+  );
+
+  visitor.lastVisit=visitor.logs[0];
+
+ });
+
+ visitors.sort((a,b)=>
+  new Date(b.lastVisit?.visited_at||0)-
+  new Date(a.lastVisit?.visited_at||0)
+ );
+
+ return visitors;
+}
+
+// ======================================
+// DISPLAY VISITORS
+// ======================================
+function displayVisitors(logs){
+
+ visitorsList.innerHTML="";
+
+ const visitors=groupVisitors(logs);
+
+ if(!visitors.length){
+
+  visitorsList.innerHTML=
+   '<div class="empty-message">Aucune visite enregistrée pour le moment.</div>';
+
+  return;
+ }
+
+ visitors.forEach(visitor=>{
+
+  const latest=visitor.lastVisit||{};
+
+  const ip=latest.ip_address||"Non disponible";
+  const device=latest.device_type||"Non disponible";
+  const model=latest.device_model||"Non disponible";
+  const os=latest.operating_system||"Non disponible";
+  const browser=latest.browser||"Non disponible";
+  const country=latest.country||"Non disponible";
+  const region=latest.region||"Non disponible";
+  const city=latest.city||"Non disponible";
+
+  const location=[city,region,country]
+   .filter(value=>value&&value!=="Non disponible")
+   .join(", ")||"Non disponible";
+
+  const source=latest.traffic_source||"Non disponible";
+  const referrer=latest.referrer||"Accès direct ou inconnu";
+
+  const visitorLabel=visitor.key.startsWith("visite-sans-identifiant-")
+   ?"Visiteur sans identifiant"
+   :"Visiteur "+visitor.key.substring(0,12);
+
+  const card=document.createElement("article");
+  card.className="visitor-card";
+
+  // En-tête
+  const header=document.createElement("div");
+  header.className="visitor-card-header";
+
+  const title=document.createElement("strong");
+  title.textContent=visitorLabel;
+
+  const lastDate=document.createElement("span");
+  lastDate.textContent="Dernière visite : "+
+   formatVisitorDate(latest.visited_at);
+
+  header.appendChild(title);
+  header.appendChild(lastDate);
+
+  // Informations détaillées
+  const details=document.createElement("div");
+  details.className="visitor-details";
+
+  function addDetail(label,value){
+
+   const item=document.createElement("div");
+   item.className="visitor-detail";
+
+   const heading=document.createElement("b");
+   heading.textContent=label;
+
+   const content=document.createElement("span");
+   content.textContent=value||"Non disponible";
+
+   item.appendChild(heading);
+   item.appendChild(content);
+
+   details.appendChild(item);
+  }
+
+  addDetail("Adresse IP",ip);
+  addDetail("Pays / Ville",location);
+  addDetail("Type d'appareil",device);
+  addDetail("Modèle de l'appareil",model);
+  addDetail("Système d'exploitation",os);
+  addDetail("Navigateur",browser);
+  addDetail("Source du trafic",source);
+  addDetail("Référent / Provenance",referrer);
+
+  // Historique des pages visitées
+  const pagesBox=document.createElement("div");
+  pagesBox.className="visitor-pages";
+
+  const pagesTitle=document.createElement("strong");
+  pagesTitle.textContent="Pages visitées";
+
+  pagesBox.appendChild(pagesTitle);
+
+  const maxPages=30;
+
+  visitor.logs.slice(0,maxPages).forEach(log=>{
+
+   const page=document.createElement("div");
+   page.className="visitor-page-item";
+
+   const pageName=log.page_title||log.page_path||"Page inconnue";
+   const pagePath=log.page_path||"";
+
+   page.textContent=
+    "• "+pageName+
+    (pagePath&&pagePath!==pageName?" ("+pagePath+")":"")+
+    " — "+formatVisitorDate(log.visited_at);
+
+   pagesBox.appendChild(page);
+  });
+
+  if(visitor.logs.length>maxPages){
+
+   const more=document.createElement("div");
+   more.className="visitor-total";
+
+   more.textContent=
+    "Et "+(visitor.logs.length-maxPages)+
+    " autres visites non affichées.";
+
+   pagesBox.appendChild(more);
+  }
+
+  const total=document.createElement("div");
+  total.className="visitor-total";
+
+  total.textContent=
+   "Nombre total de visites de ce visiteur : "+
+   visitor.logs.length;
+
+  pagesBox.appendChild(total);
+
+  card.appendChild(header);
+  card.appendChild(details);
+  card.appendChild(pagesBox);
+
+  visitorsList.appendChild(card);
+ });
+}
+
+// ======================================
+// SEARCH VISITORS
+// ======================================
+document.getElementById("visitor-search").addEventListener("input",function(){
+
+ const term=this.value.toLowerCase().trim();
+
+ if(!term){
+  displayVisitors(allVisitorLogs);
+  return;
+ }
+
+ const filtered=allVisitorLogs.filter(log=>{
+
+  const searchable=[
+   log.visitor_id,
+   log.ip_address,
+   log.country,
+   log.region,
+   log.city,
+   log.device_type,
+   log.device_model,
+   log.operating_system,
+   log.browser,
+   log.page_path,
+   log.page_title,
+   log.referrer,
+   log.traffic_source
+  ].join(" ").toLowerCase();
+
+  return searchable.includes(term);
+ });
+
+ displayVisitors(filtered);
+});
+
+// ======================================
+// REFRESH VISITORS
+// ======================================
+document.getElementById("refresh-visitors").addEventListener(
+ "click",
+ loadVisitors
+);
+
 // ======================================
 // START / RESTORE SESSION
 // ======================================
 async function start(){
- try{const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session){await checkAdmin(data.session.user);}else{showLogin();}}
- catch(error){showLogin();showLoginError("Erreur : "+error.message);}
+
+ try{
+
+  const {data,error}=await db.auth.getSession();
+
+  if(error)throw error;
+
+  if(data.session){
+
+   await checkAdmin(data.session.user);
+
+  }else{
+
+   showLogin();
+  }
+
+ }catch(error){
+
+  showLogin();
+
+  showLoginError("Erreur : "+error.message);
+ }
 }
+
 start();
+
 </script>
 </body>
 </html>
