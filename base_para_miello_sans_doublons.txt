@@ -1,0 +1,760 @@
+﻿BASE DE DONNEES PARA MIELLO — APRES SUPPRESSION DES DOUBLONS
+========================================================================
+Champs : Ville | Delegation | Localite
+Regle : une ligne est conservee une seule fois pour la combinaison exacte
+Ville + Delegation + Localite (casse et espaces superflus normalises).
+Les memes noms dans une autre ville ou delegation sont conserves.
+Les variantes orthographiques et les accents ne sont pas fusionnes.
+
+
+VILLE : ARIANA
+--------------------------------------------------
+
+DELEGATION : Raoued
+Nombre de localites : 45
+1. Residence El Ouns
+2. Residence Ennarjes
+3. Residence Essalem
+4. Residence Rim
+5. Route Ezzaouia
+6. Oued El Khayat
+7. Oued El Makhzen
+8. Raoued
+9. Residence El Ayech
+10. El Brarja
+11. El Hessiene
+12. Jaafar 1
+13. Jaafar 2
+14. Cite Snit
+15. Cite Zghab
+16. Complexe Technologique
+17. Douar El Hendi
+18. Cite Ibn Rachik
+19. Cite Mehrzia 2
+20. Cite Sidi Salah
+21. Cite Sidi Slimene
+22. Cite Ennour Jaafar
+23. Cite Erriadh
+24. Cite Essaada
+25. Cite Essahafa
+26. Cite El Wafa
+27. Cite El Yamama
+28. Cite Ennasr
+29. Cite Ennkhilet
+30. Cite El Ghazala 1
+31. Cite El Ghazala 2
+32. Cite El Mouaouiet
+33. Cite El Mountazeh
+34. Cite De La Rtt 2
+35. Cite Des Juges
+36. Cite El Abadla
+37. Cite El Amel
+38. Cite Aeroport
+39. Cite Chaker
+40. Cite Chargui
+41. Cite De La Mosque
+42. Ariana Essoughra
+43. Borj Touil
+44. Bou Hnech
+45. Cite 7 Novembre
+
+
+DELEGATION : Mnihla
+Nombre de localites : 57
+1. Ariana Essoughra
+2. Borj Touil
+3. Bou Hnech
+4. Cite 7 Novembre
+5. Cite Aeroport
+6. Cite Chaker
+7. Cite Chargui
+8. Cite De La Mosque
+9. Cite De La Rtt 2
+10. Cite Des Juges
+11. Cite El Abadla
+12. Cite El Amel
+13. Cite El Ghazala 1
+14. Cite El Ghazala 2
+15. Cite El Mouaouiet
+16. Cite El Mountazeh
+17. Cite El Wafa
+18. Cite El Yamama
+19. Cite Ennasr
+20. Cite Ennkhilet
+21. Cite Ennour Jaafar
+22. Cite Erriadh
+23. Cite Essaada
+24. Cite Essahafa
+25. Cite Ibn Rachik
+26. Cite Mehrzia 2
+27. Cite Sidi Salah
+28. Cite Sidi Slimene
+29. Cite Snit
+30. Cite Zghab
+31. Complexe Technologique
+32. Douar El Hendi
+33. El Brarja
+34. El Hessiene
+35. Jaafar 1
+36. Jaafar 2
+37. Oued El Khayat
+38. Oued El Makhzen
+39. Raoued
+40. Residence El Ayech
+41. Residence El Ouns
+42. Residence Ennajes
+43. Residence Essalem
+44. Residence Rim
+45. Route Ezzaouia
+46. Cite Ali Bourguiba
+47. Cite De La Republique
+48. Cite El Bassatine1
+49. Cite El Bassatine2
+50. Cite El Bassatine3
+51. Cite El Gouabsia
+52. Cite El Ouard
+53. Cite Rous El Harayek
+54. Essanhaji
+55. Mnihla
+56. Residence Ennasr
+57. Cite Rafaha
+
+
+DELEGATION : La Soukra
+Nombre de localites : 42
+1. Cite Elyes
+2. Cite Ennasim
+3. Cite Ennouzha 3
+4. Cite Ettaamir 5
+5. Cite Ettaamir
+6. Cite Ezzitoun 1
+7. Cite Ezzitoun 2
+8. Cite Ezzouaidia
+9. Cite Farhat
+10. Cite Fateh
+11. Cite Fonciere
+12. Cite Ghouzaila
+13. Cite Hedi Nouira
+14. Cite Jebira
+15. Cite Snit
+16. Cite Star
+17. Cite Touilia
+18. Dar Fadhal
+19. La Soukra
+20. Sidi Frej
+21. Sidi Salah
+22. Sidi Soufene
+23. Station Marchandises Fret
+24. Village Essahli
+25. Residence Ennesrine
+26. Residence Meriem
+27. Mosque Erraoudha
+28. Residence 26-26
+29. Residence Ahlem
+30. Residence El Ouns
+31. Aeroport Tunis Carthage
+32. Borj Louzir
+33. Charguia 1
+34. Charguia 2
+35. Chotrana 1
+36. Chotrana 2
+37. Chotrana 3
+38. Cité Astree
+39. Cité Belabla
+40. Cité Ben Hessine
+41. Cité Ben Kilani
+42. Cité Bou Fares
+
+
+DELEGATION : Ettadhamen
+Nombre de localites : 9
+1. Cité Ettadhamen
+2. Cité Ettayarene
+3. Cité Sfar
+4. Cité Snit 2
+5. Cité Snit Nagra
+6. Cité 18 Janvier
+7. Cité Ben Yerfes
+8. Cité El Houda
+9. Cité Ennasser
+
+
+DELEGATION : Ariana Ville
+Nombre de localites : 35
+1. Ariana
+2. Borj El Baccouche
+3. Centre Commercial Ikram
+4. Cite Belvedere 2
+5. Cite Borj Turki 1
+6. Cite Borj Turki 2
+7. Cite De La Sante
+8. Cite Des Roses
+9. Cite Du Jardin
+10. Cite Du Printemps
+11. Cite Du Soleil
+12. Cite El Intissar 1
+13. Cite El Intissar 2
+14. Cite Ennasr 1
+15. Cite Ennasr 2
+16. Cite Ennouzha
+17. Cité Essaada (Ariana)
+18. Cité Essaada (Riadh Andalous)
+19. Cité Jaafar
+20. Cité Jamil
+21. Residence Ennour (Naser 1)
+22. Residence Ennour (Naser 2)
+23. Residence Ennour (Ariana)
+24. Residence Ibn Zeidoun
+25. El Menzah 5
+26. El Menzah 6
+27. El Menzah 7
+28. El Menzah 8
+29. Nouvelle Ariana
+30. Residence El Ouns
+31. Cité Karim
+32. Cité Mehrzia 1
+33. Residence Ichbilia
+34. Residence Kortoba
+35. Riadh Landlous
+
+
+DELEGATION : Kalaat Landlous
+Nombre de localites : 15
+1. Borj El Hadj
+2. Cité Bir El Araies
+3. Cité Des Martyrs
+4. Cité El Fejia
+5. El Misra
+6. Ferme Hababou
+7. Ferme Mustapha
+8. Henchir Touba
+9. Henchir Toubias
+10. Kalaat Landlous
+11. Pont De Bizerte
+12. Cité El Mourouj
+13. Cité El Oulja
+14. Cité Essibous
+15. Cité Tarek Ibn Zied
+
+
+DELEGATION : Sidi Thabet
+Nombre de localites : 32
+1. Bejaoua 2
+2. Borj El Khoukha
+3. Borj Youssef
+4. Cebalet Ben Ammar
+5. Chorfech 12
+6. Chorfech 2
+7. Chorfech 24
+8. Chorfech 8
+9. Chorfech
+10. Cite 18 Janvier
+11. Cite Afh
+12. Cite Des Agriculteurs
+13. Cite Des Oranges
+14. Cite Dridi
+15. Cite El Bokri
+16. Cite El Frachich
+17. Cite El Ghribi
+18. Cite El Gouazine
+19. Cite El Mbarka
+20. Cite El Methalithe
+21. Cite El Mrezgua
+22. Cite Essaada
+23. Cite Ettbaieb
+24. Cite Jardins
+25. Cite Messouda
+26. Cite Mongi Slim
+27. Cite Ouvriere
+28. Cite Sidi Marouane
+29. Ezzaouia
+30. Jabbes El Borj
+31. Jabbes
+32. SIDI THABET
+
+
+VILLE : SFAX
+--------------------------------------------------
+
+DELEGATION : Sfax Ville
+Nombre de localites : 53
+1. Ain Charf
+2. Ain El Fellat
+3. Ain El Mayel
+4. Ain Tourkia
+5. Ain Turki
+6. Caid Mhamed
+7. Cite Bourguiba 2
+8. Cite Bouzid
+9. Cite Cnrps
+10. Cite Commerciale
+11. Cite El Mourouj
+12. Cite Essourour
+13. Cite Ezzitouna
+14. Cite Joua
+15. Cite Nouvelle
+16. Kerkouan
+17. Habbana 2
+18. Hai El Khiri
+19. Majen Eddroj
+20. Merkez Ben Ameur
+21. Merkez Bermaki
+22. ARR Sfax Nord
+23. Bab El Jebli
+24. Bir Ben Ayed
+25. Bir El Mellouli
+26. Bir Tebak
+27. Cite Compensation
+28. Cite De Le Liberte
+29. Cite Du Jardin 1
+30. Cite El Amel
+31. Cite Siape
+32. CT SIDI MANSOUR
+33. El Achach
+34. El Bousten
+35. Ennigrou
+36. Merkez Bou Khedir
+37. Merkez Derouiche
+38. Merkez El Alia
+39. Merkez Guirat
+40. Merkez Jellouli
+41. Sfax Magreb Arabe
+42. Sfax Port
+43. Sfax
+44. Sidi Abdelkefi
+45. Sidi Jilani
+46. Sidi Liteyem
+47. Soualmia
+48. Souk El Feriani
+49. Merkez Zouayed
+50. Oued Laachech
+51. Rouadhi
+52. Sfax El Jadida
+53. Sfax Hached
+
+
+DELEGATION : Sfax Sud
+Nombre de localites : 26
+1. Cite Badrani
+2. Cite El Mghaier
+3. Cite Ennasr
+4. Cite Moez 1
+5. Cite Moez 2
+6. Cite Sidi Abid
+7. Cite Tyna 1
+8. Cite Tyna 2
+9. El Ain
+10. El Aouyet
+11. El Hajeb
+12. El Khazzanette
+13. Gremda
+14. Merkez Kamoun
+15. Merkez Kassas
+16. Merkez Ouali
+17. Merkez Sahnoun
+18. Merkez Aloui
+19. Merkez Aloulou
+20. Merkez Chaabouni
+21. Merkez Dammak
+22. Merkez Jilani
+23. Sfax Sud
+24. Sidi Abbes
+25. Tyna El Jadida
+26. Tyna
+
+
+DELEGATION : SFAX EST
+Nombre de localites : 15
+1. Cité El Menzah
+2. Cité El Messaadine
+3. Cité El Wafa
+4. Cité El Yasmine
+5. Cité Essaada
+6. Cité De La Sante
+7. Cité Dounia
+8. Cité El Bahri
+9. Cité El Foll
+10. Cité El Habib
+11. Cité Essalem
+12. Cité Jaouhara
+13. Merkez Chaker
+14. Oued Chaabouni
+15. Oued Rmal
+
+
+DELEGATION : SAKIET EZZIT
+Nombre de localites : 9
+1. El Masria
+2. Merkez Bouacida
+3. Sakiet Ezzit
+4. Sidi Salah
+5. Chihia
+6. Cité 20 Mars
+7. Cité Ennasr
+8. Cité Ennouzha
+9. CT SAKIET EZZIT
+
+
+DELEGATION : SAKIET EDDAIER
+Nombre de localites : 26
+1. Cité Bourguiba
+2. Cité De Le Liberte
+3. Cité El Afrane
+4. Cité El Amel
+5. Cité El Haffara
+6. Essaadi
+7. Essaltania
+8. Merkez Kaaniche
+9. Merkez Lajmi
+10. Merkez Sebai
+11. Sakiet Eddaier
+12. Sidi Mansour
+13. Cité El Mallek
+14. Cité Ennadhour
+15. Cité Erriadh
+16. Cité Nouvelle
+17. El Khalij
+18. Cite Bourguiba
+19. Cite De Le Liberte
+20. Cite El Afrane
+21. Cite El Amel
+22. Cite El Haffara
+23. Cite El Mallek
+24. Cite Ennadhour
+25. Cite Erriad
+26. Cite Nouvelle
+
+
+DELEGATION : MENZEL CHAKER
+Nombre de localites : 23
+1. Cité Habib Thameur
+2. Cité Merkez Sellami
+3. Cité Taieb Mhiri
+4. El Aitha
+5. Hai Kacem
+6. Haj Kacem 1
+7. Haj Kacem 2
+8. Ksar Errih
+9. Limaya
+10. Menzel Hedi Chaker
+11. Cité De La Gare
+12. Cité El Habib
+13. Cité Erraoudha
+14. Cité Ettahrir
+15. Cité Habib Bourguiba
+16. Bechka
+17. Bou Jarbou
+18. Bou Thadi
+19. Chaaleb
+20. Cité 7 Novembre
+21. Oued Lazrag
+22. Tli El Ajla
+23. Zaibet
+
+
+DELEGATION : MAHRES
+Nombre de localites : 17
+1. El Mourouj
+2. Mahras
+3. Nekta
+4. Smara
+5. Cité El Guidira
+6. Cité Ennajah
+7. Cité Ennasr
+8. Cité Ennour
+9. Cité Flemech
+10. Belhouchette
+11. Chaal Gare
+12. Chaffar
+13. Cité Bourguiba
+14. Cité El Bouhali
+15. Cité Huilerie
+16. El Hachichinia
+17. El Mouessette
+
+
+DELEGATION : KERKENNAH
+Nombre de localites : 27
+1. Mellita
+2. Ouled Bou Ali
+3. Ouled Kacem
+4. Ouled Yaneg
+5. Cité Houmet Glace
+6. Cité Nouvelle Kellaline
+7. Cité Ourand
+8. Cité Populaire
+9. Cité Rakhani
+10. Cité Douirette
+11. Cité El Azebba
+12. Cité El Mahjar
+13. Cité Groupe 1
+14. Cité Groupe 2
+15. El Abbassia
+16. El Attaya
+17. El Kraten
+18. Ennajet
+19. Jouaber
+20. Kellabine
+21. Kerkenah
+22. Mellita Ouled Bou Ali
+23. Chergui
+24. Cité Ancienne Kellaline
+25. Cité Bouaid Kellaline
+26. Cité Cnel
+27. Cité Dar Oum Dlel
+
+
+DELEGATION : JEBENIANA
+Nombre de localites : 26
+1. El Guelalia
+2. El Louza
+3. Hazeg
+4. Henchir El Euch
+5. Jebeniana
+6. Cité El Fateh
+7. Cité Jardins
+8. Douar Louata
+9. El Botria
+10. El Gherasa
+11. Ouled Ahmed
+12. Ouled Bousmir
+13. Ouled Mnasser
+14. Ouled Msallem Edkhal
+15. Ouled Youssef
+16. Sidi Msarra
+17. Aquegcha
+18. Ain El Ghe zal
+19. Ajenga
+20. Blitech
+21. Cité El Bassatine
+22. El Guelalija
+23. Cite El Fateh
+24. Cite Jardins
+25. Ain El Ghezel
+26. Cite El Bassatine
+
+
+DELEGATION : GHRAIBA
+Nombre de localites : 27
+1. Belhouichette
+2. Chaal
+3. El Hammam
+4. Essoudane
+5. Ettakaddoum
+6. Ghraiba
+7. Rabta
+8. Skaina
+9. Smara
+10. Tarf aoui
+11. Kenitra
+12. Naoual
+13. Ouled Haj Moussa
+14. Sbih
+15. Sidi Mhamed Nouiguez
+16. Bou Said
+17. Cherafra
+18. El Gherairia
+19. El Hicha
+20. El Maghdhia
+21. El Melha
+22. Esskhira
+23. Fondouk Chibani
+24. Frichette
+25. Jerouala
+26. Souani
+27. Tarfaoui
+
+
+DELEGATION : HENCHA
+Nombre de localites : 38
+1. Henchir El Joub
+2. Henchir El Mosbah
+3. Jalaila
+4. Merkez Choucha
+5. Ouled Amor
+6. Cite El Hancha Ouest
+7. Cite El Hancha Sud
+8. Cite El Ifa
+9. Cite El Kouifla
+10. Cite El Ojna
+11. El Hajjara
+12. El Helalfa
+13. El Hencha
+14. El Khecherma
+15. Esseghara
+16. Cite Commerciale 1
+17. Cite Commerciale 2
+18. Cite El Fateh
+19. Cite El Fheil
+20. Cite El Hancha Est
+21. Cite Environnement
+22. Cite Ouled Aicha
+23. Cite Oum Salah
+24. Cite Populaire
+25. Doukhane
+26. Bir Chaaba
+27. Bir Lahmar
+28. Bir Salah
+29. Cite Algerie
+30. Cite Cherif
+31. Ouled Tahar
+32. Sidi Hassen
+33. Sidi Mhamed Ben Amor
+34. Soualmia
+35. El Ghieb
+36. El Ghraba
+37. El Guetatsa
+38. El Hachana
+
+
+DELEGATION : EL AMRA
+Nombre de localites : 18
+1. Cite Populaire 1
+2. Cite Populaire 2
+3. Cite Populaire 3
+4. Dhraa Ben Ziad
+5. El Amra
+6. El Fidh
+7. El Ketatna
+8. El Mhara
+9. Essaadi
+10. Essalem
+11. Beliana
+12. Cite 7 Novembre
+13. Cite El Hmerna
+14. Cite Ezzayatine
+15. Cite Houma Charguia
+16. Iffi
+17. Merkez El Khemiri
+18. Oued Laachech
+
+
+DELEGATION : MANZEL CHAKER
+Nombre de localites : 23
+1. Cite Habib Thameur
+2. Cite Merkez Sellami
+3. Cite Taieb Mhiri
+4. El Aitha
+5. Hai Kacem
+6. Haj Kacem 1
+7. Haj Kacem 2
+8. Ksar Errih
+9. Limaya
+10. Menzel Hedi Chaker
+11. Cite De La Gare
+12. Cite El Habib
+13. Cite Erraoudha
+14. Cite Ettahrir
+15. Cite Habib Bourguiba
+16. Oued Lazrag
+17. Tlil El Ajla
+18. Zaibet
+19. Bechka
+20. Bou Jarbou
+21. Bou Thadi
+22. Chaaleb
+23. Cite 7 Novembre
+
+
+DELEGATION : MAHRAS
+Nombre de localites : 17
+1. El Mourouj
+2. Mahras
+3. Nekta
+4. Smara
+5. Cite El Guidira
+6. Cite Ennajjah
+7. Cite Ennasr
+8. Cite Ennour
+9. Cite Flemech
+10. Belhouchette
+11. Chaal Gare
+12. Chaffar
+13. Cite Bourguiba
+14. Cite El Bouhali
+15. Cite Huilerie
+16. El Hachichinia
+17. El Mouessette
+
+
+DELEGATION : KERKENAH
+Nombre de localites : 27
+1. Mellita
+2. Ouled Bou Ali
+3. Ouled Kacem
+4. Ouled Yaneg
+5. Cite Douirette
+6. Cite El Azebba
+7. Cite El Mahjar
+8. Cite Groupe 1
+9. Cite Groupe 2
+10. Cite Houmet Glace
+11. Cite Nouvelle Kellaline
+12. Cite Ourand
+13. Cite Populaire
+14. Cite Rakhani
+15. El Abbassia
+16. El Attaya
+17. El Kraten
+18. Ennajet
+19. Jouaber
+20. Chergui
+21. Cite Ancienne Kellaline
+22. Cite Bouaid Kellaline
+23. Cite Cnel
+24. Cite Dar Oum Dlel
+25. Kellabine
+26. Kerkenah
+27. Mellita Ouled Bou Ali
+
+
+DELEGATION : BIR ALI BEN KHELIFA
+Nombre de localites : 22
+1. Sidi Dhaher
+2. Sidi Mansour
+3. Sounia
+4. Toulb
+5. Bir Ali Ben Khelifa
+6. Bir Ouled Mahmoud
+7. Cheraiet
+8. Cite Des Roses 1
+9. Cite Des Roses 2
+10. Cite El Fateh
+11. Cite El Menzel
+12. El Aouyed
+13. El Guendoul
+14. El Oudrane
+15. Letaifa
+16. Merkez El Hamrouni
+17. Oued Rekham
+18. Oum Choucha
+19. Ras Fartout
+20. Ras Sounia
+21. Rebaya Sidi Dhaher
+22. Rebaya
+
+
+DELEGATION : AGAREB
+Nombre de localites : 22
+1. Agareb
+2. Ben Sahloun
+3. Cite 2 Mars 1
+4. Cite 2 Mars 2
+5. Cite 2 Mars
+6. Cite Cnel
+7. Cite El Izdihar
+8. Cite El Menzah
+9. Cite Ennour
+10. Cite Snit
+11. Merkez Attia
+12. Merkez Bou Ledhieb
+13. Merkez Jouaouda
+14. Merkez Sghar
+15. Merkez Tijani
+16. El Mahrouga
+17. El Maraania
+18. El Msadga
+19. Gargour
+20. Jeberna
+21. Traka
+22. Zeliana
