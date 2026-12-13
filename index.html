@@ -1389,7 +1389,6 @@ html[lang="ar"] .cart-bar {
 }
 
 .checkout-form input,
-.checkout-form select,
 .checkout-form textarea {
   width: 100%;
   min-height: 43px;
@@ -1403,23 +1402,12 @@ html[lang="ar"] .cart-bar {
   font-size: 14px;
 }
 
-.checkout-form select {
-  min-height: 43px;
-  cursor: pointer;
-}
-
-.checkout-form select:disabled {
-  opacity: .65;
-  cursor: not-allowed;
-}
-
 .checkout-form textarea {
   min-height: 72px;
   resize: vertical;
 }
 
 .checkout-form input:focus,
-.checkout-form select:focus,
 .checkout-form textarea:focus {
   border-color: #a77b45;
   box-shadow: 0 0 0 3px rgba(167,123,69,.1);
@@ -1505,7 +1493,6 @@ body.dark-mode .cart-summary-row.grand-total {
 }
 
 body.dark-mode .checkout-form input,
-body.dark-mode .checkout-form select,
 body.dark-mode .checkout-form textarea {
   background: #071a33;
   border-color: #54708e;
@@ -1513,7 +1500,6 @@ body.dark-mode .checkout-form textarea {
 }
 
 body.dark-mode .checkout-form input::placeholder,
-body.dark-mode .checkout-form select,
 body.dark-mode .checkout-form textarea::placeholder {
   color: #aebdd0;
 }
@@ -1538,7 +1524,6 @@ html[lang="ar"] .cart-line-total {
 }
 
 html[lang="ar"] .checkout-form input,
-html[lang="ar"] .checkout-form select,
 html[lang="ar"] .checkout-form textarea {
   text-align: right;
 }
@@ -1906,8 +1891,7 @@ body.dark-mode .cart-bar-count { background: #d6a84f; color: #071a33; }
          data-alt-fr="Miel de Coriandre et Nigelle"
          data-alt-en="Coriander & Black Seed Honey"
          data-alt-ar="عسل التابل والحبة السوداء">
-    <div class="produ
-ct-info">
+    <div class="product-info">
       <h2 data-fr="Miel de Coriandre & Nigelle"
           data-en="Coriander & Black Seed Honey"
           data-ar="عسل التابل والحبة السوداء">Miel de Coriandre & Nigelle</h2>
@@ -2090,17 +2074,14 @@ ct-info">
       <input id="customerPhone" type="tel" required
              autocomplete="tel" placeholder="Numéro de téléphone">
 
-      <select id="customerCity" required aria-label="Ville">
-        <option value="">Ville</option>
-      </select>
+      <input id="customerCity" type="text" required
+             autocomplete="address-level1" placeholder="Ville">
 
-      <select id="customerDelegation" required aria-label="Délégation" disabled>
-        <option value="">Délégation</option>
-      </select>
+      <input id="customerDelegation" type="text" required
+             placeholder="Délégation">
 
-      <select id="customerLocality" required aria-label="Localité" disabled>
-        <option value="">Localité</option>
-      </select>
+      <input id="customerLocality" type="text" required
+             placeholder="Localité">
 
       <input id="customerAddress" type="text" required
              autocomplete="street-address" placeholder="Adresse complète">
@@ -3191,8 +3172,7 @@ updateThemeLabel();
       delegation: "Délégation",
       locality: "Localité",
       address: "Adresse complète",
-      con
-firm: "Confirmer la commande sur WhatsApp",
+      confirm: "Confirmer la commande sur WhatsApp",
       remove: "Supprimer",
       item: "article(s)",
       required: "Veuillez remplir les champs obligatoires.",
@@ -3840,76 +3820,6 @@ firm: "Confirmer la commande sur WhatsApp",
   }
 
   window.updateCartLanguage = updateCartLanguage;
-
-  /* =====================================
-     CASCADING LOCATION SELECTS
-     Display-only deduplication: exact same Localité appears once
-     within the same Ville + Délégation. Source file remains unchanged.
-  ===================================== */
-  const LOCATION_DATA = {"Ariana":{"Raoued":["Residence El Ouns","Residence Ennarjes","Residence Essalem","Residence Rim","Route Ezzaouia","Oued El Khayat","Oued El Makhzen","Raoued","Residence El Ayech","El Brarja","El Hessiene","Jaafar 1","Jaafar 2","Cite Snit","Cite Zghab","Complexe Technologique","Douar El Hendi","Cite Ibn Rachik","Cite Mehrzia 2","Cite Sidi Salah","Cite Sidi Slimene","Cite Ennour Jaafar","Cite Erriadh","Cite Essaada","Cite Essahafa","Cite El Wafa","Cite El Yamama","Cite Ennasr","Cite Ennkhilet","Cite El Ghazala 1","Cite El Ghazala 2","Cite El Mouaouiet","Cite El Mountazeh","Cite De La Rtt 2","Cite Des Juges","Cite El Abadla","Cite El Amel","Cite Aeroport","Cite Chaker","Cite Chargui","Cite De La Mosque","Ariana Essoughra","Borj Touil","Bou Hnech","Cite 7 Novembre"],"Mnihla":["Ariana Essoughra","Borj Touil","Bou Hnech","Cite 7 Novembre","Cite Aeroport","Cite Chaker","Cite Chargui","Cite De La Mosque","Cite De La Rtt 2","Cite Des Juges","Cite El Abadla","Cite El Amel","Cite El Ghazala 1","Cite El Ghazala 2","Cite El Mouaouiet","Cite El Mountazeh","Cite El Wafa","Cite El Yamama","Cite Ennasr","Cite Ennkhilet","Cite Ennour Jaafar","Cite Erriadh","Cite Essaada","Cite Essahafa","Cite Ibn Rachik","Cite Mehrzia 2","Cite Sidi Salah","Cite Sidi Slimene","Cite Snit","Cite Zghab","Complexe Technologique","Douar El Hendi","El Brarja","El Hessiene","Jaafar 1","Jaafar 2","Oued El Khayat","Oued El Makhzen","Raoued","Residence El Ayech","Residence El Ouns","Residence Ennajes","Residence Essalem","Residence Rim","Route Ezzaouia","Cite Ali Bourguiba","Cite De La Republique","Cite El Bassatine1","Cite El Bassatine2","Cite El Bassatine3","Cite El Gouabsia","Cite El Ouard","Cite Rous El Harayek","Essanhaji","Mnihla","Residence Ennasr","Cite Rafaha"],"La Soukra":["Cite Elyes","Cite Ennasim","Cite Ennouzha 3","Cite Ettaamir 5","Cite Ettaamir","Cite Ezzitoun 1","Cite Ezzitoun 2","Cite Ezzouaidia","Cite Farhat","Cite Fateh","Cite Fonciere","Cite Ghouzaila","Cite Hedi Nouira","Cite Jebira","Cite Snit","Cite Star","Cite Touilia","Dar Fadhal","La Soukra","Sidi Frej","Sidi Salah","Sidi Soufene","Station Marchandises Fret","Village Essahli","Residence Ennesrine","Residence Meriem","Mosque Erraoudha","Residence 26-26","Residence Ahlem","Residence El Ouns","Aeroport Tunis Carthage","Borj Louzir","Charguia 1","Charguia 2","Chotrana 1","Chotrana 2","Chotrana 3","Cité Astree","Cité Belabla","Cité Ben Hessine","Cité Ben Kilani","Cité Bou Fares REMARQUES : - Ville affichée dans les captures : Ariana. - Les noms sont conservés tels qu’ils ont été lus dans les captures, sans correction orthographique ni ajout externe. - Les listes représentent uniquement les éléments visibles ; elles ne garantissent pas l’exhaustivité des localités de chaque délégation. Ville : Ariana","Cite Chouachia","Cite Chouchene","Cite De La Sante","Cite De La Terre Libre","Cite De L'Aeroport","Cite Des Juges","Cite El Azzef","Cite El Behi Ladghem","Cite El Boustene 1","Cite El Boustene 2","Cite El Feth","Cite El Hana","Cite El Henaya","Cite El Maid","Cite El Mansoura","Cite El Ouroud"],"Ariana Ville":["Cité Essaada (Ariana)","Cité Essaada (Riadh Andalous)","Cité Jaafar","Cité Jamil","Residence Ennour (Naser 1)","Residence Ennour (Naser 2)","Residence Ennour (Ariana)","Residence Ibn Zeidoun","El Menzah 5","El Menzah 6","El Menzah 7","El Menzah 8","Nouvelle Ariana","Residence El Ouns","Cité Karim","Cité Mehrzia 1","Residence Ichbilia","Residence Kortoba","Riadh Landlous","Ariana","Borj El Baccouche","Centre Commercial Ikram","Cite Belvedere 2","Cite Borj Turki 1","Cite Borj Turki 2","Cite De La Sante","Cite Des Roses","Cite Du Jardin","Cite Du Printemps","Cite Du Soleil","Cite El Intissar 1","Cite El Intissar 2","Cite Ennasr 1","Cite Ennasr 2","Cite Ennouzha VILLE : Ariana"],"Kalaat Landlous":["Borj El Hadj","Cité Bir El Araies","Cité Des Martyrs","Cité El Fejia","El Misra","Ferme Hababou","Ferme Mustapha","Henchir Touba","Henchir Toubias","Kalaat Landlous","Pont De Bizerte","Cité El Mourouj","Cité El Oulja","Cité Essibous","Cité Tarek Ibn Zied"],"Ettadhamen":["Cité Ettadhamen","Cité Ettayarene","Cité Sfar","Cité Snit 2","Cité Snit Nagra","Cité 18 Janvier","Cité Ben Yerfes","Cité El Houda","Cité Ennasser Ville : Ariana"],"Sidi Thabet":["Bejaoua 2","Borj El Khoukha","Borj Youssef","Cebalet Ben Ammar","Chorfech 12","Chorfech 2","Chorfech 24","Chorfech 8","Chorfech","Cite 18 Janvier","Cite Afh","Cite Des Agriculteurs","Cite Des Oranges","Cite Dridi","Cite El Bokri","Cite El Frachich","Cite El Ghribi","Cite El Gouazine","Cite El Mbarka","Cite El Methalithe","Cite El Mrezgua","Cite Essaada","Cite Ettbaieb","Cite Jardins","Cite Messouda","Cite Mongi Slim","Cite Ouvriere","Cite Sidi Marouane","Ezzaouia","Jabbes El Borj","Jabbes","SIDI THABET ========================================================================"]},"Sfax":{"Sfax Ville":["Ain Charf","Ain El Fellat","Ain El Mayel","Ain Tourkia","Ain Turki","Caid Mhamed","Cite Bourguiba 2","Cite Bouzid","Cite Cnrps","Cite Commerciale","Cite El Mourouj","Cite Essourour","Cite Ezzitouna","Cite Joua","Cite Nouvelle","Kerkouan","Habbana 2","Hai El Khiri","Majen Eddroj","Merkez Ben Ameur","Merkez Bermaki","ARR Sfax Nord","Bab El Jebli","Bir Ben Ayed","Bir El Mellouli","Bir Tebak","Cite Compensation","Cite De Le Liberte","Cite Du Jardin 1","Cite El Amel","Cite Siape","CT SIDI MANSOUR","El Achach","El Bousten","Ennigrou","Merkez Bou Khedir","Merkez Derouiche","Merkez El Alia","Merkez Guirat","Merkez Jellouli","Sfax Magreb Arabe","Sfax Port","Sfax","Sidi Abdelkefi","Sidi Jilani","Sidi Liteyem","Soualmia","Souk El Feriani","Merkez Zouayed","Oued Laachech","Rouadhi","Sfax El Jadida","Sfax Hached"],"Sfax Sud":["Cite Badrani","Cite El Mghaier","Cite Ennasr","Cite Moez 1","Cite Moez 2","Cite Sidi Abid","Cite Tyna 1","Cite Tyna 2","El Ain","El Aouyet","El Hajeb","El Khazzanette","Gremda","Merkez Kamoun","Merkez Kassas","Merkez Ouali","Merkez Sahnoun","Merkez Aloui","Merkez Aloulou","Merkez Chaabouni","Merkez Dammak","Merkez Jilani","Sfax Sud","Sidi Abbes","Tyna El Jadida","Tyna"],"Sfax Est":["Cité El Menzah","Cité El Messaadine","Cité El Wafa","Cité El Yasmine","Cité Essaada","Cité De La Sante","Cité Dounia","Cité El Bahri","Cité El Foll","Cité El Habib","Cité Essalem","Cité Jaouhara","Merkez Chaker","Oued Chaabouni","Oued Rmal"],"Sakiet Ezzit":["El Masria","Merkez Bouacida","Sakiet Ezzit","Sidi Salah","Chihia","Cité 20 Mars","Cité Ennasr","Cité Ennouzha","CT SAKIET EZZIT REMARQUES --------- - Les noms sont retranscrits d'apres les deux images fournies. - Total : 24 localites (15 pour Sfax Est et 9 pour Sakiet Ezzit). - Une ligne partiellement coupee en haut de la deuxieme image etait illisible ; elle n'a pas ete ajoutee a la liste. ========================================================================","CT SAKIET EZZIT"],"Sakiet Eddaier":["Cité Bourguiba","Cité De Le Liberte","Cité El Afrane","Cité El Amel","Cité El Haffara","Essaadi","Essaltania","Merkez Kaaniche","Merkez Lajmi","Merkez Sebai","Sakiet Eddaier","Sidi Mansour","Cité El Mallek","Cité Ennadhour","Cité Erriadh","Cité Nouvelle","El Khalij","Cite Bourguiba","Cite De Le Liberte","Cite El Afrane","Cite El Amel","Cite El Haffara","Cite El Mallek","Cite Ennadhour","Cite Erriad","Cite Nouvelle"],"Menzel Chaker":["Cité Habib Thameur","Cité Merkez Sellami","Cité Taieb Mhiri","El Aitha","Hai Kacem","Haj Kacem 1","Haj Kacem 2","Ksar Errih","Limaya","Menzel Hedi Chaker","Cité De La Gare","Cité El Habib","Cité Erraoudha","Cité Ettahrir","Cité Habib Bourguiba","Bechka","Bou Jarbou","Bou Thadi","Chaaleb","Cité 7 Novembre","Oued Lazrag","Tli El Ajla","Zaibet"],"Mahres":["El Mourouj","Mahras","Nekta","Smara","Cité El Guidira","Cité Ennajah","Cité Ennasr","Cité Ennour","Cité Flemech","Belhouchette","Chaal Gare","Chaffar","Cité Bourguiba","Cité El Bouhali","Cité Huilerie","El Hachichinia","El Mouessette"],"Kerkennah":["Mellita","Ouled Bou Ali","Ouled Kacem","Ouled Yaneg","Cité Houmet Glace","Cité Nouvelle Kellaline","Cité Ourand","Cité Populaire","Cité Rakhani","Cité Douirette","Cité El Azebba","Cité El Mahjar","Cité Groupe 1","Cité Groupe 2","El Abbassia","El Attaya","El Kraten","Ennajet","Jouaber","Kellabine","Kerkenah","Mellita Ouled Bou Ali","Chergui","Cité Ancienne Kellaline","Cité Bouaid Kellaline","Cité Cnel","Cité Dar Oum Dlel"],"Jebeniana":["El Guelalia","El Louza","Hazeg","Henchir El Euch","Jebeniana","Cité El Fateh","Cité Jardins","Douar Louata","El Botria","El Gherasa","Ouled Ahmed","Ouled Bousmir","Ouled Mnasser","Ouled Msallem Edkhal","Ouled Youssef","Sidi Msarra","Aquegcha","Ain El Ghe zal","Ajenga","Blitech","Cité El Bassatine","El Guelalija","Cite El Fateh","Cite Jardins","Ain El Ghezel","Cite El Bassatine"],"Ghraiba":["Belhouichette","Chaal","El Hammam","Essoudane","Ettakaddoum","Ghraiba","Rabta","Skaina","Smara","Tarf aoui","Kenitra","Naoual","Ouled Haj Moussa","Sbih","Sidi Mhamed Nouiguez","Bou Said","Cherafra","El Gherairia","El Hicha","El Maghdhia","El Melha","Esskhira","Fondouk Chibani","Frichette","Jerouala","Souani","Tarfaoui"],"Hencha":["Henchir El Joub","Henchir El Mosbah","Jalaila","Merkez Choucha","Ouled Amor","Cite El Hancha Ouest","Cite El Hancha Sud","Cite El Ifa","Cite El Kouifla","Cite El Ojna","El Hajjara","El Helalfa","El Hencha","El Khecherma","Esseghara","Cite Commerciale 1","Cite Commerciale 2","Cite El Fateh","Cite El Fheil","Cite El Hancha Est","Cite Environnement","Cite Ouled Aicha","Cite Oum Salah","Cite Populaire","Doukhane","Bir Chaaba","Bir Lahmar","Bir Salah","Cite Algerie","Cite Cherif","Ouled Tahar","Sidi Hassen","Sidi Mhamed Ben Amor","Soualmia","El Ghieb","El Ghraba","El Guetatsa","El Hachana NOTE : Un libelle partiellement coupe en haut d'une capture n'a pas ete ajoute car il est illisible.","El Hachana"],"El Amra":["Cite Populaire 1","Cite Populaire 2","Cite Populaire 3","Dhraa Ben Ziad","El Amra","El Fidh","El Ketatna","El Mhara","Essaadi","Essalem","Beliana","Cite 7 Novembre","Cite El Hmerna","Cite Ezzayatine","Cite Houma Charguia","Iffi","Merkez El Khemiri","Oued Laachech NOTE : Essalem apparait deux fois dans les captures et n'est compte qu'une seule fois. RECAPITULATIF ------------- - Ville : Sfax - Delegations : 10 - Total des localites distinctes listees : 211","Oued Laachech"],"Manzel Chaker":["Cite Habib Thameur","Cite Merkez Sellami","Cite Taieb Mhiri","El Aitha","Hai Kacem","Haj Kacem 1","Haj Kacem 2","Ksar Errih","Limaya","Menzel Hedi Chaker","Cite De La Gare","Cite El Habib","Cite Erraoudha","Cite Ettahrir","Cite Habib Bourguiba","Oued Lazrag","Tlil El Ajla","Zaibet","Bechka","Bou Jarbou","Bou Thadi","Chaaleb","Cite 7 Novembre"],"Mahras":["El Mourouj","Mahras","Nekta","Smara","Cite El Guidira","Cite Ennajjah","Cite Ennasr","Cite Ennour","Cite Flemech","Belhouchette","Chaal Gare","Chaffar","Cite Bourguiba","Cite El Bouhali","Cite Huilerie","El Hachichinia","El Mouessette"],"Kerkenah":["Mellita","Ouled Bou Ali","Ouled Kacem","Ouled Yaneg","Cite Douirette","Cite El Azebba","Cite El Mahjar","Cite Groupe 1","Cite Groupe 2","Cite Houmet Glace","Cite Nouvelle Kellaline","Cite Ourand","Cite Populaire","Cite Rakhani","El Abbassia","El Attaya","El Kraten","Ennajet","Jouaber","Chergui","Cite Ancienne Kellaline","Cite Bouaid Kellaline","Cite Cnel","Cite Dar Oum Dlel","Kellabine","Kerkenah","Mellita Ouled Bou Ali"],"Bir Ali Ben Khelifa":["Sidi Dhaher","Sidi Mansour","Sounia","Toulb","Bir Ali Ben Khelifa","Bir Ouled Mahmoud","Cheraiet","Cite Des Roses 1","Cite Des Roses 2","Cite El Fateh","Cite El Menzel","El Aouyed","El Guendoul","El Oudrane","Letaifa","Merkez El Hamrouni","Oued Rekham","Oum Choucha","Ras Fartout","Ras Sounia","Rebaya Sidi Dhaher","Rebaya"],"Agareb":["Agareb","Ben Sahloun","Cite 2 Mars 1","Cite 2 Mars 2","Cite 2 Mars","Cite Cnel","Cite El Izdihar","Cite El Menzah","Cite Ennour","Cite Snit","Merkez Attia","Merkez Bou Ledhieb","Merkez Jouaouda","Merkez Sghar","Merkez Tijani","El Mahrouga","El Maraania","El Msadga","Gargour","Jeberna","Traka","Zeliana"]}};
-
-  const citySelect = document.getElementById("customerCity");
-  const delegationSelect = document.getElementById("customerDelegation");
-  const localitySelect = document.getElementById("customerLocality");
-
-  function fillLocationSelect(select, values, placeholder) {
-    select.innerHTML = "";
-    const first = document.createElement("option");
-    first.value = "";
-    first.textContent = placeholder;
-    select.appendChild(first);
-    values.forEach(function(value) {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = value;
-      select.appendChild(option);
-    });
-  }
-
-  function locationPlaceholder(key) {
-    const language = currentLanguage || document.documentElement.lang || "fr";
-    const labels = {
-      city: {fr:"Ville", en:"City", ar:"المدينة"},
-      delegation: {fr:"Délégation", en:"Delegation", ar:"المعتمدية"},
-      locality: {fr:"Localité", en:"Locality", ar:"المنطقة"}
-    };
-    return labels[key][language] || labels[key].fr;
-  }
-
-  fillLocationSelect(citySelect, Object.keys(LOCATION_DATA), locationPlaceholder("city"));
-  fillLocationSelect(delegationSelect, [], locationPlaceholder("delegation"));
-  fillLocationSelect(localitySelect, [], locationPlaceholder("locality"));
-
-  citySelect.addEventListener("change", function() {
-    const city = citySelect.value;
-    fillLocationSelect(delegationSelect, city ? Object.keys(LOCATION_DATA[city]) : [], locationPlaceholder("delegation"));
-    fillLocationSelect(localitySelect, [], locationPlaceholder("locality"));
-    delegationSelect.disabled = !city;
-    localitySelect.disabled = true;
-  });
-
-  delegationSelect.addEventListener("change", function() {
-    const city = citySelect.value;
-    const delegation = delegationSelect.value;
-    const localities = city && delegation ? LOCATION_DATA[city][delegation] : [];
-    fillLocationSelect(localitySelect, localities || [], locationPlaceholder("locality"));
-    localitySelect.disabled = !delegation;
-  });
-
-  window.updateLocationSelectLanguage = function() {
-    const city = citySelect.value;
-    const delegation = delegationSelect.value;
-    const locality = localitySelect.value;
-    fillLocationSelect(citySelect, Object.keys(LOCATION_DATA), locationPlaceholder("city"));
-    citySelect.value = city;
-    fillLocationSelect(delegationSelect, city ? Object.keys(LOCATION_DATA[city]) : [], locationPlaceholder("delegation"));
-    delegationSelect.value = delegation;
-    const localities = city && delegation ? LOCATION_DATA[city][delegation] || [] : [];
-    fillLocationSelect(localitySelect, localities, locationPlaceholder("locality"));
-    localitySelect.value = locality;
-    delegationSelect.disabled = !city;
-    localitySelect.disabled = !delegation;
-  };
 
   /* =====================================
      CHECKOUT TO WHATSAPP
