@@ -1389,6 +1389,7 @@ html[lang="ar"] .cart-bar {
 }
 
 .checkout-form input,
+.checkout-form select,
 .checkout-form textarea {
   width: 100%;
   min-height: 43px;
@@ -1493,6 +1494,7 @@ body.dark-mode .cart-summary-row.grand-total {
 }
 
 body.dark-mode .checkout-form input,
+body.dark-mode .checkout-form select,
 body.dark-mode .checkout-form textarea {
   background: #071a33;
   border-color: #54708e;
@@ -1500,6 +1502,7 @@ body.dark-mode .checkout-form textarea {
 }
 
 body.dark-mode .checkout-form input::placeholder,
+body.dark-mode .checkout-form select:disabled,
 body.dark-mode .checkout-form textarea::placeholder {
   color: #aebdd0;
 }
@@ -1524,6 +1527,7 @@ html[lang="ar"] .cart-line-total {
 }
 
 html[lang="ar"] .checkout-form input,
+html[lang="ar"] .checkout-form select,
 html[lang="ar"] .checkout-form textarea {
   text-align: right;
 }
@@ -2074,14 +2078,17 @@ body.dark-mode .cart-bar-count { background: #d6a84f; color: #071a33; }
       <input id="customerPhone" type="tel" required
              autocomplete="tel" placeholder="Numéro de téléphone">
 
-      <input id="customerCity" type="text" required
-             autocomplete="address-level1" placeholder="Ville">
+      <select id="customerCity" required autocomplete="address-level1">
+        <option value="" selected disabled>Choisir une ville</option>
+      </select>
 
-      <input id="customerDelegation" type="text" required
-             placeholder="Délégation">
+      <select id="customerDelegation" required disabled>
+        <option value="" selected disabled>Choisir une délégation</option>
+      </select>
 
-      <input id="customerLocality" type="text" required
-             placeholder="Localité">
+      <select id="customerLocality" required disabled>
+        <option value="" selected disabled>Choisir une localité</option>
+      </select>
 
       <input id="customerAddress" type="text" required
              autocomplete="street-address" placeholder="Adresse complète">
@@ -3171,6 +3178,9 @@ updateThemeLabel();
       city: "Ville",
       delegation: "Délégation",
       locality: "Localité",
+      chooseCity: "Choisir une ville",
+      chooseDelegation: "Choisir une délégation",
+      chooseLocality: "Choisir une localité",
       address: "Adresse complète",
       confirm: "Confirmer la commande sur WhatsApp",
       remove: "Supprimer",
@@ -3210,6 +3220,9 @@ updateThemeLabel();
       city: "City",
       delegation: "Delegation",
       locality: "Locality",
+      chooseCity: "Choose a city",
+      chooseDelegation: "Choose a delegation",
+      chooseLocality: "Choose a locality",
       address: "Full address",
       confirm: "Confirm order on WhatsApp",
       remove: "Remove",
@@ -3249,6 +3262,9 @@ updateThemeLabel();
       city: "المدينة",
       delegation: "المعتمدية",
       locality: "المنطقة",
+      chooseCity: "اختر المدينة",
+      chooseDelegation: "اختر المعتمدية",
+      chooseLocality: "اختر المنطقة",
       address: "العنوان الكامل",
       confirm: "تأكيد الطلب عبر WhatsApp",
       remove: "حذف",
@@ -3273,6 +3289,127 @@ updateThemeLabel();
   function t(key) {
     return (words[currentLanguage] || words.fr)[key] || words.fr[key] || key;
   }
+
+  /* =====================================
+     ADDRESS DATABASE: CITY > DELEGATION > LOCALITY
+     Reads the TXT file stored beside index.html
+  ===================================== */
+  const ADDRESS_DATABASE_FILE = "base_para_miello_sans_doublons.txt";
+  const citySelect = document.getElementById("customerCity");
+  const delegationSelect = document.getElementById("customerDelegation");
+  const localitySelect = document.getElementById("customerLocality");
+  let addressDatabase = [];
+
+  function setSelectOptions(selectElement, values, placeholder) {
+    selectElement.innerHTML = "";
+    const firstOption = document.createElement("option");
+    firstOption.value = "";
+    firstOption.textContent = placeholder;
+    firstOption.disabled = true;
+    firstOption.selected = true;
+    selectElement.appendChild(firstOption);
+
+    values.forEach(function(value) {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      selectElement.appendChild(option);
+    });
+  }
+
+  function updateAddressSelectLabels() {
+    if (!citySelect || !delegationSelect || !localitySelect) return;
+    [
+      [citySelect, "chooseCity"],
+      [delegationSelect, "chooseDelegation"],
+      [localitySelect, "chooseLocality"]
+    ].forEach(function(pair) {
+      const firstOption = pair[0].options[0];
+      if (firstOption) firstOption.textContent = t(pair[1]);
+    });
+  }
+
+  function loadAddressDatabase() {
+    fetch(ADDRESS_DATABASE_FILE, { cache: "no-store" })
+      .then(function(response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.text();
+      })
+      .then(function(text) {
+        let currentCity = "";
+        let currentDelegation = "";
+        addressDatabase = [];
+
+        text.replace(/^\uFEFF/, "").split(/\r?\n/).forEach(function(rawLine) {
+          const line = rawLine.trim();
+          let match = line.match(/^VILLE\s*:\s*(.+)$/i);
+          if (match) {
+            currentCity = match[1].trim();
+            currentDelegation = "";
+            return;
+          }
+
+          match = line.match(/^DELEGATION\s*:\s*(.+)$/i);
+          if (match) {
+            currentDelegation = match[1].trim();
+            return;
+          }
+
+          match = line.match(/^\d+\.\s*(.+)$/);
+          if (match && currentCity && currentDelegation) {
+            addressDatabase.push({
+              city: currentCity,
+              delegation: currentDelegation,
+              locality: match[1].trim()
+            });
+          }
+        });
+
+        const cities = Array.from(new Set(addressDatabase.map(function(row) {
+          return row.city;
+        })));
+        setSelectOptions(citySelect, cities, t("chooseCity"));
+        setSelectOptions(delegationSelect, [], t("chooseDelegation"));
+        setSelectOptions(localitySelect, [], t("chooseLocality"));
+        delegationSelect.disabled = true;
+        localitySelect.disabled = true;
+
+        console.log("Para Miello: address database loaded", addressDatabase.length, "localities.");
+      })
+      .catch(function(error) {
+        console.error("Para Miello: address database could not be loaded.", error);
+        setSelectOptions(citySelect, [], t("chooseCity"));
+        setSelectOptions(delegationSelect, [], t("chooseDelegation"));
+        setSelectOptions(localitySelect, [], t("chooseLocality"));
+        delegationSelect.disabled = true;
+        localitySelect.disabled = true;
+      });
+  }
+
+  citySelect.addEventListener("change", function() {
+    const selectedCity = citySelect.value;
+    const delegations = Array.from(new Set(addressDatabase
+      .filter(function(row) { return row.city === selectedCity; })
+      .map(function(row) { return row.delegation; })));
+
+    setSelectOptions(delegationSelect, delegations, t("chooseDelegation"));
+    setSelectOptions(localitySelect, [], t("chooseLocality"));
+    delegationSelect.disabled = delegations.length === 0;
+    localitySelect.disabled = true;
+  });
+
+  delegationSelect.addEventListener("change", function() {
+    const selectedCity = citySelect.value;
+    const selectedDelegation = delegationSelect.value;
+    const localities = addressDatabase
+      .filter(function(row) {
+        return row.city === selectedCity && row.delegation === selectedDelegation;
+      })
+      .map(function(row) { return row.locality; });
+
+    setSelectOptions(localitySelect, Array.from(new Set(localities)), t("chooseLocality"));
+    localitySelect.disabled = localities.length === 0;
+  });
 
   function money(value) {
     return Number(value).toFixed(0) + " DT";
@@ -3779,9 +3916,7 @@ updateThemeLabel();
     document.getElementById("customerFirstName").placeholder = t("firstName");
     document.getElementById("customerLastName").placeholder = t("lastName");
     document.getElementById("customerPhone").placeholder = t("phone");
-    document.getElementById("customerCity").placeholder = t("city");
-    document.getElementById("customerDelegation").placeholder = t("delegation");
-    document.getElementById("customerLocality").placeholder = t("locality");
+    updateAddressSelectLabels();
     document.getElementById("customerAddress").placeholder = t("address");
 
     document.getElementById("checkoutSubmit").textContent = t("confirm");
@@ -3946,6 +4081,7 @@ updateThemeLabel();
   createProductButtons();
   updateCartLanguage();
   renderCart();
+  loadAddressDatabase();
 
   /* Fetch current prices after the storefront and cart are ready. */
   loadPricesFromSupabase();
