@@ -1121,57 +1121,98 @@ function formatProductPrice(id, price, lang){
  return "Pot de "+size+" : "+price+" DT";
 }
 
+/* أسعار Supabase هي المصدر المعتمد؛ لا نستخدم سعرًا قديمًا عند فشل الاتصال. */
+let pricesLoadPromise=null;
+let pricesLastLoadedAt=0;
+let pricesLoadFailed=false;
+
 function updateProductPriceDisplays(){
+ const lang=document.documentElement.lang||"fr";
  document.querySelectorAll(".product-price[data-product-id]").forEach(el=>{
   const id=el.getAttribute("data-product-id");
-  if(products[id])el.textContent=formatProductPrice(id,products[id].price,document.documentElement.lang||"fr");
+  const product=products[id];
+  if(!product)return;
+  if(!product.priceLoaded){
+   el.textContent=pricesLoadFailed
+    ?(lang==="ar"?"السعر غير متاح":(lang==="en"?"Price unavailable":"Prix indisponible"))
+    :(lang==="ar"?"جارٍ تحميل السعر...":(lang==="en"?"Loading price...":"Chargement du prix..."));
+   return;
+  }
+  el.textContent=formatProductPrice(id,product.price,lang);
  });
 }
 window.updateProductPriceDisplays=updateProductPriceDisplays;
 
-async function loadSupabasePrices(){
- try{
-  const response=await fetch(SUPABASE_URL+"/rest/v1/products?select=Name,Price,Size",{
-   method:"GET",
-   cache:"no-store",
-   headers:{
-    "apikey":SUPABASE_KEY,
-    "Authorization":"Bearer "+SUPABASE_KEY
-   }
-  });
-  if(!response.ok)throw new Error("Supabase HTTP "+response.status);
-  const rows=await response.json();
-  if(!Array.isArray(rows))throw new Error("Réponse Supabase invalide");
-
-  let updated=0;
-  Object.keys(products).forEach(id=>{
-   const row=findDatabaseProduct(id,rows);
-   if(!row)return;
-   const price=Number(String(row.Price).replace(",","."));
-   if(!Number.isFinite(price)||price<0)return;
-   products[id].price=price;
-   updated++;
-  });
-
-  /* تحديث الأسعار المعروضة والسلة المحفوظة */
-  updateProductPriceDisplays();
-  let cartChanged=false;
-  cart.forEach(item=>{
-   const product=Object.values(products).find(p=>p.key===item.key);
-   if(product && Number(item.price)!==Number(product.price)){
-    item.price=Number(product.price);
-    cartChanged=true;
-   }
-  });
-  if(cartChanged)saveCart();
-  else renderCart();
-
-  /* حفظ حالة الاتصال لأغراض الفحص دون إظهار رسائل للزبون */
-  window.paraMielloPage2PricesLoaded=updated;
- }catch(error){
-  console.warn("Para Miello: impossible de charger les prix Supabase.",error);
-  updateProductPriceDisplays();
+function syncCartPricesFromDatabase(){
+ let changed=false;
+ for(const item of cart){
+  const product=Object.values(products).find(p=>p.key===item.key);
+  /* السلة مشتركة بين الصفحات؛ لا نلمس منتجات الصفحات الأخرى هنا. */
+  if(!product)continue;
+  if(!product.priceLoaded)return false;
+  if(Number(item.price)!==Number(product.price)){
+   item.price=Number(product.price);
+   changed=true;
+  }
  }
+ if(changed){
+  try{localStorage.setItem(CART_KEY,JSON.stringify(cart))}catch(e){}
+ }
+ return true;
+}
+
+async function loadSupabasePrices(){
+ if(pricesLoadPromise)return pricesLoadPromise;
+ pricesLoadPromise=(async()=>{
+  try{
+   const response=await fetch(SUPABASE_URL+"/rest/v1/products?select=Name,Price,Size",{
+    method:"GET",
+    cache:"no-store",
+    headers:{
+     "apikey":SUPABASE_KEY,
+     "Authorization":"Bearer "+SUPABASE_KEY,
+     "Accept":"application/json",
+     "Cache-Control":"no-cache"
+    }
+   });
+   if(!response.ok)throw new Error("Supabase HTTP "+response.status);
+   const rows=await response.json();
+   if(!Array.isArray(rows))throw new Error("Réponse Supabase invalide");
+
+   let updated=0;
+   Object.keys(products).forEach(id=>{
+    const row=findDatabaseProduct(id,rows);
+    if(!row)return;
+    const price=Number(String(row.Price).replace(",","."));
+    if(!Number.isFinite(price)||price<0)return;
+    products[id].price=price;
+    products[id].priceLoaded=true;
+    updated++;
+   });
+   if(updated===0)throw new Error("Aucun produit de cette page n'a été retrouvé dans Supabase");
+
+   pricesLastLoadedAt=Date.now();
+   pricesLoadFailed=false;
+   updateProductPriceDisplays();
+   if(!syncCartPricesFromDatabase()){
+    /* Un produit ancien/inconnu reste dans le panier : ne pas lui inventer de prix. */
+    console.warn("Para Miello: un article du panier ne correspond pas aux produits chargés.");
+   }
+   renderCart();
+   window.paraMielloPage2PricesLoaded=updated;
+   window.paraMielloPage2PricesError=null;
+   return true;
+  }catch(error){
+   pricesLoadFailed=true;
+   console.error("Para Miello: impossible de charger les prix Supabase.",error);
+   window.paraMielloPage2PricesError=String(error&&error.message||error);
+   updateProductPriceDisplays();
+   return false;
+  }finally{
+   pricesLoadPromise=null;
+  }
+ })();
+ return pricesLoadPromise;
 }
 
 let cart=[];
@@ -1343,8 +1384,14 @@ saveCart();
 closeQuantity();
 };
 
-window.addProduct=id=>{
-if(products[id])showQuantity(products[id]);
+window.addProduct=async id=>{
+if(!products[id])return;
+const loaded=await loadSupabasePrices();
+if(!loaded||!products[id].priceLoaded){
+ alert(language==="ar"?"تعذر تحميل السعر الحالي. تحقق من الاتصال ثم أعد المحاولة.":(language==="en"?"The current price could not be loaded. Check your connection and try again.":"Impossible de charger le prix actuel. Vérifiez votre connexion puis réessayez."));
+ return;
+}
+showQuantity(products[id]);
 };
 
 window.updateCartLanguage=()=>{
@@ -1353,8 +1400,17 @@ renderCart();
 updateQuantityText();
 };
 
-$("cartBar").onclick=()=>{
+$("cartBar").onclick=async()=>{
+const loaded=await loadSupabasePrices();
+if(!loaded||!syncCartPricesFromDatabase()){
+ alert(language==="ar"?"تعذر تحديث أسعار السلة. أعد المحاولة بعد التحقق من الاتصال.":(language==="en"?"Cart prices could not be refreshed. Check your connection and try again.":"Impossible d'actualiser les prix du panier. Vérifiez votre connexion puis réessayez."));
+ return;
+}
 readCart();
+if(!syncCartPricesFromDatabase()){
+ alert(language==="ar"?"يوجد منتج في السلة لم يتم العثور على سعره في قاعدة البيانات.":(language==="en"?"A cart item has no matching price in the database.":"Un article du panier n'a pas de prix correspondant dans la base de données."));
+ return;
+}
 renderCart();
 $("cartModal").classList.add("open");
 };
@@ -1367,9 +1423,15 @@ $("cartModal").addEventListener("click",e=>{
 if(e.target===$("cartModal"))$("cartModal").classList.remove("open");
 });
 
-$("checkoutForm").addEventListener("submit",e=>{
+$("checkoutForm").addEventListener("submit",async e=>{
 e.preventDefault();
+const pricesLoaded=await loadSupabasePrices();
 readCart();
+if(!pricesLoaded||!syncCartPricesFromDatabase()){
+ alert(language==="ar"?"تعذر تأكيد الأسعار الحالية من قاعدة البيانات. لم يتم إرسال الطلب. أعد المحاولة.":(language==="en"?"Current prices could not be verified from the database. The order was not sent. Please try again.":"Les prix actuels n'ont pas pu être vérifiés dans la base de données. La commande n'a pas été envoyée. Réessayez."));
+ return;
+}
+renderCart();
 
 if(!cart.length){
 alert(t("noItems"));
@@ -1421,6 +1483,7 @@ renderCart();
 
 readCart();
 renderCart();
+updateProductPriceDisplays();
 loadSupabasePrices();
 })();
 
