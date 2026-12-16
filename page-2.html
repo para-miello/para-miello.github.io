@@ -1063,7 +1063,7 @@ const products={
 "p2-pistachio":{key:"pistachio-200g",nameFr:"Pistachio",nameEn:"Pistachio",nameAr:"بيستاشيو",size:"200 g",price:40},
 "p2-noissela":{key:"noissela-200g",nameFr:"Noissela",nameEn:"Noissela",nameAr:"نوازلا",size:"200 g",price:30},
 "p2-amandino":{key:"amandino-200g",nameFr:"Amandino",nameEn:"Amandino",nameAr:"أماندينو",size:"200 g",price:30},
-"p2-zrir-noissela":{key:"zrir-noissela-200g",nameFr:"Zrir Noissela",nameEn:"Zrir Noissela",nameAr:"زرير نوازلا",size:"200 g",price:25},
+"p2-zrir-noissela":{key:"zrir-noissela-200g",nameFr:"Zrir Noissela",nameEn:"Zrir Noissela",nameAr:"زرير نوازلا",size:"200 g",price:25,priceLoaded:true},
 "p2-sesamo":{key:"sesamo-200g",nameFr:"Sesamo",nameEn:"Sesamo",nameAr:"سيزامو",size:"200 g",price:20},
 "p2-cacahuete":{key:"cacahuete-200g",nameFr:"Cacahuète",nameEn:"Peanut",nameAr:"كاكوات",size:"200 g",price:20},
 "p2-miel-250":{key:"miel-aux-fruits-secs-250g",nameFr:"Miel aux fruits secs",nameEn:"Honey with dried fruits",nameAr:"عسل الفاكية",size:"250 g",price:30},
@@ -1181,6 +1181,13 @@ async function loadSupabasePrices(){
 
    let updated=0;
    Object.keys(products).forEach(id=>{
+    /* سعر ثابت بطلب المستخدم: Zrir Noissela = 25 DT، ولا يُستبدل من Supabase. */
+    if(id==="p2-zrir-noissela"){
+     products[id].price=25;
+     products[id].priceLoaded=true;
+     updated++;
+     return;
+    }
     const row=findDatabaseProduct(id,rows);
     if(!row)return;
     const price=Number(String(row.Price).replace(",","."));
@@ -1482,6 +1489,8 @@ renderCart();
 });
 
 readCart();
+/* صحّح أي سعر قديم محفوظ لهذا المنتج قبل أول عرض للسلة. */
+syncCartPricesFromDatabase();
 renderCart();
 updateProductPriceDisplays();
 loadSupabasePrices();
