@@ -3292,9 +3292,9 @@ updateThemeLabel();
 
   /* =====================================
      ADDRESS DATABASE: CITY > DELEGATION > LOCALITY
-     Reads the TXT file stored beside index.html
+     Reads the CSV file hosted in the GitHub repository.
   ===================================== */
-  const ADDRESS_DATABASE_FILE = "base_para_miello_sans_doublons.txt";
+  const ADDRESS_DATABASE_URL = "https://raw.githubusercontent.com/para-miello/para-miello.github.io/main/base_para_miello_sans_doublons6.csv";
   const citySelect = document.getElementById("customerCity");
   const delegationSelect = document.getElementById("customerDelegation");
   const localitySelect = document.getElementById("customerLocality");
@@ -3329,58 +3329,127 @@ updateThemeLabel();
     });
   }
 
+  /* Parse CSV safely, including quoted values and commas inside fields. */
+  function parseAddressCSV(csvText) {
+    const cleanText = String(csvText || "").replace(/^\uFEFF/, "");
+    const firstLine = cleanText.split(/\r?\n/, 1)[0] || "";
+    let delimiter = ",";
+    let bestCount = -1;
+
+    [",", ";", "\t"].forEach(function(candidate) {
+      let count = 0;
+      let insideQuotes = false;
+      for (let i = 0; i < firstLine.length; i++) {
+        if (firstLine[i] === '"') {
+          if (insideQuotes && firstLine[i + 1] === '"') i++;
+          else insideQuotes = !insideQuotes;
+        } else if (!insideQuotes && firstLine[i] === candidate) {
+          count++;
+        }
+      }
+      if (count > bestCount) {
+        bestCount = count;
+        delimiter = candidate;
+      }
+    });
+
+    const rows = [];
+    let row = [];
+    let field = "";
+    let insideQuotes = false;
+
+    for (let i = 0; i < cleanText.length; i++) {
+      const character = cleanText[i];
+
+      if (character === '"') {
+        if (insideQuotes && cleanText[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else {
+          insideQuotes = !insideQuotes;
+        }
+      } else if (character === delimiter && !insideQuotes) {
+        row.push(field.trim());
+        field = "";
+      } else if ((character === "\n" || character === "\r") && !insideQuotes) {
+        if (character === "\r" && cleanText[i + 1] === "\n") i++;
+        row.push(field.trim());
+        if (row.some(function(value) { return value !== ""; })) rows.push(row);
+        row = [];
+        field = "";
+      } else {
+        field += character;
+      }
+    }
+
+    row.push(field.trim());
+    if (row.some(function(value) { return value !== ""; })) rows.push(row);
+    if (rows.length < 2) throw new Error("Le fichier CSV est vide ou son format est incorrect.");
+
+    function normalizeHeader(value) {
+      return String(value || "")
+        .replace(/^\uFEFF/, "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z]/g, "");
+    }
+
+    const headers = rows[0].map(normalizeHeader);
+    const cityIndex = headers.indexOf("ville");
+    const delegationIndex = headers.indexOf("delegation");
+    const localityIndex = headers.indexOf("localite");
+
+    if (cityIndex < 0 || delegationIndex < 0 || localityIndex < 0) {
+      throw new Error("Colonnes CSV introuvables. Les colonnes attendues sont Ville, Delegation et Localite.");
+    }
+
+    const records = [];
+    const seen = new Set();
+
+    rows.slice(1).forEach(function(columns) {
+      const city = String(columns[cityIndex] || "").trim();
+      const delegation = String(columns[delegationIndex] || "").trim();
+      const locality = String(columns[localityIndex] || "").trim();
+      if (!city || !delegation || !locality) return;
+
+      const key = city + "\u0000" + delegation + "\u0000" + locality;
+      if (seen.has(key)) return;
+      seen.add(key);
+      records.push({ city: city, delegation: delegation, locality: locality });
+    });
+
+    if (!records.length) throw new Error("Aucune localité valide n'a été trouvée dans le fichier CSV.");
+    return records;
+  }
+
   function loadAddressDatabase() {
-    fetch(ADDRESS_DATABASE_FILE, { cache: "no-store" })
+    fetch(ADDRESS_DATABASE_URL, { cache: "no-store" })
       .then(function(response) {
         if (!response.ok) throw new Error("HTTP " + response.status);
         return response.text();
       })
-      .then(function(text) {
-        let currentCity = "";
-        let currentDelegation = "";
-        addressDatabase = [];
+      .then(function(csvText) {
+        addressDatabase = parseAddressCSV(csvText);
 
-        text.replace(/^\uFEFF/, "").split(/\r?\n/).forEach(function(rawLine) {
-          const line = rawLine.trim();
-          let match = line.match(/^VILLE\s*:\s*(.+)$/i);
-          if (match) {
-            currentCity = match[1].trim();
-            currentDelegation = "";
-            return;
-          }
+        const cities = Array.from(new Set(addressDatabase.map(function(item) {
+          return item.city;
+        }))).sort(function(a, b) { return a.localeCompare(b, "fr"); });
 
-          match = line.match(/^DELEGATION\s*:\s*(.+)$/i);
-          if (match) {
-            currentDelegation = match[1].trim();
-            return;
-          }
-
-          match = line.match(/^\d+\.\s*(.+)$/);
-          if (match && currentCity && currentDelegation) {
-            addressDatabase.push({
-              city: currentCity,
-              delegation: currentDelegation,
-              locality: match[1].trim()
-            });
-          }
-        });
-
-        const cities = Array.from(new Set(addressDatabase.map(function(row) {
-          return row.city;
-        })));
         setSelectOptions(citySelect, cities, t("chooseCity"));
         setSelectOptions(delegationSelect, [], t("chooseDelegation"));
         setSelectOptions(localitySelect, [], t("chooseLocality"));
         delegationSelect.disabled = true;
         localitySelect.disabled = true;
 
-        console.log("Para Miello: address database loaded", addressDatabase.length, "localities.");
+        console.log("Para Miello: GitHub CSV loaded", addressDatabase.length, "unique localities.");
       })
       .catch(function(error) {
-        console.error("Para Miello: address database could not be loaded.", error);
+        console.error("Para Miello: GitHub address CSV could not be loaded.", error);
         setSelectOptions(citySelect, [], t("chooseCity"));
         setSelectOptions(delegationSelect, [], t("chooseDelegation"));
         setSelectOptions(localitySelect, [], t("chooseLocality"));
+        citySelect.disabled = true;
         delegationSelect.disabled = true;
         localitySelect.disabled = true;
       });
@@ -3389,8 +3458,9 @@ updateThemeLabel();
   citySelect.addEventListener("change", function() {
     const selectedCity = citySelect.value;
     const delegations = Array.from(new Set(addressDatabase
-      .filter(function(row) { return row.city === selectedCity; })
-      .map(function(row) { return row.delegation; })));
+      .filter(function(item) { return item.city === selectedCity; })
+      .map(function(item) { return item.delegation; })))
+      .sort(function(a, b) { return a.localeCompare(b, "fr"); });
 
     setSelectOptions(delegationSelect, delegations, t("chooseDelegation"));
     setSelectOptions(localitySelect, [], t("chooseLocality"));
@@ -3401,13 +3471,14 @@ updateThemeLabel();
   delegationSelect.addEventListener("change", function() {
     const selectedCity = citySelect.value;
     const selectedDelegation = delegationSelect.value;
-    const localities = addressDatabase
-      .filter(function(row) {
-        return row.city === selectedCity && row.delegation === selectedDelegation;
+    const localities = Array.from(new Set(addressDatabase
+      .filter(function(item) {
+        return item.city === selectedCity && item.delegation === selectedDelegation;
       })
-      .map(function(row) { return row.locality; });
+      .map(function(item) { return item.locality; })))
+      .sort(function(a, b) { return a.localeCompare(b, "fr"); });
 
-    setSelectOptions(localitySelect, Array.from(new Set(localities)), t("chooseLocality"));
+    setSelectOptions(localitySelect, localities, t("chooseLocality"));
     localitySelect.disabled = localities.length === 0;
   });
 
